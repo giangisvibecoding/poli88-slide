@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="slides.css?v=16">
+  <link rel="stylesheet" href="slides.css?v=17">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
   <script src="pixel/cast.js?v=7"></script>
@@ -478,12 +478,18 @@
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <svg class="ic anim drift" style="left:170px;top:92px;width:110px;height:48px;color:#e9b748;opacity:.12;--t:7.5s;--dx:14px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift" style="left:600px;top:82px;width:96px;height:42px;color:#e9b748;opacity:.12;--t:6.5s;--dx:-12px;animation-delay:-2s">
+        <use href="#ic-may" />
+      </svg>
       <h1 class="title-d" style="left:47px;top:46px">Ba nguyên lý kiến tạo Poli88 · Mô hình 3C</h1>
       <div class="char-badge" style="left:844px;top:30px;transform:scale(.74)">
         <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-6px"></px-art>
       </div>
 
-      <div class="c3-card hi anim rise" style="left:46px;--d:.06s">
+      <div class="c3-card hi" data-step="1" data-pick="1" style="left:46px;--d:.06s;--sd:0s">
         <div>
           <div class="c3-top"><div class="c3-badge">C1</div><svg class="ic4"><use href="#ic-sliders"/></svg></div>
           <div class="c3-title"><b>Chuẩn nghiệp vụ</b><span>ĐẶC THÙ POLI88</span></div>
@@ -492,7 +498,12 @@
         <div class="c3-pill">Bản chất tín dụng → Quyết định</div>
       </div>
 
-      <div class="c3-card anim rise" style="left:340px;--d:.15s">
+      <svg class="c3-link" style="left:314px" viewBox="0 0 32 24" aria-hidden="true">
+        <path class="c3-dash" d="M2 12H24" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 6L28 12L20 18" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="c3-card" data-step="2" data-pick="2" style="left:346px;--d:.22s;--sd:1.6s">
         <div>
           <div class="c3-top"><div class="c3-badge">C2</div><svg class="ic4"><use href="#ic-db"/></svg></div>
           <div class="c3-title"><b>Cấu trúc một nguồn</b></div>
@@ -501,7 +512,12 @@
         <div class="c3-pill">Nhập 1 lần → Tra cứu · 5C · BI</div>
       </div>
 
-      <div class="c3-card anim rise" style="left:634px;--d:.24s">
+      <svg class="c3-link" style="left:614px" viewBox="0 0 32 24" aria-hidden="true">
+        <path class="c3-dash" d="M2 12H24" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 6L28 12L20 18" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="c3-card" data-step="3" data-pick="3" style="left:646px;--d:.38s;--sd:3.2s">
         <div>
           <div class="c3-top"><div class="c3-badge">C3</div><svg class="ic4"><use href="#ic-history"/></svg></div>
           <div class="c3-title"><b>Chuỗi lịch sử</b></div>
