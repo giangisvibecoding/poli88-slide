@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="slides.css?v=13">
+  <link rel="stylesheet" href="slides.css?v=14">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
   <script src="pixel/cast.js?v=2"></script>
@@ -760,38 +760,55 @@
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:44px;color:#f2f5f1">Phân vai và chuyển giao</h1>
-      <div class="eyebrow" style="left:47px;top:88px">PHÂN CÔNG TRIỂN KHAI</div>
+      <h1 class="title-d" style="left:47px;top:38px;color:#f2f5f1">Phân vai và chuyển giao</h1>
+      <div class="eyebrow" style="left:47px;top:76px">PHÂN CÔNG TRIỂN KHAI</div>
 
-      <div class="team-card anim rise" style="left:46px;--d:.05s">
+      <div class="team-card anim rise" data-step="1" style="left:46px;--d:.05s">
         <div class="team-avatar"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
         <div class="team-meta"><i>P1</i><b>Minh Anh</b></div>
         <p>Luồng nhập liệu sản phẩm chính; thiết kế giao diện &amp; trải nghiệm (UI/UX)</p>
         <div class="team-to">→ Sản phẩm</div>
       </div>
 
-      <div class="team-card anim rise" style="left:266px;--d:.12s">
+      <div class="team-card anim rise" data-step="2" style="left:266px;--d:.12s">
         <div class="team-avatar"><px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="animation-delay:-.2s"></px-art></div>
         <div class="team-meta"><i>P1</i><b>Thùy Dương</b></div>
         <p>Luồng nhập tính năng, bậc hồ sơ; xây phương pháp chấm điểm 5C</p>
         <div class="team-to">→ Chính sách, Rủi ro</div>
       </div>
 
-      <div class="team-card anim rise" style="left:486px;--d:.19s">
+      <div class="team-card anim rise" data-step="3" style="left:486px;--d:.19s">
         <div class="team-avatar"><px-art name="satang-dung" class="anim hop" title="Sa Tăng" style="animation-delay:-.4s"></px-art></div>
         <div class="team-meta"><i>P2</i><b>Trường Giang</b></div>
         <p>Thiết kế website &amp; kiến trúc CSDL lưu trữ, quản lý thông tin</p>
         <div class="team-to">→ Dữ liệu, Hệ thống</div>
       </div>
 
-      <div class="team-card anim rise" style="left:706px;--d:.26s">
+      <div class="team-card anim rise" data-step="4" style="left:706px;--d:.26s">
         <div class="team-avatar"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới" style="animation-delay:-.6s"></px-art></div>
         <div class="team-meta"><i>P2</i><b>Ngọc Hằng</b></div>
         <p>Quản lý dự án; lập kế hoạch phát triển &amp; front-end giai đoạn đầu</p>
         <div class="team-to">→ Quản lý dự án</div>
       </div>
 
-      <div class="eyebrow" style="left:47px;top:378px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
+      <div class="advisors-bar anim rise" data-step="5" style="--d:.28s">
+        <div class="adv-icons" title="Đội ngũ Cố vấn chuyên môn">
+          <px-art name="quan-am" class="anim hop"></px-art>
+          <px-art name="thai-bach" class="anim hop" style="animation-delay:-.3s"></px-art>
+          <px-art name="thien-than" class="anim hop" style="animation-delay:-.6s"></px-art>
+        </div>
+        <div class="adv-body">
+          <div class="adv-label">ĐỘI NGŨ CỐ VẤN CHUYÊN MÔN</div>
+          <div class="adv-list">
+            <div class="adv-chip">Trần Đức Nam <em>· QTRR</em></div>
+            <div class="adv-chip">Phan Thị Thanh Hà <em>· CSTD</em></div>
+            <div class="adv-chip">Nguyễn Tùng Lâm <em>· QTRR</em></div>
+            <div class="adv-chip">Nguyễn Thị Minh Hằng <em>· QTRR</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eyebrow" style="left:47px;top:404px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
       <div class="ho-strip">
         <div class="ho-step anim rise" style="--d:.30s">
           <svg class="ic4"><use href="#ic-users"/></svg>
@@ -2023,7 +2040,7 @@
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=10"></script>
+  <script src="deck.js?v=11"></script>
 </body>
 
 </html>
