@@ -642,3 +642,119 @@ svg.a4g { overflow: visible; }
 .pillar .card-ic { right: 16px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; }
 .phases > div .card-ic { right: 14px; top: 22px; width: 28px; height: 28px; }
 .phases > .on .card-ic { color: #173326; }
+
+/* ---------- 10 · Năm nguyên lý (5 thẻ hình tượng) ---------- */
+.p-card {
+  width: 280px; height: 178px; border-radius: 10px;
+  background: #1b382a; border: 1px solid #355845; padding: 14px 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.p-card.hi { border-color: #e9b748; box-shadow: inset 0 0 0 1px rgba(233,183,72,.3); }
+.p-top { display: flex; align-items: center; justify-content: space-between; }
+.p-num { font: 700 22px/1 var(--f-body); color: #e9b748; display: flex; align-items: center; gap: 8px; }
+.p-tag {
+  padding: 2px 7px; border-radius: 99px; background: #e9b748; color: #11291f;
+  font: 700 10px/14px var(--f-body); letter-spacing: .3px;
+}
+.p-top svg { width: 28px; height: 28px; }
+.p-card h3 { font: 700 16.5px/20px var(--f-body); color: #f4f6f3; }
+.p-card small { display: block; margin-top: 2px; font: 400 13px/16px var(--f-body); color: #bdd0c3; }
+.p-flow {
+  padding: 6px 10px; border-radius: 6px; background: #132a1f; border: .8px solid #2b4d3b;
+  font: 700 12.2px/16px var(--f-body); color: #e9b748; text-align: center; white-space: nowrap;
+}
+
+/* ---------- 11 · Web vs Excel + VBA (đối chiếu trực quan) ---------- */
+.vs-panel {
+  top: 118px; height: 382px; border-radius: 10px;
+  background: #1b382a; border: 1px solid #355845; padding: 14px 16px;
+}
+.vs-panel.bad { left: 46px; width: 278px; border-color: rgba(232,131,107,.55); background: #1c2c26; }
+.vs-panel.good { left: 386px; width: 528px; border-color: #e9b748; padding: 14px 18px; }
+.vs-lbl { font: 700 13px/16px var(--f-body); letter-spacing: 1.1px; color: #e9b748; }
+.vs-lbl.bad { color: #e8836b; }
+.vs-sub { margin-top: 4px; font: 400 13px/17px var(--f-body); color: #bdd0c3; }
+.vs-chips { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.vs-chip {
+  height: 36px; padding: 0 11px; border-radius: 6px;
+  background: rgba(232,131,107,.1); border: 1px solid rgba(232,131,107,.4);
+  display: flex; align-items: center; gap: 8px;
+  font: 700 13px/1 var(--f-body); color: #f5c3b6; white-space: nowrap;
+}
+.vs-chip svg { width: 17px; height: 17px; color: #e8836b; flex: none; }
+.vs-sec { margin-top: 8px; }
+.vs-sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 9px; }
+.vs-sec-head b { font: 700 20px/1 var(--f-body); color: #e9b748; }
+.vs-sec-head span { font: 400 13.5px/1 var(--f-body); color: #d8e6dc; }
+.vs-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.vs-tile {
+  border-radius: 8px; background: #132a1f; border: .8px solid #2b4d3b;
+  padding: 11px 8px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.vs-tile svg { width: 28px; height: 28px; }
+.vs-tile b { font: 700 13.2px/16px var(--f-body); color: #f4f6f3; white-space: nowrap; }
+.vs-tile small { font: 400 11.4px/14px var(--f-body); color: #bdd0c3; }
+
+/* ---------- 14 · OKR (3 thẻ trụ cột số liệu lớn) ---------- */
+.okr3 {
+  top: 120px; width: 280px; height: 376px; border-radius: 10px;
+  background: #1b382a; border: 1px solid #355845; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.okr3.hi { border-color: #e9b748; }
+.okr3-head { display: flex; align-items: center; gap: 10px; }
+.okr3-head i {
+  width: 34px; height: 34px; border-radius: 50%; background: #e9b748; color: #11291f;
+  font: normal 700 16px/34px var(--f-body); text-align: center; flex: none;
+}
+.okr3-head b { font: 700 14.5px/18px var(--f-body); color: #f4f6f3; }
+.okr3-hero {
+  border-radius: 8px; background: #132a1f; border: .8px solid #2b4d3b;
+  padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
+}
+.okr3-hero em { font: normal 700 28px/32px var(--f-body); color: #e9b748; display: block; }
+.okr3-hero span { font: 400 12px/14px var(--f-body); color: #bdd0c3; }
+.okr3-hero svg { width: 32px; height: 32px; flex: none; }
+.okr3-krs { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.okr3-kr {
+  border-radius: 6px; background: #142c20; border: .8px solid #2b4d3b; padding: 8px 10px;
+}
+.okr3-kr b { display: inline-block; margin-right: 6px; font: 700 12px/1 var(--f-body); color: #e9b748; }
+.okr3-kr span { font: 700 12.6px/16px var(--f-body); color: #f4f6f3; }
+.okr3-kr small { display: block; margin-top: 3px; font: 400 11.4px/14px var(--f-body); color: #9fc0ad; }
+
+/* ---------- 15 · Phân vai & chuyển giao (4 thẻ nhân vật + luồng chuyển giao) ---------- */
+.team-card {
+  top: 112px; width: 208px; height: 248px; border-radius: 10px;
+  background: #1b382a; border: 1px solid #355845; padding: 12px 12px 11px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.team-avatar {
+  height: 82px; width: 100%; border-radius: 7px; background: #132a1f; border: .8px solid #2b4d3b;
+  display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding-bottom: 5px;
+}
+.team-avatar px-art { transform: scale(.46); transform-origin: center bottom; }
+.team-meta { margin-top: 9px; display: flex; align-items: center; gap: 6px; }
+.team-meta i {
+  padding: 2px 7px; border-radius: 99px; background: #e9b748; color: #11291f;
+  font: normal 700 10.5px/14px var(--f-body);
+}
+.team-meta b { font: 700 16px/18px var(--f-body); color: #f4f6f3; }
+.team-card p { margin-top: 7px; font: 400 12.2px/16px var(--f-body); color: #bdd0c3; flex: 1; }
+.team-to {
+  width: 100%; padding: 5px 8px; border-radius: 6px; background: #132a1f; border: .8px solid #355845;
+  font: 700 11.8px/14px var(--f-body); color: #e9b748; white-space: nowrap;
+}
+.ho-strip {
+  left: 46px; top: 404px; width: 868px; height: 96px;
+  display: flex; align-items: center; gap: 8px;
+}
+.ho-step {
+  flex: 1; height: 96px; border-radius: 8px; background: #1b382a; border: .8px solid #355845;
+  padding: 11px 12px; display: flex; align-items: flex-start; gap: 10px;
+}
+.ho-step svg { width: 26px; height: 26px; flex: none; margin-top: 2px; }
+.ho-step b { display: block; font: 700 14px/17px var(--f-body); color: #f4f6f3; }
+.ho-step small { display: block; margin-top: 4px; font: 400 11.4px/15px var(--f-body); color: #bdd0c3; }
+.ho-arrow { width: 24px; height: 14px; flex: none; }

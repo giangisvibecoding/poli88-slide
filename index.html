@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="slides.css?v=9">
+  <link rel="stylesheet" href="slides.css?v=10">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
   <script src="pixel/cast.js?v=2"></script>
@@ -472,83 +472,115 @@
     </section>
 
     <!-- ======================================================================
-     10 · Năm nguyên lý kiến tạo Poli88
+     10 · Năm nguyên lý kiến tạo Poli88 (5 thẻ hình tượng)
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:52px">Năm nguyên lý kiến tạo Poli88</h1>
-      <div class="char-badge" style="left:842px;top:30px;transform:scale(.76)">
+      <h1 class="title-d" style="left:47px;top:46px">Năm nguyên lý kiến tạo Poli88</h1>
+      <div class="char-badge" style="left:844px;top:30px;transform:scale(.74)">
         <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-6px"></px-art>
       </div>
 
-      <div class="principle anim rise" style="top:106.5px;--d:.06s">
-        <span class="no">01</span>
-        <div class="name"><b>Decision-driven Design</b><small>Thiết kế ngược từ quyết định</small></div>
-        <p style="width:535px">Bắt đầu từ quyết định cần hỗ trợ, suy ngược về câu hỏi cần trả lời, dữ liệu cần có và tính năng cần xây dựng;
-          không bắt đầu từ dữ liệu hay công nghệ sẵn có.</p>
-        <svg class="ic ic4 card-ic" style="top:24px"><use href="#ic-eye"/></svg>
+      <div class="p-card anim rise" style="left:46px;top:110px;--d:.05s">
+        <div class="p-top"><div class="p-num">01</div><svg class="ic4"><use href="#ic-eye"/></svg></div>
+        <div><h3>Decision-driven Design</h3><small>Thiết kế ngược từ quyết định cần hỗ trợ, không từ công nghệ sẵn có</small></div>
+        <div class="p-flow">Quyết định ← Câu hỏi ← Dữ liệu</div>
       </div>
-      <div class="principle anim rise" style="top:189px;--d:.14s">
-        <span class="no">02</span>
-        <div class="name tight"><b>Business-driven Design</b><small>Thiết kế từ bản chất nghiệp vụ</small><em>Đặc thù
-            Poli88</em></div>
-        <p style="width:535px">Mô hình dữ liệu và luồng nghiệp vụ phải xuất phát từ bản chất, cấu trúc và framework xây dựng chính sách tín
-          dụng, thay vì sao chép cách quản lý bằng Excel.</p>
-        <svg class="ic ic4 card-ic" style="top:24px"><use href="#ic-sliders"/></svg>
+
+      <div class="p-card hi anim rise" style="left:340px;top:110px;--d:.12s">
+        <div class="p-top"><div class="p-num">02 <span class="p-tag">ĐẶC THÙ POLI88</span></div><svg class="ic4"><use href="#ic-sliders"/></svg></div>
+        <div><h3>Business-driven Design</h3><small>Xuất phát từ bản chất &amp; cấu trúc chính sách, không sao chép Excel</small></div>
+        <div class="p-flow">Bản chất nghiệp vụ ≠ Bảng Excel</div>
       </div>
-      <div class="principle anim rise" style="top:270.8px;--d:.22s">
-        <span class="no">03</span>
-        <div class="name"><b>Structured by Design</b><small>Cấu trúc hóa ngay từ đầu</small></div>
-        <p style="width:535px">Thiết kế dữ liệu để có thể khai thác, tính toán và phân tích, không chỉ để lưu trữ hoặc đọc bằng mắt.</p>
-        <svg class="ic ic4 card-ic" style="top:24px"><use href="#ic-db"/></svg>
+
+      <div class="p-card anim rise" style="left:634px;top:110px;--d:.19s">
+        <div class="p-top"><div class="p-num">03</div><svg class="ic4"><use href="#ic-db"/></svg></div>
+        <div><h3>Structured by Design</h3><small>Cấu trúc hóa ngay từ đầu để máy tính toán &amp; phân tích được</small></div>
+        <div class="p-flow">Văn bản thô → Dữ liệu có cấu trúc</div>
       </div>
-      <div class="principle anim rise" style="top:352.5px;height:75px;--d:.30s">
-        <span class="no">04</span>
-        <div class="name"><b>Temporal &amp; Traceable</b><small>Đảm bảo tính lịch sử và khả năng truy vết</small></div>
-        <p style="width:535px">Thông tin chỉ có đầy đủ ý nghĩa khi biết áp dụng cho đối tượng nào, tại thời điểm nào và dựa trên căn cứ nào.
-          Thay đổi không được làm mất lịch sử.</p>
-        <svg class="ic ic4 card-ic" style="top:24px"><use href="#ic-history"/></svg>
+
+      <div class="p-card anim rise" style="left:192px;top:306px;--d:.26s">
+        <div class="p-top"><div class="p-num">04</div><svg class="ic4"><use href="#ic-history"/></svg></div>
+        <div><h3>Temporal &amp; Traceable</h3><small>Rõ đối tượng, thời điểm hiệu lực &amp; căn cứ — sửa không mất lịch sử</small></div>
+        <div class="p-flow">Ai · Lúc nào · Căn cứ · Không đè</div>
       </div>
-      <div class="principle anim rise" style="top:435px;--d:.38s">
-        <span class="no">05</span>
-        <div class="name"><b>Capture Once, Use Many</b><small>Nhập một lần, khai thác nhiều lần</small></div>
-        <p style="width:535px">Quản lý dữ liệu thống nhất tại nguồn, thiết kế để tái sử dụng cho nhiều mục đích và nhiều đối tượng khác
-          nhau.</p>
-        <svg class="ic ic4 card-ic" style="top:24px"><use href="#ic-book"/></svg>
+
+      <div class="p-card anim rise" style="left:488px;top:306px;--d:.33s">
+        <div class="p-top"><div class="p-num">05</div><svg class="ic4"><use href="#ic-book"/></svg></div>
+        <div><h3>Capture Once, Use Many</h3><small>Nhập thống nhất một lần tại nguồn, tái sử dụng cho nhiều mục đích</small></div>
+        <div class="p-flow">1 nguồn gốc → Tra cứu · 5C · BI</div>
       </div>
     </section>
 
     <!-- ======================================================================
-     11 · Vì sao Web thay cho Excel + VBA?
+     11 · Vì sao Web thay cho Excel + VBA? (đối chiếu trực quan)
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:56px">Vì sao Web thay cho Excel + VBA?</h1>
-      <div class="char-badge" style="left:848px;top:34px;transform:scale(.80)">
+      <h1 class="title-d" style="left:47px;top:48px">Vì sao Web thay cho Excel + VBA?</h1>
+      <div class="char-badge" style="left:848px;top:32px;transform:scale(.78)">
         <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art>
       </div>
 
-      <div class="why anim rise" style="left:46.5px;width:422.2px;--d:.08s">
-        <svg class="ic ic4 card-ic"><use href="#ic-web"/></svg>
-        <h2>Scalable</h2>
-        <b>Khả năng mở rộng</b>
-        <p>Mở rộng quy mô sử dụng và khai thác dữ liệu.</p>
-        <ul>
-          <li><b>Nhiều người dùng đồng thời</b>Cùng khai thác trên một hệ thống.</li>
-          <li><b>Tích hợp BI</b>Kết nối dữ liệu phục vụ phân tích.</li>
-          <li><b>Khả năng mở rộng</b>Bổ sung chức năng và tăng quy mô.</li>
-        </ul>
+      <!-- Trái: Excel rời rạc trên nhiều máy -->
+      <div class="vs-panel bad anim rise" style="--d:.06s">
+        <div class="vs-lbl bad">EXCEL + VBA LOCAL</div>
+        <div class="vs-sub">Phân mảnh trên nhiều máy cá nhân</div>
+        <svg style="width:244px;height:142px;margin-top:10px;display:block" viewBox="0 0 244 142" aria-hidden="true">
+          <g fill="#14241e" stroke="#e8836b" stroke-width="2">
+            <rect x="8" y="14" width="64" height="72" rx="6"/>
+            <rect x="90" y="6" width="64" height="72" rx="6"/>
+            <rect x="172" y="18" width="64" height="72" rx="6"/>
+          </g>
+          <g stroke="#e8836b" stroke-width="2" stroke-linecap="round" opacity=".75">
+            <path d="M22 36h36M22 48h28M22 60h32"/>
+            <path d="M104 28h36M104 40h28M104 52h32"/>
+            <path d="M186 40h36M186 52h28M186 64h32"/>
+          </g>
+          <path d="M72 52L90 42M154 44L172 54" stroke="#e8836b" stroke-width="2" stroke-dasharray="4 4"/>
+          <g class="anim pop">
+            <circle cx="81" cy="47" r="9" fill="#1c2c26" stroke="#e8836b" stroke-width="2"/>
+            <path d="M77 43L85 51M85 43L77 51" stroke="#e8836b" stroke-width="2"/>
+            <circle cx="163" cy="49" r="9" fill="#1c2c26" stroke="#e8836b" stroke-width="2"/>
+            <path d="M159 45L167 53M167 45L159 53" stroke="#e8836b" stroke-width="2"/>
+          </g>
+          <text x="40" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#f5b3a3">Máy A</text>
+          <text x="122" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#f5b3a3">Máy B</text>
+          <text x="204" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#f5b3a3">Máy C</text>
+          <text x="122" y="132" text-anchor="middle" font-size="11" fill="#bdd0c3">Khó đồng bộ · dễ lệch bản ghi</text>
+        </svg>
+        <div class="vs-chips">
+          <div class="vs-chip"><svg class="ic4"><use href="#ic-wifi-off"/></svg>Chạy cục bộ, không dùng chung</div>
+          <div class="vs-chip"><svg class="ic4"><use href="#ic-trash"/></svg>Dễ ghi đè, thiếu dấu vết sửa</div>
+          <div class="vs-chip"><svg class="ic4"><use href="#ic-lock"/></svg>Khó phân quyền &amp; nối BI</div>
+        </div>
       </div>
-      <div class="why anim rise" style="left:489px;width:421.5px;--d:.18s">
-        <svg class="ic ic4 card-ic"><use href="#ic-shield"/></svg>
-        <h2>Repeatable</h2>
-        <b>Khả năng chuẩn hóa và lặp lại</b>
-        <p>Vận hành nhất quán, không phụ thuộc file trên nhiều máy local.</p>
-        <ul>
-          <li><b>Nguồn dữ liệu tập trung</b>Quản lý và cập nhật thống nhất.</li>
-          <li><b>Phân quyền</b>Kiểm soát thao tác theo vai trò.</li>
-          <li><b>Lịch sử / Tracklog</b>Lưu vết phiên bản và thay đổi.</li>
-        </ul>
+
+      <!-- Mũi tên chuyển dịch ở giữa -->
+      <svg style="left:330px;top:278px;width:50px;height:44px" viewBox="0 0 50 44" aria-hidden="true">
+        <path class="anim flow" d="M2 22H40" stroke="#e9b748" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M34 12L46 22L34 32" fill="none" stroke="#e9b748" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- Phải: Nền tảng Web 88POLI -->
+      <div class="vs-panel good anim rise" style="--d:.16s">
+        <div class="vs-lbl">NỀN TẢNG WEB 88POLI</div>
+        <div class="vs-sec" style="margin-top:12px">
+          <div class="vs-sec-head"><b>Scalable</b><span>Khả năng mở rộng</span></div>
+          <div class="vs-grid3">
+            <div class="vs-tile"><svg class="ic4"><use href="#ic-users"/></svg><b>Đa người dùng</b><small>Khai thác đồng thời trên 1 hệ thống</small></div>
+            <div class="vs-tile"><svg class="ic4"><use href="#ic-chart"/></svg><b>Tích hợp BI</b><small>Nối thẳng dữ liệu phục vụ phân tích</small></div>
+            <div class="vs-tile"><svg class="ic4"><use href="#ic-server"/></svg><b>Mở rộng dễ</b><small>Bổ sung tính năng &amp; tăng quy mô</small></div>
+          </div>
+        </div>
+        <div class="vs-sec" style="margin-top:18px;padding-top:14px;border-top:1px solid #2b4d3b">
+          <div class="vs-sec-head"><b>Repeatable</b><span>Chuẩn hóa &amp; lặp lại nhất quán</span></div>
+          <div class="vs-grid3">
+            <div class="vs-tile"><svg class="ic4"><use href="#ic-db"/></svg><b>Nguồn tập trung</b><small>Quản lý &amp; cập nhật thống nhất</small></div>
+            <div class="vs-tile"><svg class="ic4"><use href="#ic-shield"/></svg><b>Phân quyền</b><small>Kiểm soát thao tác theo vai trò</small></div>
+            <div class="vs-tile"><svg class="ic4"><use href="#ic-log"/></svg><b>Tracklog</b><small>Lưu vết đầy đủ mọi thay đổi</small></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -659,91 +691,106 @@
     </section>
 
     <!-- ======================================================================
-     14 · Thành công được đo bằng gì? (OKR)
+     14 · Thành công được đo bằng gì? (OKR 3 trụ cột trực quan)
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:51px;font-size:30px;color:#f3f6f2">Thành công được đo bằng gì?</h1>
-      <div class="char-badge" style="left:848px;top:34px;transform:scale(.86)">
+      <h1 class="title-d" style="left:47px;top:46px;font-size:30px;color:#f3f6f2">Thành công được đo bằng gì?</h1>
+      <div class="eyebrow" style="left:47px;top:88px">OKR &amp; GAP ANALYSIS</div>
+      <div class="char-badge" style="left:848px;top:32px;transform:scale(.84)">
         <px-art name="thai-bach" class="anim float" title="Thái Bạch Kim Tinh" style="--t:4.2s;--fy:-5px"></px-art>
       </div>
-      <div class="eyebrow" style="left:47px;top:95px">OKR &amp; GAP ANALYSIS</div>
-      <div class="okr-head" style="top:127px"><span style="left:61px">OBJECTIVE</span><span style="left:292px">KEY
-          RESULT</span><span style="left:610px">TIÊU CHÍ ĐO LƯỜNG / MỤC TIÊU</span></div>
 
-      <div class="okr anim rise" style="top:146.2px;height:97.5px;--d:.06s">
-        <div class="o"><i>O1</i>Chuẩn hóa và thống<br>nhất tri thức chính<br>sách</div>
-        <div class="krs">
-          <div class="kr"><i>KR1</i><span>Cập nhật đầy đủ các thay đổi<br>chính sách đến 30/11</span><em>Đối soát đầy đủ
-              với Tracking Policy<br>đến ngày 30/11</em></div>
-          <div class="kr"><i>KR2</i><span>Chuẩn hóa đầy đủ dữ liệu<br>chính sách sản phẩm</span><em>Mục tiêu đề xuất:
-              100%<br>Hiện trạng: 56 sản phẩm có lịch sử</em></div>
+      <div class="okr3 anim rise" style="left:46px;--d:.06s">
+        <div class="okr3-head"><i>O1</i><b>Chuẩn hóa &amp; thống nhất tri thức</b></div>
+        <div class="okr3-hero">
+          <div><em>100%</em><span>Hiện trạng: 56 SP có lịch sử</span></div>
+          <svg class="ic4"><use href="#ic-book"/></svg>
+        </div>
+        <div class="okr3-krs">
+          <div class="okr3-kr"><b>KR1</b><span>Đủ thay đổi đến 30/11</span><small>Đối soát đầy đủ với Tracking Policy</small></div>
+          <div class="okr3-kr"><b>KR2</b><span>Chuẩn hóa 100% dữ liệu</span><small>Bao phủ toàn bộ chính sách sản phẩm</small></div>
         </div>
       </div>
-      <div class="okr anim rise" style="top:252.8px;height:98.2px;--d:.16s">
-        <div class="o"><i>O2</i>Nâng cao hiệu quả<br>quản lý và khai thác</div>
-        <div class="krs">
-          <div class="kr"><i>KR3</i><span>Rút ngắn thời gian tra cứu<br>và so sánh chính sách</span><em>Mục tiêu: ≤ 3
-              giây</em></div>
-          <div class="kr"><i>KR4</i><span>Đơn giản hóa quy trình<br>nhập và cập nhật dữ liệu</span><em>Từ 2 file Excel →
-              1 nền tảng thống nhất</em></div>
+
+      <div class="okr3 hi anim rise" style="left:340px;--d:.15s">
+        <div class="okr3-head"><i>O2</i><b>Nâng cao hiệu quả quản lý &amp; khai thác</b></div>
+        <div class="okr3-hero">
+          <div><em>≤ 3 giây</em><span>Từ 2 file Excel → 1 nền tảng</span></div>
+          <svg class="ic4"><use href="#ic-eye"/></svg>
+        </div>
+        <div class="okr3-krs">
+          <div class="okr3-kr"><b>KR3</b><span>Tra cứu &amp; so sánh siêu nhanh</span><small>Mục tiêu phản hồi ≤ 3 giây</small></div>
+          <div class="okr3-kr"><b>KR4</b><span>Gọn quy trình nhập liệu</span><small>Hợp nhất từ 2 Excel về 1 nền tảng</small></div>
         </div>
       </div>
-      <div class="okr anim rise" style="top:359.2px;height:141px;--d:.26s">
-        <div class="o"><i>O3</i>Kết nối chính sách với<br>kinh doanh và rủi ro<br>(next steps)</div>
-        <div class="krs">
-          <div class="kr"><i>KR5</i><span>Hỗ trợ xác định nguyên nhân<br>biến động chỉ số rủi ro</span><em>Tiêu chí đo
-              lường chưa chốt</em></div>
-          <div class="kr"><i>KR6</i><span>Tăng tần suất cập nhật<br>báo cáo chính sách</span><em>Hằng tháng, thủ công
-              →<br>Hằng ngày, tự động (mục tiêu)</em></div>
-          <div class="kr"><i>KR7</i><span>Nhận diện phân khúc có nguy cơ<br>rủi ro và cơ hội kinh doanh</span><em>Mục
-              tiêu chưa chốt; chưa xác nhận kết quả</em></div>
+
+      <div class="okr3 anim rise" style="left:634px;--d:.24s">
+        <div class="okr3-head"><i>O3</i><b>Kết nối kinh doanh &amp; rủi ro (next steps)</b></div>
+        <div class="okr3-hero">
+          <div><em>Hằng ngày</em><span>Từ thủ công tháng → tự động</span></div>
+          <svg class="ic4"><use href="#ic-chart"/></svg>
+        </div>
+        <div class="okr3-krs">
+          <div class="okr3-kr"><b>KR5</b><span>Truy nguyên nhân biến động</span><small>Tiêu chí đo lường đang chốt</small></div>
+          <div class="okr3-kr"><b>KR6</b><span>Cập nhật báo cáo hằng ngày</span><small>Tự động hóa thay cho báo cáo tháng</small></div>
+          <div class="okr3-kr"><b>KR7</b><span>Nhận diện phân khúc rủi ro</span><small>Tìm cơ hội kinh doanh (đang chốt)</small></div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-     15 · Phân vai và chuyển giao
+     15 · Phân vai và chuyển giao (4 thẻ nhân vật + luồng chuyển giao)
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:54px;color:#f2f5f1">Phân vai và chuyển giao</h1>
-      <div class="char-badge" style="left:682px;top:34px;transform:scale(.55);display:flex;align-items:flex-end;gap:14px">
-        <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art>
-        <px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="animation-delay:-.2s"></px-art>
-        <px-art name="batgioi-dung" class="anim hop" title="Bát Giới" style="animation-delay:-.4s"></px-art>
-        <px-art name="satang-dung" class="anim hop" title="Sa Tăng" style="animation-delay:-.6s"></px-art>
-      </div>
-      <div class="eyebrow" style="left:47px;top:105px">PHÂN CÔNG TRIỂN KHAI</div>
-      <div class="okr-head roles-head" style="top:132px"><span style="left:58px">GIAI ĐOẠN</span><span
-          style="left:131px">THÀNH VIÊN</span><span style="left:265px">PHẠM VI PHỤ TRÁCH</span><span
-          style="left:728px">ĐƠN VỊ TIẾP NHẬN</span></div>
+      <h1 class="title-d" style="left:47px;top:44px;color:#f2f5f1">Phân vai và chuyển giao</h1>
+      <div class="eyebrow" style="left:47px;top:88px">PHÂN CÔNG TRIỂN KHAI</div>
 
-      <div class="role anim rise" style="top:150px;--d:.05s"><i>P1</i><b>Minh Anh</b>
-        <p>Thiết kế luồng nhập liệu sản phẩm chính;<br>thiết kế giao diện và trải nghiệm người dùng (UI/UX).</p><em>Sản
-          phẩm</em>
-      </div>
-      <div class="role anim rise" style="top:207px;--d:.12s"><i>P1</i><b>Thùy Dương</b>
-        <p>Thiết kế luồng nhập liệu tính năng, bậc hồ sơ;<br>xây dựng phương pháp chấm điểm chính sách theo 5C.</p>
-        <em>Chính sách, Rủi ro</em>
-      </div>
-      <div class="role anim rise" style="top:263.2px;height:51.8px;--d:.19s"><i>P2</i><b>Trường Giang</b>
-        <p>Thiết kế website và kiến trúc cơ sở dữ liệu<br>phục vụ lưu trữ, quản lý thông tin.</p><em>Dữ liệu, Hệ
-          thống</em>
-      </div>
-      <div class="role anim rise" style="top:320.2px;--d:.26s"><i>P2</i><b>Ngọc Hằng</b>
-        <p>Quản lý dự án; lập kế hoạch phát triển và<br>thiết kế front-end giai đoạn đầu.</p><em>Quản lý dự án</em>
+      <div class="team-card anim rise" style="left:46px;--d:.05s">
+        <div class="team-avatar"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
+        <div class="team-meta"><i>P1</i><b>Minh Anh</b></div>
+        <p>Luồng nhập liệu sản phẩm chính; thiết kế giao diện &amp; trải nghiệm (UI/UX)</p>
+        <div class="team-to">→ Sản phẩm</div>
       </div>
 
-      <div class="eyebrow" style="left:47px;top:392px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
-      <div class="handover anim rise" style="left:46.5px;--d:.32s"><i>01</i><b>Phân định trách nhiệm</b>
-        <p>Chính sách: hiệu lực · Sản phẩm: gói vay<br>Dữ liệu: ghép nối · KD &amp; RR: đọc kết quả</p>
+      <div class="team-card anim rise" style="left:266px;--d:.12s">
+        <div class="team-avatar"><px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="animation-delay:-.2s"></px-art></div>
+        <div class="team-meta"><i>P1</i><b>Thùy Dương</b></div>
+        <p>Luồng nhập tính năng, bậc hồ sơ; xây phương pháp chấm điểm 5C</p>
+        <div class="team-to">→ Chính sách, Rủi ro</div>
       </div>
-      <div class="handover anim rise" style="left:339px;--d:.38s"><i>02</i><b>Thí điểm &amp; đào tạo</b>
-        <p>Chọn gói pilot; hướng dẫn người nhập<br>và người kiểm tra dữ liệu.</p>
+
+      <div class="team-card anim rise" style="left:486px;--d:.19s">
+        <div class="team-avatar"><px-art name="satang-dung" class="anim hop" title="Sa Tăng" style="animation-delay:-.4s"></px-art></div>
+        <div class="team-meta"><i>P2</i><b>Trường Giang</b></div>
+        <p>Thiết kế website &amp; kiến trúc CSDL lưu trữ, quản lý thông tin</p>
+        <div class="team-to">→ Dữ liệu, Hệ thống</div>
       </div>
-      <div class="handover anim rise" style="left:632.2px;width:280.5px;--d:.44s"><i>03</i><b>Vận hành song song</b>
-        <p>Duy trì Excel trong 4 tuần đầu;<br>xác định đầu mối xử lý sai lệch.</p>
+
+      <div class="team-card anim rise" style="left:706px;--d:.26s">
+        <div class="team-avatar"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới" style="animation-delay:-.6s"></px-art></div>
+        <div class="team-meta"><i>P2</i><b>Ngọc Hằng</b></div>
+        <p>Quản lý dự án; lập kế hoạch phát triển &amp; front-end giai đoạn đầu</p>
+        <div class="team-to">→ Quản lý dự án</div>
+      </div>
+
+      <div class="eyebrow" style="left:47px;top:378px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
+      <div class="ho-strip">
+        <div class="ho-step anim rise" style="--d:.30s">
+          <svg class="ic4"><use href="#ic-users"/></svg>
+          <div><b>01 · Phân định trách nhiệm</b><small>Chính sách: hiệu lực · SP: gói vay<br>Dữ liệu: ghép nối · KD/RR: đọc số</small></div>
+        </div>
+        <svg class="ho-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#e9b748" stroke-width="2.5"/><path d="M15 2L22 7L15 12" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="ho-step anim rise" style="--d:.37s">
+          <svg class="ic4"><use href="#ic-book"/></svg>
+          <div><b>02 · Thí điểm &amp; đào tạo</b><small>Chọn gói pilot · hướng dẫn<br>người nhập &amp; kiểm tra dữ liệu</small></div>
+        </div>
+        <svg class="ho-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#e9b748" stroke-width="2.5"/><path d="M15 2L22 7L15 12" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="ho-step anim rise" style="--d:.44s">
+          <svg class="ic4"><use href="#ic-history"/></svg>
+          <div><b>03 · Vận hành song song</b><small>Duy trì Excel trong 4 tuần đầu;<br>chốt đầu mối xử lý sai lệch</small></div>
+        </div>
       </div>
     </section>
 
