@@ -758,3 +758,64 @@ svg.a4g { overflow: visible; }
 .ho-step b { display: block; font: 700 14px/17px var(--f-body); color: #f4f6f3; }
 .ho-step small { display: block; margin-top: 4px; font: 400 11.4px/15px var(--f-body); color: #bdd0c3; }
 .ho-arrow { width: 24px; height: 14px; flex: none; }
+
+/* ---------- 10 · Mô hình 3C (3 thẻ trụ cột) ---------- */
+.c3-card {
+  top: 126px; width: 280px; height: 356px; border-radius: 12px;
+  background: #1b382a; border: 1px solid #355845; padding: 18px 18px 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.c3-card.hi { border-color: #e9b748; box-shadow: inset 0 0 0 1px rgba(233,183,72,.3); }
+.c3-top { display: flex; align-items: center; justify-content: space-between; }
+.c3-badge {
+  width: 48px; height: 48px; border-radius: 50%; background: #e9b748; color: #11291f;
+  display: grid; place-items: center; font: 700 22px/1 var(--f-body);
+}
+.c3-top svg { width: 38px; height: 38px; }
+.c3-title { margin-top: 14px; }
+.c3-title b { display: block; font: 700 21px/25px var(--f-body); color: #f4f6f3; }
+.c3-title span {
+  display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px;
+  background: #e9b748; color: #11291f; font: 700 10px/14px var(--f-body); letter-spacing: .4px;
+}
+.c3-slogan {
+  padding: 12px 13px; border-radius: 8px; background: #132a1f;
+  border-left: 3.5px solid #e9b748;
+  font: 700 15px/21px var(--f-body); color: #e2ebe4;
+}
+.c3-pill {
+  padding: 8px 10px; border-radius: 7px; background: #12261c; border: .8px solid #2b4d3b;
+  font: 700 12.5px/16px var(--f-body); color: #e9b748; text-align: center; white-space: nowrap;
+}
+
+/* ---------- 13 · Lộ trình 4 phase + timeline minh họa ---------- */
+.ph-card {
+  width: 204px; height: 98px; border-radius: 9px;
+  background: #1b382a; border: 1px solid #355845; padding: 11px 13px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.ph-card.hi { border-color: #e9b748; background: #204231; }
+.ph-top { display: flex; align-items: center; justify-content: space-between; }
+.ph-top span {
+  font: 700 10px/13px var(--f-body); color: #e9b748; letter-spacing: .4px;
+}
+.ph-top svg { width: 24px; height: 24px; flex: none; }
+.ph-card b { font: 700 16px/19px var(--f-body); color: #f4f6f3; }
+.ph-card small { font: 400 12px/15px var(--f-body); color: #bdd0c3; }
+.tl5 {
+  left: 46px; top: 368px; width: 868px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+}
+.tl5-item {
+  border-radius: 8px; background: #1b382a; border: .8px solid #355845;
+  padding: 12px 10px 10px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.tl5-dot {
+  width: 34px; height: 34px; border-radius: 50%; background: #132a1f; border: 1.5px solid #e9b748;
+  display: grid; place-items: center;
+}
+.tl5-dot svg { width: 18px; height: 18px; }
+.tl5-item time { font: 700 10.5px/13px var(--f-body); color: #e9b748; }
+.tl5-item b { font: 700 13.5px/16.5px var(--f-body); color: #f4f6f3; }
+.tl5-item small { font: 400 11.2px/14.5px var(--f-body); color: #bdd0c3; }

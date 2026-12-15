@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="slides.css?v=10">
+  <link rel="stylesheet" href="slides.css?v=11">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
   <script src="pixel/cast.js?v=2"></script>
@@ -472,43 +472,40 @@
     </section>
 
     <!-- ======================================================================
-     10 · Năm nguyên lý kiến tạo Poli88 (5 thẻ hình tượng)
+     10 · Ba nguyên lý kiến tạo Poli88 · Mô hình 3C
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:46px">Năm nguyên lý kiến tạo Poli88</h1>
+      <h1 class="title-d" style="left:47px;top:46px">Ba nguyên lý kiến tạo Poli88 · Mô hình 3C</h1>
       <div class="char-badge" style="left:844px;top:30px;transform:scale(.74)">
         <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-6px"></px-art>
       </div>
 
-      <div class="p-card anim rise" style="left:46px;top:110px;--d:.05s">
-        <div class="p-top"><div class="p-num">01</div><svg class="ic4"><use href="#ic-eye"/></svg></div>
-        <div><h3>Decision-driven Design</h3><small>Thiết kế ngược từ quyết định cần hỗ trợ, không từ công nghệ sẵn có</small></div>
-        <div class="p-flow">Quyết định ← Câu hỏi ← Dữ liệu</div>
+      <div class="c3-card hi anim rise" style="left:46px;--d:.06s">
+        <div>
+          <div class="c3-top"><div class="c3-badge">C1</div><svg class="ic4"><use href="#ic-sliders"/></svg></div>
+          <div class="c3-title"><b>Chuẩn nghiệp vụ</b><span>ĐẶC THÙ POLI88</span></div>
+        </div>
+        <div class="c3-slogan">“Thiết kế ngược từ quyết định và bản chất tín dụng — không sao chép bảng Excel.”</div>
+        <div class="c3-pill">Quyết định ← Nghiệp vụ ≠ Excel</div>
       </div>
 
-      <div class="p-card hi anim rise" style="left:340px;top:110px;--d:.12s">
-        <div class="p-top"><div class="p-num">02 <span class="p-tag">ĐẶC THÙ POLI88</span></div><svg class="ic4"><use href="#ic-sliders"/></svg></div>
-        <div><h3>Business-driven Design</h3><small>Xuất phát từ bản chất &amp; cấu trúc chính sách, không sao chép Excel</small></div>
-        <div class="p-flow">Bản chất nghiệp vụ ≠ Bảng Excel</div>
+      <div class="c3-card anim rise" style="left:340px;--d:.15s">
+        <div>
+          <div class="c3-top"><div class="c3-badge">C2</div><svg class="ic4"><use href="#ic-db"/></svg></div>
+          <div class="c3-title"><b>Cấu trúc một nguồn</b></div>
+        </div>
+        <div class="c3-slogan">“Cấu trúc hóa ngay tại nguồn — nhập một lần, khai thác cho tra cứu, 5C và BI.”</div>
+        <div class="c3-pill">Nhập 1 lần → Tra cứu · 5C · BI</div>
       </div>
 
-      <div class="p-card anim rise" style="left:634px;top:110px;--d:.19s">
-        <div class="p-top"><div class="p-num">03</div><svg class="ic4"><use href="#ic-db"/></svg></div>
-        <div><h3>Structured by Design</h3><small>Cấu trúc hóa ngay từ đầu để máy tính toán &amp; phân tích được</small></div>
-        <div class="p-flow">Văn bản thô → Dữ liệu có cấu trúc</div>
-      </div>
-
-      <div class="p-card anim rise" style="left:192px;top:306px;--d:.26s">
-        <div class="p-top"><div class="p-num">04</div><svg class="ic4"><use href="#ic-history"/></svg></div>
-        <div><h3>Temporal &amp; Traceable</h3><small>Rõ đối tượng, thời điểm hiệu lực &amp; căn cứ — sửa không mất lịch sử</small></div>
-        <div class="p-flow">Ai · Lúc nào · Căn cứ · Không đè</div>
-      </div>
-
-      <div class="p-card anim rise" style="left:488px;top:306px;--d:.33s">
-        <div class="p-top"><div class="p-num">05</div><svg class="ic4"><use href="#ic-book"/></svg></div>
-        <div><h3>Capture Once, Use Many</h3><small>Nhập thống nhất một lần tại nguồn, tái sử dụng cho nhiều mục đích</small></div>
-        <div class="p-flow">1 nguồn gốc → Tra cứu · 5C · BI</div>
+      <div class="c3-card anim rise" style="left:634px;--d:.24s">
+        <div>
+          <div class="c3-top"><div class="c3-badge">C3</div><svg class="ic4"><use href="#ic-history"/></svg></div>
+          <div class="c3-title"><b>Chuỗi lịch sử</b></div>
+        </div>
+        <div class="c3-slogan">“Rõ đối tượng, đúng ngày hiệu lực và căn cứ — sửa đổi không làm mất quá khứ.”</div>
+        <div class="c3-pill">Ai · Lúc nào · Căn cứ · Không đè</div>
       </div>
     </section>
 
@@ -648,45 +645,65 @@
         <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng lên đường"></px-art>
       </div>
 
-      <!-- staircase of phases -->
-      <div class="step anim rise" style="left:43.9px;top:205.1px;--d:.05s"><small>TRƯỚC 08/2026</small><b>Dựng VBA Excel</b>
-        <p>Nhập liệu và quản lí trên nền tảng<br>Excel sử dụng VBA</p>
+      <!-- staircase of phases with icons -->
+      <div class="ph-card anim rise" style="left:46px;top:216px;--d:.05s">
+        <div class="ph-top"><span>TRƯỚC 08/2026</span><svg class="ic4"><use href="#ic-sheet"/></svg></div>
+        <b>Excel + VBA</b>
+        <small>Nhập &amp; quản lý cục bộ</small>
       </div>
-      <div class="step-tab" style="left:256.5px;top:206.2px"></div>
-      <div class="step hi anim rise" style="left:261.4px;top:173.6px;--d:.14s"><small>PHASE 1 · ĐÃ XÂY, THÍ ĐIỂM</small><b>Chuẩn hóa luông
-          nhập<br>liệu chính sách và tra<br>cứu</b></div>
-      <div class="step-tab" style="left:474px;top:174px"></div>
-      <div class="step-date" style="left:330px;top:158px">01/09 - 31/10</div>
-      <div class="step hi anim rise" style="left:478.1px;top:142.1px;height:95.2px;--d:.23s"><small>PHASE 2 · ĐÃ XÂY, THÍ
-          ĐIỂM</small><b>Phát triển các tính<br>năng bổ sung và bộ<br>quản trị chính sách</b></div>
-      <div class="step-tab" style="left:691.5px;top:142.5px"></div>
-      <div class="step-date" style="left:560px;top:127px">01/10 - 30/11</div>
-      <div class="step anim rise" style="left:696.4px;top:109.9px;height:95.2px;--d:.32s"><small>PHASE 3 · ĐANG TRIỂN KHAI</small><b>Nối dữ
-          liệu danh mục</b>
-        <p style="margin-top:12px">Dự án Namtd.jr</p>
+      <div class="ph-card hi anim rise" style="left:266px;top:180px;--d:.14s">
+        <div class="ph-top"><span>PHASE 1 · 01/09–31/10</span><svg class="ic4"><use href="#ic-web"/></svg></div>
+        <b>Web lõi &amp; tra cứu</b>
+        <small>Chuẩn hóa luồng nhập liệu</small>
+      </div>
+      <div class="ph-card hi anim rise" style="left:486px;top:144px;--d:.23s">
+        <div class="ph-top"><span>PHASE 2 · 01/10–30/11</span><svg class="ic4"><use href="#ic-sliders"/></svg></div>
+        <b>Quản trị &amp; 5C</b>
+        <small>So sánh · LTV · Phân quyền</small>
+      </div>
+      <div class="ph-card anim rise" style="left:706px;top:108px;--d:.32s">
+        <div class="ph-top"><span>PHASE 3 · ĐANG LÀM</span><svg class="ic4"><use href="#ic-chart"/></svg></div>
+        <b>Nối dữ liệu danh mục</b>
+        <small>Dự án NAMTD.JR</small>
       </div>
 
-      <!-- phase 2 timeline -->
-      <div class="eyebrow" style="left:45px;top:339px;font-size:12.8px">PHASE 2 · ĐÃ XÂY, THÍ ĐIỂM</div>
-      <div class="tl-line" style="left:54px;top:387px;width:842.2px"></div>
-      <svg style="left:54px;top:382px;width:842px;height:12px;pointer-events:none" viewBox="0 0 842 12" aria-hidden="true">
-        <line class="anim flow" x1="0" y1="6" x2="842" y2="6" stroke="#e9b748" stroke-width="2" stroke-opacity=".7"/>
+      <!-- phase 2 visual milestones -->
+      <div class="eyebrow" style="left:46px;top:334px;font-size:12.8px">CHI TIẾT PHASE 2 · ĐÃ XÂY &amp; THÍ ĐIỂM</div>
+      <svg style="left:46px;top:384px;width:868px;height:12px;pointer-events:none" viewBox="0 0 868 12" aria-hidden="true">
+        <line x1="80" y1="6" x2="788" y2="6" stroke="#355845" stroke-width="2.5"/>
+        <line class="anim flow" x1="80" y1="6" x2="788" y2="6" stroke="#e9b748" stroke-width="2.5" stroke-opacity=".8"/>
       </svg>
-      <div class="tl-item" style="left:44px;width:140px"><time>01/10-15/10</time><b>Tính năng so sánh</b>
-        <p>So sánh giữa các sản phẩm, phiên bản của sản phẩm, mô hình 5C</p>
-      </div>
-      <div class="tl-item" style="left:211px;width:140px;--dot:4.2px"><time>16/10-31/10</time><b>Trang tổng quan<br>và
-          tìm kiếm</b>
-        <p>Trang tổng quan và trang<br>chủ tìm kiếm</p>
-      </div>
-      <div class="tl-item" style="left:368px;width:135px;--dot:-.5px"><time>01/11-15/11</time><b>Bộ quản trị
-          chính<br>sách</b>
-        <p>Bộ LTV theo tài sản, ma<br>trận hồ sơ theo bậc, bộ<br>quản trị điểm chấm 5C</p>
-      </div>
-      <div class="tl-item" style="left:545px;width:130px;--dot:4.8px"><time>16/11-30/11</time><b>Trang tổng hợp<br>tính
-          năng sản<br>phẩm và văn bản<br>ban hành</b></div>
-      <div class="tl-item" style="left:706px;width:160px;--dot:-.2px"><time>01/12-11/12</time><b>Đóng gói sản phẩm</b>
-        <p>Tính năng xuất bản<br>Phân quyền người dùng<br>Tính năng hướng dẫn<br>2-factor authentication</p>
+      <div class="tl5">
+        <div class="tl5-item anim rise" style="--d:.10s">
+          <div class="tl5-dot"><svg class="ic4"><use href="#ic-eye"/></svg></div>
+          <time>01/10 – 15/10</time>
+          <b>So sánh &amp; 5C</b>
+          <small>Sản phẩm · Phiên bản</small>
+        </div>
+        <div class="tl5-item anim rise" style="--d:.16s">
+          <div class="tl5-dot"><svg class="ic4"><use href="#ic-web"/></svg></div>
+          <time>16/10 – 31/10</time>
+          <b>Tổng quan &amp; Tìm kiếm</b>
+          <small>Trang chủ tra cứu</small>
+        </div>
+        <div class="tl5-item anim rise" style="--d:.22s">
+          <div class="tl5-dot"><svg class="ic4"><use href="#ic-sliders"/></svg></div>
+          <time>01/11 – 15/11</time>
+          <b>Bộ quản trị</b>
+          <small>LTV · Hồ sơ · Điểm 5C</small>
+        </div>
+        <div class="tl5-item anim rise" style="--d:.28s">
+          <div class="tl5-dot"><svg class="ic4"><use href="#ic-book"/></svg></div>
+          <time>16/11 – 30/11</time>
+          <b>Tính năng &amp; Văn bản</b>
+          <small>Tổng hợp ban hành</small>
+        </div>
+        <div class="tl5-item anim rise" style="--d:.34s">
+          <div class="tl5-dot"><svg class="ic4"><use href="#ic-shield"/></svg></div>
+          <time>01/12 – 11/12</time>
+          <b>Đóng gói &amp; 2FA</b>
+          <small>Xuất bản · Phân quyền</small>
+        </div>
       </div>
     </section>
 
