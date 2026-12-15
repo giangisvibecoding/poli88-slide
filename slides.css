@@ -6,8 +6,8 @@
 .title { font: 700 30.8px/34px var(--f-body); color: var(--g-900); white-space: nowrap; }
 .rule { left: 47.6px; width: 864px; height: 0; border: 0; border-top: 1px solid var(--line); }
 .banner {
-  height: 34.5px; border-radius: 6px; background: #163a2a; color: #f6efe0;
-  border: 1.5px solid #d8a43e;
+  height: 34.5px; border-radius: 6px; background: #1F5C3F; color: #FBFDFB;
+  border: 1.5px solid #E6B325;
   font: 700 15.8px/32px var(--f-body); text-align: center;
 }
 
@@ -205,18 +205,18 @@
 
 /* ---------- 20–40 · section pages: menu on the left + product screenshot ---------- */
 .section {
-  background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%);
-  border-top: 4px solid #9e2a22; box-shadow: inset 0 2px 0 #d8a43e;
+  background: radial-gradient(circle at 82% 16%, #266B4A 0%, #1F5C3F 48%, #153D2A 100%);
+  border-top: 4px solid #A23A34; box-shadow: inset 0 2px 0 #E6B325;
 }
 .section::before { display: none; }
-.section::after { content: ""; position: absolute; left: 192px; top: 103.1px; width: .8px; height: 418.5px; background: #d8a43e; }
+.section::after { content: ""; position: absolute; left: 192px; top: 103.1px; width: .8px; height: 418.5px; background: #E6B325; }
 .sec-head, .part-v .sec-head, .a4-eyebrow, .a5-eyebrow, .a5-eyebrow.green {
   left: 0; top: 0; width: 960px; height: 25.5px;
-  background: #163a2a; color: #f5ead0;
+  background: #1F5C3F; color: #FBFDFB;
   font: 700 12.8px/25.5px var(--f-body);
   letter-spacing: 1.6px; padding-left: 14px; white-space: nowrap;
-  border-bottom: 3px solid #9e2a22;
-  box-shadow: inset 0 -1px 0 #d8a43e;
+  border-bottom: 3px solid #A23A34;
+  box-shadow: inset 0 -1px 0 #E6B325;
 }
 .sec-head::before { content: "HỒI 3 · "; }
 .sec-title { left: 24px; top: 52px; font: 700 30.8px/34px var(--f-body); color: #f5f6f1; white-space: nowrap; }
@@ -232,9 +232,9 @@
 .sec-menu li.on { background: #e3b54d; border-color: #e3b54d; color: #11291f; font-weight: 700; }
 .shot { object-fit: fill; }
 
-.part-v { background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%); }
+.part-v { background: radial-gradient(circle at 82% 16%, #266B4A 0%, #1F5C3F 48%, #153D2A 100%); }
 /* ---------- 41–46 · HỒI 4 ---------- */
-.act4 { background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%); }
+.act4 { background: radial-gradient(circle at 82% 16%, #266B4A 0%, #1F5C3F 48%, #153D2A 100%); }
 .a4-title { left: 42px; top: 64px; font: 700 30px/34px var(--f-body); color: #f4f6f3; white-space: nowrap; }
 .a4-sub { left: 43px; top: 113px; font: 400 18.8px/21px var(--f-body); color: #bdd0c3; white-space: nowrap; }
 .a4-note { font: 400 12.8px/14px var(--f-body); color: #bdd0c3; white-space: nowrap; }
@@ -337,14 +337,14 @@
 }
 .pipeline li:not(:last-child)::after {   /* little "→" connector on the card edge */
   content: "→"; position: absolute; right: -15.5px; top: 81.3px; width: 15px; height: 15px; z-index: 1;
-  background: #f4ecda; color: #b53326; font: 700 12px/15px var(--f-body); text-align: center;
+  background: #FBFDFB; color: #A23A34; font: 700 12px/15px var(--f-body); text-align: center;
 }
-.pipeline li.dark { background: #163a2a; border-color: #d8a43e; color: #f6efe0; }
-.pipeline li.dark::before { background: #c9a24a; color: #0f2018; }
-.note5 { left: 48px; top: 337.5px; width: 864px; height: 78.8px; border-radius: 8px; background: #fffbef; border: 1.5px dashed #c9a24a; }
+.pipeline li.dark { background: #1F5C3F; border-color: #E6B325; color: #FBFDFB; }
+.pipeline li.dark::before { background: #E6B325; color: #1F5C3F; }
+.note5 { left: 48px; top: 337.5px; width: 864px; height: 78.8px; border-radius: 8px; background: #FFF3B0; border: 1.5px dashed #C9A227; }
 .note5 .tag {
-  position: absolute; left: 18px; top: 30.8px; width: 117.8px; height: 15px; border-radius: 999px; background: #c9a24a;
-  font: 700 8.2px/15px var(--f-body); color: #0f2018; text-align: center; letter-spacing: .5px;
+  position: absolute; left: 18px; top: 30.8px; width: 117.8px; height: 15px; border-radius: 999px; background: #C9A227;
+  font: 700 8.2px/15px var(--f-body); color: #25322B; text-align: center; letter-spacing: .5px;
 }
 .note5 p { position: absolute; left: 147.5px; top: 21px; font: 400 14.3px/21px var(--f-body); color: #12261c; white-space: nowrap; }
 
@@ -358,8 +358,8 @@
   content: counter(j); position: absolute; left: 3px; top: 2.2px; width: 12.8px; height: 12.8px; border-radius: 50%;
   background: #bfd9c8; color: #0b7a3e; font: 700 7.5px/12.8px var(--f-body); text-align: center;
 }
-.journey li.on { background: #163a2a; color: #f6efe0; padding-right: 6px; box-shadow: inset 0 0 0 1px #d8a43e; }
-.journey li.on::before { background: #e9b748; color: #163a2a; }
+.journey li.on { background: #1F5C3F; color: #FBFDFB; padding-right: 6px; box-shadow: inset 0 0 0 1px #E6B325; }
+.journey li.on::before { background: #E6B325; color: #1F5C3F; }
 .journey.dark li { color: #6f8a78; }
 .journey.dark li::before { background: #2f5a40; color: #bfe3cb; }
 .journey.dark li.on { background: #c9a24a; color: #0f2018; }
@@ -409,7 +409,7 @@ px-art canvas { display: block; width: 100%; height: 100%; image-rendering: pixe
 @keyframes may-troi { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
 
 /* ---------- 42–45 · Hồi 4 bản hình tượng (ít chữ, nhiều hình) ---------- */
-.ic4 { color: #e9b748; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ic4 { color: #E6B325; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 svg.a4g { overflow: visible; }
 .a4g > * { position: absolute; }
 .a4z { font: 700 13.5px/16px var(--f-body); color: #e9b748; letter-spacing: 1.2px; white-space: nowrap; }
@@ -516,11 +516,11 @@ svg.a4g { overflow: visible; }
 
 /* ---------- 02–05 · Hồi 1 đồng bộ concept Kinh Thư ---------- */
 .topbar.kinh {
-  --bar: #163a2a; color: #f5ead0;
-  border-bottom: 3px solid #9e2a22;
-  box-shadow: inset 0 -1px 0 #d8a43e;
+  --bar: #1F5C3F; color: #FBFDFB;
+  border-bottom: 3px solid #A23A34;
+  box-shadow: inset 0 -1px 0 #E6B325;
 }
-.quote-bar.kinh { background: #b53326; box-shadow: 3px 0 0 #d8a43e; }
+.quote-bar.kinh { background: #A23A34; box-shadow: 3px 0 0 #E6B325; }
 
 .s-kinh {
   background:
@@ -530,15 +530,15 @@ svg.a4g { overflow: visible; }
 }
 .kinh-brocade {
   left: 0; width: 960px; height: 48px;
-  background-color: #163a2a;
+  background-color: #1F5C3F;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23d8a43e' d='M3 0h18v3H3zM3 12h18v3H3zM3 0h3v15H3zM18 3h3v9h-3z'/%3E%3Cpath fill='%23f0cb6e' d='M9 6h6v3H9z'/%3E%3C/svg%3E"),
-    radial-gradient(#102c20 35%, transparent 36%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23E6B325' d='M3 0h18v3H3zM3 12h18v3H3zM3 0h3v15H3zM18 3h3v9h-3z'/%3E%3Cpath fill='%23FFF3B0' d='M9 6h6v3H9z'/%3E%3C/svg%3E"),
+    radial-gradient(#16422D 35%, transparent 36%);
   background-size: 24px 15px, 12px 12px;
   background-repeat: repeat-x, repeat;
 }
-.kinh-brocade.top { top: 0; background-position: 0 6px, 0 0; border-bottom: 6px solid #9e2a22; }
-.kinh-brocade.bot { bottom: 0; background-position: 0 21px, 0 0; border-top: 6px solid #9e2a22; }
+.kinh-brocade.top { top: 0; background-position: 0 6px, 0 0; border-bottom: 6px solid #A23A34; }
+.kinh-brocade.bot { bottom: 0; background-position: 0 21px, 0 0; border-top: 6px solid #A23A34; }
 
 .kinh-roller {
   top: 0; width: 30px; height: 540px; z-index: 4;
@@ -562,27 +562,27 @@ svg.a4g { overflow: visible; }
 
 .kinh-seal {
   left: 78px; top: 152px; width: 72px; height: 72px;
-  background: #b53326; color: #efe0ba;
-  border: 3px solid #efe0ba; outline: 4px solid #b53326;
+  background: #A23A34; color: #FBFDFB;
+  border: 3px solid #efe0ba; outline: 4px solid #A23A34;
   display: grid; place-items: center; text-align: center;
   font: 700 16px/19px var(--f-head); letter-spacing: 1px;
 }
 .kinh-title {
   left: 78px; top: 248px;
-  font: 700 36px/44px var(--f-head); color: #163a2a; letter-spacing: .5px;
+  font: 700 36px/44px var(--f-head); color: #1F5C3F; letter-spacing: .5px;
   white-space: nowrap;
 }
 .kinh-rule {
   left: 78px; top: 308px; width: 132px; height: 4px;
-  background: #b53326; box-shadow: 28px 0 0 #d8a43e;
+  background: #A23A34; box-shadow: 28px 0 0 #E6B325;
 }
 .kinh-stamp { width: 36px; height: 36px; shape-rendering: crispEdges; }
 
 /* ---------- 01 · Bìa concept Tây Du Ký ---------- */
 .s-cover {
-  background: radial-gradient(circle at 58% 36%, #245c42 0%, #153a2a 50%, #0d241a 100%);
-  border-top: 4px solid #9e2a22;
-  box-shadow: inset 0 2px 0 #d8a43e;
+  background: radial-gradient(circle at 58% 36%, #2E7D57 0%, #1F5C3F 50%, #133927 100%);
+  border-top: 4px solid #A23A34;
+  box-shadow: inset 0 2px 0 #E6B325;
 }
 .s-cover .logo-box { left: 58px; top: 34px; width: 142px; height: 58px; }
 .s-cover .logo-box img { left: 14px; top: 5px; width: 114px; height: 48px; }
@@ -616,12 +616,12 @@ svg.a4g { overflow: visible; }
 .deity.mid  { transform: scale(.84); opacity: .84; z-index: 2; filter: saturate(.92) drop-shadow(0 0 7px rgba(246,212,120,.26)); }
 .deity.far  { transform: scale(.62); opacity: .60; z-index: 1; filter: brightness(1.06) saturate(.78) blur(.35px) drop-shadow(0 0 8px rgba(246,212,120,.22)); }
 
-/* ---------- Đồng bộ nền Kinh Thư cho Hồi 5 ---------- */
+/* ---------- Đồng bộ nền Kinh Thư & bảng màu F88 cho Hồi 5 ---------- */
 .slide.light.act5 {
-  background: repeating-linear-gradient(0deg, #f6efe0 0 8px, #f2e9d6 8px 16px) !important;
+  background: #FBFDFB !important;
 }
 .slide.dark.act5 {
-  background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%) !important;
+  background: radial-gradient(circle at 82% 16%, #266B4A 0%, #1F5C3F 48%, #153D2A 100%) !important;
 }
 
 /* ---------- Animation & nhân vật đại diện cho các slide trước Hồi 4 ---------- */
@@ -820,38 +820,38 @@ svg.a4g { overflow: visible; }
 .tl5-item b { font: 700 13.5px/16.5px var(--f-body); color: #f4f6f3; }
 .tl5-item small { font: 400 11.2px/14.5px var(--f-body); color: #bdd0c3; }
 
-/* ---------- 06 · Ba câu hỏi – Ba cửa ải (bản hình tượng) ---------- */
+/* ---------- 06 · Ba câu hỏi – Ba cửa ải (bản hình tượng F88) ---------- */
 .gate-row {
   left: 46px; width: 868px; height: 96px; border-radius: 10px;
-  background: rgba(255,252,244,.78); border: 1px solid #d9c79e;
+  background: #EEF2F0; border: 1px solid #DDE6E1;
   padding: 10px 14px; display: flex; align-items: center; gap: 12px;
 }
 .gate-q { width: 272px; flex: none; }
 .gate-badge {
   display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px;
-  font: 700 11px/1 var(--f-body); color: #9e2a22; letter-spacing: .8px;
+  font: 700 11px/1 var(--f-body); color: #A23A34; letter-spacing: .8px;
 }
 .gate-badge i {
-  padding: 2px 6px; border-radius: 99px; background: #163a2a; color: #e9b748; font-style: normal;
+  padding: 2px 6px; border-radius: 99px; background: #1F5C3F; color: #FFF3B0; font-style: normal;
 }
-.gate-q p { font: 700 14.5px/18.5px var(--f-body); color: #163a2a; }
+.gate-q p { font: 700 14.5px/18.5px var(--f-body); color: #25322B; }
 .gate-arrow { width: 24px; height: 14px; flex: none; }
 .gate-mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
 .gate-ic {
-  width: 42px; height: 42px; border-radius: 50%; background: #163a2a; border: 1.5px solid #d8a43e;
+  width: 42px; height: 42px; border-radius: 50%; background: #1F5C3F; border: 1.5px solid #E6B325;
   display: grid; place-items: center; flex: none;
 }
 .gate-ic svg { width: 22px; height: 22px; }
 .gate-src { min-width: 0; }
-.gate-src b { display: block; font: 700 14.5px/17px var(--f-body); color: #163a2a; margin-bottom: 5px; }
+.gate-src b { display: block; font: 700 14.5px/17px var(--f-body); color: #1F5C3F; margin-bottom: 5px; }
 .gate-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .gate-chips span {
-  padding: 3px 7px; border-radius: 4px; background: #efe0ba; border: .8px solid #d3bc88;
-  font: 700 11px/13px var(--f-body); color: #3a2612; white-space: nowrap;
+  padding: 3px 7px; border-radius: 4px; background: #D8F3DC; border: .8px solid #B7E4C7;
+  font: 700 11px/13px var(--f-body); color: #1F5C3F; white-space: nowrap;
 }
 .gate-pain {
   width: 184px; height: 68px; flex: none; border-radius: 8px;
-  background: #f3dfbe; border: 1.2px solid #c9922e; padding: 8px 10px;
+  background: #FFCDD2; border: 1.2px solid #C6524A; padding: 8px 10px;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  font: 700 14.2px/18px var(--f-body); color: #7a2a16;
+  font: 700 14.2px/18px var(--f-body); color: #A23A34;
 }
