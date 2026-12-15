@@ -6,8 +6,9 @@
 .title { font: 700 30.8px/34px var(--f-body); color: var(--g-900); white-space: nowrap; }
 .rule { left: 47.6px; width: 864px; height: 0; border: 0; border-top: 1px solid var(--line); }
 .banner {
-  height: 34.5px; border-radius: 6px; background: var(--g-900); color: #fff;
-  font: 700 15.8px/34.5px var(--f-body); text-align: center;
+  height: 34.5px; border-radius: 6px; background: #163a2a; color: #f6efe0;
+  border: 1.5px solid #d8a43e;
+  font: 700 15.8px/32px var(--f-body); text-align: center;
 }
 
 /* ---------- 01 · cover ---------- */
@@ -53,9 +54,9 @@
   content: ""; position: absolute; left: 1px; top: 9px; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--muted);
 }
 .q-pain {
-  left: 708.4px; top: 10.4px; width: 203.2px; height: 72px; border-radius: 6px; background: var(--sand);
+  left: 708.4px; top: 10.4px; width: 203.2px; height: 72px; border-radius: 6px; background: #efe0ba; border: 1px solid #c9ae78;
   display: grid; place-items: center; text-align: center;
-  font: 700 17.3px/20px var(--f-body); color: var(--brown);
+  font: 700 17.3px/20px var(--f-body); color: #6e3c19;
 }
 
 /* dark-slide title + subtitle (09, 10, 11 …) */
@@ -197,11 +198,14 @@
 .fmap b { margin-left: 48.5px; font: 700 15.8px/18.5px var(--f-body); color: #f5f6f1; }
 
 /* ---------- 20–40 · section pages: menu on the left + product screenshot ---------- */
-.section { background: #11291f; }
-.section::before { content: ""; position: absolute; left: 0; top: 34.5px; width: 960px; height: 1.4px; background: #e3b54d; }
-.section::after { content: ""; position: absolute; left: 192px; top: 103.1px; width: .8px; height: 418.5px; background: #e3b54d; }
-.sec-head { left: 24px; top: 13px; font: 700 15px/17px var(--f-body); color: #e3b54d; letter-spacing: 1px; white-space: nowrap; }
-.part-v { background: #12291f; }
+.section {
+  background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%);
+  border-top: 4px solid #9e2a22; box-shadow: inset 0 2px 0 #d8a43e;
+}
+.section::before { content: ""; position: absolute; left: 0; top: 34.5px; width: 960px; height: 1.4px; background: #d8a43e; }
+.section::after { content: ""; position: absolute; left: 192px; top: 103.1px; width: .8px; height: 418.5px; background: #d8a43e; }
+.sec-head { left: 24px; top: 13px; font: 700 15px/17px var(--f-body); color: #e9b748; letter-spacing: 1px; white-space: nowrap; }
+.part-v { background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%); }
 .part-v .sec-head { left: 21px; top: 12px; color: #ffc000; letter-spacing: .2px; }
 .sec-title { left: 24px; top: 52px; font: 700 30.8px/34px var(--f-body); color: #f5f6f1; white-space: nowrap; }
 .sec-label { left: 24px; top: 115px; font: 700 12px/14px var(--f-body); color: #e3b54d; letter-spacing: 1px; }
@@ -217,7 +221,7 @@
 .shot { object-fit: fill; }
 
 /* ---------- 41–46 · HỒI 4 ---------- */
-.act4 { background: #11291f; }
+.act4 { background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%); }
 .a4-eyebrow { left: 42px; top: 21px; font: 700 14.3px/16px var(--f-body); color: #e9b748; white-space: nowrap; }
 .a4-title { left: 42px; top: 64px; font: 700 30px/34px var(--f-body); color: #f4f6f3; white-space: nowrap; }
 .a4-sub { left: 43px; top: 113px; font: 400 18.8px/21px var(--f-body); color: #bdd0c3; white-space: nowrap; }
@@ -323,9 +327,9 @@
 }
 .pipeline li:not(:last-child)::after {   /* little "→" connector on the card edge */
   content: "→"; position: absolute; right: -15.5px; top: 81.3px; width: 15px; height: 15px; z-index: 1;
-  background: #f6f7f2; color: #c9a24a; font: 700 12px/15px var(--f-body); text-align: center;
+  background: #f4ecda; color: #b53326; font: 700 12px/15px var(--f-body); text-align: center;
 }
-.pipeline li.dark { background: #0f2018; border-color: #0f2018; color: #fff; }
+.pipeline li.dark { background: #163a2a; border-color: #d8a43e; color: #f6efe0; }
 .pipeline li.dark::before { background: #c9a24a; color: #0f2018; }
 .note5 { left: 48px; top: 337.5px; width: 864px; height: 78.8px; border-radius: 8px; background: #fffbef; border: 1.5px dashed #c9a24a; }
 .note5 .tag {
@@ -344,8 +348,8 @@
   content: counter(j); position: absolute; left: 3px; top: 2.2px; width: 12.8px; height: 12.8px; border-radius: 50%;
   background: #bfd9c8; color: #0b7a3e; font: 700 7.5px/12.8px var(--f-body); text-align: center;
 }
-.journey li.on { background: #0b7a3e; color: #fff; padding-right: 6px; }
-.journey li.on::before { background: #fff; }
+.journey li.on { background: #163a2a; color: #f6efe0; padding-right: 6px; box-shadow: inset 0 0 0 1px #d8a43e; }
+.journey li.on::before { background: #e9b748; color: #163a2a; }
 .journey.dark li { color: #6f8a78; }
 .journey.dark li::before { background: #2f5a40; color: #bfe3cb; }
 .journey.dark li.on { background: #c9a24a; color: #0f2018; }
@@ -601,3 +605,11 @@ svg.a4g { overflow: visible; }
 .deity.near { transform: scale(1.22); opacity: 1; z-index: 3; filter: drop-shadow(0 0 12px rgba(246,212,120,.45)); }
 .deity.mid  { transform: scale(.84); opacity: .84; z-index: 2; filter: saturate(.92) drop-shadow(0 0 7px rgba(246,212,120,.26)); }
 .deity.far  { transform: scale(.62); opacity: .60; z-index: 1; filter: brightness(1.06) saturate(.78) blur(.35px) drop-shadow(0 0 8px rgba(246,212,120,.22)); }
+
+/* ---------- Đồng bộ nền Kinh Thư cho Hồi 5 ---------- */
+.slide.light.act5 {
+  background: repeating-linear-gradient(0deg, #f6efe0 0 8px, #f2e9d6 8px 16px) !important;
+}
+.slide.dark.act5 {
+  background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%) !important;
+}

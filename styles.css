@@ -14,11 +14,11 @@
   --g-300: #a8d5ba;
   --g-100: #e2f0d9;
   --muted: #7d9a85;
-  --line: #d9e0d5;
-  --paper: #f5f6f0;   /* light slide background */
+  --line: #dfd2b5;
+  --paper: #f6efe0;   /* warm aged parchment */
   /* accents */
-  --gold: #c9a24a;
-  --gold-2: #e3b341;
+  --gold: #d8a43e;
+  --gold-2: #e9b748;
   --orange: #c55a11;  /* Hồi 1 top bar */
   --orange-t: #ed7d31;
   --red: #b5402a;     /* "HỒI" badge */
@@ -55,8 +55,18 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
 #stage.instant .slide { transition: none !important; }
 #fx { position: absolute; left: 0; top: 0; width: 960px; height: 540px; z-index: 50; pointer-events: none; }  /* lớp vẽ hiệu ứng chuyển slide (deck.js) */
 .slide > * { position: absolute; }
-.slide.light { background: var(--paper); color: var(--g-900); }
-.slide.dark  { background: var(--g-850); }
+.slide.light {
+  background: repeating-linear-gradient(0deg, #f6efe0 0 8px, #f2e9d6 8px 16px);
+  color: #163a2a;
+  border-top: 4px solid #9e2a22;
+  box-shadow: inset 0 2px 0 #d8a43e;
+}
+.slide.dark {
+  background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%);
+  border-top: 4px solid #9e2a22;
+  box-shadow: inset 0 2px 0 #d8a43e;
+}
+.slide:has(.topbar) { border-top: 0; box-shadow: none; }
 
 img { display: block; user-select: none; -webkit-user-drag: none; }
 .bgimg { left: 0; top: 0; width: 960px; height: 540px; object-fit: cover; }
@@ -70,11 +80,13 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* thin top bar: "HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH" */
 .topbar {
   left: 0; top: 0; width: 960px; height: 25.5px;
-  background: var(--bar, var(--g-800));
-  color: #fff; font: 700 12.8px/25.5px var(--f-body);
+  background: var(--bar, #163a2a);
+  color: #f5ead0; font: 700 12.8px/25.5px var(--f-body);
   letter-spacing: 1.6px; padding-left: 14px; white-space: nowrap;
+  border-bottom: 3px solid #9e2a22;
+  box-shadow: inset 0 -1px 0 #d8a43e;
 }
-.topbar.orange { --bar: var(--orange); }
+.topbar.orange { --bar: #163a2a; }
 
 /* page number, bottom right (auto-filled by deck.js when empty) */
 .pgno { left: 896px; top: 510px; width: 16px; text-align: right; font: 700 9.8px/1 var(--f-body); color: var(--g-780); }
@@ -95,7 +107,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .act-title { left: 58px; top: 255px; font: 700 33.8px/41px var(--f-head); color: #fff; }
 
 /* ---------- Quote over pixel scene (3, 8) ---------- */
-.quote-bar { left: 48px; top: 76.5px; width: 4.5px; height: 86.2px; background: var(--gold); }
+.quote-bar { left: 48px; top: 76.5px; width: 4.5px; height: 86.2px; background: #b53326; box-shadow: 3px 0 0 #d8a43e; }
 .quote { left: 74px; top: 78px; font: 700 34.5px/42px var(--f-body); color: #000; white-space: nowrap; }
 
 /* =========================================================================
