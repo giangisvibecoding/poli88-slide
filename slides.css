@@ -623,3 +623,22 @@ svg.a4g { overflow: visible; }
 .slide.dark.act5 {
   background: radial-gradient(circle at 82% 16%, #193c2c 0%, #10261c 56%, #0c1f17 100%) !important;
 }
+
+/* ---------- Animation & nhân vật đại diện cho các slide trước Hồi 4 ---------- */
+.rise { animation: rise .48s ease both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.bar-grow { transform-origin: left center; animation: bar-grow .7s ease both; animation-delay: var(--d, .15s); }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.glow-pulse { animation: glow-pulse 2.6s ease-in-out infinite; }
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233,183,72,.28); }
+  50% { box-shadow: 0 0 18px 2px rgba(233,183,72,.45); }
+}
+.char-badge { transform-origin: 0 0; pointer-events: none; z-index: 4; }
+.char-badge px-art { position: relative; }
+.principle p { width: 490px !important; }
+.card-ic { position: absolute; right: 14px; top: 12px; width: 26px; height: 26px; opacity: .88; pointer-events: none; }
+.why .card-ic { right: 22px; top: 20px; width: 42px; height: 42px; opacity: .9; }
+.pillar .card-ic { right: 16px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; }
+.phases > div .card-ic { right: 14px; top: 22px; width: 28px; height: 28px; }
+.phases > .on .card-ic { color: #173326; }
