@@ -57,6 +57,12 @@
 
   var step = 0;
   function startStepOf(s) {
+    var q = location.search && new URLSearchParams(location.search).get('step');
+    var max = stepsOf(s);
+    if (q && max > 0) {
+      var qn = parseInt(q, 10);
+      if (qn >= 1 && qn <= max) return qn;
+    }
     return parseInt(s.getAttribute('data-step-start') || '0', 10);
   }
   function stepsOf(s) {

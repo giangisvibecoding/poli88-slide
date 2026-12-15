@@ -569,3 +569,38 @@ PX.def('thien-than', {
     '...mmmm..mm..mmmm...'
   ]
 });
+
+/* Bồ Đề Tổ Sư — đạo sĩ râu tóc bạc, đạo bào tím chàm, cầm phất trần trên mây */
+PX.def('bo-de', {
+  px: 3.0,
+  palette: {
+    a: '#1c1614', b: '#f4c498', c: '#d6976e', d: '#ffffff', e: '#d9e2ec',
+    f: '#7c5fa8', g: '#533b7a', h: '#f5cf5b', i: '#c98e26', j: '#8f5d2e',
+    k: '#fae6a2', l: '#e4b856', m: '#b5802b'
+  },
+  rows: [
+    '........dddd........',
+    '.......dhhhhd.......',
+    '......eeaaaaee......',
+    '.....ebbbbbbbbe.....',
+    '.....ebbabbbabe.....',
+    '.....eddbbbbdde.....',
+    '....eeddddddddee....',
+    '..dd.edddddddde.....',
+    '.dddd.edddddde......',
+    '.edddfggggggggf.....',
+    '..ddjgffhhhhffgf....',
+    '..ejjgffhdhhffggf...',
+    '...jjgfffhhfffggf...',
+    '....fgffffffffggf...',
+    '....fgggggggggggf...',
+    '....fgffhhhhffggf...',
+    '....fgggggggggggf...',
+    '.....gggggggggg.....',
+    '....kkkkkkkkkkkk....',
+    '..kkkkkkkkkkkkkkkk..',
+    '.kkkllllllllllllkkk.',
+    '..llllllllllllllll..',
+    '...mmmm..mm..mmmm...'
+  ]
+});

@@ -757,7 +757,8 @@ svg.a4g { overflow: visible; }
   filter: drop-shadow(0 6px 10px rgba(0,0,0,.45));
 }
 .char-stage-art px-art[name="tang-dung"] { scale: .72; }
-.char-hero.is-advisors .char-stage-art px-art { scale: .62; margin: 0 -8px; }
+.char-hero.is-advisors { width: 252px; }
+.char-hero.is-advisors .char-stage-art px-art { scale: .56; margin: 0 -11px; }
 .char-pedestal {
   width: 140px; height: 6px; border-radius: 99px;
   background: radial-gradient(ellipse at center, rgba(230,179,37,.75), rgba(230,179,37,0) 75%);
