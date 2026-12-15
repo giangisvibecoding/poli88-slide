@@ -724,63 +724,94 @@ svg.a4g { overflow: visible; }
 .okr3-kr span { font: 700 12.6px/16px var(--f-body); color: #f4f6f3; }
 .okr3-kr small { display: block; margin-top: 3px; font: 400 11.4px/14px var(--f-body); color: #9fc0ad; }
 
-/* ---------- 15 · Phân vai & chuyển giao (4 thẻ nhân vật + cố vấn + luồng chuyển giao) ---------- */
-.team-card {
-  top: 98px; width: 208px; height: 212px; border-radius: 10px;
-  background: #1b382a; border: 1px solid #355845; padding: 10px 11px 9px;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  transition: opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+/* ---------- 15 · Phân vai & chuyển giao (Character Select + luồng chuyển giao) ---------- */
+.char-stage {
+  left: 46px; top: 96px; width: 868px; height: 204px;
+  border-radius: 12px; overflow: hidden;
 }
-.team-avatar {
-  height: 64px; width: 100%; border-radius: 7px; background: #132a1f; border: .8px solid #2b4d3b;
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
+.char-card {
+  position: absolute; inset: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #16422D 0%, #122c20 65%, #193b2a 100%);
+  border: 1.5px solid #2E7D57; padding: 14px 20px;
+  display: flex; align-items: center; gap: 22px;
+  pointer-events: none; opacity: 0; transform: translateX(108%) scale(.96);
+  transition: transform .48s cubic-bezier(.22,1,.36,1), opacity .38s ease, border-color .35s ease, box-shadow .35s ease;
 }
-.team-avatar px-art { scale: .72; transform-origin: center bottom; transition: filter .35s ease; }
-.team-avatar px-art[name="tang-dung"] { scale: .55; }
-.team-meta { margin-top: 7px; display: flex; align-items: center; gap: 6px; }
-.team-meta i {
-  padding: 2px 7px; border-radius: 99px; background: #e9b748; color: #11291f;
-  font: normal 700 10.2px/13px var(--f-body);
+.char-card.step-prev { transform: translateX(-108%) scale(.96); opacity: 0; }
+.char-card.step-next { transform: translateX(108%) scale(.96); opacity: 0; }
+.char-card.step-lit {
+  transform: translateX(0) scale(1); opacity: 1; pointer-events: auto;
+  border-color: #E6B325; box-shadow: inset 0 0 28px rgba(230,179,37,.12);
 }
-.team-meta b { font: 700 15.2px/17px var(--f-body); color: #f4f6f3; }
-.team-card p { margin-top: 5px; font: 400 11.6px/15px var(--f-body); color: #bdd0c3; flex: 1; }
-.team-to {
-  width: 100%; padding: 4px 8px; border-radius: 6px; background: #132a1f; border: .8px solid #355845;
-  font: 700 11.4px/14px var(--f-body); color: #e9b748; white-space: nowrap;
+.char-hero {
+  position: relative; width: 230px; height: 172px; flex: none; border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 72%, rgba(230,179,37,.22) 0%, rgba(19,42,31,.92) 68%);
+  border: 1px solid #2E7D57;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10px;
 }
-.advisors-bar {
-  left: 46px; top: 322px; width: 868px; height: 68px; border-radius: 10px;
-  background: #16422D; border: 1px solid #2E7D57; padding: 8px 14px;
-  display: flex; align-items: center; gap: 14px;
-  transition: opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+.char-stage-art {
+  display: flex; align-items: flex-end; justify-content: center; height: 120px;
 }
-.adv-icons {
-  position: relative; width: 108px; height: 48px; flex: none;
-  display: flex; align-items: flex-end; justify-content: center;
+.char-stage-art px-art {
+  scale: .95; transform-origin: center bottom;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.45));
 }
-.adv-icons px-art { scale: .52; transform-origin: center bottom; margin: 0 -10px; transition: filter .35s ease; }
-.adv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.adv-label {
-  font: 700 10.5px/12px var(--f-body); letter-spacing: .1em; color: #E6B325; text-transform: uppercase;
+.char-stage-art px-art[name="tang-dung"] { scale: .72; }
+.char-hero.is-advisors .char-stage-art px-art { scale: .62; margin: 0 -8px; }
+.char-pedestal {
+  width: 140px; height: 6px; border-radius: 99px;
+  background: radial-gradient(ellipse at center, rgba(230,179,37,.75), rgba(230,179,37,0) 75%);
+  margin-top: 2px;
 }
-.adv-list { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
-.adv-chip {
-  flex: 1 1 auto; padding: 5px 7px; border-radius: 6px;
-  background: #132a1f; border: .8px solid #2E7D57;
-  font: 600 10.6px/14px var(--f-body); color: #f4f6f3;
-  white-space: nowrap; text-align: center;
+.char-alias {
+  margin-top: 4px; font: 700 10.5px/13px var(--f-body);
+  letter-spacing: .12em; color: #E6B325; text-transform: uppercase;
 }
-.adv-chip em { font-style: normal; color: #E6B325; font-weight: 700; }
-.slide.has-step [data-step] { opacity: .4; }
-.slide.has-step [data-step].step-lit {
-  opacity: 1; border-color: #E6B325;
-  transform: translateY(-4px) scale(1.025);
-  box-shadow: 0 0 24px rgba(230,179,37,.58), 0 0 0 1.5px rgba(230,179,37,.45);
-  z-index: 4;
+.char-info {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px;
 }
-.slide.has-step [data-step].step-lit px-art {
-  filter: drop-shadow(0 0 8px rgba(230,179,37,.85));
+.char-head { display: flex; align-items: center; gap: 10px; }
+.char-badge {
+  padding: 3px 10px; border-radius: 99px; background: #E6B325; color: #11291f;
+  font: 700 11.5px/15px var(--f-body); letter-spacing: .04em;
 }
+.char-name { font: 700 24px/28px var(--f-body); color: #f4f6f3; }
+.char-step-num {
+  margin-left: auto; font: 700 12px/14px var(--f-body); color: #8fb89f; letter-spacing: .08em;
+}
+.char-desc { font: 400 14.5px/21px var(--f-body); color: #d5e4da; max-width: 560px; }
+.char-to {
+  align-self: flex-start; padding: 6px 14px; border-radius: 7px;
+  background: #132a1f; border: 1px solid #E6B325;
+  font: 700 13px/16px var(--f-body); color: #E6B325;
+}
+.char-adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.char-adv-chip {
+  padding: 8px 12px; border-radius: 7px; background: #132a1f; border: 1px solid #2E7D57;
+  font: 600 12.5px/16px var(--f-body); color: #f4f6f3;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.char-adv-chip em { font-style: normal; color: #E6B325; font-weight: 700; font-size: 11.5px; }
+.char-roster {
+  left: 46px; top: 310px; width: 868px; height: 80px;
+  display: flex; align-items: stretch; gap: 10px;
+}
+.roster-slot {
+  flex: 1; border-radius: 9px; background: #132a1f; border: 1.2px solid #2b4d3b;
+  padding: 6px 8px 7px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
+  cursor: pointer; opacity: .62;
+  transition: opacity .25s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.roster-slot.is-active {
+  opacity: 1; background: #1b4330; border-color: #E6B325; transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(230,179,37,.45), inset 0 2px 0 #E6B325;
+}
+.roster-ava { height: 44px; display: flex; align-items: flex-end; justify-content: center; }
+.roster-ava px-art { scale: .46; transform-origin: center bottom; }
+.roster-ava px-art[name="tang-dung"] { scale: .36; }
+.roster-ava px-art[name="quan-am"] { scale: .42; }
+.roster-name { font: 700 11.8px/14px var(--f-body); color: #f4f6f3; white-space: nowrap; }
+.roster-slot.is-active .roster-name { color: #E6B325; }
 .ho-strip {
   left: 46px; top: 424px; width: 868px; height: 86px;
   display: flex; align-items: center; gap: 8px;

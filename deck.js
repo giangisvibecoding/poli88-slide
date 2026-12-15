@@ -56,6 +56,9 @@
   }
 
   var step = 0;
+  function startStepOf(s) {
+    return parseInt(s.getAttribute('data-step-start') || '0', 10);
+  }
   function stepsOf(s) {
     var els = s.querySelectorAll('[data-step]'), max = 0;
     for (var j = 0; j < els.length; j++) {
@@ -67,9 +70,16 @@
   function applyStep(s, n) {
     step = n;
     var els = s.querySelectorAll('[data-step]');
+    var picks = s.querySelectorAll('[data-pick]');
     s.classList.toggle('has-step', n > 0);
     for (var j = 0; j < els.length; j++) {
-      els[j].classList.toggle('step-lit', parseInt(els[j].getAttribute('data-step'), 10) === n);
+      var k = parseInt(els[j].getAttribute('data-step'), 10);
+      els[j].classList.toggle('step-lit', k === n);
+      els[j].classList.toggle('step-prev', n > 0 && k < n);
+      els[j].classList.toggle('step-next', n > 0 && k > n);
+    }
+    for (var j = 0; j < picks.length; j++) {
+      picks[j].classList.toggle('is-active', parseInt(picks[j].getAttribute('data-pick'), 10) === n);
     }
   }
   function show(i, instant) {
@@ -78,7 +88,7 @@
     slides[cur].classList.remove('on');
     cur = i;
     slides[cur].classList.add('on');
-    applyStep(slides[cur], 0);
+    applyStep(slides[cur], startStepOf(slides[cur]));
     restart(slides[cur]);
     if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('instant'); }); });
   }
@@ -150,7 +160,7 @@
     go(at() + 1);
   }
   function prev() {
-    if (!run && step > 0) { applyStep(slides[cur], step - 1); return; }
+    if (!run && step > startStepOf(slides[cur])) { applyStep(slides[cur], step - 1); return; }
     go(at() - 1);
   }
 
@@ -168,7 +178,14 @@
       else document.exitFullscreen();
     }
   });
-  addEventListener('click', function (e) { e.clientX < innerWidth / 3 ? prev() : next(); });
+  addEventListener('click', function (e) {
+    var pick = e.target.closest && e.target.closest('[data-pick]');
+    if (pick && slides[cur].contains(pick)) {
+      applyStep(slides[cur], parseInt(pick.getAttribute('data-pick'), 10));
+      return;
+    }
+    e.clientX < innerWidth / 3 ? prev() : next();
+  });
   var tx = null;
   addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', function (e) {

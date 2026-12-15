@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="slides.css?v=14">
+  <link rel="stylesheet" href="slides.css?v=15">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
   <script src="pixel/cast.js?v=2"></script>
@@ -758,54 +758,93 @@
     <!-- ======================================================================
      15 · Phân vai và chuyển giao (4 thẻ nhân vật + luồng chuyển giao)
      ====================================================================== -->
-    <section class="slide dark">
+    <section class="slide dark" data-step-start="1">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
       <h1 class="title-d" style="left:47px;top:38px;color:#f2f5f1">Phân vai và chuyển giao</h1>
-      <div class="eyebrow" style="left:47px;top:76px">PHÂN CÔNG TRIỂN KHAI</div>
+      <div class="eyebrow" style="left:47px;top:76px">CHỌN NHÂN VẬT · PHÂN CÔNG TRIỂN KHAI</div>
 
-      <div class="team-card anim rise" data-step="1" style="left:46px;--d:.05s">
-        <div class="team-avatar"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
-        <div class="team-meta"><i>P1</i><b>Minh Anh</b></div>
-        <p>Luồng nhập liệu sản phẩm chính; thiết kế giao diện &amp; trải nghiệm (UI/UX)</p>
-        <div class="team-to">→ Sản phẩm</div>
-      </div>
-
-      <div class="team-card anim rise" data-step="2" style="left:266px;--d:.12s">
-        <div class="team-avatar"><px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="animation-delay:-.2s"></px-art></div>
-        <div class="team-meta"><i>P1</i><b>Thùy Dương</b></div>
-        <p>Luồng nhập tính năng, bậc hồ sơ; xây phương pháp chấm điểm 5C</p>
-        <div class="team-to">→ Chính sách, Rủi ro</div>
-      </div>
-
-      <div class="team-card anim rise" data-step="3" style="left:486px;--d:.19s">
-        <div class="team-avatar"><px-art name="satang-dung" class="anim hop" title="Sa Tăng" style="animation-delay:-.4s"></px-art></div>
-        <div class="team-meta"><i>P2</i><b>Trường Giang</b></div>
-        <p>Thiết kế website &amp; kiến trúc CSDL lưu trữ, quản lý thông tin</p>
-        <div class="team-to">→ Dữ liệu, Hệ thống</div>
-      </div>
-
-      <div class="team-card anim rise" data-step="4" style="left:706px;--d:.26s">
-        <div class="team-avatar"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới" style="animation-delay:-.6s"></px-art></div>
-        <div class="team-meta"><i>P2</i><b>Ngọc Hằng</b></div>
-        <p>Quản lý dự án; lập kế hoạch phát triển &amp; front-end giai đoạn đầu</p>
-        <div class="team-to">→ Quản lý dự án</div>
-      </div>
-
-      <div class="advisors-bar anim rise" data-step="5" style="--d:.28s">
-        <div class="adv-icons" title="Đội ngũ Cố vấn chuyên môn">
-          <px-art name="quan-am" class="anim hop"></px-art>
-          <px-art name="thai-bach" class="anim hop" style="animation-delay:-.3s"></px-art>
-          <px-art name="thien-than" class="anim hop" style="animation-delay:-.6s"></px-art>
-        </div>
-        <div class="adv-body">
-          <div class="adv-label">ĐỘI NGŨ CỐ VẤN CHUYÊN MÔN</div>
-          <div class="adv-list">
-            <div class="adv-chip">Trần Đức Nam <em>· QTRR</em></div>
-            <div class="adv-chip">Phan Thị Thanh Hà <em>· CSTD</em></div>
-            <div class="adv-chip">Nguyễn Tùng Lâm <em>· QTRR</em></div>
-            <div class="adv-chip">Nguyễn Thị Minh Hằng <em>· QTRR</em></div>
+      <div class="char-stage">
+        <div class="char-card" data-step="1">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">TÔN NGỘ KHÔNG</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P1</span><b class="char-name">Minh Anh</b><span class="char-step-num">01 / 05</span></div>
+            <p class="char-desc">Luồng nhập liệu sản phẩm chính; thiết kế giao diện &amp; trải nghiệm (UI/UX)</p>
+            <div class="char-to">→ Sản phẩm</div>
           </div>
         </div>
+
+        <div class="char-card" data-step="2">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="tang-dung" class="anim hop" title="Đường Tăng"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">ĐƯỜNG TĂNG</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P1</span><b class="char-name">Thùy Dương</b><span class="char-step-num">02 / 05</span></div>
+            <p class="char-desc">Luồng nhập tính năng, bậc hồ sơ; xây phương pháp chấm điểm 5C</p>
+            <div class="char-to">→ Chính sách, Rủi ro</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="3">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="satang-dung" class="anim hop" title="Sa Tăng"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">SA TĂNG</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P2</span><b class="char-name">Trường Giang</b><span class="char-step-num">03 / 05</span></div>
+            <p class="char-desc">Thiết kế website &amp; kiến trúc CSDL lưu trữ, quản lý thông tin</p>
+            <div class="char-to">→ Dữ liệu, Hệ thống</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="4">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">TRƯ BÁT GIỚI</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P2</span><b class="char-name">Ngọc Hằng</b><span class="char-step-num">04 / 05</span></div>
+            <p class="char-desc">Quản lý dự án; lập kế hoạch phát triển &amp; front-end giai đoạn đầu</p>
+            <div class="char-to">→ Quản lý dự án</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="5">
+          <div class="char-hero is-advisors">
+            <div class="char-stage-art">
+              <px-art name="quan-am" class="anim hop"></px-art>
+              <px-art name="thai-bach" class="anim hop" style="animation-delay:-.3s"></px-art>
+              <px-art name="thien-than" class="anim hop" style="animation-delay:-.6s"></px-art>
+            </div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">CHƯ VỊ CỐ VẤN</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">CỐ VẤN</span><b class="char-name">Đội ngũ Cố vấn chuyên môn</b><span class="char-step-num">05 / 05</span></div>
+            <div class="char-adv-grid">
+              <div class="char-adv-chip">Trần Đức Nam <em>QTRR</em></div>
+              <div class="char-adv-chip">Phan Thị Thanh Hà <em>CSTD</em></div>
+              <div class="char-adv-chip">Nguyễn Tùng Lâm <em>QTRR</em></div>
+              <div class="char-adv-chip">Nguyễn Thị Minh Hằng <em>QTRR</em></div>
+            </div>
+            <div class="char-to">→ Định hướng nghiệp vụ &amp; kiểm soát rủi ro</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="char-roster">
+        <div class="roster-slot" data-pick="1"><div class="roster-ava"><px-art name="ngokhong-dung"></px-art></div><span class="roster-name">Minh Anh</span></div>
+        <div class="roster-slot" data-pick="2"><div class="roster-ava"><px-art name="tang-dung"></px-art></div><span class="roster-name">Thùy Dương</span></div>
+        <div class="roster-slot" data-pick="3"><div class="roster-ava"><px-art name="satang-dung"></px-art></div><span class="roster-name">Trường Giang</span></div>
+        <div class="roster-slot" data-pick="4"><div class="roster-ava"><px-art name="batgioi-dung"></px-art></div><span class="roster-name">Ngọc Hằng</span></div>
+        <div class="roster-slot" data-pick="5"><div class="roster-ava"><px-art name="quan-am"></px-art></div><span class="roster-name">Cố vấn (4)</span></div>
       </div>
 
       <div class="eyebrow" style="left:47px;top:404px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
@@ -2040,7 +2079,7 @@
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=11"></script>
+  <script src="deck.js?v=12"></script>
 </body>
 
 </html>
