@@ -732,9 +732,9 @@ svg.a4g { overflow: visible; }
 }
 .team-avatar {
   height: 82px; width: 100%; border-radius: 7px; background: #132a1f; border: .8px solid #2b4d3b;
-  display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding-bottom: 5px;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px;
 }
-.team-avatar px-art { transform: scale(.46); transform-origin: center bottom; }
+.team-avatar px-art { transform: scale(.42); transform-origin: center bottom; }
 .team-meta { margin-top: 9px; display: flex; align-items: center; gap: 6px; }
 .team-meta i {
   padding: 2px 7px; border-radius: 99px; background: #e9b748; color: #11291f;
