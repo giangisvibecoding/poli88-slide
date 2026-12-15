@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="slides.css?v=11">
+  <link rel="stylesheet" href="slides.css?v=12">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
   <script src="pixel/cast.js?v=2"></script>
@@ -313,68 +313,67 @@
     </section>
 
     <!-- ======================================================================
-     06 · Ba câu hỏi – Ba cửa ải
+     06 · Ba câu hỏi – Ba cửa ải (bản hình tượng)
      ====================================================================== -->
     <section class="slide light s-three-q">
-      <div class="topbar" style="--bar:var(--g-780);height:26.2px;line-height:26.2px;padding-left:23px">HỒI 1
-        &nbsp;·&nbsp; ĐÔNG THỔ THIẾU CHÂN KINH</div>
-      <h1 class="title" style="left:38px;top:51px">Ba câu hỏi – Ba cửa ải</h1>
+      <div class="topbar">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
+      <h1 class="title" style="left:46px;top:44px">Ba câu hỏi – Ba cửa ải</h1>
+      <div class="char-badge" style="left:858px;top:30px;transform:scale(.62)">
+        <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art>
+      </div>
 
-      <div class="q-row" style="top:116px">
-        <div class="q-cat">CHÍNH SÁCH</div>
-        <div class="q-text">“Ngày 11/9, điều kiện vay ô tô đối với KH mới thay đổi thế nào?”</div>
-        <div class="arrow" style="left:275px"></div>
-        <img class="q-icon" src="assets/img/s06-worker.png" alt="" style="left:325px">
-        <div class="arrow" style="left:397px"></div>
-        <div class="q-src"><b>Văn bản chính sách</b>
-          <ul>
-            <li>Tìm kiếm văn bản</li>
-            <li>Dò phiên bản</li>
-            <li>Đối chiếu ngày hiệu lực</li>
-          </ul>
+      <div class="gate-row anim rise" style="top:106px;--d:.06s">
+        <div class="gate-q">
+          <div class="gate-badge"><i>ẢI 1</i>CHÍNH SÁCH</div>
+          <p>“Ngày 11/9, điều kiện vay ô tô đối với KH mới thay đổi thế nào?”</p>
         </div>
-        <div class="arrow" style="left:666px"></div>
-        <div class="q-pain">Khó truy vết<br>lịch sử chính sách</div>
-      </div>
-      <hr class="rule" style="top:212.6px">
-
-      <div class="q-row" style="top:228.5px">
-        <div class="q-cat">KINH DOANH</div>
-        <div class="q-text">“Đến ngày báo cáo, gói vay đã đạt bao nhiêu % kế hoạch?”</div>
-        <div class="arrow" style="left:275px"></div>
-        <img class="q-icon" src="assets/img/s06-worker.png" alt="" style="left:326.5px">
-        <div class="arrow" style="left:397px"></div>
-        <div class="q-src"><b>Excel sản phẩm</b>
-          <ul>
-            <li>Đọc điều khoản</li>
-            <li>Xác định gói vay</li>
-            <li>Đối chiếu thủ công</li>
-          </ul>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="gate-mid">
+          <div class="gate-ic"><svg class="ic4"><use href="#ic-doc"/></svg></div>
+          <div class="gate-src">
+            <b>Văn bản chính sách</b>
+            <div class="gate-chips"><span>Tìm văn bản</span><span>Dò phiên bản</span><span>So hiệu lực</span></div>
+          </div>
         </div>
-        <div class="arrow" style="left:666px"></div>
-        <div class="q-pain">Khó phân tích,<br>so sánh sản phẩm</div>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="gate-pain">Khó truy vết<br>lịch sử chính sách</div>
       </div>
-      <hr class="rule" style="top:325.1px">
 
-      <div class="q-row" style="top:341px">
-        <div class="q-cat">RỦI RO</div>
-        <div class="q-text">“Chất lượng tín dụng thay đổi ra sao trước và sau điều chỉnh?”</div>
-        <div class="arrow" style="left:275px"></div>
-        <img class="q-icon" src="assets/img/s06-worker.png" alt="" style="left:325px">
-        <div class="arrow" style="left:397px"></div>
-        <div class="q-src"><b>Kho dữ liệu khoản vay</b>
-          <ul>
-            <li>Trích xuất dữ liệu</li>
-            <li>Ghép nối với chính sách</li>
-            <li>Tổng hợp báo cáo</li>
-          </ul>
+      <div class="gate-row anim rise" style="top:218px;--d:.16s">
+        <div class="gate-q">
+          <div class="gate-badge"><i>ẢI 2</i>KINH DOANH</div>
+          <p>“Đến ngày báo cáo, gói vay đã đạt bao nhiêu % kế hoạch?”</p>
         </div>
-        <div class="arrow" style="left:666px"></div>
-        <div class="q-pain">Khó đánh giá<br>tác động chính sách</div>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="gate-mid">
+          <div class="gate-ic"><svg class="ic4"><use href="#ic-sheet"/></svg></div>
+          <div class="gate-src">
+            <b>Excel sản phẩm</b>
+            <div class="gate-chips"><span>Đọc điều khoản</span><span>Tìm gói vay</span><span>So thủ công</span></div>
+          </div>
+        </div>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="gate-pain">Khó phân tích,<br>so sánh sản phẩm</div>
       </div>
 
-      <div class="banner" style="left:47.6px;top:453.4px;width:864px">MỖI CÂU HỎI MỚI, MỘT HÀNH TRÌNH THỦ CÔNG LẶP LẠI
+      <div class="gate-row anim rise" style="top:330px;--d:.26s">
+        <div class="gate-q">
+          <div class="gate-badge"><i>ẢI 3</i>RỦI RO</div>
+          <p>“Chất lượng tín dụng thay đổi ra sao trước và sau điều chỉnh?”</p>
+        </div>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="gate-mid">
+          <div class="gate-ic"><svg class="ic4"><use href="#ic-db"/></svg></div>
+          <div class="gate-src">
+            <b>Kho dữ liệu khoản vay</b>
+            <div class="gate-chips"><span>Trích dữ liệu</span><span>Ghép chính sách</span><span>Gộp báo cáo</span></div>
+          </div>
+        </div>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div class="gate-pain">Khó đánh giá<br>tác động chính sách</div>
       </div>
+
+      <div class="banner anim rise" style="left:46px;top:450px;width:868px;--d:.34s">MỖI CÂU HỎI MỚI, MỘT HÀNH TRÌNH THỦ CÔNG LẶP LẠI</div>
       <span class="pgno">03</span>
     </section>
 
