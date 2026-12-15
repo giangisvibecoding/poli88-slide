@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>88POLI · Dự án nền tảng</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="slides.css?v=5">
+  <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
+  <script src="pixel/px.js"></script>
+  <script src="pixel/cast.js?v=2"></script>
+  <script src="pixel/walk.js"></script>
+  <script src="pixel/props.js"></script>
+  <script src="pixel/scenes.js"></script>
+</head>
+
+<body>
+  <!-- Icon nét vàng (SVG). Dùng lại: <svg class="ic" style="left:..;top:..;width:..;height:.."><use href="#ic-may"/></svg>
+     Có: ic-may (mây), ic-cuon-giay (cuộn giấy), ic-the (thẻ văn bản), ic-gay (gậy), ic-song (sóng). Đổi màu: style="color:#..."
+     Icon Hồi 4 (thêm class ic4): ic-web ic-db ic-server ic-mail ic-lock ic-key ic-shield ic-wall ic-sheet ic-sliders ic-doc ic-history ic-cal ic-trash ic-undo ic-wifi-off ic-book ic-eye ic-chart ic-phone ic-users ic-log -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Mây tường vân -->
+      <symbol id="ic-may" viewBox="22 24 986 428" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor"
+        stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+        <path
+          d="M40 394C40 300 105 240 205 234C240 150 300 112 410 114C465 45 560 28 660 62C765 60 825 120 852 218C940 240 986 300 986 394Z" />
+        <path d="M380 310A62 62 0 1 1 445 367" />
+        <path d="M547 343A50 50 0 1 1 639 327" />
+        <path fill="currentColor" stroke="none"
+          d="M178 396Q290 288 412 396ZM588 396Q710 288 822 396ZM392 394Q500 506 608 394Z" />
+      </symbol>
+      <!-- Cuộn giấy -->
+      <symbol id="ic-cuon-giay" viewBox="0 0 278 182" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="5" y="5" width="28" height="172" rx="14" stroke-width="9" />
+        <rect x="245" y="5" width="28" height="172" rx="14" stroke-width="9" />
+        <rect x="31" y="22" width="217" height="140" stroke-width="10" />
+        <path d="M65 66H205M65 94H177M65 122H193" stroke-width="9.5" />
+      </symbol>
+      <!-- Thẻ văn bản nhỏ -->
+      <symbol id="ic-the" viewBox="0 0 149 89" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="5" y="5" width="139" height="79" rx="9" stroke-width="9" />
+        <path d="M27 33H117M27 57H88" stroke-width="9" />
+      </symbol>
+      <!-- Gậy tích trượng -->
+      <symbol id="ic-gay" viewBox="138 48 324 504" fill="currentColor">
+        <rect x="290" y="110" width="20" height="380" />
+        <rect x="271" y="54" width="58" height="62" rx="10" />
+        <rect x="271" y="484" width="58" height="62" rx="10" />
+        <rect x="292" y="48" width="16" height="12" rx="4" />
+        <rect x="292" y="540" width="16" height="12" rx="4" />
+        <circle cx="300" cy="300" r="140" fill="none" stroke="currentColor" stroke-width="11" />
+        <circle cx="300" cy="300" r="117" fill="none" stroke="currentColor" stroke-width="5" />
+        <circle cx="160" cy="300" r="21" />
+        <circle cx="440" cy="300" r="21" />
+        <circle cx="300" cy="160" r="21" />
+      </symbol>
+      <!-- Sóng nước -->
+      <symbol id="ic-song" viewBox="77 483 246 34" fill="none" stroke="currentColor" stroke-width="5"
+        stroke-linecap="round">
+        <path d="M80 500C110 488 145 482 185 490C220 497 240 515 270 514C290 513 305 508 320 500" />
+      </symbol>
+
+      <!-- Icon nét Hồi 4 (viewBox 48×48). Không tự đặt nét: lấy từ .ic4 (fill:none, stroke:currentColor, nét 3) -->
+      <symbol id="ic-web" viewBox="0 0 48 48">
+        <rect x="4" y="8" width="40" height="32" rx="4" />
+        <path d="M4 16H44M12 25H36M12 32H27" />
+        <circle cx="9.5" cy="12" r=".6" />
+        <circle cx="14" cy="12" r=".6" />
+      </symbol>
+      <symbol id="ic-db" viewBox="0 0 48 48">
+        <ellipse cx="24" cy="11" rx="16" ry="6" />
+        <path d="M8 11V37C8 40.3 15.2 43 24 43S40 40.3 40 37V11M8 24C8 27.3 15.2 30 24 30S40 27.3 40 24" />
+      </symbol>
+      <symbol id="ic-mail" viewBox="0 0 48 48">
+        <rect x="5" y="11" width="38" height="27" rx="3" />
+        <path d="M7 14L24 27L41 14" />
+      </symbol>
+      <symbol id="ic-lock" viewBox="0 0 48 48">
+        <rect x="10" y="21" width="28" height="21" rx="3" />
+        <path d="M16 21V15A8 8 0 0 1 32 15V21M24 29V34" />
+      </symbol>
+      <symbol id="ic-sheet" viewBox="0 0 48 48">
+        <rect x="7" y="6" width="34" height="36" rx="3" />
+        <path d="M7 16H41M7 25H41M7 34H41M19 6V42" />
+      </symbol>
+      <symbol id="ic-sliders" viewBox="0 0 48 48">
+        <path d="M8 13H40M8 24H40M8 35H40" />
+        <circle cx="18" cy="13" r="4" style="fill:var(--ic-bg,#1b382a)" />
+        <circle cx="31" cy="24" r="4" style="fill:var(--ic-bg,#1b382a)" />
+        <circle cx="21" cy="35" r="4" style="fill:var(--ic-bg,#1b382a)" />
+      </symbol>
+      <symbol id="ic-doc" viewBox="0 0 48 48">
+        <path d="M11 4H29L38 13V44H11Z" />
+        <path d="M29 4V13H38M17 21H31M17 28H31" />
+        <circle cx="29" cy="37" r="3.5" />
+      </symbol>
+      <symbol id="ic-history" viewBox="0 0 48 48">
+        <path d="M8 33V5H29" />
+        <path d="M13 38V10H34" />
+        <rect x="18" y="15" width="22" height="28" rx="2" />
+        <path d="M23 24H35M23 31H31" />
+      </symbol>
+      <symbol id="ic-cal" viewBox="0 0 48 48">
+        <rect x="5" y="9" width="38" height="33" rx="3" />
+        <path d="M5 18H43M15 5V12M33 5V12" />
+      </symbol>
+      <symbol id="ic-trash" viewBox="0 0 48 48">
+        <path d="M9 13H39M19 13V8H29V13M13 13L15 42H33L35 13M21 20V35M27 20V35" />
+      </symbol>
+      <symbol id="ic-undo" viewBox="0 0 48 48">
+        <path d="M14 19H31A9 9 0 0 1 31 37H17" />
+        <path d="M20 12L13 19L20 26" />
+      </symbol>
+      <symbol id="ic-wifi-off" viewBox="0 0 48 48">
+        <path d="M7 19A24 24 0 0 1 41 19M13 26A15 15 0 0 1 35 26M19 33A6 6 0 0 1 29 33" />
+        <circle cx="24" cy="39" r=".8" />
+        <path d="M8 7L40 41" />
+      </symbol>
+      <symbol id="ic-book" viewBox="0 0 48 48">
+        <path d="M24 12C19 8 12 7 5 8V37C12 36 19 37 24 41C29 37 36 36 43 37V8C36 7 29 8 24 12Z" />
+        <path d="M24 12V41" />
+      </symbol>
+      <symbol id="ic-eye" viewBox="0 0 48 48">
+        <path d="M3 24S10 12 24 12S45 24 45 24S38 36 24 36S3 24 3 24Z" />
+        <circle cx="24" cy="24" r="5" />
+      </symbol>
+      <symbol id="ic-chart" viewBox="0 0 48 48">
+        <path d="M5 42H43M12 36V25M22 36V14M32 36V20M40 36V9" />
+      </symbol>
+      <symbol id="ic-phone" viewBox="0 0 48 48">
+        <rect x="13" y="3" width="22" height="42" rx="4" />
+        <path d="M21 8H27" />
+        <path d="M18.5 19H18.6M24 19H24.1M29.5 19H29.6M18.5 26H18.6M24 26H24.1M29.5 26H29.6" stroke-width="4.5" />
+        <circle cx="24" cy="39" r=".8" />
+      </symbol>
+      <symbol id="ic-users" viewBox="0 0 48 48">
+        <circle cx="18" cy="16" r="6" />
+        <path d="M6 40C6 32 11 28 18 28S30 32 30 40" />
+        <circle cx="33" cy="18" r="5" />
+        <path d="M33 28C39 28 43 32 43 39" />
+      </symbol>
+      <symbol id="ic-log" viewBox="0 0 48 48">
+        <rect x="6" y="5" width="28" height="38" rx="2" />
+        <path d="M12 5V43M17 14H28M17 21H28M17 28H23" />
+        <path d="M42 20L30 32L28 38L34 36L46 24Z" />
+      </symbol>
+      <symbol id="ic-wall" viewBox="0 0 48 48">
+        <rect x="4" y="9" width="40" height="30" rx="2" />
+        <path d="M4 19H44M4 29H44M16 9V19M32 9V19M10 19V29M24 19V29M38 19V29M16 29V39M32 29V39" />
+      </symbol>
+      <symbol id="ic-key" viewBox="0 0 48 48">
+        <circle cx="15" cy="24" r="8" />
+        <path d="M23 24H43M37 24V31M43 24V30" />
+      </symbol>
+      <symbol id="ic-shield" viewBox="0 0 48 48">
+        <path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10Z" />
+        <path d="M17 24L22 29L31 19" />
+      </symbol>
+      <symbol id="ic-server" viewBox="0 0 48 48">
+        <rect x="7" y="5" width="34" height="11" rx="2" />
+        <rect x="7" y="19" width="34" height="11" rx="2" />
+        <rect x="7" y="33" width="34" height="11" rx="2" />
+        <path d="M13 10.5H13.1M13 24.5H13.1M13 38.5H13.1M20 10.5H34M20 24.5H34M20 38.5H34" />
+      </symbol>
+    </defs>
+  </svg>
+  <div id="stage">
+
+    <!-- ======================================================================
+     01 · Bìa (concept Tây Du Ký)
+     ====================================================================== -->
+    <section class="slide s-cover">
+      <svg style="left:0;top:0;width:960px;height:540px" viewBox="0 0 960 540" aria-hidden="true">
+        <defs>
+          <radialGradient id="cover-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5d47a" stop-opacity=".32"/>
+            <stop offset="55%" stop-color="#e9b748" stop-opacity=".11"/>
+            <stop offset="100%" stop-color="#e9b748" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="guide-ray" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f5d47a" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#f5d47a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="572" cy="158" r="205" fill="url(#cover-sun)"/>
+        <circle cx="572" cy="158" r="138" fill="none" stroke="#e9b748" stroke-opacity=".24" stroke-width="1.5" stroke-dasharray="6 8"/>
+        <polygon points="572,148 230,492 385,492" fill="url(#guide-ray)"/>
+        <polygon points="572,148 410,492 545,492" fill="url(#guide-ray)"/>
+        <path d="M0 418L110 374L215 400L345 342L470 390L605 324L735 378L860 336L960 372V540H0Z" fill="#113224"/>
+        <path d="M0 446L95 412L205 434L320 396L445 430L575 382L695 420L825 392L960 426V540H0Z" fill="#0d271c"/>
+        <rect x="0" y="492" width="960" height="48" fill="#2c2312"/>
+        <rect x="0" y="492" width="960" height="4" fill="#6b562a"/>
+        <rect x="0" y="496" width="960" height="10" fill="#3a2f18"/>
+      </svg>
+
+      <svg class="ic anim drift" style="left:434px;top:62px;width:72px;height:32px;color:#e9b748;opacity:.18;--t:8.5s;--dx:8px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift" style="left:456px;top:256px;width:96px;height:42px;color:#e9b748;opacity:.24;--t:6.8s;--dx:-10px;animation-delay:-1.5s">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift" style="left:610px;top:66px;width:124px;height:54px;color:#e9b748;opacity:.30;--t:5.6s;--dx:14px;animation-delay:-2.4s">
+        <use href="#ic-may" />
+      </svg>
+
+      <div class="deity far" style="left:392px;top:44px">
+        <px-art name="thai-bach" class="anim float" title="Thái Bạch Kim Tinh" style="--t:5.8s;--fy:-3px;animation-delay:-.9s"></px-art>
+      </div>
+      <div class="deity near" style="left:528px;top:96px">
+        <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-8px"></px-art>
+      </div>
+      <div class="deity mid" style="left:626px;top:274px">
+        <px-art name="thien-than" class="anim float" title="Thiên Thần Hộ Pháp" style="--t:4.6s;--fy:-5px;animation-delay:-1.8s"></px-art>
+      </div>
+
+      <div class="logo-box"><img src="assets/img/logo-f88.png" alt="F88"></div>
+      <div class="cover-eyebrow">HÀNH TRÌNH THỈNH CHÂN KINH CHÍNH SÁCH</div>
+      <div class="head" style="left:58px;top:136px;font-size:28px;line-height:34px;color:#f4f6f3">DỰ ÁN NỀN TẢNG</div>
+      <div class="head" style="left:55px;top:168px;font-size:92px;line-height:98px;color:#f6e7c5">88POLI</div>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:396px;top:182px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+
+      <px-art name="ngokhong-di" fps="6" frame="2" title="Ngộ Không" style="left:76px;top:427px"></px-art>
+      <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng" style="left:194px;top:386px"></px-art>
+      <px-art name="batgioi-di" fps="5" frame="1" title="Bát Giới" style="left:332px;top:420px"></px-art>
+      <px-art name="satang-di" fps="6" frame="3" title="Sa Tăng" style="left:442px;top:420px"></px-art>
+
+      <ol class="cover-flow" style="left:734px;top:92px">
+        <li><i><img src="assets/img/icon-vanban.png" alt=""></i><span>Văn bản</span></li>
+        <li class="on"><i><img src="assets/img/icon-poli88.png" alt=""></i><span>Poli88</span></li>
+        <li><i><img src="assets/img/icon-ghep.png" alt=""></i><span>Ghép khoản vay</span></li>
+        <li><i><img src="assets/img/icon-muctieu.png" alt=""></i><span>Mục tiêu</span></li>
+      </ol>
+    </section>
+
+    <!-- ======================================================================
+     02 · HỒI 1 — Đông Thổ thiếu chân kinh
+     ====================================================================== -->
+    <section class="slide s-kinh" data-fx="cuon">
+      <div class="kinh-brocade top"></div>
+      <div class="kinh-brocade bot"></div>
+      <div class="kinh-roller left"></div>
+      <div class="kinh-roller right"></div>
+
+      <div class="kinh-seal">HỒI<br>1</div>
+      <div class="kinh-title">ĐÔNG THỔ THIẾU CHÂN KINH</div>
+      <div class="kinh-rule"></div>
+
+      <px-art name="cuon-giay" class="anim float" style="left:674px;top:172px;transform:scale(1.65);transform-origin:0 0;image-rendering:pixelated;--t:3.2s;--fy:-7px;--rot:-2deg"></px-art>
+      <px-art name="cuon-giay-do" class="anim float" style="left:758px;top:248px;transform:scale(1.8);transform-origin:0 0;image-rendering:pixelated;--t:2.8s;--fy:-6px;--rot:2.5deg;animation-delay:-1.1s"></px-art>
+      <svg class="ic anim drift" style="left:782px;top:148px;width:96px;height:42px;color:#c9983a;--t:5.5s;--dx:11px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:834px;top:404px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+     03 · Quote — Kinh thư tuy nhiều (pixel scene)
+     ====================================================================== -->
+    <section class="slide">
+      <px-art name="canh-tay-tien" class="bgimg"></px-art>
+      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"
+        style="left:48.75px;top:412.5px;animation-delay:-.23s"></px-art>
+      <px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="left:123.75px;top:371.25px"></px-art>
+      <px-art name="batgioi-dung" class="anim hop" title="Bát Giới"
+        style="left:251.25px;top:408.75px;animation-delay:-.46s"></px-art>
+      <px-art name="satang-dung" class="anim hop" title="Sa Tăng"
+        style="left:337.5px;top:412.5px;animation-delay:-.69s"></px-art>
+      <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
+      <div class="quote-bar kinh"></div>
+      <div class="quote" style="color:#26180a">“Kinh thư tuy nhiều, chân kinh tìm khó.<br>Bản đồ tuy có, đường đi chưa tỏ”</div>
+    </section>
+
+    <!-- ======================================================================
+     04 · Kinh thư tản mác (pixel scene + scroll)
+     ====================================================================== -->
+    <section class="slide">
+      <px-art name="canh-kinh-thu" class="bgimg"></px-art>
+      <px-art name="cuon-giay-lon" style="left:35px;top:45px"></px-art>
+      <px-art name="dong-ho-so" style="left:505px;top:200px"></px-art>
+      <px-art name="tang-chibi" class="anim hop" title="Đường Tăng" style="left:95px;top:347.5px;--px:5px"></px-art>
+      <px-art name="ngokhong-chibi" class="anim hop" title="Ngộ Không"
+        style="left:165px;top:367.5px;--px:5px;animation-delay:-.3s"></px-art>
+      <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
+      <div class="scroll-text" style="left:130px;top:111px;width:440px">
+        <p>Các phòng ban ngày ngày cầu lời giải về chính sách sản phẩm</p>
+        <p>Song,</p>
+        <p>Kinh thư tản mác khắp nơi<br>Văn bản một chốn<br>Excel một phương<br>Mỗi bản ghi một kiểu<br>Dữ liệu lại ở
+          một cõi</p>
+      </div>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:496px;top:274px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+     05 · Quote — ảnh Đường Tăng
+     ====================================================================== -->
+    <section class="slide">
+      <img class="bgimg" src="assets/img/s05-photo.jpeg" alt="">
+      <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
+    </section>
+
+    <!-- ======================================================================
+     06 · Ba câu hỏi – Ba cửa ải
+     ====================================================================== -->
+    <section class="slide light s-three-q">
+      <div class="topbar" style="--bar:var(--g-780);height:26.2px;line-height:26.2px;padding-left:23px">HỒI 1
+        &nbsp;·&nbsp; ĐÔNG THỔ THIẾU CHÂN KINH</div>
+      <h1 class="title" style="left:38px;top:51px">Ba câu hỏi – Ba cửa ải</h1>
+
+      <div class="q-row" style="top:116px">
+        <div class="q-cat">CHÍNH SÁCH</div>
+        <div class="q-text">“Ngày 11/9, điều kiện vay ô tô đối với KH mới thay đổi thế nào?”</div>
+        <div class="arrow" style="left:275px"></div>
+        <img class="q-icon" src="assets/img/s06-worker.png" alt="" style="left:325px">
+        <div class="arrow" style="left:397px"></div>
+        <div class="q-src"><b>Văn bản chính sách</b>
+          <ul>
+            <li>Tìm kiếm văn bản</li>
+            <li>Dò phiên bản</li>
+            <li>Đối chiếu ngày hiệu lực</li>
+          </ul>
+        </div>
+        <div class="arrow" style="left:666px"></div>
+        <div class="q-pain">Khó truy vết<br>lịch sử chính sách</div>
+      </div>
+      <hr class="rule" style="top:212.6px">
+
+      <div class="q-row" style="top:228.5px">
+        <div class="q-cat">KINH DOANH</div>
+        <div class="q-text">“Đến ngày báo cáo, gói vay đã đạt bao nhiêu % kế hoạch?”</div>
+        <div class="arrow" style="left:275px"></div>
+        <img class="q-icon" src="assets/img/s06-worker.png" alt="" style="left:326.5px">
+        <div class="arrow" style="left:397px"></div>
+        <div class="q-src"><b>Excel sản phẩm</b>
+          <ul>
+            <li>Đọc điều khoản</li>
+            <li>Xác định gói vay</li>
+            <li>Đối chiếu thủ công</li>
+          </ul>
+        </div>
+        <div class="arrow" style="left:666px"></div>
+        <div class="q-pain">Khó phân tích,<br>so sánh sản phẩm</div>
+      </div>
+      <hr class="rule" style="top:325.1px">
+
+      <div class="q-row" style="top:341px">
+        <div class="q-cat">RỦI RO</div>
+        <div class="q-text">“Chất lượng tín dụng thay đổi ra sao trước và sau điều chỉnh?”</div>
+        <div class="arrow" style="left:275px"></div>
+        <img class="q-icon" src="assets/img/s06-worker.png" alt="" style="left:325px">
+        <div class="arrow" style="left:397px"></div>
+        <div class="q-src"><b>Kho dữ liệu khoản vay</b>
+          <ul>
+            <li>Trích xuất dữ liệu</li>
+            <li>Ghép nối với chính sách</li>
+            <li>Tổng hợp báo cáo</li>
+          </ul>
+        </div>
+        <div class="arrow" style="left:666px"></div>
+        <div class="q-pain">Khó đánh giá<br>tác động chính sách</div>
+      </div>
+
+      <div class="banner" style="left:47.6px;top:453.4px;width:864px">MỖI CÂU HỎI MỚI, MỘT HÀNH TRÌNH THỦ CÔNG LẶP LẠI
+      </div>
+      <span class="pgno">03</span>
+    </section>
+
+    <!-- ======================================================================
+     07 · HỒI 2 — Lập đoàn, quy kinh về một mối
+     ====================================================================== -->
+    <section class="slide s-kinh" data-fx="cuon">
+      <div class="kinh-brocade top"></div>
+      <div class="kinh-brocade bot"></div>
+      <div class="kinh-roller left"></div>
+      <div class="kinh-roller right"></div>
+
+      <div class="kinh-seal">HỒI<br>2</div>
+      <div class="kinh-title" style="font-size:31px;line-height:40px">LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <div class="kinh-rule" style="top:304px"></div>
+
+      <svg class="ic anim float" style="left:692px;top:158.7px;width:124.3px;height:193.4px;color:#b87e1e;--t:3.4s;--fy:-6px">
+        <use href="#ic-gay" />
+      </svg>
+      <svg class="ic anim drift" style="left:652.8px;top:299.5px;width:84px;height:38.8px;color:#c9983a;--t:5s;--dx:-9px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift"
+        style="left:783.3px;top:311px;width:71.8px;height:30.7px;color:#c9983a;--t:6s;--dx:9px;animation-delay:-2s">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:834px;top:404px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+     08 · Quote — Vạn dặm đường xa (pixel scene)
+     ====================================================================== -->
+    <section class="slide troi-xanh">
+      <!-- cảnh cuộn 3 lớp: xa (núi) chậm, giữa (cỏ) vừa, gần (đường đất) nhanh — scroll = px/giây -->
+      <px-art name="canh-len-duong" rows="106-119" scroll="5" style="left:0;top:397.5px"></px-art>
+      <px-art name="canh-len-duong" rows="119-127" scroll="12" style="left:0;top:446.25px"></px-art>
+      <px-art name="canh-len-duong" rows="127-144" scroll="22" style="left:0;top:476.25px"></px-art>
+      <px-art name="may-1" class="anim may-troi"
+        style="left:168.75px;top:176.25px;--from:-303.75px;--to:791.25px;--dur:273.8s;--steps:584;animation-delay:-75.9s"></px-art>
+      <px-art name="may-2" class="anim may-troi"
+        style="left:656.25px;top:255px;--from:-716.25px;--to:303.75px;--dur:340.0s;--steps:544;animation-delay:-238.8s"></px-art>
+      <px-art name="may-3" class="anim may-troi"
+        style="left:712.5px;top:266.25px;--from:-783.75px;--to:247.5px;--dur:294.6s;--steps:550;animation-delay:-223.9s"></px-art>
+      <px-art name="ngokhong-di" fps="6" frame="2" title="Ngộ Không" style="left:243.75px;top:401.25px"></px-art>
+      <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng" style="left:363.75px;top:360px"></px-art>
+      <px-art name="batgioi-di" fps="5" frame="1" title="Bát Giới" style="left:510px;top:393.75px"></px-art>
+      <px-art name="satang-di" fps="6" frame="3" title="Sa Tăng" style="left:626.25px;top:393.75px"></px-art>
+      <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <div class="quote-bar"></div>
+      <div class="quote">“Vạn dặm đường xa, muốn tới đích phải<br>chung một chí hướng"</div>
+    </section>
+
+    <!-- ======================================================================
+     09 · Một nguồn tri thức chung
+     ====================================================================== -->
+    <section class="slide dark" style="background:#12291d">
+      <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <h1 class="title-d" style="left:48px;top:67px">Một nguồn tri thức chung</h1>
+      <div class="subtitle-d" style="left:48px;top:113px">Kết nối chính sách với thực tiễn kinh doanh</div>
+
+      <div class="hub" style="left:84.4px;top:199.1px">
+        <b>88POLI</b><small>NỀN TẢNG TRI THỨC</small>
+      </div>
+      <!-- tree connector: hub → 3 cards -->
+      <div class="tree-h" style="left:304px;top:307.6px;width:60px"></div>
+      <div class="tree-v" style="left:363.1px;top:200.6px;height:216px"></div>
+      <div class="tree-arrow" style="left:364px;top:199.6px"></div>
+      <div class="tree-arrow" style="left:364px;top:307.6px"></div>
+      <div class="tree-arrow" style="left:364px;top:415.6px"></div>
+
+      <div class="pillar" style="top:156.8px"><span class="no">01</span><b>Tập trung hóa tri thức</b>
+        <p>Quy tụ văn bản, lưu vết lịch sử.</p>
+      </div>
+      <div class="pillar" style="top:264.8px"><span class="no">02</span><b>Chuẩn hóa dữ liệu</b>
+        <p>Cấu trúc hóa điều khoản, dễ tra cứu và so sánh.</p>
+      </div>
+      <div class="pillar" style="top:372.8px;gap:8px"><span class="no">03</span><b>Kết nối và đo lường</b>
+        <p>Hướng tới gắn chính sách với khoản vay,<br>theo dõi tăng trưởng và rủi ro.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     10 · Năm nguyên lý kiến tạo Poli88
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <h1 class="title-d" style="left:47px;top:52px">Năm nguyên lý kiến tạo Poli88</h1>
+
+      <div class="principle" style="top:106.5px">
+        <span class="no">01</span>
+        <div class="name"><b>Decision-driven Design</b><small>Thiết kế ngược từ quyết định</small></div>
+        <p>Bắt đầu từ quyết định cần hỗ trợ, suy ngược về câu hỏi cần trả lời, dữ liệu cần có và tính năng cần xây dựng;
+          không bắt đầu từ dữ liệu hay công nghệ sẵn có.</p>
+      </div>
+      <div class="principle" style="top:189px">
+        <span class="no">02</span>
+        <div class="name tight"><b>Business-driven Design</b><small>Thiết kế từ bản chất nghiệp vụ</small><em>Đặc thù
+            Poli88</em></div>
+        <p>Mô hình dữ liệu và luồng nghiệp vụ phải xuất phát từ bản chất, cấu trúc và framework xây dựng chính sách tín
+          dụng, thay vì sao chép cách quản lý bằng Excel.</p>
+      </div>
+      <div class="principle" style="top:270.8px">
+        <span class="no">03</span>
+        <div class="name"><b>Structured by Design</b><small>Cấu trúc hóa ngay từ đầu</small></div>
+        <p>Thiết kế dữ liệu để có thể khai thác, tính toán và phân tích, không chỉ để lưu trữ hoặc đọc bằng mắt.</p>
+      </div>
+      <div class="principle" style="top:352.5px;height:75px">
+        <span class="no">04</span>
+        <div class="name"><b>Temporal &amp; Traceable</b><small>Đảm bảo tính lịch sử và khả năng truy vết</small></div>
+        <p>Thông tin chỉ có đầy đủ ý nghĩa khi biết áp dụng cho đối tượng nào, tại thời điểm nào và dựa trên căn cứ nào.
+          Thay đổi không được làm mất lịch sử.</p>
+      </div>
+      <div class="principle" style="top:435px">
+        <span class="no">05</span>
+        <div class="name"><b>Capture Once, Use Many</b><small>Nhập một lần, khai thác nhiều lần</small></div>
+        <p>Quản lý dữ liệu thống nhất tại nguồn, thiết kế để tái sử dụng cho nhiều mục đích và nhiều đối tượng khác
+          nhau.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     11 · Vì sao Web thay cho Excel + VBA?
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <h1 class="title-d" style="left:47px;top:56px">Vì sao Web thay cho Excel + VBA?</h1>
+
+      <div class="why" style="left:46.5px;width:422.2px">
+        <h2>Scalable</h2>
+        <b>Khả năng mở rộng</b>
+        <p>Mở rộng quy mô sử dụng và khai thác dữ liệu.</p>
+        <ul>
+          <li><b>Nhiều người dùng đồng thời</b>Cùng khai thác trên một hệ thống.</li>
+          <li><b>Tích hợp BI</b>Kết nối dữ liệu phục vụ phân tích.</li>
+          <li><b>Khả năng mở rộng</b>Bổ sung chức năng và tăng quy mô.</li>
+        </ul>
+      </div>
+      <div class="why" style="left:489px;width:421.5px">
+        <h2>Repeatable</h2>
+        <b>Khả năng chuẩn hóa và lặp lại</b>
+        <p>Vận hành nhất quán, không phụ thuộc file trên nhiều máy local.</p>
+        <ul>
+          <li><b>Nguồn dữ liệu tập trung</b>Quản lý và cập nhật thống nhất.</li>
+          <li><b>Phân quyền</b>Kiểm soát thao tác theo vai trò.</li>
+          <li><b>Lịch sử / Tracklog</b>Lưu vết phiên bản và thay đổi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     12 · Khi quy mô nở ra, Excel còn theo kịp? (pixel scene)
+     ====================================================================== -->
+    <section class="slide" style="background:#0a3929">
+      <px-art name="nui" style="left:60px;top:147.5px"></px-art>
+      <px-art name="nui" px="2.84" style="left:832.5px;top:155px"></px-art>
+      <px-art name="nui" px="2.93" style="left:315px;top:460px"></px-art>
+      <px-art name="pheu" style="left:170px;top:172.5px"></px-art>
+      <px-art name="excel" style="left:282.5px;top:315px"></px-art>
+      <px-art name="excel" style="left:640px;top:342.5px"></px-art>
+      <px-art name="excel" style="left:700px;top:270px"></px-art>
+      <px-art name="excel" style="left:602.5px;top:220px"></px-art>
+      <px-art name="excel" style="left:402.5px;top:337.5px"></px-art>
+      <px-art name="excel" style="left:527.5px;top:372.5px"></px-art>
+      <px-art name="excel" style="left:535px;top:277.5px"></px-art>
+      <px-art name="excel" style="left:427.5px;top:285px"></px-art>
+      <px-art name="excel" style="left:637.5px;top:410px"></px-art>
+      <px-art name="cuon-giay" style="left:337.5px;top:315px"></px-art>
+      <px-art name="cuon-giay" style="left:465px;top:315px"></px-art>
+      <px-art name="cuon-giay" style="left:650px;top:200px"></px-art>
+      <px-art name="cuon-giay" style="left:697.5px;top:372.5px"></px-art>
+      <px-art name="cuon-giay" style="left:575px;top:322.5px"></px-art>
+      <px-art name="cuon-giay" style="left:657.5px;top:247.5px"></px-art>
+      <px-art name="cuon-giay" style="left:580px;top:387.5px"></px-art>
+      <px-art name="cuon-giay" style="left:595px;top:270px"></px-art>
+      <px-art name="cuon-giay-do" style="left:717.5px;top:325px"></px-art>
+      <span class="px-tag" style="left:256.25px;top:340px">v1</span>
+      <span class="px-tag" style="left:403.75px;top:311.25px">v1</span>
+      <span class="px-tag" style="left:491.25px;top:276.25px">v2</span>
+      <span class="px-tag" style="left:571.25px;top:252.5px">v2</span>
+      <span class="px-tag" style="left:540px;top:352.5px">v1</span>
+      <span class="px-tag" style="left:660px;top:315px">v3</span>
+      <span class="px-tag" style="left:712.5px;top:437.5px">v3</span>
+      <span class="px-tag" style="left:483.75px;top:385px">…</span>
+      <span class="px-tag" style="left:723.75px;top:230px">…</span>
+      <span class="px-tag" style="left:703.75px;top:335px">…</span>
+      <span class="px-tag" style="left:703.75px;top:470px">…</span>
+      <px-art name="mui-ten-xuong-20" style="left:230px;top:262.5px"></px-art>
+      <px-art name="mui-ten-xuong-24" style="left:405px;top:207.5px"></px-art>
+      <px-art name="mui-ten-xuong-19" style="left:627.5px;top:155px"></px-art>
+      <div class="px-label" style="left:152.5px;top:207.5px;width:167.5px;height:55px">50 chính sách<br>sản phẩm</div>
+      <div class="px-label" style="left:342.5px;top:165px;width:180px;height:42.5px">100 sản phẩm</div>
+      <div class="px-label" style="left:547.5px;top:112.5px;width:212.5px;height:40px">1000 phiên bản</div>
+      <px-art name="chuyengia-ban" style="left:32.5px;top:330px"></px-art>
+      <px-art name="chuyengia-dau" class="anim nod" title="Chuyên gia chính sách"
+        style="left:67.5px;top:285px"></px-art>
+      <div class="px-label" style="left:25px;top:405px;width:222.5px;height:35px">Chuyên gia chính sách</div>
+      <px-art name="mui-ten-phai" style="left:777.5px;top:307.5px"></px-art>
+      <px-art name="trinh-duyet" style="left:817.5px;top:270px"></px-art>
+      <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <h1 class="title-d" style="left:47px;top:56px;color:#f4f7f2">KHI QUY MÔ NỞ RA, EXCEL CÒN THEO KỊP?</h1>
+    </section>
+
+    <!-- ======================================================================
+     13 · Lộ trình triển khai qua từng phase
+     ====================================================================== -->
+    <section class="slide dark" style="background:#122a20">
+      <div class="eyebrow" style="left:47px;top:24px">HỒI 2 · LẬP ĐOÀN</div>
+      <h1 class="title-d" style="left:47px;top:58px;font-size:30px;color:#f1f5f0">Lộ trình triển khai qua từng phase
+      </h1>
+
+      <!-- staircase of phases -->
+      <div class="step" style="left:43.9px;top:205.1px"><small>TRƯỚC 08/2026</small><b>Dựng VBA Excel</b>
+        <p>Nhập liệu và quản lí trên nền tảng<br>Excel sử dụng VBA</p>
+      </div>
+      <div class="step-tab" style="left:256.5px;top:206.2px"></div>
+      <div class="step hi" style="left:261.4px;top:173.6px"><small>PHASE 1 · ĐÃ XÂY, THÍ ĐIỂM</small><b>Chuẩn hóa luông
+          nhập<br>liệu chính sách và tra<br>cứu</b></div>
+      <div class="step-tab" style="left:474px;top:174px"></div>
+      <div class="step-date" style="left:330px;top:158px">01/09 - 31/10</div>
+      <div class="step hi" style="left:478.1px;top:142.1px;height:95.2px"><small>PHASE 2 · ĐÃ XÂY, THÍ
+          ĐIỂM</small><b>Phát triển các tính<br>năng bổ sung và bộ<br>quản trị chính sách</b></div>
+      <div class="step-tab" style="left:691.5px;top:142.5px"></div>
+      <div class="step-date" style="left:560px;top:127px">01/10 - 30/11</div>
+      <div class="step" style="left:696.4px;top:109.9px;height:95.2px"><small>PHASE 3 · ĐANG TRIỂN KHAI</small><b>Nối dữ
+          liệu danh mục</b>
+        <p style="margin-top:12px">Dự án Namtd.jr</p>
+      </div>
+
+      <!-- phase 2 timeline -->
+      <div class="eyebrow" style="left:45px;top:339px;font-size:12.8px">PHASE 2 · ĐÃ XÂY, THÍ ĐIỂM</div>
+      <div class="tl-line" style="left:54px;top:387px;width:842.2px"></div>
+      <div class="tl-item" style="left:44px;width:140px"><time>01/10-15/10</time><b>Tính năng so sánh</b>
+        <p>So sánh giữa các sản phẩm, phiên bản của sản phẩm, mô hình 5C</p>
+      </div>
+      <div class="tl-item" style="left:211px;width:140px;--dot:4.2px"><time>16/10-31/10</time><b>Trang tổng quan<br>và
+          tìm kiếm</b>
+        <p>Trang tổng quan và trang<br>chủ tìm kiếm</p>
+      </div>
+      <div class="tl-item" style="left:368px;width:135px;--dot:-.5px"><time>01/11-15/11</time><b>Bộ quản trị
+          chính<br>sách</b>
+        <p>Bộ LTV theo tài sản, ma<br>trận hồ sơ theo bậc, bộ<br>quản trị điểm chấm 5C</p>
+      </div>
+      <div class="tl-item" style="left:545px;width:130px;--dot:4.8px"><time>16/11-30/11</time><b>Trang tổng hợp<br>tính
+          năng sản<br>phẩm và văn bản<br>ban hành</b></div>
+      <div class="tl-item" style="left:706px;width:160px;--dot:-.2px"><time>01/12-11/12</time><b>Đóng gói sản phẩm</b>
+        <p>Tính năng xuất bản<br>Phân quyền người dùng<br>Tính năng hướng dẫn<br>2-factor authentication</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     14 · Thành công được đo bằng gì? (OKR)
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="eyebrow" style="left:47px;top:22px;font-size:12.8px">HỒI 2 · LẬP ĐOÀN</div>
+      <h1 class="title-d" style="left:47px;top:51px;font-size:30px;color:#f3f6f2">Thành công được đo bằng gì?</h1>
+      <div class="eyebrow" style="left:47px;top:95px">OKR &amp; GAP ANALYSIS</div>
+      <div class="okr-head" style="top:127px"><span style="left:61px">OBJECTIVE</span><span style="left:292px">KEY
+          RESULT</span><span style="left:610px">TIÊU CHÍ ĐO LƯỜNG / MỤC TIÊU</span></div>
+
+      <div class="okr" style="top:146.2px;height:97.5px">
+        <div class="o"><i>O1</i>Chuẩn hóa và thống<br>nhất tri thức chính<br>sách</div>
+        <div class="krs">
+          <div class="kr"><i>KR1</i><span>Cập nhật đầy đủ các thay đổi<br>chính sách đến 30/11</span><em>Đối soát đầy đủ
+              với Tracking Policy<br>đến ngày 30/11</em></div>
+          <div class="kr"><i>KR2</i><span>Chuẩn hóa đầy đủ dữ liệu<br>chính sách sản phẩm</span><em>Mục tiêu đề xuất:
+              100%<br>Hiện trạng: 56 sản phẩm có lịch sử</em></div>
+        </div>
+      </div>
+      <div class="okr" style="top:252.8px;height:98.2px">
+        <div class="o"><i>O2</i>Nâng cao hiệu quả<br>quản lý và khai thác</div>
+        <div class="krs">
+          <div class="kr"><i>KR3</i><span>Rút ngắn thời gian tra cứu<br>và so sánh chính sách</span><em>Mục tiêu: ≤ 3
+              giây</em></div>
+          <div class="kr"><i>KR4</i><span>Đơn giản hóa quy trình<br>nhập và cập nhật dữ liệu</span><em>Từ 2 file Excel →
+              1 nền tảng thống nhất</em></div>
+        </div>
+      </div>
+      <div class="okr" style="top:359.2px;height:141px">
+        <div class="o"><i>O3</i>Kết nối chính sách với<br>kinh doanh và rủi ro<br>(next steps)</div>
+        <div class="krs">
+          <div class="kr"><i>KR5</i><span>Hỗ trợ xác định nguyên nhân<br>biến động chỉ số rủi ro</span><em>Tiêu chí đo
+              lường chưa chốt</em></div>
+          <div class="kr"><i>KR6</i><span>Tăng tần suất cập nhật<br>báo cáo chính sách</span><em>Hằng tháng, thủ công
+              →<br>Hằng ngày, tự động (mục tiêu)</em></div>
+          <div class="kr"><i>KR7</i><span>Nhận diện phân khúc có nguy cơ<br>rủi ro và cơ hội kinh doanh</span><em>Mục
+              tiêu chưa chốt; chưa xác nhận kết quả</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     15 · Phân vai và chuyển giao
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="eyebrow" style="left:47px;top:22px;font-size:12.8px">HỒI 2 · LẬP ĐOÀN</div>
+      <h1 class="title-d" style="left:47px;top:54px;color:#f2f5f1">Phân vai và chuyển giao</h1>
+      <div class="eyebrow" style="left:47px;top:105px">PHÂN CÔNG TRIỂN KHAI</div>
+      <div class="okr-head roles-head" style="top:132px"><span style="left:58px">GIAI ĐOẠN</span><span
+          style="left:131px">THÀNH VIÊN</span><span style="left:265px">PHẠM VI PHỤ TRÁCH</span><span
+          style="left:728px">ĐƠN VỊ TIẾP NHẬN</span></div>
+
+      <div class="role" style="top:150px"><i>P1</i><b>Minh Anh</b>
+        <p>Thiết kế luồng nhập liệu sản phẩm chính;<br>thiết kế giao diện và trải nghiệm người dùng (UI/UX).</p><em>Sản
+          phẩm</em>
+      </div>
+      <div class="role" style="top:207px"><i>P1</i><b>Thùy Dương</b>
+        <p>Thiết kế luồng nhập liệu tính năng, bậc hồ sơ;<br>xây dựng phương pháp chấm điểm chính sách theo 5C.</p>
+        <em>Chính sách, Rủi ro</em>
+      </div>
+      <div class="role" style="top:263.2px;height:51.8px"><i>P2</i><b>Trường Giang</b>
+        <p>Thiết kế website và kiến trúc cơ sở dữ liệu<br>phục vụ lưu trữ, quản lý thông tin.</p><em>Dữ liệu, Hệ
+          thống</em>
+      </div>
+      <div class="role" style="top:320.2px"><i>P2</i><b>Ngọc Hằng</b>
+        <p>Quản lý dự án; lập kế hoạch phát triển và<br>thiết kế front-end giai đoạn đầu.</p><em>Quản lý dự án</em>
+      </div>
+
+      <div class="eyebrow" style="left:47px;top:392px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
+      <div class="handover" style="left:46.5px"><i>01</i><b>Phân định trách nhiệm</b>
+        <p>Chính sách: hiệu lực · Sản phẩm: gói vay<br>Dữ liệu: ghép nối · KD &amp; RR: đọc kết quả</p>
+      </div>
+      <div class="handover" style="left:339px"><i>02</i><b>Thí điểm &amp; đào tạo</b>
+        <p>Chọn gói pilot; hướng dẫn người nhập<br>và người kiểm tra dữ liệu.</p>
+      </div>
+      <div class="handover" style="left:632.2px;width:280.5px"><i>03</i><b>Vận hành song song</b>
+        <p>Duy trì Excel trong 4 tuần đầu;<br>xác định đầu mối xử lý sai lệch.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     16 · HỒI 3 — Vượt 80 kiếp nạn, luyện thành chính quả
+     ====================================================================== -->
+    <section class="slide s-kinh" data-fx="cuon">
+      <div class="kinh-brocade top"></div>
+      <div class="kinh-brocade bot"></div>
+      <div class="kinh-roller left"></div>
+      <div class="kinh-roller right"></div>
+
+      <div class="kinh-seal" style="top:138px">HỒI<br>3</div>
+      <div class="kinh-title" style="top:232px;font-size:31px;line-height:40px">VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH<br>CHÍNH QUẢ</div>
+      <div class="kinh-rule" style="top:328px"></div>
+
+      <svg class="ic anim drift" style="left:667.4px;top:166.5px;width:189.2px;height:82.1px;color:#c9983a;--t:6s;--dx:-12px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift"
+        style="left:760.7px;top:264.3px;width:112.8px;height:49.1px;color:#c9983a;--t:4.8s;--dx:10px;animation-delay:-1.6s">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift"
+        style="left:685px;top:320.4px;width:94.4px;height:13px;color:#163a2a;opacity:.75;--t:4s;--dx:-6px;animation-delay:-.8s">
+        <use href="#ic-song" />
+      </svg>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:834px;top:404px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+     17 · Một nền tảng, toàn bộ vòng đời (Phần I)
+     The 5-phase overview repeats on 19, 28, 33, 39 — only the .on card moves.
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="topbar">HỒI 3 · VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
+      <h1 class="title-xl" style="left:49px;top:87px">Một nền tảng, toàn bộ vòng đời<br>tri thức chính sách</h1>
+      <div class="phases">
+        <div class="on"><i>I</i><b>Tổng quan<br>hệ thống</b></div>
+        <div><i>II</i><b>Khai thác<br>thông tin</b></div>
+        <div><i>III</i><b>Quản trị<br>nghiệp vụ</b></div>
+        <div><i>IV</i><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
+        <div><i>V</i><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
+      </div>
+      <div class="phase-no">PHẦN I / V</div>
+    </section>
+
+    <!-- ======================================================================
+     18 · Toàn cảnh 88POLI
+     ====================================================================== -->
+    <section class="slide dark" style="background:#11291f">
+      <div class="topbar">HỒI 3 · VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
+      <h1 class="title-xl" style="left:40px;top:52px">Toàn cảnh 88POLI</h1>
+
+      <div class="kpi" style="left:39.8px"><b>54</b>Sản phẩm</div>
+      <div class="kpi" style="left:262.5px;width:211.5px"><b>114</b>Phiên bản</div>
+      <div class="kpi" style="left:486px"><b>48</b>Sản phẩm đang hiệu lực</div>
+      <div class="kpi" style="left:709.5px"><b>434</b>Văn bản trong thư viện</div>
+
+      <div class="eyebrow" style="left:40px;top:221px;font-size:14.2px;line-height:16px;color:#e3b54d">CƠ CẤU 54 SẢN
+        PHẨM</div>
+      <div class="mix" style="left:39.8px">
+        <b>Theo tài sản</b>
+        <div class="bar"><span style="flex:37"></span><span style="flex:17"></span></div>
+        <ul>
+          <li>Xe máy<em>37</em></li>
+          <li>Ô tô<em>17</em></li>
+        </ul>
+      </div>
+      <div class="mix" style="left:337.5px">
+        <b>Theo nguồn</b>
+        <div class="bar"><span style="flex:27"></span><span style="flex:19"></span><span style="flex:8"></span></div>
+        <ul>
+          <li>F88<em>27</em></li>
+          <li>CIMB<em>19</em></li>
+          <li>MB<em>8</em></li>
+        </ul>
+      </div>
+      <div class="mix" style="left:634.5px;width:285.8px">
+        <b>Theo nhóm</b>
+        <div class="bar"><span style="flex:25"></span><span style="flex:16"></span><span style="flex:13"></span></div>
+        <ul>
+          <li>BAU<em>25</em></li>
+          <li>Thử nghiệm<em>16</em></li>
+          <li>Ưu đãi – tính năng<em>13</em></li>
+        </ul>
+      </div>
+
+      <div class="eyebrow" style="left:40px;top:409px;font-size:14.3px;line-height:16px;color:#e3b54d">BẢN ĐỒ CHỨC NĂNG
+      </div>
+      <div class="fmap" style="left:40.1px"><i>II</i><b>Khai thác thông tin</b></div>
+      <div class="fmap" style="left:262.9px;width:211.5px"><i>III</i><b>Quản trị nghiệp vụ</b></div>
+      <div class="fmap" style="left:486.4px"><i>IV</i><b>Quản trị dữ liệu<br>&amp; người dùng</b></div>
+      <div class="fmap" style="left:709.9px"><i>V</i><b>Khai thác dữ liệu<br>&amp; hạ tầng</b></div>
+    </section>
+
+    <!-- ======================================================================
+     19 · Một nền tảng, toàn bộ vòng đời (Phần II)
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="eyebrow act3">HỒI 3 &nbsp;·&nbsp; VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
+      <h1 class="title-xl" style="left:49px;top:87px">Một nền tảng, toàn bộ vòng đời<br>tri thức chính sách</h1>
+      <div class="phases">
+        <div><i>I</i><b>Tổng quan<br>hệ thống</b></div>
+        <div class="on"><i>II</i><b>Khai thác<br>thông tin</b></div>
+        <div><i>III</i><b>Quản trị<br>nghiệp vụ</b></div>
+        <div><i>IV</i><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
+        <div><i>V</i><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
+      </div>
+      <div class="phase-no">PHẦN II / V</div>
+    </section>
+
+    <!-- ======================================================================
+     20 · PHẦN II — Tìm kiếm
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li class="on">Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s20.jpeg" alt="" style="left:205px;top:122px;width:741px;height:362px">
+    </section>
+
+    <!-- ======================================================================
+     21 · PHẦN II — Tổng quan
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li class="on">Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s21.png" alt="" style="left:256px;top:101px;width:630px;height:420px">
+    </section>
+
+    <!-- ======================================================================
+     22 · PHẦN II — Tra cứu sản phẩm
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li class="on">Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s22.png" alt="" style="left:226px;top:103px;width:707px;height:403px">
+    </section>
+
+    <!-- ======================================================================
+     23 · PHẦN II — So sánh sản phẩm
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li class="on">So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s23.png" alt="" style="left:314px;top:104px;width:516px;height:417px">
+    </section>
+
+    <!-- ======================================================================
+     24 · PHẦN II — So sánh phiên bản
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li class="on">So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s24.png" alt="" style="left:308px;top:97px;width:522px;height:431px">
+    </section>
+
+    <!-- ======================================================================
+     25 · PHẦN II — Phân tích 5C
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li class="on">Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s25.png" alt="" style="left:315px;top:104px;width:515px;height:419px">
+    </section>
+
+    <!-- ======================================================================
+     26 · PHẦN II — Tra cứu tính năng
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li class="on">Tra cứu tính năng</li>
+        <li>Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s26.png" alt="" style="left:203px;top:149px;width:749px;height:305px">
+    </section>
+
+    <!-- ======================================================================
+     27 · PHẦN II — Văn bản ban hành
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN II · KHAI THÁC THÔNG TIN</div>
+      <h1 class="sec-title">Từ tìm kiếm đến thấu hiểu chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu">
+        <li>Tìm kiếm</li>
+        <li>Tổng quan</li>
+        <li>Tra cứu sản phẩm</li>
+        <li>So sánh sản phẩm</li>
+        <li>So sánh phiên bản</li>
+        <li>Phân tích 5C</li>
+        <li>Tra cứu tính năng</li>
+        <li class="on">Văn bản ban hành</li>
+      </ul>
+      <img class="shot" src="assets/screens/s27.png" alt="" style="left:249px;top:113px;width:654px;height:387px">
+    </section>
+
+    <!-- ======================================================================
+     28 · Một nền tảng, toàn bộ vòng đời (Phần III)
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="eyebrow act3">HỒI 3 &nbsp;·&nbsp; VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
+      <h1 class="title-xl" style="left:49px;top:87px">Một nền tảng, toàn bộ vòng đời<br>tri thức chính sách</h1>
+      <div class="phases">
+        <div><i>I</i><b>Tổng quan<br>hệ thống</b></div>
+        <div><i>II</i><b>Khai thác<br>thông tin</b></div>
+        <div class="on"><i>III</i><b>Quản trị<br>nghiệp vụ</b></div>
+        <div><i>IV</i><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
+        <div><i>V</i><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
+      </div>
+      <div class="phase-no">PHẦN III / V</div>
+    </section>
+
+    <!-- ======================================================================
+     29 · PHẦN III — Nhập và cập nhật sản phẩm
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN III · QUẢN TRỊ NGHIỆP VỤ</div>
+      <h1 class="sec-title">Quản trị từ gốc của chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li class="on">Nhập và cập nhật<br>sản phẩm</li>
+        <li>Quản trị bộ LTV</li>
+        <li>Quản trị ma trận<br>hồ sơ</li>
+        <li>Quản trị quy tắc<br>chấm 5C</li>
+      </ul>
+      <img class="shot" src="assets/screens/s29.png" alt="" style="left:268px;top:104px;width:612px;height:408px">
+    </section>
+
+    <!-- ======================================================================
+     30 · PHẦN III — Quản trị bộ LTV
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN III · QUẢN TRỊ NGHIỆP VỤ</div>
+      <h1 class="sec-title">Quản trị từ gốc của chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Nhập và cập nhật<br>sản phẩm</li>
+        <li class="on">Quản trị bộ LTV</li>
+        <li>Quản trị ma trận<br>hồ sơ</li>
+        <li>Quản trị quy tắc<br>chấm 5C</li>
+      </ul>
+      <img class="shot" src="assets/screens/s30.png" alt="" style="left:266px;top:104px;width:624px;height:417px">
+    </section>
+
+    <!-- ======================================================================
+     31 · PHẦN III — Quản trị ma trận hồ sơ
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN III · QUẢN TRỊ NGHIỆP VỤ</div>
+      <h1 class="sec-title">Quản trị từ gốc của chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Nhập và cập nhật<br>sản phẩm</li>
+        <li>Quản trị bộ LTV</li>
+        <li class="on">Quản trị ma trận<br>hồ sơ</li>
+        <li>Quản trị quy tắc<br>chấm 5C</li>
+      </ul>
+      <img class="shot" src="assets/screens/s31-1.png" alt="" style="left:317px;top:90px;width:485px;height:123px">
+      <img class="shot" src="assets/screens/s31-2.png" alt="" style="left:302px;top:228px;width:536px;height:287px">
+    </section>
+
+    <!-- ======================================================================
+     32 · PHẦN III — Quản trị quy tắc chấm 5C
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN III · QUẢN TRỊ NGHIỆP VỤ</div>
+      <h1 class="sec-title">Quản trị từ gốc của chính sách</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Nhập và cập nhật<br>sản phẩm</li>
+        <li>Quản trị bộ LTV</li>
+        <li>Quản trị ma trận<br>hồ sơ</li>
+        <li class="on">Quản trị quy tắc<br>chấm 5C</li>
+      </ul>
+      <img class="shot" src="assets/screens/s32.png" alt="" style="left:203px;top:112px;width:747px;height:368px">
+    </section>
+
+    <!-- ======================================================================
+     33 · Một nền tảng, toàn bộ vòng đời (Phần IV)
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="eyebrow act3">HỒI 3 &nbsp;·&nbsp; VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
+      <h1 class="title-xl" style="left:49px;top:87px">Một nền tảng, toàn bộ vòng đời<br>tri thức chính sách</h1>
+      <div class="phases">
+        <div><i>I</i><b>Tổng quan<br>hệ thống</b></div>
+        <div><i>II</i><b>Khai thác<br>thông tin</b></div>
+        <div><i>III</i><b>Quản trị<br>nghiệp vụ</b></div>
+        <div class="on"><i>IV</i><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
+        <div><i>V</i><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
+      </div>
+      <div class="phase-no">PHẦN IV / V</div>
+    </section>
+
+    <!-- ======================================================================
+     34 · PHẦN IV — Lịch sử thay đổi
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN IV · QUẢN TRỊ DỮ LIỆU &amp; NGƯỜI DÙNG</div>
+      <h1 class="sec-title">Một nguồn chung, trách nhiệm rõ ràng</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li class="on">Lịch sử thay đổi</li>
+        <li>Bình luận</li>
+        <li>Email thông báo</li>
+        <li>Package User</li>
+        <li>Xác thực hai yếu tố</li>
+      </ul>
+      <img class="shot" src="assets/screens/s34.png" alt="" style="left:209px;top:119px;width:735px;height:386px">
+    </section>
+
+    <!-- ======================================================================
+     35 · PHẦN IV — Bình luận
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN IV · QUẢN TRỊ DỮ LIỆU &amp; NGƯỜI DÙNG</div>
+      <h1 class="sec-title">Một nguồn chung, trách nhiệm rõ ràng</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Lịch sử thay đổi</li>
+        <li class="on">Bình luận</li>
+        <li>Email thông báo</li>
+        <li>Package User</li>
+        <li>Xác thực hai yếu tố</li>
+      </ul>
+      <img class="shot" src="assets/screens/s35.png" alt="" style="left:204px;top:168px;width:742px;height:255px">
+    </section>
+
+    <!-- ======================================================================
+     36 · PHẦN IV — Email thông báo
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN IV · QUẢN TRỊ DỮ LIỆU &amp; NGƯỜI DÙNG</div>
+      <h1 class="sec-title">Một nguồn chung, trách nhiệm rõ ràng</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Lịch sử thay đổi</li>
+        <li>Bình luận</li>
+        <li class="on">Email thông báo</li>
+        <li>Package User</li>
+        <li>Xác thực hai yếu tố</li>
+      </ul>
+      <img class="shot" src="assets/screens/s36.png" alt="" style="left:219px;top:145px;width:722px;height:279px">
+    </section>
+
+    <!-- ======================================================================
+     37 · PHẦN IV — Package User
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN IV · QUẢN TRỊ DỮ LIỆU &amp; NGƯỜI DÙNG</div>
+      <h1 class="sec-title">Một nguồn chung, trách nhiệm rõ ràng</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Lịch sử thay đổi</li>
+        <li>Bình luận</li>
+        <li>Email thông báo</li>
+        <li class="on">Package User</li>
+        <li>Xác thực hai yếu tố</li>
+      </ul>
+      <img class="shot" src="assets/screens/s37.jpeg" alt="" style="left:236px;top:104px;width:691px;height:393px">
+    </section>
+
+    <!-- ======================================================================
+     38 · PHẦN IV — Xác thực hai yếu tố
+     ====================================================================== -->
+    <section class="slide dark section">
+      <div class="sec-head">PHẦN IV · QUẢN TRỊ DỮ LIỆU &amp; NGƯỜI DÙNG</div>
+      <h1 class="sec-title">Một nguồn chung, trách nhiệm rõ ràng</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Lịch sử thay đổi</li>
+        <li>Bình luận</li>
+        <li>Email thông báo</li>
+        <li>Package User</li>
+        <li class="on">Xác thực hai yếu tố</li>
+      </ul>
+      <img class="shot" src="assets/screens/s38-1.png" alt="" style="left:210px;top:154px;width:320px;height:252px">
+      <img class="shot" src="assets/screens/s38-2.png" alt="" style="left:550px;top:156px;width:362px;height:251px">
+    </section>
+
+    <!-- ======================================================================
+     39 · Một nền tảng, toàn bộ vòng đời (Phần V)
+     ====================================================================== -->
+    <section class="slide dark">
+      <div class="eyebrow act3">HỒI 3 &nbsp;·&nbsp; VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
+      <h1 class="title-xl" style="left:49px;top:87px">Một nền tảng, toàn bộ vòng đời<br>tri thức chính sách</h1>
+      <div class="phases">
+        <div><i>I</i><b>Tổng quan<br>hệ thống</b></div>
+        <div><i>II</i><b>Khai thác<br>thông tin</b></div>
+        <div><i>III</i><b>Quản trị<br>nghiệp vụ</b></div>
+        <div><i>IV</i><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
+        <div class="on"><i>V</i><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
+      </div>
+      <div class="phase-no">PHẦN V / V</div>
+    </section>
+
+    <!-- ======================================================================
+     40 · PHẦN V — Xuất bản chính sách sản phẩm
+     ====================================================================== -->
+    <section class="slide dark section part-v">
+      <div class="sec-head">PHẦN V – KHAI THÁC DỮ LIỆU &amp; HẠ TẦNG</div>
+      <h1 class="sec-title">Dữ liệu trải phẳng, dễ tái sử dụng</h1>
+      <div class="sec-label">TRONG PHẦN NÀY</div>
+      <ul class="sec-menu tall">
+        <li>Xuất bản danh sách<br>văn bản ban hành</li>
+        <li>Xuất bản bộ tính năng</li>
+        <li>Xuất bản bộ LTV</li>
+        <li>Xuất bản danh mục hồ<br>sơ</li>
+        <li class="on">Xuất bản chính sách<br>sản phẩm</li>
+      </ul>
+      <img class="shot" src="assets/screens/s40.png" alt="" style="left:227px;top:103px;width:705px;height:419px">
+    </section>
+
+    <!-- ======================================================================
+     HỒI 4 — Truyền kinh, thụ pháp
+     ====================================================================== -->
+    <section class="slide s-kinh" data-fx="cuon">
+      <div class="kinh-brocade top"></div>
+      <div class="kinh-brocade bot"></div>
+      <div class="kinh-roller left"></div>
+      <div class="kinh-roller right"></div>
+
+      <div class="kinh-seal">HỒI<br>4</div>
+      <div class="kinh-title">TRUYỀN KINH, THỤ PHÁP</div>
+      <div class="kinh-rule"></div>
+
+      <svg class="ic ic4 anim float" viewBox="0 0 48 48" style="left:688px;top:186px;width:108px;height:108px;color:#b87e1e;--t:3.4s;--fy:-6px">
+        <use href="#ic-book" />
+      </svg>
+      <px-art name="cuon-giay-do" class="anim float" style="left:776px;top:264px;transform:scale(1.7);transform-origin:0 0;image-rendering:pixelated;--t:2.9s;--fy:-5px;animation-delay:-1.1s"></px-art>
+      <svg class="ic anim drift" style="left:768px;top:154px;width:98px;height:42px;color:#c9983a;--t:5.4s;--dx:10px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:834px;top:404px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+     41 · HỒI 4 — Truyền bá kinh pháp
+     ====================================================================== -->
+    <section class="slide dark act4">
+      <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
+      <h1 class="a4-title">Truyền bá kinh pháp</h1>
+      <div class="a4-sub" style="top:117px;font-size:18px">Để hành trình không dừng lại ở người mở đường</div>
+      <div class="pillar5" style="top:157.1px;height:50.2px"><i>01</i><b>Hạ tầng công nghệ</b>
+        <p>Hệ thống đặt ở đâu, chạy tự động thế nào, ai giữ quyền?</p>
+      </div>
+      <div class="pillar5" style="top:217.1px"><i>02</i><b>Kỹ thuật</b>
+        <p>Người tiếp nhận có thể sửa và thay thế công cụ dễ dàng không?</p>
+      </div>
+      <div class="pillar5" style="top:277.1px"><i>03</i><b>Dữ liệu</b>
+        <p>Làm sao bảo toàn căn cứ và lịch sử hiệu lực chính sách?</p>
+      </div>
+      <div class="pillar5" style="top:336.4px;height:50.2px"><i>04</i><b>Bảo mật</b>
+        <p>Ai được xem, được sửa? Mọi thay đổi được ghi nhận thế nào?</p>
+      </div>
+      <div class="pillar5" style="top:396.4px"><i>05</i><b>Bảo trì</b>
+        <p>Vận hành định kỳ ra sao, xử lý sự cố và khôi phục thế nào?</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     42 · Hạ tầng công nghệ — mây (Vercel + Neon) → máy chủ F88
+     ====================================================================== -->
+    <section class="slide dark act4">
+      <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
+      <h1 class="a4-title">Hạ tầng công nghệ</h1>
+      <div class="a4-sub">Dựng nhanh trên đám mây, hướng tới đưa về máy chủ F88</div>
+
+      <div class="a4z" style="left:48px;top:156px;width:350px;text-align:center">GIAI ĐOẠN PHÁT TRIỂN</div>
+      <div class="a4z" style="left:600px;top:156px;width:310px;text-align:center">ĐỊNH HƯỚNG SẮP TỚI</div>
+
+      <!-- cân đẩu vân chở web + dữ liệu -->
+      <div class="a4g anim float" style="left:73px;top:186px;width:300px;height:255px;--t:3.4s;--fy:-8px">
+        <svg class="ic ic4" style="left:42px;top:0;width:76px;height:76px">
+          <use href="#ic-web" />
+        </svg>
+        <div class="a4n c" style="left:20px;top:80px;width:120px">Vercel<small>chạy trang web</small></div>
+        <svg class="ic ic4" style="left:182px;top:0;width:76px;height:76px">
+          <use href="#ic-db" />
+        </svg>
+        <div class="a4n c" style="left:160px;top:80px;width:120px">Neon<small>lưu dữ liệu</small></div>
+        <svg class="ic" style="left:0;top:126px;width:300px;height:130px">
+          <use href="#ic-may" />
+        </svg>
+      </div>
+
+      <!-- đường chuyển: dữ liệu bay từ mây về máy chủ -->
+      <div class="a4n c" style="left:420px;top:240px;width:170px;color:#e9b748">Chuyển toàn bộ</div>
+      <svg class="a4g" style="left:400px;top:215px;width:210px;height:150px" viewBox="0 0 210 150">
+        <path class="anim flow" d="M10 130Q105 0 200 130" fill="none" stroke="#e9b748" stroke-width="4"
+          stroke-linecap="round" />
+        <path d="M198.1 112.1L200 130L183.5 122.7" fill="none" stroke="#e9b748" stroke-width="4" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <g opacity="0">
+          <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#11291f" stroke="#e9b748" stroke-width="2.5" />
+          <path d="M-11 -3H11" stroke="#e9b748" stroke-width="2" />
+          <animateMotion dur="2.6s" repeatCount="indefinite" path="M10 130Q105 0 200 130" />
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.6s" repeatCount="indefinite" />
+        </g>
+        <g opacity="0">
+          <ellipse cx="0" cy="-5" rx="9" ry="3.5" fill="#11291f" stroke="#e9b748" stroke-width="2.5" />
+          <path d="M-9 -5V6C-9 8 -5 9.5 0 9.5S9 8 9 6V-5" fill="#11291f" stroke="#e9b748" stroke-width="2.5" />
+          <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M10 130Q105 0 200 130" />
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.6s" begin="1.3s"
+            repeatCount="indefinite" />
+        </g>
+      </svg>
+
+      <!-- máy chủ nội bộ F88 -->
+      <div class="f88-badge" style="left:617px;top:184px;width:136px;height:52px"><img src="assets/img/logo-f88.png"
+          alt="F88"></div>
+      <svg class="a4g" style="left:610px;top:248px;width:150px;height:190px" viewBox="0 0 150 190">
+        <rect x="4" y="4" width="142" height="172" rx="8" fill="#1b382a" stroke="#e9b748" stroke-width="4" />
+        <g fill="none" stroke="#e9b748" stroke-width="3">
+          <rect x="16" y="16" width="118" height="31" rx="4" />
+          <rect x="16" y="55" width="118" height="31" rx="4" />
+          <rect x="16" y="94" width="118" height="31" rx="4" />
+          <rect x="16" y="133" width="118" height="31" rx="4" />
+        </g>
+        <g stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+          <path d="M48 27H118M48 36H100M48 66H118M48 75H92M48 105H118M48 114H104M48 144H118M48 153H96" />
+        </g>
+        <circle class="anim blink" cx="31" cy="31.5" r="4.5" fill="#8fe3a9" />
+        <circle class="anim blink" cx="31" cy="70.5" r="4.5" fill="#8fe3a9" style="animation-delay:-.5s" />
+        <circle class="anim blink" cx="31" cy="109.5" r="4.5" fill="#8fe3a9" style="animation-delay:-1.1s" />
+        <circle class="anim blink" cx="31" cy="148.5" r="4.5" fill="#8fe3a9" style="animation-delay:-.8s" />
+        <path d="M24 176V186M126 176V186" stroke="#e9b748" stroke-width="5" stroke-linecap="round" />
+      </svg>
+      <svg class="ic ic4" style="left:788px;top:262px;width:58px;height:58px">
+        <use href="#ic-web" />
+      </svg>
+      <div class="a4n" style="left:852px;top:280px;font-size:16px">Web</div>
+      <svg class="ic ic4" style="left:788px;top:340px;width:58px;height:58px">
+        <use href="#ic-db" />
+      </svg>
+      <div class="a4n" style="left:852px;top:349px;font-size:16px;line-height:19px">Kho<br>dữ liệu</div>
+
+      <div class="a4c" style="left:48px;top:458px;width:350px;text-align:center">Dựng nhanh, chưa phải chờ cấp máy chủ
+      </div>
+      <div class="a4c" style="left:600px;top:458px;width:310px;text-align:center">Đặt trên máy chủ nội bộ của F88</div>
+
+      <ol class="a4-tabs">
+        <li class="on">Hạ tầng công nghệ</li>
+        <li>Kỹ thuật</li>
+        <li>Dữ liệu</li>
+        <li>Bảo mật</li>
+        <li>Bảo trì</li>
+      </ol>
+    </section>
+
+    <!-- ======================================================================
+     43 · Kỹ thuật: Thiết kế lắp ghép — nguyên khối vỡ dây chuyền vs khối rời
+     ====================================================================== -->
+    <section class="slide dark act4">
+      <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
+      <h1 class="a4-title">Thiết kế lắp ghép</h1>
+      <div class="a4-sub">Dễ thay thế, không sợ “sửa một chỗ vỡ ba chỗ”</div>
+
+      <!-- trái: nguyên khối, gõ một chỗ nứt cả khối -->
+      <div class="a4z bad" style="left:52px;top:156px;width:240px;text-align:center">NGUYÊN KHỐI</div>
+      <svg class="a4g" style="left:52px;top:196px;width:240px;height:250px" viewBox="0 0 240 250">
+        <g class="anim shake">
+          <rect x="55" y="50" width="150" height="185" rx="8" fill="#1b382a" stroke="#bdd0c3" stroke-width="4" />
+          <path
+            d="M85 90L170 95L105 150L180 170L125 205L80 195L85 90L180 170M170 95L125 205M105 150L80 195M85 90L105 150"
+            fill="none" stroke="#5f7d6c" stroke-width="2.5" />
+          <g fill="#11291f" stroke="#bdd0c3" stroke-width="3">
+            <circle cx="85" cy="90" r="7" />
+            <circle cx="170" cy="95" r="7" />
+            <circle cx="105" cy="150" r="7" />
+            <circle cx="180" cy="170" r="7" />
+            <circle cx="125" cy="205" r="7" />
+            <circle cx="80" cy="195" r="7" />
+          </g>
+          <g class="anim crack" fill="none" stroke="#e8836b" stroke-width="4" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M135 52L125 85L142 112L122 140L138 170L128 233" />
+            <path d="M164 89L176 101M176 89L164 101M99 144L111 156M111 144L99 156M119 199L131 211M131 199L119 211" />
+          </g>
+        </g>
+        <g transform="translate(18 42)">
+          <g class="anim hit">
+            <path d="M0 0H104" stroke="#bdd0c3" stroke-width="7" stroke-linecap="round" />
+            <rect x="100" y="-17" width="22" height="34" rx="3" fill="#11291f" stroke="#bdd0c3" stroke-width="4" />
+          </g>
+        </g>
+      </svg>
+      <div class="a4c" style="left:52px;top:446px;width:240px;text-align:center">Sửa <b>1</b> chỗ → vỡ <b>3</b> chỗ
+      </div>
+
+      <div class="vsep" style="left:318px;top:162px;height:300px"></div>
+
+      <!-- phải: lõi + các khối cắm rời -->
+      <div class="a4z" style="left:350px;top:156px;width:564px;text-align:center">EVERYTHING IS PLUGIN</div>
+      <div class="blk anim swap-out" style="left:372px;top:242px"><svg class="ic ic4">
+          <use href="#ic-mail" />
+        </svg><b>Gmail</b></div>
+      <div class="blk gold anim swap-in" style="left:372px;top:242px"><svg class="ic ic4">
+          <use href="#ic-mail" />
+        </svg><b>Mail F88</b></div>
+      <div class="blk" style="left:506px;top:242px"><svg class="ic ic4">
+          <use href="#ic-lock" />
+        </svg><b>Xác thực</b></div>
+      <div class="blk" style="left:640px;top:242px"><svg class="ic ic4">
+          <use href="#ic-sheet" />
+        </svg><b>Mẫu Excel</b></div>
+      <div class="blk" style="left:774px;top:242px"><svg class="ic ic4">
+          <use href="#ic-sliders" />
+        </svg><b>Quy định</b></div>
+      <div class="plate" style="left:358px;top:350px;width:548px;height:58px"><b>LÕI NGHIỆP VỤ</b>dữ liệu &amp; quy tắc
+        giữ nguyên</div>
+      <div class="a4c" style="left:350px;top:446px;width:564px;text-align:center">Phần hay đổi theo quy định → <b>khối
+          rời</b>, thay độc lập</div>
+
+      <ol class="a4-tabs">
+        <li>Hạ tầng công nghệ</li>
+        <li class="on">Kỹ thuật</li>
+        <li>Dữ liệu</li>
+        <li>Bảo mật</li>
+        <li>Bảo trì</li>
+      </ol>
+    </section>
+
+    <!-- ======================================================================
+     44 · Dữ liệu: Tủ hồ sơ 3 ngăn + gác cửa tự động
+     ====================================================================== -->
+    <section class="slide dark act4">
+      <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
+      <h1 class="a4-title">Dữ liệu: Tủ hồ sơ 3 ngăn</h1>
+      <div class="a4-sub">Tự động chặn trùng ngày, bảo toàn lịch sử</div>
+
+      <!-- tủ 3 ngăn -->
+      <svg class="a4g ic ic4" style="left:52px;top:150px;width:180px;height:262px;--ic-bg:#11291f"
+        viewBox="0 0 180 262">
+        <rect x="3" y="3" width="174" height="250" rx="8" fill="#1b382a" stroke-width="4" />
+        <g fill="#11291f">
+          <rect x="16" y="16" width="148" height="69" rx="5" />
+          <rect x="16" y="95" width="148" height="69" rx="5" />
+          <rect x="16" y="174" width="148" height="69" rx="5" />
+        </g>
+        <rect x="62" y="25" width="56" height="9" rx="4.5" />
+        <rect x="62" y="104" width="56" height="9" rx="4.5" />
+        <rect x="62" y="183" width="56" height="9" rx="4.5" />
+        <use href="#ic-doc" x="73" y="41" width="34" height="34" />
+        <use href="#ic-sliders" x="73" y="120" width="34" height="34" />
+        <use href="#ic-history" x="73" y="199" width="34" height="34" />
+        <path d="M20 253V259M160 253V259" stroke-width="5" />
+      </svg>
+      <svg class="a4g anim pop" style="left:198px;top:316px;width:36px;height:36px" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="16" fill="#e9b748" />
+        <path d="M18 10V26M10 18H26" stroke="#11291f" stroke-width="4" stroke-linecap="round" />
+      </svg>
+
+      <div class="a4num" style="left:252px;top:184px">1</div>
+      <div class="a4n" style="left:282px;top:182px">Văn bản gốc<small>QĐ · TB · PDF · email</small></div>
+      <div class="a4num" style="left:252px;top:263px">2</div>
+      <div class="a4n" style="left:282px;top:261px">Sản phẩm &amp; quy tắc chung<small>Gói vay · LTV · Topup ·
+          5C</small></div>
+      <div class="a4num" style="left:252px;top:342px">3</div>
+      <div class="a4n" style="left:282px;top:340px">Lịch sử từng điều khoản<small>sửa mục nào, kẹp tờ mới mục đó</small>
+      </div>
+
+      <!-- gác cửa -->
+      <div class="a4z" style="left:532px;top:158px">GÁC CỬA TỰ ĐỘNG</div>
+      <px-art name="satang-dung" class="anim hop" title="Sa Tăng giữ hành lý" style="left:836px;top:124px"></px-art>
+
+      <svg class="a4g ic ic4" style="left:532px;top:190px;width:54px;height:54px" viewBox="0 0 48 48">
+        <use href="#ic-cal" width="48" height="48" />
+        <path d="M10 26H30" stroke="#bdd0c3" stroke-width="4" />
+        <path d="M20 33H38" stroke-width="4" />
+        <g class="anim pop" style="animation-delay:-.4s">
+          <circle cx="41" cy="41" r="8" fill="#11291f" stroke="#e8836b" stroke-width="2.5" />
+          <path d="M38 38L44 44M44 38L38 44" stroke="#e8836b" stroke-width="2.5" />
+        </g>
+      </svg>
+      <div class="a4n" style="left:602px;top:192px">Chặn trùng ngày hiệu lực<small>như đặt phòng khách sạn</small></div>
+
+      <svg class="a4g ic ic4" style="left:532px;top:268px;width:54px;height:54px" viewBox="0 0 48 48">
+        <use href="#ic-trash" width="48" height="48" />
+        <g class="anim pop" style="animation-delay:-1.2s">
+          <circle cx="41" cy="41" r="8" fill="#11291f" stroke="#e8836b" stroke-width="2.5" />
+          <path d="M38 38L44 44M44 38L38 44" stroke="#e8836b" stroke-width="2.5" />
+        </g>
+      </svg>
+      <div class="a4n" style="left:602px;top:270px">Không xóa căn cứ đang dùng<small>văn bản còn gói vay áp dụng</small>
+      </div>
+
+      <svg class="a4g ic ic4" style="left:532px;top:346px;width:54px;height:54px" viewBox="0 0 48 48">
+        <use href="#ic-wifi-off" width="48" height="48" />
+        <g class="anim pop" style="animation-delay:-2s">
+          <circle cx="41" cy="41" r="9" fill="#e9b748" />
+          <use href="#ic-undo" x="33" y="33" width="16" height="16" style="color:#11291f;stroke-width:5" />
+        </g>
+      </svg>
+      <div class="a4n" style="left:602px;top:348px">Rớt mạng → hủy trọn<small>không để dữ liệu lưu một nửa</small></div>
+
+      <div class="a4strip" style="left:52px;top:428px;width:858px;height:46px">
+        <span><svg class="ic ic4">
+            <use href="#ic-book" />
+          </svg>Từ điển dữ liệu &amp; phụ lục cột</span>
+        <span><svg class="ic ic4">
+            <use href="#ic-eye" />
+          </svg><svg class="ic ic4" style="margin-left:-6px">
+            <use href="#ic-eye" />
+          </svg>Đối soát 4 mắt theo SOP</span>
+        <span><svg class="ic ic4">
+            <use href="#ic-chart" />
+          </svg>5C &amp; BI tự tính từ bản gốc</span>
+      </div>
+
+      <ol class="a4-tabs">
+        <li>Hạ tầng công nghệ</li>
+        <li>Kỹ thuật</li>
+        <li class="on">Dữ liệu</li>
+        <li>Bảo mật</li>
+        <li>Bảo trì</li>
+      </ol>
+    </section>
+
+    <!-- ======================================================================
+     45 · Bảo mật: Ngoài kín – Trong chặt — 4 vòng bảo vệ quanh "kinh"
+     ====================================================================== -->
+    <section class="slide dark act4">
+      <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
+      <h1 class="a4-title">Bảo mật: Ngoài kín – Trong chặt</h1>
+      <div class="a4-sub">Chỉ lưu chính sách nội bộ, không có thông tin khách hàng hay hợp đồng vay</div>
+
+      <!-- 4 vòng kiểm soát + tường lửa F88 (nét đứt) -->
+      <div class="a4z" style="left:316px;top:468px;opacity:.85">TƯỜNG LỬA F88</div>
+      <svg class="a4g" style="left:48px;top:142px;width:350px;height:350px" viewBox="0 0 350 350">
+        <circle class="anim spin" cx="175" cy="175" r="168" fill="none" stroke="#e9b748" stroke-opacity=".6"
+          stroke-width="3" stroke-dasharray="14 10" />
+        <circle cx="175" cy="175" r="140" fill="#152f22" />
+        <circle cx="175" cy="175" r="115" fill="#193627" />
+        <circle cx="175" cy="175" r="90" fill="#1d3d2d" />
+        <circle cx="175" cy="175" r="65" fill="#224533" />
+        <g fill="none" stroke="#e9b748" stroke-width="3">
+          <circle class="anim ring" cx="175" cy="175" r="140" style="animation-delay:1.8s" />
+          <circle class="anim ring" cx="175" cy="175" r="115" style="animation-delay:1.2s" />
+          <circle class="anim ring" cx="175" cy="175" r="90" style="animation-delay:.6s" />
+          <circle class="anim ring" cx="175" cy="175" r="65" />
+        </g>
+        <g font-weight="700" font-size="14" fill="#11291f" text-anchor="middle">
+          <circle cx="207.5" cy="118.7" r="12" fill="#e9b748" /><text x="207.5" y="123.7">1</text>
+          <circle cx="252.9" cy="130" r="12" fill="#e9b748" /><text x="252.9" y="135">2</text>
+          <circle cx="290" cy="175" r="12" fill="#e9b748" /><text x="290" y="180">3</text>
+          <circle cx="296.2" cy="245" r="12" fill="#e9b748" /><text x="296.2" y="250">4</text>
+        </g>
+        <text x="175" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#f4f6f3">Chính sách nội
+          bộ</text>
+      </svg>
+      <px-art name="cuon-giay" class="anim float" style="left:199px;top:285px;--fy:-4px"></px-art>
+      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không canh vòng" style="left:30px;top:398px"></px-art>
+
+      <div class="a4row" style="top:150px"><i>1</i><svg class="ic ic4">
+          <use href="#ic-lock" />
+        </svg><b>Cổng đăng nhập bắt buộc</b><small>mật khẩu mã hóa một chiều</small></div>
+      <div class="a4row" style="top:210px"><i>2</i><svg class="ic ic4">
+          <use href="#ic-phone" />
+        </svg><b>Mã 6 số trên điện thoại (2FA)</b><small>đổi mỗi 30 giây · sai 5 lần khóa 15 phút</small></div>
+      <div class="a4row" style="top:270px"><i>3</i><svg class="ic ic4">
+          <use href="#ic-users" />
+        </svg><b>4 vai trò · 7 quyền</b><small>Xem · Nhập · Phân tích · Quản trị</small></div>
+      <div class="a4row" style="top:330px"><i>4</i><svg class="ic ic4">
+          <use href="#ic-log" />
+        </svg><b>Tracklog ghi trước khi sửa</b><small>ai · lúc nào · cũ → mới</small></div>
+
+      <div class="card4 gold" style="left:440px;top:398px;width:470px;height:76px">
+        <small class="lbl" style="top:10px">KHI VỀ MÁY CHỦ F88</small>
+        <div class="a4icons"><span><svg class="ic ic4">
+              <use href="#ic-wall" />
+            </svg>Tường lửa</span><span><svg class="ic ic4">
+              <use href="#ic-server" />
+            </svg>IT F88 quản trị</span><span><svg class="ic ic4">
+              <use href="#ic-key" />
+            </svg>SSO</span><span><svg class="ic ic4">
+              <use href="#ic-shield" />
+            </svg>ATTT [QĐ 3]</span></div>
+      </div>
+
+      <ol class="a4-tabs">
+        <li>Hạ tầng công nghệ</li>
+        <li>Kỹ thuật</li>
+        <li>Dữ liệu</li>
+        <li class="on">Bảo mật</li>
+        <li>Bảo trì</li>
+      </ol>
+    </section>
+
+    <!-- ======================================================================
+     46 · Bảo trì: Vận hành chủ động (bản hình tượng)
+     ====================================================================== -->
+    <section class="slide dark act4">
+      <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
+      <h1 class="a4-title">Bảo trì: Vận hành chủ động</h1>
+      <div class="a4-sub">Nhịp kiểm soát định kỳ và phương án duy trì công việc khi có sự cố</div>
+
+      <!-- Trái: 3 nhịp kiểm soát định kỳ -->
+      <div class="a4z" style="left:44px;top:154px">NHỊP KIỂM SOÁT ĐỊNH KỲ</div>
+      <svg class="a4g" style="left:44px;top:184px;width:58px;height:278px" viewBox="0 0 58 278">
+        <line x1="29" y1="30" x2="29" y2="246" stroke="#355845" stroke-width="3" />
+        <line class="anim flow" x1="29" y1="30" x2="29" y2="246" stroke="#e9b748" stroke-width="3" />
+      </svg>
+
+      <div class="m-row" style="top:184px">
+        <div class="m-dial">
+          <svg viewBox="0 0 58 58">
+            <circle cx="29" cy="29" r="26" fill="#1b382a" stroke="#e9b748" stroke-width="2.5" />
+            <circle class="anim ring" cx="29" cy="29" r="20" fill="none" stroke="#e9b748" stroke-width="1.5" />
+            <circle cx="29" cy="29" r="3" fill="#e9b748" />
+            <path d="M29 29V15M29 29L38 34" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="m-body">
+          <div class="m-head"><b>Hằng ngày</b><span>24H</span></div>
+          <div class="m-chips">
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-server" />
+              </svg>Trạng thái</div>
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-db" />
+              </svg>Kết nối</div>
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-mail" />
+              </svg>Email báo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-row" style="top:280px">
+        <div class="m-dial">
+          <svg viewBox="0 0 58 58">
+            <circle cx="29" cy="29" r="26" fill="#1b382a" stroke="#e9b748" stroke-width="2.5" />
+            <rect x="16" y="18" width="26" height="23" rx="3" fill="none" stroke="#e9b748" stroke-width="2.2" />
+            <path d="M16 25H42M23 14V20M35 14V20" stroke="#e9b748" stroke-width="2.2" stroke-linecap="round" />
+            <text x="29" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#e9b748">7</text>
+          </svg>
+        </div>
+        <div class="m-body">
+          <div class="m-head"><b>Hằng tuần</b><span>7 NGÀY</span></div>
+          <div class="m-chips">
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-log" />
+              </svg>Tracklog</div>
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-chart" />
+              </svg>Tính điểm</div>
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-eye" />
+              </svg>Đối soát</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-row" style="top:376px">
+        <div class="m-dial">
+          <svg viewBox="0 0 58 58">
+            <circle cx="29" cy="29" r="26" fill="#1b382a" stroke="#e9b748" stroke-width="2.5" />
+            <path d="M29 14A15 15 0 1 1 16.5 37" fill="none" stroke="#e9b748" stroke-width="2.4"
+              stroke-linecap="round" />
+            <path d="M13 33L16.5 38L22 35.5" fill="none" stroke="#e9b748" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <text x="29" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#e9b748">30</text>
+          </svg>
+        </div>
+        <div class="m-body">
+          <div class="m-head"><b>Hằng tháng</b><span>30 NGÀY</span></div>
+          <div class="m-chips">
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-server" />
+              </svg>Tải &amp; vá</div>
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-db" />
+              </svg>Sao lưu</div>
+            <div class="m-chip"><svg class="ic4">
+                <use href="#ic-users" />
+              </svg>Phân quyền</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vsep" style="left:500px;top:156px;height:318px"></div>
+
+      <!-- Phải trên: Đường lui an toàn -->
+      <div class="a4z" style="left:516px;top:154px">KHI CÓ SỰ CỐ · ĐƯỜNG LUI AN TOÀN</div>
+      <div class="m-panel" style="top:180px;height:146px">
+        <div class="m-bridge">
+          <div class="m-pill warn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L2 20h20L12 3z" />
+              <path d="M12 10v4M12 17h.01" />
+            </svg>
+            Sự cố
+          </div>
+          <svg class="m-bridge-line" viewBox="0 0 140 14" preserveAspectRatio="none">
+            <path class="anim flow" d="M2 7H132" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M128 2L136 7L128 12" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <div class="m-pill ok">
+            <svg width="13" height="13" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <use href="#ic-shield" />
+            </svg>
+            Không gián đoạn
+          </div>
+        </div>
+        <div class="m-cols">
+          <div class="m-col">
+            <svg class="ic4">
+              <use href="#ic-undo" />
+            </svg>
+            <b>Quay lui</b>
+            <small>Bản ổn định</small>
+          </div>
+          <div class="m-col">
+            <svg class="ic4">
+              <use href="#ic-sheet" />
+            </svg>
+            <b>Excel dự phòng</b>
+            <small>Tra cứu chuẩn</small>
+          </div>
+          <div class="m-col">
+            <svg class="ic4">
+              <use href="#ic-users" />
+            </svg>
+            <b>Chuyển giao</b>
+            <small>Đào tạo hỗ trợ</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phải dưới: Định hướng tự động hóa -->
+      <div class="a4z" style="left:516px;top:340px">ĐỊNH HƯỚNG TỰ ĐỘNG HÓA</div>
+      <div class="m-panel gold" style="top:366px;height:112px">
+        <div class="m-cols">
+          <div class="m-col">
+            <svg class="ic4" viewBox="0 0 48 48">
+              <use href="#ic-eye" />
+              <circle class="anim pop" cx="38" cy="11" r="4" fill="#e9b748" stroke="none" />
+            </svg>
+            <b>Quét hiệu lực</b>
+            <small>Tìm khoảng trống</small>
+          </div>
+          <div class="m-col">
+            <svg class="ic4" viewBox="0 0 48 48">
+              <path d="M14 22a10 10 0 0 1 20 0c0 9 4 12 4 12H10s4-3 4-12z" />
+              <path d="M21 38a3 3 0 0 0 6 0" />
+              <circle class="anim blink" cx="35" cy="13" r="4.5" fill="#e8836b" stroke="none" />
+            </svg>
+            <b>Cảnh báo sớm</b>
+            <small>Báo lỗi hệ thống</small>
+          </div>
+          <div class="m-col">
+            <svg class="ic4">
+              <use href="#ic-history" />
+            </svg>
+            <b>Diễn tập</b>
+            <small>Khôi phục định kỳ</small>
+          </div>
+        </div>
+      </div>
+
+      <ol class="a4-tabs">
+        <li>Hạ tầng công nghệ</li>
+        <li>Kỹ thuật</li>
+        <li>Dữ liệu</li>
+        <li>Bảo mật</li>
+        <li class="on">Bảo trì</li>
+      </ol>
+    </section>
+
+    <!-- ======================================================================
+     HỒI 5 — Luyện Hỏa nhãn kim tinh
+     ====================================================================== -->
+    <section class="slide s-kinh" data-fx="cuon">
+      <div class="kinh-brocade top"></div>
+      <div class="kinh-brocade bot"></div>
+      <div class="kinh-roller left"></div>
+      <div class="kinh-roller right"></div>
+
+      <div class="kinh-seal">HỒI<br>5</div>
+      <div class="kinh-title">LUYỆN HỎA NHÃN KIM TINH</div>
+      <div class="kinh-rule"></div>
+
+      <svg class="ic ic4 anim float" viewBox="0 0 48 48" style="left:692px;top:186px;width:124px;height:124px;color:#b53326;--t:3.2s;--fy:-7px">
+        <use href="#ic-eye" />
+      </svg>
+      <svg class="ic anim drift" style="left:656px;top:156px;width:96px;height:42px;color:#c9983a;--t:5.4s;--dx:-9px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift" style="left:776px;top:292px;width:92px;height:40px;color:#c9983a;--t:5.8s;--dx:10px;animation-delay:-1.7s">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:834px;top:404px" aria-hidden="true">
+        <rect width="36" height="36" fill="#b53326"/>
+        <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+     47 · HỒI 5 — Luyện Hỏa nhãn kim tinh (teaser NAMTD.JR)
+     ====================================================================== -->
+    <section class="slide dark act5" style="background:#12291d">
+      <div class="a5-eyebrow">HỒI 5 · TEASER NAMTD.JR</div>
+      <h1 class="a5-title">Luyện Hỏa nhãn kim tinh</h1>
+      <div class="a5-sub">Không chỉ thấy chỉ số biến động, mà còn tìm được manh mối giải thích biến động ấy.</div>
+
+      <div class="glass" style="left:47.6px;top:215.6px;width:270px;height:65.2px;padding:16.4px 15.4px 0"><b>Số liệu
+          danh mục</b>
+        <p>FPD9, tỷ lệ thu đúng hạn…</p>
+      </div>
+      <div class="plus" style="left:178px;top:288px">+</div>
+      <div class="glass" style="left:47.6px;top:310.9px;width:270px;height:79.5px;padding:17.1px 15.4px 0"><b>Poli88</b>
+        <p style="font-size:11.3px;line-height:14px">Mốc hiệu lực, trường thay đổi, điểm/Δ 5C, văn<br>bản</p>
+      </div>
+      <div class="big-arrow" style="left:328px;top:283px">→</div>
+      <div class="engine" style="left:362.2px;top:205.5px"><small>ENGINE PHÂN TÍCH CHỈ SỐ DANH
+          MỤC</small><b>NAMTD.JR</b></div>
+      <div class="big-arrow" style="left:621px;top:283px">→</div>
+      <div class="out" style="top:224.2px">Giả thuyết nguyên nhân</div>
+      <div class="out" style="top:279px">Bằng chứng</div>
+      <div class="out" style="top:333.8px">Câu hỏi kiểm chứng</div>
+    </section>
+
+    <!-- ======================================================================
+     48 · Từ văn bản đến dữ liệu khoản vay
+     ====================================================================== -->
+    <section class="slide light act5" style="background:#f6f7f2">
+      <div class="a5-eyebrow green">HỒI 5 · LUYỆN HỎA NHÃN KIM TINH · TEASER NAMTD.JR</div>
+      <h1 class="a5-title sm">Từ văn bản đến dữ liệu khoản vay</h1>
+      <div class="a5-sub2">Đưa tri thức chính sách vào đúng ngữ cảnh khoản vay, không sao chép dữ liệu khách hàng vào
+        website</div>
+
+      <ol class="pipeline">
+        <li>Văn bản</li>
+        <li class="dark">Web 88POLI</li>
+        <li>PostgreSQL theo<br>cấu phần / hiệu<br>lực</li>
+        <li>Vùng BI</li>
+        <li class="dark">Ghép kho khoản<br>vay F88 theo mã<br>sản phẩm và ngày<br>tạo hợp đồng</li>
+        <li>Dữ liệu phân tích</li>
+      </ol>
+      <div class="note5">
+        <span class="tag">ĐỊNH HƯỚNG BỔ SUNG</span>
+        <p>Đưa <b>điểm 5C từng trường</b>, <b>phiên bản bảng điểm</b>, <b>thay đổi trường</b> và <b>căn cứ</b> vào dữ
+          liệu đầu ra cho<br>NAMTD.JR.</p>
+      </div>
+
+      <ol class="journey">
+        <li>Lên đường</li>
+        <li>Lập đoàn</li>
+        <li>Luyện phép</li>
+        <li>Trao bản đồ</li>
+        <li class="on">Chặng cuối</li>
+      </ol>
+      <span class="pgno" style="color:#0b7a3e">51</span>
+    </section>
+
+    <!-- ======================================================================
+     49 · Kiếp nạn 11/9 (bài toán demo NAMTD.JR)
+     ====================================================================== -->
+    <section class="slide dark act5" style="background:#12291d">
+      <div class="a5-eyebrow">HỒI 5 · BÀI TOÁN DEMO NAMTD.JR</div>
+      <h1 class="a5-title">Kiếp nạn 11/9</h1>
+      <div class="quote-bar" style="top:124.5px;height:55.5px"></div>
+      <div class="case-lbl">MỘT CASE XUYÊN SUỐT</div>
+      <div class="case-text">Khách hàng mới vay ô tô · mốc thay đổi A-Score 11/9</div>
+
+      <div class="glass q5" style="left:48.4px"><i>1</i><b>Thay đổi gì?</b></div>
+      <div class="glass q5" style="left:340.1px;width:280.5px"><i>2</i><b>Kết quả giải ngân so<br>với kế hoạch?</b>
+      </div>
+      <div class="glass q5" style="left:632.6px"><i>3</i><b>Chất lượng tín dụng<br>trước / sau thế nào?</b></div>
+
+      <ol class="journey dark">
+        <li>Lên đường</li>
+        <li>Lập đoàn</li>
+        <li>Luyện phép</li>
+        <li>Trao bản đồ</li>
+        <li class="on">Chặng cuối</li>
+      </ol>
+      <span class="pgno" style="color:#c9a24a">52</span>
+    </section>
+
+    <!-- ======================================================================
+     50 · Self reflection
+     ====================================================================== -->
+    <section class="slide light act5" style="background:#f6f7f2">
+      <div class="a5-eyebrow green">HỒI 5 · CHẶNG CUỐI</div>
+      <h1 class="a5-title sm">Self reflection</h1>
+      <div class="a5-sub3">Sau mỗi chặng đường, điều đoàn mang về không chỉ là kinh thư, mà còn là những bài học từ
+        chính hành trình đã qua.</div>
+      <div class="learn-lbl">NHỮNG ĐIỀU HỌC ĐƯỢC VỀ</div>
+      <ul class="learn-tags">
+        <li>Tư duy nghiệp vụ</li>
+        <li>Dữ liệu</li>
+        <li>Công nghệ</li>
+        <li>Phối hợp</li>
+        <li>Triển khai</li>
+      </ul>
+
+      <div class="reflect" style="left:48px;background:#e8f3ec;color:#0b7a3e">
+        <h3>Điều làm tốt</h3><span>[team bổ sung]</span>
+      </div>
+      <div class="reflect" style="left:339.8px;width:280.5px;background:#fbe9da;color:#b5530f">
+        <h3>Điều chưa tốt</h3><span>[team bổ sung]</span>
+      </div>
+      <div class="reflect" style="left:632.2px;background:#e3eef8;color:#1569a8">
+        <h3>Điều sẽ thay đổi ở dự án sau</h3><span>[team bổ sung]</span>
+      </div>
+
+      <ol class="journey">
+        <li>Lên đường</li>
+        <li>Lập đoàn</li>
+        <li>Luyện phép</li>
+        <li>Trao bản đồ</li>
+        <li class="on">Chặng cuối</li>
+      </ol>
+      <span class="pgno" style="color:#0b7a3e">57</span>
+    </section>
+
+    <!-- /slides -->
+  </div>
+  <div id="hud"></div>
+  <script src="deck.js?v=10"></script>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+/* =========================================================================
+   Poli88 deck styles
+   Every slide is authored on a 960 x 540 canvas (same units as the PDF, 1px = 1pt).
+   Direct children of .slide are absolutely positioned: set left/top/width inline.
+   ========================================================================= */
+
+:root {
+  /* brand greens */
+  --g-900: #14291d;   /* ink / darkest */
+  --g-850: #12291f;
+  --g-800: #1f5c3f;   /* main slide green */
+  --g-780: #20583d;
+  --g-700: #2e7d57;
+  --g-300: #a8d5ba;
+  --g-100: #e2f0d9;
+  --muted: #7d9a85;
+  --line: #d9e0d5;
+  --paper: #f5f6f0;   /* light slide background */
+  /* accents */
+  --gold: #c9a24a;
+  --gold-2: #e3b341;
+  --orange: #c55a11;  /* Hồi 1 top bar */
+  --orange-t: #ed7d31;
+  --red: #b5402a;     /* "HỒI" badge */
+  --sand: #f6e7d6;
+  --brown: #875021;
+
+  --f-head: "HeadFont", "HeadFallback", "Segoe UI", Arial, sans-serif;
+  --f-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+/* Aptos when installed (Office); otherwise Segoe UI scaled to Aptos' width */
+@font-face { font-family: "HeadFont"; font-weight: 700; src: local("Aptos Bold"), local("Aptos-Bold"); }
+@font-face { font-family: "HeadFallback"; font-weight: 700; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); size-adjust: 94%; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+
+#stage {
+  position: fixed; left: 50%; top: 50%;
+  width: 960px; height: 540px;
+  transform-origin: center center;
+  overflow: hidden; background: #000;
+}
+
+.slide {
+  position: absolute; inset: 0; overflow: hidden;
+  background: var(--g-800); color: #fff;
+  opacity: 0; visibility: hidden;
+  transition: opacity .525s ease, visibility 0s linear .525s;
+}
+.slide.on { opacity: 1; visibility: visible; transition: opacity .525s ease, visibility 0s; }
+.slide.fx-top { opacity: 1; visibility: visible; z-index: 20; transition: none !important; }
+#stage.instant .slide { transition: none !important; }
+#fx { position: absolute; left: 0; top: 0; width: 960px; height: 540px; z-index: 50; pointer-events: none; }  /* lớp vẽ hiệu ứng chuyển slide (deck.js) */
+.slide > * { position: absolute; }
+.slide.light { background: var(--paper); color: var(--g-900); }
+.slide.dark  { background: var(--g-850); }
+
+img { display: block; user-select: none; -webkit-user-drag: none; }
+.bgimg { left: 0; top: 0; width: 960px; height: 540px; object-fit: cover; }
+
+/* ---------- shared text ---------- */
+.b { font-weight: 700; }
+.nowrap { white-space: nowrap; }
+.center { text-align: center; }
+.head { font-family: var(--f-head); font-weight: 700; }
+
+/* thin top bar: "HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH" */
+.topbar {
+  left: 0; top: 0; width: 960px; height: 25.5px;
+  background: var(--bar, var(--g-800));
+  color: #fff; font: 700 12.8px/25.5px var(--f-body);
+  letter-spacing: 1.6px; padding-left: 14px; white-space: nowrap;
+}
+.topbar.orange { --bar: var(--orange); }
+
+/* page number, bottom right (auto-filled by deck.js when empty) */
+.pgno { left: 896px; top: 510px; width: 16px; text-align: right; font: 700 9.8px/1 var(--f-body); color: var(--g-780); }
+
+/* ---------- small arrow "──▶" ---------- */
+.arrow { height: 4px; }
+.arrow::before { content: ""; position: absolute; left: 0; right: 4px; top: 1.3px; height: 1.3px; background: var(--c, var(--muted)); }
+.arrow::after {
+  content: ""; position: absolute; right: 0; top: 0;
+  border-left: 5px solid var(--c, var(--muted)); border-top: 2px solid transparent; border-bottom: 2px solid transparent;
+}
+
+/* ---------- Act title slides (2, 7, 16) ---------- */
+.act-badge {
+  left: 58px; top: 155.6px; width: 63.8px; height: 63.8px; background: var(--red);
+  font: 700 14.3px/17.5px var(--f-head); text-align: center; padding-top: 14px;
+}
+.act-title { left: 58px; top: 255px; font: 700 33.8px/41px var(--f-head); color: #fff; }
+
+/* ---------- Quote over pixel scene (3, 8) ---------- */
+.quote-bar { left: 48px; top: 76.5px; width: 4.5px; height: 86.2px; background: var(--gold); }
+.quote { left: 74px; top: 78px; font: 700 34.5px/42px var(--f-body); color: #000; white-space: nowrap; }
+
+/* =========================================================================
+   Motion
+   ========================================================================= */
+.anim { will-change: transform; }
+.slide:not(.on) .anim { animation-play-state: paused; }  /* only the visible slide animates */
+
+/* pixel characters: nhún tại chỗ — chân luôn chạm đất, người hơi co xuống rồi đứng lại */
+.hop {
+  transform-origin: 50% 100%;
+  animation: hop .8s steps(1, end) infinite;
+}
+@keyframes hop {
+  0%   { transform: scale(1, 1); }
+  50%  { transform: scale(1.02, .96); }
+  100% { transform: scale(1, 1); }
+}
+/* seated character: head nods down one art-pixel */
+.nod { animation: nod .7s steps(1, end) infinite; }
+@keyframes nod { 0% { transform: translateY(0); } 50% { transform: translateY(var(--px, 2.5px)); } 100% { transform: translateY(0); } }
+
+/* floating scrolls / staff: smooth bob + tilt */
+.float { animation: float var(--t, 3.2s) ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(0) rotate(0); } to { transform: translateY(var(--fy, -7px)) rotate(var(--rot, 0deg)); } }
+/* drifting line clouds */
+.drift { animation: drift var(--t, 5s) ease-in-out infinite alternate; }
+/* pixel clouds: drift in whole art-pixel steps */
+.pxdrift { animation: drift var(--t, 8s) steps(8, end) infinite alternate; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--dx, 11px)); } }
+
+@media (prefers-reduced-motion: reduce) { .anim { animation: none !important; } }
+
+/* slide counter (fades out) */
+#hud {
+  position: fixed; right: 14px; bottom: 10px; z-index: 9;
+  font: 600 13px/1 "Segoe UI", Arial, sans-serif; color: #fff; background: rgba(0,0,0,.55);
+  padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+#hud.show { opacity: 1; }
+
+/* đi ngang qua slide (kết hợp với fps="6" để vừa bước vừa di chuyển):
+   <px-art name="ngokhong-di" fps="6" class="anim walk-x" style="left:900px;top:400px;--t:10s;--to:-1000px"> */
+.walk-x { animation: walk-x var(--t, 12s) linear infinite; }
+@keyframes walk-x { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(var(--to, -300px)); } }
+
+/* icon nét vàng vẽ bằng SVG (symbol ở đầu index.html) */
+.ic { color: #e3b341; overflow: visible; }

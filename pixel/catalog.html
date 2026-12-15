@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kho hình pixel · Poli88</title>
+<script src="px.js"></script>
+<script src="cast.js"></script>
+<script src="walk.js"></script>
+<script src="props.js"></script>
+<script src="scenes.js"></script>
+<style>
+  body { margin: 0; padding: 32px; background: #14291d; color: #f4f7f2; font: 14px/1.4 Arial, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p.lead { margin: 0 0 24px; color: #a9c2b3; }
+  h2 { margin: 28px 0 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #e3b341; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #1f3b2b; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .card .art { display: flex; align-items: flex-end; justify-content: center; min-height: 60px; }
+  .card code { color: #fff; font: 700 13px/1 Consolas, monospace; }
+  .card small { color: #a9c2b3; }
+  px-art { display: block; }
+  px-art canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .hop { transform-origin: 50% 100%; animation: hop .8s steps(1, end) infinite; }
+  @keyframes hop { 50% { transform: scale(1.02, .96); } }
+</style>
+</head>
+<body>
+<h1>Kho hình pixel</h1>
+<p class="lead">Mọi hình dưới đây là code (pixel/cast.js, props.js, scenes.js). Dùng trên slide:
+  <code>&lt;px-art name="tên" style="left:..px;top:..px"&gt;&lt;/px-art&gt;</code> — thêm <code>class="anim hop"</code> để nhún, <code>fps="6"</code> để đi bộ,
+  <code>flip</code> để quay mặt, <code>px="5"</code> để phóng to, <code>recolor="a:#c00"</code> để đổi màu.</p>
+<div id="out"></div>
+<script>
+  var out = document.getElementById('out');
+  var names = Object.keys(PX.lib);
+  var isScene = function (n) { return n.indexOf('canh-') === 0; };
+  var isCast = function (n) { return /^(tang|ngokhong|batgioi|satang|chuyengia)/.test(n); };
+  [['Nhân vật', isCast], ['Đạo cụ', function (n) { return !isCast(n) && !isScene(n); }], ['Cảnh nền', isScene]].forEach(function (g) {
+    var h = document.createElement('h2'); h.textContent = g[0]; out.appendChild(h);
+    var grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
+    names.filter(g[1]).forEach(function (n) {
+      var spec = PX.lib[n], scene = isScene(n);
+      var card = document.createElement('div'); card.className = 'card';
+      var wrap = document.createElement('div'); wrap.className = 'art';
+      var el = document.createElement('px-art'); el.setAttribute('name', n);
+      if (scene) el.setAttribute('px', spec.px * 0.5);
+      else if (spec.frames) el.setAttribute('fps', 6);   // có khung đi bộ -> đi tại chỗ
+      else if (g[0] === 'Nhân vật') el.className = 'hop';
+      wrap.appendChild(el); card.appendChild(wrap);
+      grid.appendChild(card);  // connected -> drawn, so spec.w / spec.h are known
+      card.insertAdjacentHTML('beforeend', '<code>' + n + '</code><small>' + spec.w + '×' + spec.h + ' ô · ' + Object.keys(spec.palette).length + ' màu</small>');
+    });
+  });
+</script>
+</body>
+</html>
