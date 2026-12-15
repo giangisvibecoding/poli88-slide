@@ -36,8 +36,14 @@
 .credits { font-size: 12px; line-height: 14px; color: var(--orange-t); }
 
 /* ---------- 04 · scroll text ---------- */
-.scroll-text { font: 700 15.8px/19.4px var(--f-body); color: var(--g-800); }
-.scroll-text p + p { margin-top: 19.4px; }
+.scroll-text { font: 700 16px/23px var(--f-body); color: #2b1d0e; }
+.scroll-lead { font: 700 17.5px/24px var(--f-body); color: #163a2a; }
+.scroll-div { width: 96px; height: 2.5px; margin: 13px 0 11px; background: #b53326; box-shadow: 24px 0 0 #c9922e; }
+.scroll-turn { font: 700 16.5px/22px var(--f-body); color: #163a2a; }
+.scroll-turn em { font-style: italic; color: #9e2a22; margin-right: 4px; }
+.scroll-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; margin-top: 12px; list-style: none; }
+.scroll-grid li { position: relative; padding-left: 14px; font: 700 15.5px/21px var(--f-body); color: #3a2612; white-space: nowrap; }
+.scroll-grid li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: #b53326; }
 
 /* ---------- 06 · three questions ---------- */
 .q-row { left: 0; width: 960px; height: 100px; }
