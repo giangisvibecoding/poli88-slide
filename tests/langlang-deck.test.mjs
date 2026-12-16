@@ -498,3 +498,49 @@ test('Slide 13 Westward tribulation map renders 4 rigged demon guardians, parchm
     `.map-title ${titleColor} on #F0DFB8 parchment has contrast ${contrastRatio(titleColor, '#F0DFB8').toFixed(2)}:1 (< 7.0:1)`
   );
 });
+
+test('Cache-busting query strings in index.html and pixel/catalog.html stay bumped for latest CSS/JS assets', () => {
+  const html = readText('index.html');
+  const catalog = readText('pixel/catalog.html');
+
+  const expectedMinVersions = {
+    'styles.css': 10,
+    'slides.css': 27,
+    'pixel/px.js': 3,
+    'pixel/cast.js': 13,
+    'pixel/walk.js': 4,
+    'pixel/props.js': 5,
+    'pixel/scenes.js': 7,
+    'deck.js': 14,
+  };
+
+  for (const [asset, minV] of Object.entries(expectedMinVersions)) {
+    const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = html.match(new RegExp(`(?:href|src)="${escaped}\\?v=(\\d+)"`));
+    assert.ok(match, `index.html must reference ${asset}?v=<N> for cache busting`);
+    const actualV = parseInt(match[1], 10);
+    assert.ok(
+      actualV >= minV,
+      `index.html ${asset}?v=${actualV} is stale (expected >= v=${minV})`
+    );
+  }
+
+  const catalogAssets = {
+    '../styles.css': 10,
+    'px.js': 3,
+    'cast.js': 13,
+    'walk.js': 4,
+    'props.js': 5,
+    'scenes.js': 7,
+  };
+  for (const [asset, minV] of Object.entries(catalogAssets)) {
+    const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = catalog.match(new RegExp(`(?:href|src)="${escaped}\\?v=(\\d+)"`));
+    assert.ok(match, `pixel/catalog.html must reference ${asset}?v=<N> for cache busting`);
+    const actualV = parseInt(match[1], 10);
+    assert.ok(
+      actualV >= minV,
+      `pixel/catalog.html ${asset}?v=${actualV} is stale (expected >= v=${minV})`
+    );
+  }
+});
