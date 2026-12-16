@@ -224,15 +224,35 @@
             <stop offset="100%" stop-color="#FFF0B5" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="ll2-cv-tpeak" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#18354A"/>
-            <stop offset="55%" stop-color="#102536"/>
-            <stop offset="100%" stop-color="#0B1A28"/>
+            <stop offset="0%" stop-color="#1D5942"/>
+            <stop offset="45%" stop-color="#123938"/>
+            <stop offset="100%" stop-color="#0B1D2A"/>
           </linearGradient>
           <radialGradient id="ll2-cv-templeglow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFE89C" stop-opacity=".30"/>
-            <stop offset="55%" stop-color="#F3B449" stop-opacity=".11"/>
+            <stop offset="0%" stop-color="#FFF6C2" stop-opacity=".64"/>
+            <stop offset="38%" stop-color="#F5C449" stop-opacity=".34"/>
+            <stop offset="70%" stop-color="#00A85E" stop-opacity=".16"/>
             <stop offset="100%" stop-color="#0C1E33" stop-opacity="0"/>
           </radialGradient>
+          <radialGradient id="ll2-cv-templehalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF0" stop-opacity=".72"/>
+            <stop offset="52%" stop-color="#FFE07D" stop-opacity=".40"/>
+            <stop offset="100%" stop-color="#F5B83D" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ll2-cv-troof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#28C77A"/>
+            <stop offset="52%" stop-color="#009353"/>
+            <stop offset="100%" stop-color="#085E37"/>
+          </linearGradient>
+          <linearGradient id="ll2-cv-tplaque" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#117549"/>
+            <stop offset="100%" stop-color="#08452A"/>
+          </linearGradient>
+          <linearGradient id="ll2-cv-troad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF3B0"/>
+            <stop offset="45%" stop-color="#ECC462"/>
+            <stop offset="100%" stop-color="#C79E46"/>
+          </linearGradient>
         </defs>
         <rect width="960" height="540" fill="url(#ll2-cv-sky)"/>
         <!-- Dải ngân hà nhẹ vắt chéo nền trời đêm -->
@@ -321,67 +341,101 @@
         <!-- Biển mây đêm ánh trăng viền bạc–vàng nằm thấp ở chân trời (mở thoáng toàn bộ bầu trời sao phía trên) -->
         <path d="M-20,382 C52,324 148,314 238,342 C308,284 416,262 520,282 C594,254 688,266 764,306 C836,282 910,286 975,314 V465 H-20 Z" fill="url(#ll2-cv-cl1)"/>
         <path d="M238,342 C308,284 416,262 520,282 C594,254 688,266 764,306" fill="none" stroke="#FCE9A6" stroke-opacity=".28" stroke-width="2.2" stroke-linecap="round"/>
-
-        <!-- Ngọn núi xa mờ sương & ngôi chùa "F88 THIỀN VIỆN" tỏa ánh đèn ấm phía xa -->
-        <g aria-label="F88 Thiền Viện">
-          <ellipse cx="154" cy="334" rx="76" ry="44" fill="url(#ll2-cv-templeglow)"/>
-          <!-- Đỉnh núi thiền viện & sườn đá đón ánh trăng -->
-          <path d="M44,430 C72,388 94,358 118,354 L190,354 C216,358 244,386 278,430 Z" fill="url(#ll2-cv-tpeak)"/>
-          <path d="M190,354 C216,358 244,386 278,430" fill="none" stroke="#6E9BB2" stroke-opacity=".32" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Bóng tùng bách xa hai bên sườn núi -->
-          <g fill="#0A1A26">
-            <path d="M84,368 L90,353 L96,368 Z"/><path d="M90,364 L96,350 L102,364 Z"/>
-            <path d="M206,364 L212,350 L218,364 Z"/><path d="M214,370 L221,355 L228,370 Z"/>
-          </g>
-          <!-- Bậc đá uốn lượn & 3 chấm đèn dẫn lên cổng chùa -->
-          <path d="M154,360 Q164,372 150,384 Q138,394 152,406" fill="none" stroke="#4A6E82" stroke-width="2.2" stroke-dasharray="2.2 2.6" stroke-linecap="round" opacity=".55"/>
-          <circle cx="159" cy="369" r="1.4" fill="#FFD978" opacity=".88"/>
-          <circle cx="151" cy="382" r="1.3" fill="#FFD978" opacity=".80"/>
-          <circle cx="145" cy="393" r="1.2" fill="#FFD978" opacity=".70"/>
-          <!-- Nền đá tam cấp thiền viện -->
-          <rect x="98" y="351" width="112" height="6" rx="1.5" fill="#2A4454" stroke="#0A1822" stroke-width="1.2"/>
-          <!-- Gác chuông trái & gác trống phải (mái đao cong vểnh 2 đầu) -->
-          <rect x="99" y="340" width="19" height="11" fill="#203440" stroke="#0A1822" stroke-width="1.1"/>
-          <rect x="106" y="343.5" width="5" height="5.5" rx="1" fill="#FFE08A" opacity=".88"/>
-          <path d="M90,339 Q100,340 109,333 Q117,340 124,339 L119,334 Q109,329 99,334 Z" fill="#184231" stroke="#09161F" stroke-width="1.2" stroke-linejoin="round"/>
-          <rect x="190" y="340" width="19" height="11" fill="#203440" stroke="#0A1822" stroke-width="1.1"/>
-          <rect x="197" y="343.5" width="5" height="5.5" rx="1" fill="#FFE08A" opacity=".88"/>
-          <path d="M184,339 Q191,340 199,333 Q208,340 218,339 L209,334 Q199,329 189,334 Z" fill="#184231" stroke="#09161F" stroke-width="1.2" stroke-linejoin="round"/>
-          <!-- Chánh điện tầng 1: cửa chánh điện & ô song tỏa ánh đèn vàng ấm -->
-          <rect x="118" y="334" width="72" height="17" fill="#243844" stroke="#0A1822" stroke-width="1.2"/>
-          <path d="M146,351 V341 Q154,336 162,341 V351 Z" fill="#FFE89E" stroke="#7A4F18" stroke-width="0.9"/>
-          <line x1="154" y1="338.5" x2="154" y2="351" stroke="#7A4F18" stroke-width="0.8"/>
-          <rect x="129" y="341" width="9" height="7" rx="1" fill="#F2A93B" stroke="#0A1822" stroke-width="0.8" opacity=".92"/>
-          <rect x="170" y="341" width="9" height="7" rx="1" fill="#F2A93B" stroke="#0A1822" stroke-width="0.8" opacity=".92"/>
-          <!-- 2 đèn lồng đỏ vàng treo dưới mái hiên -->
-          <circle cx="123" cy="338" r="2.2" fill="#E05528" stroke="#0A1822" stroke-width="0.7"/>
-          <circle cx="123" cy="338" r="0.9" fill="#FFE494"/>
-          <circle cx="185" cy="338" r="2.2" fill="#E05528" stroke="#0A1822" stroke-width="0.7"/>
-          <circle cx="185" cy="338" r="0.9" fill="#FFE494"/>
-          <!-- Mái đao tầng 1 cong vút trọn vẹn hai đầu -->
-          <path d="M88,333 C106,334 128,327 154,326 C180,327 202,334 220,333 L206,326 C188,322 172,320 154,320 C136,320 120,322 102,326 Z" fill="#1A4A36" stroke="#09161F" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M94,331.5 C118,328 138,325 154,325 C170,325 190,328 214,331.5" fill="none" stroke="#F5DC93" stroke-opacity=".42" stroke-width="1.1"/>
-          <!-- Tầng lầu 2 + bức hoành phi "F88 THIỀN VIỆN" lồng gọn dưới mái thượng -->
-          <rect x="124" y="305" width="60" height="17" fill="#213541" stroke="#0A1822" stroke-width="1.1"/>
-          <rect x="109" y="308.5" width="90" height="13.5" rx="2.2" fill="#0E281D" stroke="#E8BE57" stroke-width="1.25"/>
-          <rect x="111.2" y="310.5" width="85.6" height="9.5" rx="1" fill="none" stroke="#E8BE57" stroke-opacity=".36" stroke-width="0.65"/>
-          <text x="154" y="318.4" text-anchor="middle" fill="#FFF2B2" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.45">F88 THIỀN VIỆN</text>
-          <!-- Mái đao tầng thượng cong vút + chóp bảo tháp sen vàng -->
-          <path d="M104,306 C120,307 136,298 154,295 C172,298 188,307 204,306 L190,298 C178,293 166,290 154,289 C142,290 130,293 118,298 Z" fill="#1E543D" stroke="#09161F" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M110,304.5 C126,301 140,296 154,295 C168,296 182,301 198,304.5" fill="none" stroke="#F5DC93" stroke-opacity=".48" stroke-width="1.1"/>
-          <line x1="154" y1="281" x2="154" y2="290" stroke="#E8BE57" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="154" cy="281" r="2.2" fill="#FFF0A8"/>
-          <!-- Dải mây sương mờ ôm chân núi tạo chiều sâu xa -->
-          <path d="M52,374 C88,362 126,368 158,364 C194,360 232,368 268,378 C236,386 190,384 148,386 C108,388 74,384 52,374 Z" fill="#23475E" opacity=".52"/>
-          <path d="M76,371 C116,363 162,363 234,373" fill="none" stroke="#8AB4C9" stroke-opacity=".20" stroke-width="1.4" stroke-linecap="round"/>
-        </g>
-
         <path d="M90,446 C188,358 312,334 432,356 C524,304 646,294 756,330 C834,312 908,320 975,346 V468 H90 Z" fill="url(#ll2-cv-cl2)" opacity=".88"/>
         <!-- Rặng núi xa chìm trong sương đêm ánh trăng -->
         <path d="M548,448 C634,362 712,334 792,358 C856,306 916,302 968,328 V475 H548 Z" fill="#0F2436" opacity=".88"/>
-        <!-- Sườn đồi cỏ xanh tắm ánh trăng rằm & nét cỏ mực tối -->
+
+        <!-- Ngọn núi xa & ngôi chùa "F88 THIỀN VIỆN" tông Xanh F88 – Vàng phát sáng rực rỡ -->
+        <g aria-label="F88 Thiền Viện">
+          <!-- Quầng phát sáng rộng xanh ngọc – vàng ấm & hào quang tâm nhịp thở -->
+          <ellipse cx="154" cy="326" rx="134" ry="82" fill="url(#ll2-cv-templeglow)"/>
+          <ellipse class="cv-temple-halo" cx="154" cy="324" rx="82" ry="50" fill="url(#ll2-cv-templehalo)"/>
+          <!-- Đỉnh núi thiền viện ánh xanh ngọc & viền sáng hai sườn -->
+          <path d="M44,432 C72,388 94,358 118,354 L190,354 C216,358 244,386 278,432 Z" fill="url(#ll2-cv-tpeak)"/>
+          <path d="M48,426 C74,386 96,358 118,354" fill="none" stroke="#8CE0A8" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M190,354 C216,358 244,386 274,426" fill="none" stroke="#F7DC88" stroke-opacity=".38" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Bóng tùng bách xanh sẫm viền ánh sáng hai bên sườn núi -->
+          <g fill="#0D3826" stroke="#3BA874" stroke-opacity=".42" stroke-width="0.7" stroke-linejoin="round">
+            <path d="M84,368 L90,352 L96,368 Z"/><path d="M90,364 L96,349 L102,364 Z"/>
+            <path d="M206,364 L212,349 L218,364 Z"/><path d="M214,370 L221,354 L228,370 Z"/>
+          </g>
+          <!-- Sương mờ tách hai bên sườn để mở trọn lối đi lên chùa -->
+          <path d="M46,374 C68,366 90,366 112,374 C92,380 68,382 46,374 Z" fill="#1F4D48" opacity=".46"/>
+          <path d="M178,372 C208,364 240,368 268,378 C242,386 206,384 178,372 Z" fill="#1F4D48" opacity=".46"/>
+          <!-- Nền đá xanh ngọc viền lan can vàng & bậc tam cấp vàng rực nối thẳng xuống con đường -->
+          <rect x="96" y="351" width="116" height="6" rx="1.5" fill="#0F5437" stroke="#E8BE57" stroke-width="1.1"/>
+          <path d="M148,351 H160 L163,358 H145 Z" fill="#FFE89A" stroke="#B8821E" stroke-width="0.8"/>
+          <path d="M147.5,353.3 H160.5 M146.5,355.6 H161.5" stroke="#B8821E" stroke-width="0.7"/>
+          <!-- Gác chuông trái & gác trống phải (tường xanh ngọc, cửa vàng sáng, mái ngói xanh viền vàng) -->
+          <rect x="98" y="340" width="20" height="11" fill="#115C3C" stroke="#D9A738" stroke-width="1"/>
+          <rect x="105.5" y="343" width="5" height="6" rx="1" fill="#FFF0A6"/>
+          <path d="M89,339 Q100,340 109,333 Q117,340 124,339 L119,334 Q109,329 99,334 Z" fill="url(#ll2-cv-troof)" stroke="#07311E" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M92,338.2 Q109,331.5 122,338.2" fill="none" stroke="#FFD86B" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="190" y="340" width="20" height="11" fill="#115C3C" stroke="#D9A738" stroke-width="1"/>
+          <rect x="197.5" y="343" width="5" height="6" rx="1" fill="#FFF0A6"/>
+          <path d="M184,339 Q191,340 199,333 Q208,340 219,339 L209,334 Q199,329 189,334 Z" fill="url(#ll2-cv-troof)" stroke="#07311E" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M186,338.2 Q199,331.5 216,338.2" fill="none" stroke="#FFD86B" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Chánh điện tầng 1: tường xanh F88, 4 trụ cột vàng, cửa chính & ô song sáng vàng rực -->
+          <rect x="118" y="334" width="72" height="17" fill="#136843" stroke="#E8BE57" stroke-width="1.1"/>
+          <g stroke="#F2C14E" stroke-width="1.5">
+            <line x1="125" y1="334.5" x2="125" y2="350.5"/><line x1="143" y1="334.5" x2="143" y2="350.5"/>
+            <line x1="165" y1="334.5" x2="165" y2="350.5"/><line x1="183" y1="334.5" x2="183" y2="350.5"/>
+          </g>
+          <path d="M146,351 V341 Q154,336 162,341 V351 Z" fill="#FFFFE4" stroke="#FFD65C" stroke-width="1.05"/>
+          <line x1="154" y1="338.2" x2="154" y2="351" stroke="#C88E20" stroke-width="0.8"/>
+          <rect x="129.5" y="340.5" width="9" height="7" rx="1" fill="#FFE885" stroke="#C98A1E" stroke-width="0.8"/>
+          <rect x="169.5" y="340.5" width="9" height="7" rx="1" fill="#FFE885" stroke="#C98A1E" stroke-width="0.8"/>
+          <!-- 2 đèn lồng vàng tỏa sáng hai bên mái hiên -->
+          <circle cx="121" cy="338" r="4.5" fill="#FFE078" opacity=".38"/>
+          <circle cx="121" cy="338" r="2.2" fill="#FFD24C" stroke="#8C5F12" stroke-width="0.7"/>
+          <circle cx="121" cy="338" r="1.0" fill="#FFFFF2"/>
+          <circle cx="187" cy="338" r="4.5" fill="#FFE078" opacity=".38"/>
+          <circle cx="187" cy="338" r="2.2" fill="#FFD24C" stroke="#8C5F12" stroke-width="0.7"/>
+          <circle cx="187" cy="338" r="1.0" fill="#FFFFF2"/>
+          <!-- Mái đao tầng 1 xanh ngọc rực viền vàng cong vút -->
+          <path d="M88,333 C106,334 128,327 154,326 C180,327 202,334 220,333 L206,326 C188,322 172,320 154,320 C136,320 120,322 102,326 Z" fill="url(#ll2-cv-troof)" stroke="#07311E" stroke-width="1.25" stroke-linejoin="round"/>
+          <path d="M91,332.2 C116,328.5 138,325.2 154,325.2 C170,325.2 192,328.5 217,332.2" fill="none" stroke="#FFD86B" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Tầng lầu 2 xanh ngọc + bức hoành phi "F88 THIỀN VIỆN" viền vàng kép -->
+          <rect x="124" y="305" width="60" height="17" fill="#115C3C" stroke="#E8BE57" stroke-width="1"/>
+          <rect x="108" y="308.2" width="92" height="13.8" rx="2.3" fill="url(#ll2-cv-tplaque)" stroke="#FFE078" stroke-width="1.35"/>
+          <rect x="110.3" y="310.3" width="87.4" height="9.6" rx="1.1" fill="none" stroke="#F5C449" stroke-opacity=".55" stroke-width="0.7"/>
+          <text x="154" y="318.3" text-anchor="middle" fill="#FFF9D2" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.45">F88 THIỀN VIỆN</text>
+          <!-- Mái đao tầng thượng xanh ngọc viền vàng + bảo tháp sen vàng phát sáng -->
+          <path d="M104,306 C120,307 136,298 154,295 C172,298 188,307 204,306 L190,298 C178,293 166,290 154,289 C142,290 130,293 118,298 Z" fill="url(#ll2-cv-troof)" stroke="#07311E" stroke-width="1.25" stroke-linejoin="round"/>
+          <path d="M107,305 C124,301 140,296 154,295 C168,296 184,301 201,305" fill="none" stroke="#FFD86B" stroke-width="1.35" stroke-linecap="round"/>
+          <circle cx="154" cy="281" r="6" fill="#FFE885" opacity=".42"/>
+          <line x1="154" y1="281" x2="154" y2="290" stroke="#FFD86B" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="154" cy="281" r="2.4" fill="#FFFFE0"/>
+        </g>
+
+        <!-- Sườn đồi cỏ xanh tắm ánh trăng rằm -->
         <path d="M0,432 Q225,408 465,428 Q715,448 960,418 V540 H0 Z" fill="url(#ll2-cv-hill1)"/>
         <ellipse cx="418" cy="444" rx="280" ry="52" fill="url(#ll2-cv-lawnlight)"/>
+
+        <!-- Con đường đá vàng ánh đèn uốn lượn rõ ràng từ đồng cỏ dẫn thẳng lên cổng F88 Thiền Viện -->
+        <g aria-label="Đường lên F88 Thiền Viện">
+          <path d="M76,468 C94,450 116,436 113,418 C110,402 98,396 106,382 C114,369 138,365 154,357" fill="none" stroke="#FFD86B" stroke-width="20" stroke-linecap="round" opacity=".20"/>
+          <path d="M62,468 C82,450 105,436 105,418 C105,403 93,396 101,381 C109,368 134,363 147,357 L161,357 C146,365 120,371 112,383 C104,395 117,403 119,419 C121,438 102,452 88,468 Z" fill="url(#ll2-cv-troad)"/>
+          <!-- Viền đá vàng sáng hai mép con đường & bậc thang đá đoạn dốc núi -->
+          <path d="M62,468 C82,450 105,436 105,418 C105,403 93,396 101,381 C109,368 134,363 147,357" fill="none" stroke="#FFF0A8" stroke-width="1.35" stroke-linecap="round" opacity=".92"/>
+          <path d="M88,468 C102,452 121,438 119,419 C117,403 104,395 112,383 C120,371 146,365 161,357" fill="none" stroke="#FFF0A8" stroke-width="1.35" stroke-linecap="round" opacity=".92"/>
+          <g stroke="#9E731E" stroke-width="0.95" stroke-linecap="round" opacity=".55">
+            <line x1="143" y1="361" x2="154" y2="361"/><line x1="131" y1="366" x2="142" y2="366"/>
+            <line x1="119" y1="371" x2="129" y2="372"/><line x1="108" y1="377" x2="117" y2="379"/>
+            <line x1="100" y1="386" x2="110" y2="387"/><line x1="99" y1="395" x2="110" y2="395"/>
+            <line x1="103" y1="404" x2="115" y2="404"/><line x1="105" y1="414" x2="118" y2="414"/>
+          </g>
+          <!-- 6 đèn đá vàng dẫn lối tỏa sáng dọc theo con đường (từ gần ra xa) -->
+          <g>
+            <circle cx="66" cy="456" r="6" fill="#FFE078" opacity=".38"/><circle cx="66" cy="456" r="2.3" fill="#FFFBE0"/>
+            <circle cx="104" cy="435" r="5.5" fill="#FFE078" opacity=".38"/><circle cx="104" cy="435" r="2.1" fill="#FFFBE0"/>
+            <circle cx="119" cy="414" r="5" fill="#FFE078" opacity=".38"/><circle cx="119" cy="414" r="1.9" fill="#FFFBE0"/>
+            <circle cx="98" cy="391" r="4.5" fill="#FFE078" opacity=".38"/><circle cx="98" cy="391" r="1.7" fill="#FFFBE0"/>
+            <circle cx="117" cy="373" r="4.2" fill="#FFE078" opacity=".40"/><circle cx="117" cy="373" r="1.6" fill="#FFFBE0"/>
+            <circle cx="143" cy="361" r="4" fill="#FFE078" opacity=".44"/><circle cx="143" cy="361" r="1.5" fill="#FFFBE0"/>
+          </g>
+        </g>
+
         <path d="M0,472 Q280,452 570,470 Q790,484 960,460 V540 H0 Z" fill="url(#ll2-cv-hill2)"/>
         <g stroke="#0F2210" stroke-width="2" fill="none" stroke-linecap="round" opacity=".88">
           <path d="M22,538 Q30,512 46,498"/><path d="M36,538 Q48,516 66,506"/><path d="M54,538 Q68,520 84,512"/>
