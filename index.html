@@ -9,10 +9,10 @@
   <link rel="stylesheet" href="slides.css?v=20">
   <!-- nhân vật hoạt hình 2D có khớp chuyển động & cảnh nền vector mượt -->
   <script src="pixel/px.js?v=2"></script>
-  <script src="pixel/cast.js?v=9"></script>
+  <script src="pixel/cast.js?v=10"></script>
   <script src="pixel/walk.js?v=4"></script>
   <script src="pixel/props.js?v=2"></script>
-  <script src="pixel/scenes.js?v=3"></script>
+  <script src="pixel/scenes.js?v=4"></script>
 </head>
 
 <body>
@@ -229,10 +229,17 @@
         <path fill="#efe0ba" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
       </svg>
 
-      <px-art name="ngokhong-di" fps="6" frame="2" title="Ngộ Không" style="left:76px;top:427px"></px-art>
-      <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng" style="left:194px;top:386px"></px-art>
-      <px-art name="batgioi-di" fps="5" frame="1" title="Bát Giới" style="left:332px;top:420px"></px-art>
-      <px-art name="satang-di" fps="6" frame="3" title="Sa Tăng" style="left:442px;top:420px"></px-art>
+      <svg style="left:14px;top:452px;width:60px;height:46px" viewBox="0 0 60 46" aria-hidden="true">
+        <rect x="25" y="14" width="6" height="32" rx="2" fill="#6E4422" stroke="#1E130B" stroke-width="1.8"/>
+        <g transform="rotate(-4 28 18)">
+          <path d="M2,8 H48 L57,16 L48,24 H2 Z" fill="#D4A054" stroke="#1E130B" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="25" y="18.8" font-family="Arial,sans-serif" font-weight="800" font-size="6.6" fill="#2B180B" text-anchor="middle">LÃNG LÃNG</text>
+        </g>
+      </svg>
+      <px-art name="ngokhong-di" fps="6" frame="2" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:76px;top:427px"></px-art>
+      <px-art name="tang-di" fps="5" frame="0" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng" style="left:194px;top:386px"></px-art>
+      <px-art name="batgioi-di" fps="5" frame="1" title="Tiểu Trư Yêu · vai Bát Giới" style="left:332px;top:420px"></px-art>
+      <px-art name="satang-di" fps="6" frame="3" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:442px;top:420px"></px-art>
 
       <ol class="cover-flow" style="left:734px;top:92px">
         <li><i><img src="assets/img/icon-vanban.png" alt=""></i><span>Văn bản</span></li>
@@ -784,9 +791,9 @@
       <div class="char-stage">
         <div class="char-card" data-step="1">
           <div class="char-hero">
-            <div class="char-stage-art"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
+            <div class="char-stage-art"><px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không"></px-art></div>
             <div class="char-pedestal"></div>
-            <div class="char-alias">TÔN NGỘ KHÔNG</div>
+            <div class="char-alias">KHỈ ĐỘT TINH · VAI NGỘ KHÔNG</div>
           </div>
           <div class="char-info">
             <div class="char-head"><span class="char-badge">P1</span><b class="char-name">Minh Anh</b><span class="char-step-num">01 / 05</span></div>
@@ -797,9 +804,9 @@
 
         <div class="char-card" data-step="2">
           <div class="char-hero">
-            <div class="char-stage-art"><px-art name="tang-dung" class="anim hop" title="Đường Tăng"></px-art></div>
+            <div class="char-stage-art"><px-art name="tang-dung" class="anim hop" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng"></px-art></div>
             <div class="char-pedestal"></div>
-            <div class="char-alias">ĐƯỜNG TĂNG</div>
+            <div class="char-alias">CÓC TINH · VAI ĐƯỜNG TĂNG</div>
           </div>
           <div class="char-info">
             <div class="char-head"><span class="char-badge">P1</span><b class="char-name">Thùy Dương</b><span class="char-step-num">02 / 05</span></div>
@@ -810,9 +817,9 @@
 
         <div class="char-card" data-step="3">
           <div class="char-hero">
-            <div class="char-stage-art"><px-art name="satang-dung" class="anim hop" title="Sa Tăng"></px-art></div>
+            <div class="char-stage-art"><px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng"></px-art></div>
             <div class="char-pedestal"></div>
-            <div class="char-alias">SA TĂNG</div>
+            <div class="char-alias">CHỒN VÀNG TINH · VAI SA TĂNG</div>
           </div>
           <div class="char-info">
             <div class="char-head"><span class="char-badge">P2</span><b class="char-name">Trường Giang</b><span class="char-step-num">03 / 05</span></div>
@@ -823,9 +830,9 @@
 
         <div class="char-card" data-step="4">
           <div class="char-hero">
-            <div class="char-stage-art"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới"></px-art></div>
+            <div class="char-stage-art"><px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới"></px-art></div>
             <div class="char-pedestal"></div>
-            <div class="char-alias">TRƯ BÁT GIỚI</div>
+            <div class="char-alias">TIỂU TRƯ YÊU · VAI BÁT GIỚI</div>
           </div>
           <div class="char-info">
             <div class="char-head"><span class="char-badge">P2</span><b class="char-name">Ngọc Hằng</b><span class="char-step-num">04 / 05</span></div>
@@ -843,7 +850,7 @@
               <px-art name="nguyen-thuy" class="anim hop" style="animation-delay:-.66s" title="Nguyên Thủy Thiên Tôn"></px-art>
             </div>
             <div class="char-pedestal"></div>
-            <div class="char-alias">CHƯ VỊ CỐ VẤN</div>
+            <div class="char-alias">CHƯ VỊ TIÊN PHẬT DẪN ĐƯỜNG</div>
           </div>
           <div class="char-info">
             <div class="char-head"><span class="char-badge">CỐ VẤN</span><b class="char-name">Đội ngũ Cố vấn chuyên môn</b><span class="char-step-num">05 / 05</span></div>

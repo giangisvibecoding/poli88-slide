@@ -52,6 +52,24 @@ PX.def('canh-tay-tien', {
          '<path d="M870,400 L900,360 L930,400 Z" fill="#266B4A"/>' +
          '<path d="M878,382 L900,350 L922,382 Z" fill="#36875E"/>' +
        '</g>' +
+       /* Biển gỗ chỉ đường mộc mạc "TÂY THIÊN →" & cỏ lau đung đưa đậm chất Núi Lãng Lãng */
+       '<g transform="translate(594,418)">' +
+         '<rect x="26" y="14" width="7" height="44" rx="2.5" fill="#7D4F28" stroke="#241712" stroke-width="2"/>' +
+         '<g transform="rotate(-5 30 22)">' +
+           '<path d="M0,10 H54 L65,20 L54,30 H0 Z" fill="#D9A760" stroke="#241712" stroke-width="2" stroke-linejoin="round"/>' +
+           '<text x="27" y="23.5" font-family="Arial,sans-serif" font-weight="800" font-size="8.5" fill="#3B2312" text-anchor="middle">TÂY THIÊN</text>' +
+         '</g>' +
+       '</g>' +
+       '<g class="rig-sway" style="--ox:50%;--oy:100%;animation-duration:2.2s" stroke="#4D873A" stroke-width="2.4" fill="none" stroke-linecap="round">' +
+         '<path d="M475,468 Q470,446 462,438"/><path d="M482,468 Q484,442 492,434"/>' +
+         '<path d="M685,465 Q680,442 672,432"/><path d="M694,465 Q698,440 706,432"/>' +
+       '</g>' +
+       '<g fill="#F0D07A">' +
+         '<ellipse cx="461" cy="437" rx="4.5" ry="2.2" transform="rotate(-35 461 437)"/>' +
+         '<ellipse cx="493" cy="433" rx="4.5" ry="2.2" transform="rotate(35 493 433)"/>' +
+         '<ellipse cx="671" cy="431" rx="5" ry="2.4" transform="rotate(-35 671 431)"/>' +
+         '<ellipse cx="707" cy="431" rx="5" ry="2.4" transform="rotate(35 707 431)"/>' +
+       '</g>' +
        /* Rolling grass verge + warm flat golden pilgrimage trail */
        '<path d="M0,456 Q160,444 320,454 Q520,464 720,450 Q850,442 960,452 V485 H0 Z" fill="url(#ttgr)"/>' +
        '<path d="M0,472 Q220,464 460,472 Q720,480 960,468 V540 H0 Z" fill="url(#ttrd)"/>' +
@@ -73,7 +91,12 @@ PX.def('canh-kinh-thu', {
        '</defs>' +
        '<rect width="960" height="540" fill="url(#ckbg)"/>' +
        '<path d="M0 432 Q150 385 310 418 Q480 370 670 408 Q820 380 960 412 V540 H0 Z" fill="#123826" opacity=".7"/>' +
+       '<path d="M0 448 Q190 406 390 434 Q590 392 790 426 Q880 410 960 428 V540 H0 Z" fill="#1A4D34" opacity=".6"/>' +
        '<path d="M0 462 Q120 452 240 460 Q360 468 480 458 Q620 450 760 460 Q860 466 960 456 V500 H0 Z" fill="url(#ckgr)"/>' +
+       '<g stroke="#69b54c" stroke-width="2" fill="none" stroke-linecap="round">' +
+         '<path d="M312,462 Q308,444 302,438"/><path d="M320,462 Q324,442 330,436"/>' +
+         '<path d="M462,460 Q458,442 452,435"/>' +
+       '</g>' +
        '<path d="M0 486 Q160 480 320 487 Q500 494 680 484 Q830 479 960 486 V540 H0 Z" fill="url(#ckea)"/>' +
        '</svg>'
 });
