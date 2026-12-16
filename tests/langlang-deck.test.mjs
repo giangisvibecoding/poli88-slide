@@ -178,7 +178,14 @@ test('Task 2: co-anh-hung banner and updated daylight props match Spec §5.1', (
   assert.ok(flag.svg.includes('#DC5E32') || flag.svg.includes('#C65C34'), 'co-anh-hung missing vermilion banner color');
   assert.ok(flag.svg.includes('#C4B082'), 'co-anh-hung missing khaki serrated trim #C4B082');
   assert.ok(flag.svg.includes('#F2EDE0'), 'co-anh-hung missing stitched cream-white top sleeve #F2EDE0');
+  assert.ok(flag.svg.includes('rig-banner-spar'), 'co-anh-hung must include rig-banner-spar suspension sway');
   assert.ok(flag.svg.includes('rig-banner-wave'), 'co-anh-hung must use cloth-only rig-banner-wave animation');
+  for (const cls of ['flag-w-trim', 'flag-w-cloth', 'flag-w-cal']) {
+    assert.ok(flag.svg.includes(cls), `co-anh-hung missing traveling-wave path class ${cls}`);
+  }
+  const stylesCss = readText('styles.css');
+  assert.ok(stylesCss.includes('@keyframes flag-wave-cloth'), 'styles.css missing @keyframes flag-wave-cloth');
+  assert.ok(stylesCss.includes('@supports (d: path('), 'styles.css missing @supports (d: path(...) feature query');
   assert.ok(flag.svg.includes('fill-rule="evenodd"'), 'co-anh-hung must render vector brush calligraphy paths');
   assert.ok(!flag.svg.includes('<text') && !flag.svg.includes('SimSun') && !flag.svg.includes('KaiTi'), 'co-anh-hung must not fall back to system <text> fonts');
   for (const ch of ['盖', '世', '英', '雄']) {
