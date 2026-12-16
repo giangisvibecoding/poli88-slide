@@ -293,6 +293,7 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
 
   assert.ok(slides[0].includes('#06101E') && slides[0].includes('#0C1E33'), 'Slide 1 cover must render starry night sky gradient');
   assert.ok(slides[0].includes('ll2-cv-moon') && slides[0].includes('cv-star-a'), 'Slide 1 cover must include giant glowing moon and twinkling starfield');
+  assert.ok(/F88\s+THIỀN\s+VIỆN/i.test(slides[0]) && slides[0].includes('ll2-cv-templeglow'), 'Slide 1 cover must include distant moonlit F88 Thien Vien monastery');
   assert.ok(slides[0].includes('#FFF6D6'), 'Slide 1 cover title 88POLI must use luminous moonlight #FFF6D6 on dark night sky');
   assert.ok(contrastRatio('#FFF6D6', '#0C1E33') >= 12, 'Slide 1 cover title #FFF6D6 must achieve >= 12:1 contrast on #0C1E33 night sky');
 
