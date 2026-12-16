@@ -1,26 +1,28 @@
 /* Đạo cụ vector SVG mịn (không còn pixel): mây, cuộn kinh thư, đống hồ sơ, Excel, phễu, trình duyệt, núi, mũi tên. */
 
-/* Mây bồng bềnh (slide 8) */
+/* Mây thủy mặc giấy Tuyên bồng bềnh (slide 8) */
 PX.def('may-1', {
   wPx: 135, hPx: 38,
   svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 38" width="100%" height="100%">' +
-       '<defs><linearGradient id="mc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e3f2fd"/></linearGradient></defs>' +
-       '<path d="M22 33 H114 C124 33 130 27 129 20 C128 14 121 11 114 13 C111 6 101 2 90 5 C83 1 68 1 60 8 C52 4 38 6 33 15 C23 13 13 18 12 25 C12 30 16 33 22 33 Z" fill="url(#mc1)" opacity=".95"/>' +
-       '<path d="M24 33 H114 C122 33 127 29 128 24 C120 29 102 29 88 28 C66 28 42 30 24 33 Z" fill="#cde7fa" opacity=".75"/>' +
+       '<defs><linearGradient id="ll-mc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF6"/><stop offset="100%" stop-color="#E6E5D6"/></linearGradient></defs>' +
+       '<path d="M12 31 C26 24 38 14 56 13 C68 4 86 6 96 15 C109 13 122 19 128 27 C112 33 88 32 66 33 C42 34 22 34 12 31 Z" fill="url(#ll-mc1)" opacity=".92"/>' +
+       '<path d="M20 32 C46 28 84 28 122 27 C106 33 76 34 46 34 C34 34 24 33 20 32 Z" fill="#C2D2C7" opacity=".55"/>' +
        '</svg>'
 });
 
 PX.def('may-2', {
   wPx: 60, hPx: 16,
   svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 16" width="100%" height="100%">' +
-       '<path d="M10 14 H50 C55 14 58 11 57 8 C56 5 52 4 49 6 C46 2 38 1 33 4 C29 1 21 2 18 6 C13 5 8 7 8 11 C8 13 9 14 10 14 Z" fill="#ffffff" opacity=".88"/>' +
+       '<path d="M6 13 C14 9 20 4 30 5 C38 2 48 5 55 11 C46 14 32 14 18 14 C12 14 8 14 6 13 Z" fill="#FFFDF5" opacity=".82"/>' +
+       '<path d="M12 13 C26 12 40 12 52 11 C44 14 28 15 12 13 Z" fill="#C2D2C7" opacity=".45"/>' +
        '</svg>'
 });
 
 PX.def('may-3', {
   wPx: 72, hPx: 23,
   svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 23" width="100%" height="100%">' +
-       '<path d="M12 20 H60 C66 20 70 16 69 12 C68 8 63 7 59 8 C56 3 47 1 40 4 C34 1 24 3 21 9 C14 8 8 11 8 16 C8 18 10 20 12 20 Z" fill="#f7fbff" opacity=".9"/>' +
+       '<path d="M7 19 C16 14 24 7 36 8 C46 3 58 7 66 16 C56 20 38 20 22 20 C14 20 9 20 7 19 Z" fill="#FAF6E8" opacity=".86"/>' +
+       '<path d="M14 19 C30 17 48 17 63 16 C54 20 34 21 14 19 Z" fill="#C2D2C7" opacity=".48"/>' +
        '</svg>'
 });
 

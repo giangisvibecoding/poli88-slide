@@ -1,14 +1,21 @@
-/* Nhân vật hoạt hình 2D concept "Tiểu Yêu Quái Núi Lãng Lãng" (《浪浪山小妖怪》) có khớp chuyển động kiểu game 2D:
-   5 thầy trò núi Lãng Lãng: Khỉ Đột Tinh (vai Ngộ Không), Cóc Tinh (vai Đường Tăng), Lão Bạch Mã Lãng Lãng,
-   Tiểu Trư Yêu (vai Bát Giới), Hoàng Thử Lang Tinh (vai Sa Tăng) — cùng 4 Chư vị Tiên Phật Cố vấn trên mây vàng. */
+/* Nhân vật hoạt hình 2D phong cách thủy mặc quốc phong Thượng Hải (上美影)
+   theo phim "Tiểu Yêu Quái Núi Lãng Lãng" (《浪浪山小妖怪》 / Nobody):
+   - 猩猩怪 Tinh Tinh Quái (Khỉ Đột Tinh · vai Ngộ Không): to lớn vạm vỡ, lông đen xù, mặt khỉ đột rụt rè hướng nội, vòng kim cô lệch cắm lông trĩ, váy hổ vá, gậy gỗ sắt thô
+   - 小猪妖 Tiểu Trư Yêu (Heo Rừng Nhỏ · vai Bát Giới): thấp tròn, bờm lông đen dựng xù, tai to bè, mõm heo dẹt & đôi nanh trắng cong, áo vải đỏ ngũ hành, hồ lô xanh lá mẹ cho, đinh ba sắt sứt răng
+   - 蛤蟆精 Cáp Mô Tinh (Cóc Tinh · vai Đường Tăng): lùn mập đầu dẹt rộng, mắt cóc lồi mí cụp khôn ngoan, miệng rộng ngang má, mũ Tỳ Lư giấy lệch, cà sa đỏ vàng rộng thùng thình, thẻ gỗ 9981, thiền trượng cong
+   - 草根老白马 Lão Bạch Mã (Thành viên thứ 5): ngựa trắng già dáng hơi võng lưng, nét thủy mặc xám ấm, mắt lim dim hiền khô, bờm rơm rối, yên vải vá
+   - 黄鼠狼精 Hoàng Thử Lang Tinh (Chồn Vàng Tinh · vai Sa Tăng): gầy còm khom lưng, mõm nhọn lanh lợi, mắt nhỏ tinh anh, râu giả buộc dây qua tai, đuôi vàng xù dài, gùi hành lý khổng lồ vá chằng chịt, nguyệt nha sạn mộc
+   Cùng 4 Chư vị Tiên Phật Cố vấn ngự mây vàng & Chuyên gia chính sách. */
 (function () {
-  var INK = 'stroke="#241712" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
-  var INK2 = 'stroke="#241712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var INK = 'stroke="#231D19" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"';
+  var INK2 = 'stroke="#28211C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"';
+  var INKF = 'stroke="#2E2620" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"';
 
   function svg(w, h, inner) {
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="100%" overflow="visible">' + inner + '</svg>';
   }
 
+  /* Giữ lại hàm phụ cho 4 vị Tiên Phật Cố vấn & Chuyên gia bàn làm việc */
   function mochiHead(cx, cy, fill, shade, sx, sy) {
     sx = sx || 1; sy = sy || 1;
     return '<g transform="translate(' + cx + ',' + cy + ') scale(' + sx + ',' + sy + ')">' +
@@ -19,448 +26,659 @@
 
   function cuteEyes(lx, rx, y, delay, happy) {
     var d = delay ? ' style="animation-delay:' + delay + 's"' : '';
-    var blush = '<ellipse cx="' + (lx - 5) + '" cy="' + (y + 5.5) + '" rx="4.4" ry="2.5" fill="#FF8FA3" opacity=".58"/>' +
-                '<ellipse cx="' + (rx + 5) + '" cy="' + (y + 5.5) + '" rx="4.4" ry="2.5" fill="#FF8FA3" opacity=".58"/>';
+    var blush = '<ellipse cx="' + (lx - 5) + '" cy="' + (y + 5.5) + '" rx="4.2" ry="2.2" fill="#E88B84" opacity=".42"/>' +
+                '<ellipse cx="' + (rx + 5) + '" cy="' + (y + 5.5) + '" rx="4.2" ry="2.2" fill="#E88B84" opacity=".42"/>';
     if (happy) {
       return blush + '<g class="rig-blink"' + d + '>' +
-        '<path d="M' + (lx - 4) + ' ' + (y + 1) + ' Q' + lx + ' ' + (y - 4.5) + ' ' + (lx + 4) + ' ' + (y + 1) + '" fill="none" stroke="#241712" stroke-width="2.8" stroke-linecap="round"/>' +
-        '<path d="M' + (rx - 4) + ' ' + (y + 1) + ' Q' + rx + ' ' + (y - 4.5) + ' ' + (rx + 4) + ' ' + (y + 1) + '" fill="none" stroke="#241712" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M' + (lx - 4) + ' ' + (y + 1) + ' Q' + lx + ' ' + (y - 4.5) + ' ' + (lx + 4) + ' ' + (y + 1) + '" fill="none" stroke="#231D19" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M' + (rx - 4) + ' ' + (y + 1) + ' Q' + rx + ' ' + (y - 4.5) + ' ' + (rx + 4) + ' ' + (y + 1) + '" fill="none" stroke="#231D19" stroke-width="2.5" stroke-linecap="round"/>' +
         '</g>';
     }
     return blush + '<g class="rig-blink"' + d + '>' +
-      '<ellipse cx="' + lx + '" cy="' + y + '" rx="3.4" ry="4.2" fill="#241712"/>' +
-      '<circle cx="' + (lx - 1.1) + '" cy="' + (y - 1.4) + '" r="1.4" fill="#FFFFFF"/>' +
-      '<circle cx="' + (lx + 1.1) + '" cy="' + (y + 1.4) + '" r="0.65" fill="#FFFFFF"/>' +
-      '<ellipse cx="' + rx + '" cy="' + y + '" rx="3.4" ry="4.2" fill="#241712"/>' +
-      '<circle cx="' + (rx - 1.1) + '" cy="' + (y - 1.4) + '" r="1.4" fill="#FFFFFF"/>' +
-      '<circle cx="' + (rx + 1.1) + '" cy="' + (y + 1.4) + '" r="0.65" fill="#FFFFFF"/>' +
+      '<ellipse cx="' + lx + '" cy="' + y + '" rx="3.1" ry="3.8" fill="#231D19"/>' +
+      '<circle cx="' + (lx - 1) + '" cy="' + (y - 1.2) + '" r="1.2" fill="#FFFDF7"/>' +
+      '<ellipse cx="' + rx + '" cy="' + y + '" rx="3.1" ry="3.8" fill="#231D19"/>' +
+      '<circle cx="' + (rx - 1) + '" cy="' + (y - 1.2) + '" r="1.2" fill="#FFFDF7"/>' +
       '</g>';
   }
 
   function goldenCloud(cx, cy, s) {
     s = s || 1;
     return '<g transform="translate(' + cx + ',' + cy + ') scale(' + s + ')"><g class="rig-cloud">' +
-      '<path d="M-36,4 C-40,-4 -30,-11 -21,-8 C-17,-16 -3,-18 4,-11 C13,-16 26,-12 27,-4 C36,-5 41,2 35,9 C29,15 16,14 9,12 C2,16 -10,16 -17,12 C-27,15 -38,11 -36,4 Z" fill="#FFE68C" ' + INK + '/>' +
-      '<path d="M-31,6 C-26,11 -16,11 -9,9 C-2,13 9,12 16,9 C23,11 31,9 33,4 C28,8 21,8 15,6 C8,9 -2,9 -9,6 C-16,8 -25,8 -31,6 Z" fill="#E6B325" opacity=".75"/>' +
-      '<path d="M-20,0 C-16,-4 -10,-3 -10,1 C-10,4 -15,5 -16,2 M10,-1 C14,-5 20,-3 19,1 C18,4 14,4 13,2" fill="none" stroke="#C98A1C" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M-36,4 C-40,-4 -30,-11 -21,-8 C-17,-16 -3,-18 4,-11 C13,-16 26,-12 27,-4 C36,-5 41,2 35,9 C29,15 16,14 9,12 C2,16 -10,16 -17,12 C-27,15 -38,11 -36,4 Z" fill="#FBE59B" ' + INK + '/>' +
+      '<path d="M-31,6 C-26,11 -16,11 -9,9 C-2,13 9,12 16,9 C23,11 31,9 33,4 C28,8 21,8 15,6 C8,9 -2,9 -9,6 C-16,8 -25,8 -31,6 Z" fill="#DDA934" opacity=".72"/>' +
+      '<path d="M-20,0 C-16,-4 -10,-3 -10,1 C-10,4 -15,5 -16,2 M10,-1 C14,-5 20,-3 19,1 C18,4 14,4 13,2" fill="none" stroke="#B57B1C" stroke-width="1.6" stroke-linecap="round"/>' +
       '</g></g>';
   }
 
   /* =========================================================================
-     1. TINH TINH QUÁI (Khỉ Đột Tinh đóng giả Tôn Ngộ Không — hướng nội, hiền khô, khỏe!)
+     1. TINH TINH QUÁI (猩猩怪 · Khỉ Đột Tinh vai Ngộ Không)
+        Cao lớn vạm vỡ nhất nhóm, vai gù xù lông mực đen, mặt khỉ đột xám nâu,
+        mắt nhỏ rụt rè chân mày bát tự ("社恐小哭包"), vòng kim cô tự chế + 2 lông trĩ,
+        áo vàng chật vá, váy hổ vằn mực đen & gậy gỗ sắt thô nặng.
      ========================================================================= */
-  function gorillaHead(cx, cy, delay) {
-    return '<g class="rig-head">' +
-      /* 2 cọng lông gà rừng cắm lệch trên vòng kim cô tự chế */
-      '<g class="rig-sway" style="--ox:20%;--oy:85%;animation-duration:1.15s">' +
-        '<path d="M' + (cx - 4) + ',' + (cy - 22) + ' C' + (cx - 17) + ',' + (cy - 36) + ' ' + (cx - 32) + ',' + (cy - 32) + ' ' + (cx - 34) + ',' + (cy - 20) + ' C' + (cx - 26) + ',' + (cy - 25) + ' ' + (cx - 14) + ',' + (cy - 25) + ' ' + (cx - 4) + ',' + (cy - 19) + ' Z" fill="#E8A938" ' + INK2 + '/>' +
-        '<path d="M' + (cx + 2) + ',' + (cy - 22) + ' C' + (cx - 5) + ',' + (cy - 38) + ' ' + (cx - 21) + ',' + (cy - 41) + ' ' + (cx - 28) + ',' + (cy - 31) + ' C' + (cx - 19) + ',' + (cy - 34) + ' ' + (cx - 7) + ',' + (cy - 30) + ' ' + (cx + 2) + ',' + (cy - 19) + ' Z" fill="#D44A38" ' + INK2 + '/>' +
-      '</g>' +
-      /* Tai khỉ đột tròn */
-      '<circle cx="' + (cx - 23) + '" cy="' + (cy + 2) + '" r="5.8" fill="#423E3E" ' + INK + '/><circle cx="' + (cx - 23) + '" cy="' + (cy + 2) + '" r="2.8" fill="#D4BA9E"/>' +
-      '<circle cx="' + (cx + 23) + '" cy="' + (cy + 2) + '" r="5.8" fill="#423E3E" ' + INK + '/><circle cx="' + (cx + 23) + '" cy="' + (cy + 2) + '" r="2.8" fill="#D4BA9E"/>' +
-      /* Đầu khỉ đột lông đen xám xù mũm mĩm + chỏm lông đỉnh đầu */
-      '<path d="M' + (cx - 22) + ',' + (cy - 4) + ' C' + (cx - 24) + ',' + (cy - 19) + ' ' + (cx - 11) + ',' + (cy - 24) + ' ' + (cx - 3) + ',' + (cy - 24) + ' L' + cx + ',' + (cy - 28) + ' L' + (cx + 5) + ',' + (cy - 23) + ' C' + (cx + 15) + ',' + (cy - 23) + ' ' + (cx + 24) + ',' + (cy - 17) + ' ' + (cx + 22) + ',' + (cy - 4) + ' C' + (cx + 25) + ',' + (cy + 6) + ' ' + (cx + 23) + ',' + (cy + 15) + ' ' + (cx + 14) + ',' + (cy + 19) + ' C' + (cx + 6) + ',' + (cy + 22) + ' ' + (cx - 6) + ',' + (cy + 22) + ' ' + (cx - 14) + ',' + (cy + 19) + ' C' + (cx - 23) + ',' + (cy + 15) + ' ' + (cx - 25) + ',' + (cy + 6) + ' ' + (cx - 22) + ',' + (cy - 4) + ' Z" fill="#423E3E" ' + INK + '/>' +
-      /* Mặt khỉ đột màu nâu kem ấm */
-      '<path d="M' + cx + ',' + (cy - 7) + ' C' + (cx - 5) + ',' + (cy - 12) + ' ' + (cx - 17) + ',' + (cy - 8) + ' ' + (cx - 17) + ',' + (cy + 2) + ' C' + (cx - 18) + ',' + (cy + 14) + ' ' + (cx - 9) + ',' + (cy + 19) + ' ' + cx + ',' + (cy + 19) + ' C' + (cx + 9) + ',' + (cy + 19) + ' ' + (cx + 18) + ',' + (cy + 14) + ' ' + (cx + 17) + ',' + (cy + 2) + ' C' + (cx + 17) + ',' + (cy - 8) + ' ' + (cx + 5) + ',' + (cy - 12) + ' ' + cx + ',' + (cy - 7) + ' Z" fill="#DEC4AD"/>' +
-      /* Vòng kim cô tự chế bằng dây đồng/mây xoắn hơi nghiêng */
-      '<path d="M' + (cx - 20) + ',' + (cy - 10) + ' Q' + cx + ',' + (cy - 17) + ' ' + (cx + 20) + ',' + (cy - 11) + '" fill="none" stroke="#241712" stroke-width="5.6" stroke-linecap="round"/>' +
-      '<path d="M' + (cx - 20) + ',' + (cy - 10) + ' Q' + cx + ',' + (cy - 17) + ' ' + (cx + 20) + ',' + (cy - 11) + '" fill="none" stroke="#EAB838" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="' + (cx - 3) + '" cy="' + (cy - 14) + '" r="3.2" fill="none" stroke="#EAB838" stroke-width="2"/>' +
-      '<circle cx="' + (cx + 3) + '" cy="' + (cy - 14) + '" r="3.2" fill="none" stroke="#EAB838" stroke-width="2"/>' +
-      /* Đôi mắt to tròn rụt rè đáng yêu */
-      cuteEyes(cx - 7.5, cx + 7.5, cy + 2, delay, false) +
-      /* Mũi khỉ đột nhỏ + miệng cười hiền */
-      '<circle cx="' + (cx - 2) + '" cy="' + (cy + 7.5) + '" r="1.2" fill="#5E463B"/><circle cx="' + (cx + 2) + '" cy="' + (cy + 7.5) + '" r="1.2" fill="#5E463B"/>' +
-      '<path d="M' + (cx - 4) + ',' + (cy + 12.5) + ' Q' + cx + ',' + (cy + 15) + ' ' + (cx + 4) + ',' + (cy + 12) + '" fill="none" stroke="#241712" stroke-width="2" stroke-linecap="round"/>' +
-      '</g>';
-  }
+  var GOR_DEFS =
+    '<defs>' +
+      '<linearGradient id="ll-gor-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E3835"/><stop offset="55%" stop-color="#292422"/><stop offset="100%" stop-color="#191615"/></linearGradient>' +
+      '<linearGradient id="ll-gor-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#766A61"/><stop offset="55%" stop-color="#5E534B"/><stop offset="100%" stop-color="#473E38"/></linearGradient>' +
+      '<linearGradient id="ll-gor-vest" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9AE4E"/><stop offset="100%" stop-color="#A87E29"/></linearGradient>' +
+      '<linearGradient id="ll-gor-tiger" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E3A53B"/><stop offset="100%" stop-color="#B0721B"/></linearGradient>' +
+      '<linearGradient id="ll-gor-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7D522E"/><stop offset="55%" stop-color="#5B391E"/><stop offset="100%" stop-color="#3E2512"/></linearGradient>' +
+    '</defs>';
 
-  /* Cây gậy gỗ rừng tự chế (quấn vải vàng 2 đầu + mọc chồi lá xanh!) */
-  function branchClub(x, y, len) {
-    return '<g transform="translate(' + x + ',' + y + ')">' +
-      '<rect x="-4" y="0" width="8" height="' + len + '" rx="4" fill="#8C5932" ' + INK + '/>' +
-      '<rect x="-4.5" y="4" width="9" height="12" rx="2.5" fill="#F2C249" ' + INK2 + '/>' +
-      '<rect x="-4.5" y="' + (len - 16) + '" width="9" height="12" rx="2.5" fill="#F2C249" ' + INK2 + '/>' +
-      '<path d="M4,24 L10,18" stroke="#241712" stroke-width="3" stroke-linecap="round"/>' +
-      '<ellipse cx="13" cy="14" rx="5.5" ry="3" transform="rotate(-30 13 14)" fill="#6EC259" ' + INK2 + '/>' +
-      '</g>';
+  function gorillaHead(cx, cy, delay, faceLeft) {
+    var d = delay ? ' style="animation-delay:' + delay + 's"' : '';
+    var dir = faceLeft ? -1 : 1;
+    return '<g transform="translate(' + cx + ',' + cy + ') scale(' + dir + ',1)"><g class="rig-head">' +
+      /* 2 cọng lông gà trĩ dài cong phất phơ cắm lệch trên đầu */
+      '<g transform="translate(-3,-21)"><g class="rig-sway" style="--ox:88%;--oy:90%;animation-duration:1.3s">' +
+        '<path d="M0,0 C-10,-16 -28,-22 -40,-10 C-30,-13 -15,-10 -2,3 Z" fill="#C94532" ' + INK2 + '/>' +
+        '<path d="M3,-2 C-4,-20 -20,-30 -35,-23 C-23,-23 -10,-16 1,2 Z" fill="#E3AD42" ' + INK2 + '/>' +
+        '<path d="M-24,-18 L-28,-13 M-15,-14 L-18,-9" stroke="#231D19" stroke-width="1.2" opacity=".7"/>' +
+      '</g></g>' +
+      /* Tai khỉ đột nhỏ áp sát */
+      '<ellipse cx="-24" cy="2" rx="4.6" ry="6.2" fill="#524842" ' + INK2 + '/>' +
+      '<ellipse cx="22" cy="2" rx="4.4" ry="5.8" fill="#524842" ' + INK2 + '/>' +
+      /* Đầu khỉ đột lông đen xù có chỏm đỉnh & tua lông nét bút lông */
+      '<path d="M-22,-3 C-25,-16 -17,-25 -8,-24 L-4,-29 L1,-24 L7,-28 L10,-23 C19,-22 25,-13 22,-2 C25,7 22,17 14,21 C5,24 -7,24 -15,20 C-23,16 -26,7 -22,-3 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+      /* Mặt da khỉ đột nâu xám sẫm, gờ mày nhô và mõm rộng đặc trưng */
+      '<path d="M-15,-7 C-16,-14 -6,-16 1,-13 C8,-16 18,-13 18,-5 C20,3 19,15 11,19 C3,22 -7,21 -14,17 C-19,12 -18,1 -15,-7 Z" fill="url(#ll-gor-face)" ' + INK2 + '/>' +
+      /* Bóng gờ xương mày nhô rậm đặc trưng khỉ đột */
+      '<path d="M-15,-5 Q-6,-10 2,-7 Q10,-10 18,-4 Q10,-2 2,-4 Q-6,-2 -15,-5 Z" fill="#322B27" opacity=".78"/>' +
+      /* Đôi mắt nhỏ rụt rè hướng nội + đôi mày bát tự lo âu (社恐小哭包) */
+      '<g class="rig-blink"' + d + '>' +
+        '<ellipse cx="-5.5" cy="-0.5" rx="3.3" ry="3.4" fill="#F2EBD9" stroke="#231D19" stroke-width="1.3"/>' +
+        '<circle cx="-4.6" cy="-0.2" r="1.75" fill="#1F1A17"/>' +
+        '<ellipse cx="9.5" cy="-0.5" rx="3.2" ry="3.4" fill="#F2EBD9" stroke="#231D19" stroke-width="1.3"/>' +
+        '<circle cx="10.3" cy="-0.2" r="1.75" fill="#1F1A17"/>' +
+      '</g>' +
+      '<path d="M-11,-5.5 Q-6,-8.5 -1.5,-7 M14,-5.5 Q9.5,-8.5 5.5,-7" fill="none" stroke="#1E1815" stroke-width="2.1" stroke-linecap="round"/>' +
+      /* Sống mũi dẹt rộng & 2 lỗ mũi khỉ đột rõ nét */
+      '<path d="M-4,7.5 C-4,3.5 9,3.5 9,7.5 C9.5,10 6.5,11 2.5,11 C-1.5,11 -4.5,10 -4,7.5 Z" fill="#4B423C" ' + INKF + '/>' +
+      '<ellipse cx="-0.5" cy="7.8" rx="1.6" ry="1.2" fill="#1E1815"/>' +
+      '<ellipse cx="5.5" cy="7.8" rx="1.6" ry="1.2" fill="#1E1815"/>' +
+      /* Miệng hơi mím rụt rè nhút nhát */
+      '<path d="M-6,15 Q2.5,13 10.5,15.5" fill="none" stroke="#231D19" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<path d="M-1,18.2 Q2.5,19.4 6,18.2" fill="none" stroke="#362E2A" stroke-width="1.1" opacity=".7"/>' +
+      /* Vòng kim cô bằng đồng tự chế hơi lệch trên trán lông xù */
+      '<g transform="rotate(-7)">' +
+        '<path d="M-21,-13 Q1,-20 22,-12" fill="none" stroke="#231D19" stroke-width="5.2" stroke-linecap="round"/>' +
+        '<path d="M-21,-13 Q1,-20 22,-12" fill="none" stroke="#E0AC3A" stroke-width="2.7" stroke-linecap="round"/>' +
+        '<circle cx="-1" cy="-16.5" r="3" fill="none" stroke="#E0AC3A" stroke-width="1.8"/>' +
+        '<circle cx="4.5" cy="-16.2" r="3" fill="none" stroke="#E0AC3A" stroke-width="1.8"/>' +
+      '</g>' +
+    '</g></g>';
   }
 
   function buildGorillaStand() {
-    return svg(102, 120,
-      '<ellipse class="rig-shadow" cx="46" cy="113" rx="26" ry="5.5" fill="#10291D"/>' +
-      /* Chân khỉ đột to mũm mĩm */
-      '<rect x="31" y="88" width="13" height="16" rx="5.5" fill="#423E3E" ' + INK + '/><path d="M29,102 H45 C47,102 47,111 43,111 H30 C27,111 27,102 29,102 Z" fill="#302A29" ' + INK + '/>' +
-      '<rect x="49" y="88" width="13" height="16" rx="5.5" fill="#423E3E" ' + INK + '/><path d="M48,102 H64 C66,102 66,111 62,111 H49 C46,111 46,102 48,102 Z" fill="#302A29" ' + INK + '/>' +
+    return svg(124, 138,
+      GOR_DEFS +
+      '<ellipse class="rig-shadow" cx="56" cy="131" rx="36" ry="6" fill="#0E2419"/>' +
+      /* Đôi chân khỉ đột ngắn chắc hơi vòng kiềng */
+      '<path d="M33,100 C29,109 30,119 32,126 L47,126 C49,118 49,108 47,100 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+      '<path d="M27,123 C27,119 48,119 49,125 C49,130 27,130 27,123 Z" fill="#4A413B" ' + INK + '/>' +
+      '<path d="M62,100 C61,109 62,118 64,126 L79,126 C81,118 82,109 78,100 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+      '<path d="M62,123 C63,119 84,119 84,125 C84,130 62,130 62,123 Z" fill="#4A413B" ' + INK + '/>' +
       '<g class="rig-idle-body">' +
-        /* Khăn đỏ cột cổ bay nhẹ */
-        '<g class="rig-sway" style="--ox:85%;--oy:30%;animation-duration:1.4s">' +
-          '<path d="M32,62 C20,65 15,74 13,80 C21,79 28,74 34,68 Z" fill="#D43E32" ' + INK2 + '/>' +
-        '</g>' +
-        /* Tay trái rụt rè đặt bên hông */
-        '<path d="M28,68 C19,73 20,84 30,86" fill="none" stroke="#241712" stroke-width="10.5" stroke-linecap="round"/>' +
-        '<path d="M28,68 C19,73 20,84 30,86" fill="none" stroke="#423E3E" stroke-width="6" stroke-linecap="round"/>' +
-        '<circle cx="30" cy="86" r="4.8" fill="#DEC4AD" ' + INK2 + '/>' +
-        /* Thân khỉ đột mập mạp mặc áo giáp vàng vá & váy hổ chắp vá */
-        '<path d="M27,62 C27,57 65,57 65,62 L68,88 C68,93 24,93 24,88 Z" fill="#F0BE42" ' + INK + '/>' +
-        '<path d="M29,77 H63 M27,84 H65" stroke="#8C521A" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>' +
-        /* Miếng vá khâu chỉ tay đáng yêu trên váy hổ */
-        '<rect x="31" y="76" width="12" height="10" rx="2" fill="#D98B3A" ' + INK2 + '/>' +
-        '<path d="M35,79 L39,83 M39,79 L35,83" stroke="#FFF1C2" stroke-width="1.3"/>' +
-        '<rect x="26" y="70" width="40" height="6" rx="3" fill="#C93B2F" ' + INK2 + '/>' +
-        '<path d="M31,60 Q46,68 61,60 Q55,66 46,67 Q37,66 31,60 Z" fill="#D43E32" ' + INK2 + '/>' +
-        gorillaHead(46, 38, -0.4) +
-        /* Tay phải cầm cây gậy gỗ rừng mọc lá non */
+        /* Khăn vải đỏ rách buộc cổ bay nhẹ sau lưng */
+        '<g transform="translate(27,54)"><g class="rig-sway" style="--ox:92%;--oy:25%;animation-duration:1.5s">' +
+          '<path d="M0,0 C-14,3 -22,12 -24,22 L-16,19 L-12,24 C-6,18 0,12 4,6 Z" fill="#B5372A" ' + INK2 + '/>' +
+        '</g></g>' +
+        /* Tấm lưng & bờ vai gù to đồ sộ lông mực xù (tạo dáng vạm vỡ khác hẳn nhóm!) */
+        '<path d="M19,56 C16,36 31,26 56,26 C81,26 96,36 93,58 L96,63 L91,68 C91,82 86,96 81,103 L31,103 C26,96 20,82 20,67 L16,62 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+        /* Nét chải lông thủy mặc trên vai ngực */
+        '<path d="M24,47 Q32,43 38,47 M75,46 Q83,42 88,48 M28,60 L23,64 M84,59 L89,64" fill="none" stroke="#4D4540" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>' +
+        /* Áo gi-lê vàng chật ních mặc tạm trên bộ ngực lông đen to đùng */
+        '<path d="M35,54 C46,57 66,57 77,54 L80,82 L32,82 Z" fill="url(#ll-gor-vest)" ' + INK2 + '/>' +
+        '<path d="M56,56 V82" stroke="#7A561A" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<path d="M36,64 L44,64 M68,66 L76,66" stroke="#7A561A" stroke-width="1.3" opacity=".7"/>' +
+        /* Khăn cổ đỏ buộc thắt nút */
+        '<path d="M34,53 Q56,64 78,53 Q68,61 56,62 Q44,61 34,53 Z" fill="#B5372A" ' + INK2 + '/>' +
+        /* Váy da hổ chắp vá vằn mực đen quấn hông to */
+        '<path d="M29,82 H83 L87,106 L76,103 L67,108 L56,104 L45,108 L36,103 L25,106 Z" fill="url(#ll-gor-tiger)" ' + INK + '/>' +
+        '<path d="M32,89 Q40,91 45,88 M58,90 Q66,93 74,89 M36,98 Q46,101 52,97 M64,98 Q74,100 81,96" fill="none" stroke="#241C16" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<rect x="33" y="92" width="11" height="9" rx="1.5" fill="#C47432" ' + INKF + '/>' +
+        '<path d="M36,94 L41,99 M41,94 L36,99" stroke="#F4E2B6" stroke-width="1.1"/>' +
+        /* Đai vải đỏ buộc ngang bụng */
+        '<path d="M28,80 Q56,86 84,80 L84,86 Q56,91 28,86 Z" fill="#A63226" ' + INK2 + '/>' +
+        /* Cánh tay trái lông xù dài to rụt rè khoanh bên hông */
+        '<path d="M24,52 C10,64 9,85 21,98 C25,102 32,100 33,95 C24,86 24,72 31,61 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+        '<path d="M23,93 C28,91 34,94 33,100 C31,105 23,105 21,100 Z" fill="#594F48" ' + INK2 + '/>' +
+        /* Đầu khỉ đột thụt thấp vào giữa 2 vai gù đồ sộ */
+        gorillaHead(56, 42, -0.4, false) +
+        /* Tay phải to khỏe cầm cây gậy gỗ thô quấn đai đồng xỉn */
         '<g class="rig-idle-arm">' +
-          branchClub(79, 16, 94) +
-          '<path d="M62,67 Q71,71 78,68" fill="none" stroke="#241712" stroke-width="10.5" stroke-linecap="round"/>' +
-          '<path d="M62,67 Q71,71 78,68" fill="none" stroke="#423E3E" stroke-width="6" stroke-linecap="round"/>' +
-          '<circle cx="79" cy="68" r="5" fill="#DEC4AD" ' + INK2 + '/>' +
+          /* Gậy gỗ sắt thô mộc, đầu hơi to */
+          '<path d="M101,16 C105,15 111,16 112,19 L109,128 C108,131 102,131 101,128 L99,19 Z" fill="url(#ll-gor-wood)" ' + INK + '/>' +
+          '<path d="M104,35 V68 M107,82 V110" stroke="#362010" stroke-width="1.2" opacity=".6"/>' +
+          '<path d="M99,22 H112 V34 H99 Z M100,111 H110 V122 H100 Z" fill="#C99835" ' + INK2 + '/>' +
+          '<path d="M111,42 L117,36" stroke="#231D19" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M116,35 C120,30 124,33 121,38 C118,40 115,38 116,35 Z" fill="#5B8F4C" ' + INKF + '/>' +
+          /* Cánh tay phải gồng nhẹ giữ gậy */
+          '<path d="M87,53 C98,62 104,74 103,86 L93,86 C93,75 88,67 80,62 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+          '<path d="M97,81 C104,79 112,82 111,88 C110,94 101,94 97,90 Z" fill="#594F48" ' + INK2 + '/>' +
         '</g>' +
       '</g>'
     );
   }
 
   function buildGorillaWalk() {
-    return svg(126, 120,
-      '<ellipse class="rig-walk-shd" cx="62" cy="113" rx="28" ry="5.5" fill="#10291D"/>' +
-      '<g class="rig-leg-b"><rect x="64" y="86" width="12" height="17" rx="5.5" fill="#302C2D" ' + INK + '/><path d="M60,101 H76 C78,101 78,110 74,110 H61 C57,110 57,101 60,101 Z" fill="#242020" ' + INK + '/></g>' +
-      '<g class="rig-leg-a"><rect x="46" y="86" width="12" height="17" rx="5.5" fill="#423E3E" ' + INK + '/><path d="M41,101 H58 C60,101 60,110 56,110 H43 C39,110 39,101 41,101 Z" fill="#242020" ' + INK + '/></g>' +
+    return svg(144, 140,
+      GOR_DEFS +
+      '<ellipse class="rig-walk-shd" cx="68" cy="133" rx="38" ry="6" fill="#0E2419"/>' +
+      /* Chân bước lạch bạch gù vai tiến sang trái */
+      '<g class="rig-leg-b">' +
+        '<path d="M74,100 C73,110 75,119 77,127 L91,127 C92,118 91,109 88,100 Z" fill="#1F1B19" ' + INK + '/>' +
+        '<path d="M71,124 C71,120 91,120 92,126 C92,131 71,131 71,124 Z" fill="#3C3530" ' + INK + '/>' +
+      '</g>' +
+      '<g class="rig-leg-a">' +
+        '<path d="M51,100 C49,110 50,119 52,127 L66,127 C68,118 67,109 65,100 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+        '<path d="M45,124 C45,120 66,120 67,126 C67,131 45,131 45,124 Z" fill="#4A413B" ' + INK + '/>' +
+      '</g>' +
       '<g class="rig-walk-body">' +
-        '<g class="rig-sway" style="--ox:10%;--oy:45%;animation-duration:.75s">' +
-          '<path d="M76,60 C90,57 101,63 107,57 C101,68 90,71 76,67 Z" fill="#D43E32" ' + INK2 + '/>' +
+        /* Khăn đỏ rách bay về sau bên phải */
+        '<g transform="translate(94,54)"><g class="rig-sway" style="--ox:10%;--oy:45%;animation-duration:.8s">' +
+          '<path d="M0,0 C15,-4 28,2 34,-4 L29,5 L33,10 C22,12 12,11 0,8 Z" fill="#B5372A" ' + INK2 + '/>' +
+        '</g></g>' +
+        /* Tay sau vung nhẹ */
+        '<g class="rig-arm-b">' +
+          '<path d="M90,56 C102,68 106,84 100,97 L90,94 C94,83 92,72 84,64 Z" fill="#231F1D" ' + INK + '/>' +
+          '<circle cx="94" cy="97" r="6.2" fill="#4E453F" ' + INK2 + '/>' +
         '</g>' +
-        '<g class="rig-arm-b"><path d="M75,66 Q86,74 85,84" fill="none" stroke="#241712" stroke-width="10.5" stroke-linecap="round"/><path d="M75,66 Q86,74 85,84" fill="none" stroke="#363233" stroke-width="6" stroke-linecap="round"/><circle cx="85" cy="85" r="4.8" fill="#DEC4AD" ' + INK2 + '/></g>' +
-        '<path d="M44,60 C44,56 80,56 80,60 L83,87 C83,92 41,92 41,87 Z" fill="#F0BE42" ' + INK + '/>' +
-        '<path d="M46,76 H78 M44,83 H80" stroke="#8C521A" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>' +
-        '<rect x="64" y="75" width="11" height="10" rx="2" fill="#D98B3A" ' + INK2 + '/>' +
-        '<rect x="43" y="70" width="38" height="6" rx="3" fill="#C93B2F" ' + INK2 + '/>' +
-        '<g transform="translate(122,0) scale(-1,1)">' + gorillaHead(61, 38, -1.2) + '</g>' +
-        /* Gậy gỗ rừng mọc chồi lá vác chéo vai */
-        '<g class="rig-arm-a" style="transform-origin:52% 45%">' +
-          '<g transform="translate(60,55) rotate(-28)">' +
-            '<rect x="-54" y="-4" width="104" height="8" rx="4" fill="#8C5932" ' + INK + '/>' +
-            '<rect x="-52" y="-4.5" width="14" height="9" rx="2.5" fill="#F2C249" ' + INK2 + '/>' +
-            '<rect x="34" y="-4.5" width="14" height="9" rx="2.5" fill="#F2C249" ' + INK2 + '/>' +
-            '<ellipse cx="52" cy="-7" rx="5.5" ry="3" transform="rotate(-25 52 -7)" fill="#6EC259" ' + INK2 + '/>' +
+        /* Thân lưng gù đồ sộ hơi chúi sang trái */
+        '<path d="M40,56 C38,34 55,25 76,27 C96,29 106,42 103,64 C102,80 96,95 90,103 L44,103 C38,94 37,76 40,56 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+        '<path d="M46,56 C58,59 77,58 88,54 L90,82 L44,82 Z" fill="url(#ll-gor-vest)" ' + INK2 + '/>' +
+        /* Váy da hổ vằn mực đen */
+        '<path d="M42,82 H93 L97,106 L86,103 L76,108 L65,103 L54,108 L45,103 L38,106 Z" fill="url(#ll-gor-tiger)" ' + INK + '/>' +
+        '<path d="M46,90 Q56,92 63,89 M72,90 Q81,93 89,89 M50,99 Q60,101 68,97 M76,98 Q85,100 92,96" fill="none" stroke="#241C16" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M41,80 Q68,86 94,80 L94,86 Q68,91 41,86 Z" fill="#A63226" ' + INK2 + '/>' +
+        /* Đầu khỉ đột hướng sang trái rụt rè */
+        gorillaHead(62, 43, -1.1, true) +
+        /* Tay trước vác cây gậy gỗ sắt nặng chéo vai */
+        '<g class="rig-arm-a" style="transform-origin:56% 50%">' +
+          '<g transform="translate(69,67) rotate(-22)">' +
+            '<path d="M-62,-5 L58,-4 C61,-4 62,4 58,4 L-62,5 C-66,5 -66,-5 -62,-5 Z" fill="url(#ll-gor-wood)" ' + INK + '/>' +
+            '<rect x="-56" y="-5.4" width="13" height="10.8" rx="2" fill="#C99835" ' + INK2 + '/>' +
+            '<rect x="38" y="-4.8" width="13" height="9.6" rx="2" fill="#C99835" ' + INK2 + '/>' +
+            '<path d="M58,-4 C64,-10 68,-6 64,-1 Z" fill="#5B8F4C" ' + INKF + '/>' +
           '</g>' +
-          '<path d="M51,65 Q42,63 41,57" fill="none" stroke="#241712" stroke-width="10.5" stroke-linecap="round"/>' +
-          '<path d="M51,65 Q42,63 41,57" fill="none" stroke="#423E3E" stroke-width="6" stroke-linecap="round"/>' +
-          '<circle cx="41" cy="57" r="5" fill="#DEC4AD" ' + INK2 + '/>' +
+          '<path d="M62,62 C51,68 46,75 48,81 L58,79 C58,75 62,70 69,67 Z" fill="url(#ll-gor-fur)" ' + INK + '/>' +
+          '<circle cx="49" cy="74" r="6.4" fill="#594F48" ' + INK2 + '/>' +
         '</g>' +
       '</g>'
     );
   }
 
   /* =========================================================================
-     2 & 3. CÁP MÔ TINH (Cóc Tinh vai Đường Tăng) + LÃO BẠCH MÃ LÃNG LÃNG (Thành viên thứ 5!)
+     2. TIỂU TRƯ YÊU (小猪妖 · Heo Rừng Nhỏ vai Bát Giới — nhân vật chính!)
+        Thấp tròn mũm mĩm, KHÔNG đội mũ đen: chỏm bờm lông heo rừng đen dựng đứng
+        (có vài sợi hơi xơ vì từng bị đem cọ nồi!), đôi tai heo to bè vẫy rộng,
+        mõm heo dẹt nhô & 2 CHIẾC RĂNG NANH TRẮNG CONG RÕ RỆT,
+        áo vải đỏ ngũ hành (赤色), hồ lô nước XANH LÁ (绿葫芦) mẹ cho, đinh ba sắt sứt răng!
      ========================================================================= */
-  function frogMonkHead(cx, cy, delay) {
+  var PIG_DEFS =
+    '<defs>' +
+      '<linearGradient id="ll-pig-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C2A096"/><stop offset="60%" stop-color="#A6867C"/><stop offset="100%" stop-color="#876A61"/></linearGradient>' +
+      '<linearGradient id="ll-pig-snout" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2B2A6"/><stop offset="100%" stop-color="#C28D82"/></linearGradient>' +
+      '<linearGradient id="ll-pig-tunic" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C24334"/><stop offset="65%" stop-color="#9E3124"/><stop offset="100%" stop-color="#7D2319"/></linearGradient>' +
+      '<linearGradient id="ll-pig-gourd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#84BD73"/><stop offset="55%" stop-color="#5B944E"/><stop offset="100%" stop-color="#3E6B34"/></linearGradient>' +
+    '</defs>';
+
+  function littlePigHead(cx, cy, delay, faceLeft) {
     var d = delay ? ' style="animation-delay:' + delay + 's"' : '';
-    return '<g class="rig-head">' +
-      /* Dải lụa mũ giấy đung đưa */
-      '<g class="rig-sway" style="--ox:50%;--oy:10%;animation-duration:1.6s">' +
-        '<path d="M' + (cx - 18) + ',' + (cy - 10) + ' C' + (cx - 25) + ',' + (cy + 2) + ' ' + (cx - 27) + ',' + (cy + 12) + ' ' + (cx - 22) + ',' + (cy + 19) + '" fill="none" stroke="#D43D2F" stroke-width="3.4" stroke-linecap="round"/>' +
-        '<path d="M' + (cx + 18) + ',' + (cy - 10) + ' C' + (cx + 25) + ',' + (cy + 2) + ' ' + (cx + 27) + ',' + (cy + 12) + ' ' + (cx + 22) + ',' + (cy + 19) + '" fill="none" stroke="#D43D2F" stroke-width="3.4" stroke-linecap="round"/>' +
-      '</g>' +
-      /* Đầu cóc xanh lá mạ rộng tròn đáng yêu */
-      '<path d="M' + (cx - 22) + ',' + (cy + 1) + ' C' + (cx - 22) + ',' + (cy - 13) + ' ' + (cx + 22) + ',' + (cy - 13) + ' ' + (cx + 22) + ',' + (cy + 1) + ' C' + (cx + 24) + ',' + (cy + 12) + ' ' + (cx + 14) + ',' + (cy + 19) + ' ' + cx + ',' + (cy + 19) + ' C' + (cx - 14) + ',' + (cy + 19) + ' ' + (cx - 24) + ',' + (cy + 12) + ' ' + (cx - 22) + ',' + (cy + 1) + ' Z" fill="#82B555" ' + INK + '/>' +
-      /* Cằm cóc màu kem vàng nhạt */
-      '<path d="M' + (cx - 17) + ',' + (cy + 9) + ' C' + (cx - 12) + ',' + (cy + 18) + ' ' + (cx + 12) + ',' + (cy + 18) + ' ' + (cx + 17) + ',' + (cy + 9) + ' Q' + cx + ',' + (cy + 13) + ' ' + (cx - 17) + ',' + (cy + 9) + ' Z" fill="#EFE7B6"/>' +
-      /* Đôi mắt cóc to tròn lồi đặc trưng nhô cao! */
-      '<circle cx="' + (cx - 12) + '" cy="' + (cy - 8) + '" r="8.2" fill="#82B555" ' + INK + '/>' +
-      '<circle cx="' + (cx + 12) + '" cy="' + (cy - 8) + '" r="8.2" fill="#82B555" ' + INK + '/>' +
+    var dir = faceLeft ? -1 : 1;
+    return '<g transform="translate(' + cx + ',' + cy + ') scale(' + dir + ',1)"><g class="rig-head">' +
+      /* Tai trái phía xa to bè nhọn */
+      '<g transform="translate(-17,-5)"><g class="rig-ear-l">' +
+        '<path d="M0,0 C-14,-12 -22,-4 -20,8 C-16,13 -7,12 1,6 Z" fill="#9E7E75" ' + INK + '/>' +
+        '<path d="M-2,2 C-11,-4 -15,0 -14,6 C-11,8 -5,8 -1,5 Z" fill="#CFA197"/>' +
+      '</g></g>' +
+      /* Tai phải phía gần to bè */
+      '<g transform="translate(15,-6)"><g class="rig-ear-r">' +
+        '<path d="M0,0 C13,-13 21,-5 19,7 C15,12 6,11 -1,5 Z" fill="#AD8D83" ' + INK + '/>' +
+        '<path d="M2,2 C10,-4 14,0 13,6 C10,8 4,8 1,5 Z" fill="#D4A69C"/>' +
+      '</g></g>' +
+      /* Bờm lông gai heo rừng đen nhánh đặc trưng dựng đứng (có sợi hơi gãy xơ!) */
+      '<path d="M-15,-12 L-19,-22 L-11,-17 L-11,-28 L-4,-19 L0,-31 L5,-20 L10,-26 L11,-17 L16,-21 L14,-11 Z" fill="#1F1B19" ' + INK2 + '/>' +
+      /* Đầu heo rừng bầu bĩnh nét vẽ tay */
+      '<path d="M-18,-5 C-19,-18 15,-19 18,-5 C21,4 20,15 11,19 C3,22 -9,21 -16,16 C-22,11 -21,2 -18,-5 Z" fill="url(#ll-pig-skin)" ' + INK + '/>' +
+      /* Nét lông lởm chởm ở má heo rừng */
+      '<path d="M-18,7 L-22,9 M-17,11 L-20,14" stroke="#231D19" stroke-width="1.5" stroke-linecap="round"/>' +
+      /* Đôi mắt chân chất kiên định + lông mày mực đậm (KHÔNG sparkle anime!) */
       '<g class="rig-blink"' + d + '>' +
-        '<circle cx="' + (cx - 12) + '" cy="' + (cy - 8) + '" r="5.6" fill="#FFFFFF" ' + INK2 + '/>' +
-        '<circle cx="' + (cx - 11.5) + '" cy="' + (cy - 8) + '" r="3.1" fill="#241712"/><circle cx="' + (cx - 12.7) + '" cy="' + (cy - 9.3) + '" r="1.2" fill="#FFFFFF"/>' +
-        '<circle cx="' + (cx + 12) + '" cy="' + (cy - 8) + '" r="5.6" fill="#FFFFFF" ' + INK2 + '/>' +
-        '<circle cx="' + (cx + 12.5) + '" cy="' + (cy - 8) + '" r="3.1" fill="#241712"/><circle cx="' + (cx + 11.3) + '" cy="' + (cy - 9.3) + '" r="1.2" fill="#FFFFFF"/>' +
+        '<ellipse cx="-4.5" cy="-3.5" rx="2.7" ry="3.3" fill="#1F1917"/>' +
+        '<circle cx="-5.3" cy="-4.6" r="0.85" fill="#F6EFE2"/>' +
+        '<ellipse cx="10.5" cy="-3.5" rx="2.6" ry="3.3" fill="#1F1917"/>' +
+        '<circle cx="9.8" cy="-4.6" r="0.85" fill="#F6EFE2"/>' +
       '</g>' +
-      /* Mũ Tỳ Lư gấp giấy đỏ-vàng hơi lệch ngồi giữa 2 mắt cóc */
-      '<g transform="translate(' + cx + ',' + (cy - 17) + ') rotate(-4)">' +
-        '<path d="M-14,5 L-11,-7 L-5,-2 L0,-12 L5,-2 L11,-7 L14,5 Q0,2 -14,5 Z" fill="#F5C445" ' + INK + '/>' +
-        '<path d="M-11,4 C-10,-4 10,-4 11,4 Z" fill="#D43D2F" ' + INK2 + '/>' +
-        '<circle cx="0" cy="-3" r="2.6" fill="#D43D2F"/>' +
-      '</g>' +
-      /* Má hồng + miệng cóc cười nghiêm túc cố ra vẻ cao tăng */
-      '<ellipse cx="' + (cx - 15) + '" cy="' + (cy + 5) + '" rx="4" ry="2.4" fill="#FF927B" opacity=".62"/>' +
-      '<ellipse cx="' + (cx + 15) + '" cy="' + (cy + 5) + '" rx="4" ry="2.4" fill="#FF927B" opacity=".62"/>' +
-      '<path d="M' + (cx - 11) + ',' + (cy + 6) + ' Q' + cx + ',' + (cy + 12) + ' ' + (cx + 11) + ',' + (cy + 6) + '" fill="none" stroke="#241712" stroke-width="2.2" stroke-linecap="round"/>' +
-      '</g>';
+      '<path d="M-9.5,-9 Q-4.5,-11.5 -0.5,-8.5 M6.5,-8.5 Q10.5,-11.5 14.5,-8.5" fill="none" stroke="#1E1815" stroke-width="2.2" stroke-linecap="round"/>' +
+      /* Mõm heo rừng dẹt nhô rõ về trước */
+      '<path d="M-3,3 C-3,-1 15,-1 16,5 C17,11 12,14 4,14 C-2,14 -5,10 -3,3 Z" fill="url(#ll-pig-snout)" ' + INK2 + '/>' +
+      '<ellipse cx="2.5" cy="6.2" rx="1.5" ry="2.2" fill="#3B231E"/>' +
+      '<ellipse cx="9.5" cy="6.2" rx="1.5" ry="2.2" fill="#3B231E"/>' +
+      /* Miệng cương nghị & 2 CHIẾC RĂNG NANH TRẮNG CONG VÚT ĐẶC TRƯNG TIỂU TRƯ YÊU! */
+      '<path d="M-7,13.5 Q3.5,17.5 13,13.5" fill="none" stroke="#231D19" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M-7.5,14 C-11.5,11.5 -12.5,6.5 -9.5,3.5 C-8.2,7.5 -6.2,10.5 -3.5,13.5 Z" fill="#FAF4E3" ' + INK2 + '/>' +
+      '<path d="M12,13.8 C16.5,11.8 18.2,7 16,3.8 C14.2,7.5 12,10.5 9,13.5 Z" fill="#FAF4E3" ' + INK2 + '/>' +
+    '</g></g>';
   }
 
-  function buildFrogMonkStand() {
-    return svg(98, 144,
-      '<ellipse class="rig-shadow" cx="44" cy="136" rx="24" ry="5.5" fill="#10291D"/>' +
-      /* Bàn chân cóc mang giày vải */
-      '<ellipse cx="35" cy="132" rx="8" ry="4.8" fill="#6E4B2E" ' + INK + '/>' +
-      '<ellipse cx="53" cy="132" rx="8" ry="4.8" fill="#6E4B2E" ' + INK + '/>' +
-      '<g class="rig-idle-body">' +
-        /* Áo lót nâu nhạt & Cà sa đỏ vá miếng vàng mộc mạc */
-        '<path d="M27,70 L61,70 L67,128 C67,131 21,131 21,128 Z" fill="#F2E6C9" ' + INK + '/>' +
-        '<path d="M25,70 L63,70 L67,121 C56,126 32,126 21,121 Z" fill="#D43D2F" ' + INK + '/>' +
-        '<path d="M26,75 L64,98 M23,97 L66,115 M43,72 L37,123" stroke="#F5C445" stroke-width="2" opacity=".85"/>' +
-        /* Miếng vá vàng khâu tay nổi bật ở vạt áo */
-        '<rect x="27" y="102" width="13" height="12" rx="2" fill="#E8A938" ' + INK2 + '/>' +
-        '<path d="M30,105 L37,111 M37,105 L30,111" stroke="#FFF2CC" stroke-width="1.3"/>' +
-        /* Thẻ bài gỗ nhỏ của Đại Vương Động đeo trước cổ */
-        '<path d="M36,70 L44,82 L52,70" fill="#EFE7B6" ' + INK2 + '/>' +
-        '<rect x="46" y="79" width="8" height="12" rx="2" fill="#C48B45" ' + INK2 + '/>' +
-        '<circle cx="42" cy="95" r="5" fill="#82B555" ' + INK2 + '/>' +
-        frogMonkHead(44, 48, -1.7) +
-        /* Tay phải cầm Tích Trượng bằng cành trúc buộc vòng đồng */
-        '<g class="rig-idle-arm">' +
-          '<rect x="75" y="34" width="5.5" height="101" rx="2.7" fill="#7D9E49" ' + INK2 + '/>' +
-          '<path d="M74,56 H82 M74,80 H82 M74,106 H82" stroke="#4D6926" stroke-width="1.8"/>' +
-          '<path d="M77.5,14 C68,14 66,33 77.5,37 C89,33 87,14 77.5,14 Z" fill="none" stroke="#241712" stroke-width="5"/>' +
-          '<path d="M77.5,14 C68,14 66,33 77.5,37 C89,33 87,14 77.5,14 Z" fill="none" stroke="#EAB838" stroke-width="2.5"/>' +
-          '<circle cx="67" cy="27" r="2.8" fill="#FFE07D" ' + INK2 + '/><circle cx="88" cy="27" r="2.8" fill="#FFE07D" ' + INK2 + '/>' +
-          '<path d="M60,80 Q68,85 75,83" fill="none" stroke="#241712" stroke-width="9" stroke-linecap="round"/>' +
-          '<path d="M60,80 Q68,85 75,83" fill="none" stroke="#D43D2F" stroke-width="5" stroke-linecap="round"/>' +
-          '<circle cx="76" cy="83" r="5" fill="#82B555" ' + INK2 + '/>' +
-        '</g>' +
-      '</g>'
-    );
+  /* Hồ lô nước XANH LÁ (绿葫芦) mẹ dặn uống đủ nước */
+  function greenGourd(x, y) {
+    return '<g transform="translate(' + x + ',' + y + ')"><g class="rig-sway" style="--ox:50%;--oy:8%;animation-duration:1.3s">' +
+      '<path d="M0,-10 C1,-13 4,-13 5,-11" fill="none" stroke="#4D351E" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M0,-9 C4,-9 5.5,-5 3.8,-1.5 C7,0.5 8.5,5.5 6,9.5 C3.5,12.5 -3.5,12.5 -6,9.5 C-8.5,5.5 -7,0.5 -3.8,-1.5 C-5.5,-5 -4,-9 0,-9 Z" fill="url(#ll-pig-gourd)" ' + INK2 + '/>' +
+      '<path d="M-4.2,-1.5 Q0,0.5 4.2,-1.5" fill="none" stroke="#C43B2B" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M-3,3 C-4,6 -2.5,8.5 0,9" fill="none" stroke="#B7E0A6" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>' +
+    '</g></g>';
   }
 
-  /* Cáp Mô Tinh cưỡi Lão Bạch Mã Lãng Lãng (Thành viên thứ 5!) */
-  function buildFrogOnPony(walking, mirrorRight) {
-    var bodyCls = walking ? 'rig-walk-body' : 'rig-idle-body';
-    var la = walking ? 'rig-trot-a' : '';
-    var lb = walking ? 'rig-trot-b' : '';
-    var inner =
-      '<ellipse class="' + (walking ? 'rig-walk-shd' : 'rig-shadow') + '" cx="74" cy="150" rx="46" ry="7.5" fill="#10291D"/>' +
-      /* Đuôi ngựa xù vẫy phe phẩy */
-      '<g class="rig-sway" style="--ox:12%;--oy:25%;animation-duration:1.15s">' +
-        '<path d="M112,96 C131,96 139,112 133,130 C124,124 121,113 114,108 Z" fill="#F5ECD8" ' + INK + '/>' +
-        '<path d="M117,103 C127,106 131,116 128,125" fill="none" stroke="#C9BCA4" stroke-width="2.4" stroke-linecap="round"/>' +
-      '</g>' +
-      /* 4 chân ngựa lùn trắng ngà bước lộc cộc */
-      '<g class="' + lb + '"><path d="M46,115 L43,144 C43,148 52,148 52,144 L54,115 Z" fill="#E3DAC6" ' + INK + '/><rect x="42.5" y="141" width="10" height="6" rx="2.5" fill="#634B3C" ' + INK2 + '/></g>' +
-      '<g class="' + la + '"><path d="M95,115 L92,144 C92,148 101,148 101,144 L103,115 Z" fill="#E3DAC6" ' + INK + '/><rect x="91.5" y="141" width="10" height="6" rx="2.5" fill="#634B3C" ' + INK2 + '/></g>' +
-      '<g class="' + la + '"><path d="M55,115 L53,146 C53,150 62,150 62,146 L63,115 Z" fill="#FAF3E3" ' + INK + '/><rect x="52.5" y="143" width="10" height="6" rx="2.5" fill="#4D372B" ' + INK2 + '/></g>' +
-      '<g class="' + lb + '"><path d="M104,115 L106,146 C106,150 115,150 115,146 L113,115 Z" fill="#FAF3E3" ' + INK + '/><rect x="105.5" y="143" width="10" height="6" rx="2.5" fill="#4D372B" ' + INK2 + '/></g>' +
-      '<g class="' + bodyCls + '">' +
-        /* Thân Lão Bạch Mã mũm mĩm màu trắng ngà ấm */
-        '<path d="M36,84 C36,64 52,58 60,74 C76,78 104,76 116,88 C126,98 122,121 104,123 L54,123 C40,123 34,108 36,84 Z" fill="#FAF3E3" ' + INK + '/>' +
-        '<path d="M44,117 C64,121 96,121 114,113 C110,120 102,122 90,122 L54,122 Z" fill="#E3DAC6"/>' +
-        /* Đầu Lão Bạch Mã hiền khô bờm xù mắt cụp ngộ nghĩnh */
-        '<g class="rig-head" style="transform-origin:68% 72%;animation-duration:1.6s">' +
-          '<path d="M42,58 L37,48 L47,54 Z" fill="#FAF3E3" ' + INK2 + '/>' +
-          '<path d="M49,57 L48,47 L55,54 Z" fill="#FAF3E3" ' + INK2 + '/>' +
-          '<path d="M38,60 C46,52 58,56 58,68 C58,76 48,85 36,87 C25,89 17,85 17,77 C17,68 27,64 38,60 Z" fill="#FAF3E3" ' + INK + '/>' +
-          /* Mõm hồng phớt */
-          '<path d="M18,75 C23,73 27,76 27,83 C21,86 17,82 18,75 Z" fill="#F2C6BE"/>' +
-          /* Bờm xù rơm bù xù cực duyên */
-          '<path d="M37,57 L31,54 L36,61 L51,57 C62,60 66,70 62,79 C57,75 55,66 51,59 Z" fill="#DED3BC" ' + INK2 + '/>' +
-          /* Mắt ngựa lờ đờ hiền lành chớp chậm */
-          '<g class="rig-blink" style="animation-delay:-2.2s">' +
-            '<circle cx="36" cy="69" r="3.4" fill="#241712"/><circle cx="35" cy="68" r="1.2" fill="#FFFFFF"/>' +
-            '<path d="M31,66.5 L41,67.5" stroke="#241712" stroke-width="2" stroke-linecap="round"/>' +
-          '</g>' +
-          '<ellipse cx="34" cy="76.5" rx="3.5" ry="2" fill="#FF9EB0" opacity=".48"/>' +
-          '<circle cx="22" cy="77" r="1.4" fill="#7A5644"/>' +
-          /* Dây cương thừng mộc mạc */
-          '<path d="M22,74 L40,63 M24,83 L44,75 L73,77" fill="none" stroke="#9E6E3B" stroke-width="2.4" stroke-linecap="round"/>' +
-        '</g>' +
-        /* Tấm chăn vải vá thổ cẩm làm yên ngựa */
-        '<path d="M63,84 H105 L109,109 H59 Z" fill="#F2C249" ' + INK2 + '/>' +
-        '<path d="M66,87 H102 L105,105 H63 Z" fill="#C93B2F"/>' +
-        '<rect x="86" y="92" width="12" height="10" rx="2" fill="#467E8F" ' + INK2 + '/>' +
-        /* Cáp Mô Tinh ngồi chễm chệ phía trên */
-        '<path d="M66,64 L96,64 L102,102 C92,108 72,108 62,102 Z" fill="#D43D2F" ' + INK + '/>' +
-        '<path d="M67,70 L98,90 M65,86 L100,101" stroke="#F5C445" stroke-width="2"/>' +
-        '<rect x="83" y="88" width="10" height="9" rx="1.5" fill="#E8A938" ' + INK2 + '/>' +
-        '<path d="M74,64 L81,74 L88,64" fill="#EFE7B6" ' + INK2 + '/>' +
-        '<circle cx="67" cy="79" r="4.5" fill="#82B555" ' + INK2 + '/>' +
-        '<ellipse cx="82" cy="108" rx="6.5" ry="4" fill="#593B26" ' + INK2 + '/>' +
-        frogMonkHead(81, 44, walking ? -0.9 : -2.6) +
-      '</g>';
-    return svg(148, 160, mirrorRight ? '<g transform="translate(148,0) scale(-1,1)">' + inner + '</g>' : inner);
-  }
-
-  /* =========================================================================
-     4. TIỂU TRƯ YÊU (Heo Rừng Nhỏ núi Lãng Lãng — đóng giả Trư Bát Giới, đeo hồ lô nước!)
-     ========================================================================= */
-  function littlePigHead(cx, cy, delay) {
-    return '<g class="rig-head">' +
-      /* Đôi tai heo rừng to bè vẫy phành phạch */
-      '<g class="rig-ear-l"><path d="M' + (cx - 19) + ',' + (cy - 5) + ' C' + (cx - 36) + ',' + (cy - 15) + ' ' + (cx - 38) + ',' + (cy + 5) + ' ' + (cx - 21) + ',' + (cy + 8) + ' Z" fill="#6E5A4F" ' + INK + '/><path d="M' + (cx - 22) + ',' + (cy - 1) + ' C' + (cx - 30) + ',' + (cy - 6) + ' ' + (cx - 31) + ',' + (cy + 3) + ' ' + (cx - 22) + ',' + (cy + 5) + ' Z" fill="#C98D82"/></g>' +
-      '<g class="rig-ear-r"><path d="M' + (cx + 19) + ',' + (cy - 5) + ' C' + (cx + 36) + ',' + (cy - 15) + ' ' + (cx + 38) + ',' + (cy + 5) + ' ' + (cx + 21) + ',' + (cy + 8) + ' Z" fill="#6E5A4F" ' + INK + '/><path d="M' + (cx + 22) + ',' + (cy - 1) + ' C' + (cx + 30) + ',' + (cy - 6) + ' ' + (cx + 31) + ',' + (cy + 3) + ' ' + (cx + 22) + ',' + (cy + 5) + ' Z" fill="#C98D82"/></g>' +
-      /* Đầu heo rừng xám nâu lông bờm xờm */
-      mochiHead(cx, cy, '#756054', '#57463D', 1.06, 0.98) +
-      /* Chỏm lông bờm heo rừng dựng xù trên đỉnh đầu */
-      '<path d="M' + (cx - 7) + ',' + (cy - 18) + ' L' + (cx - 4) + ',' + (cy - 27) + ' L' + cx + ',' + (cy - 22) + ' L' + (cx + 5) + ',' + (cy - 28) + ' L' + (cx + 8) + ',' + (cy - 18) + ' Z" fill="#4A3B33" ' + INK2 + '/>' +
-      /* Mũ vải đen nhỏ đính cúc đồng giả Bát Giới */
-      '<path d="M' + (cx - 15) + ',' + (cy - 13) + ' C' + (cx - 14) + ',' + (cy - 24) + ' ' + (cx + 14) + ',' + (cy - 24) + ' ' + (cx + 15) + ',' + (cy - 13) + ' Q' + cx + ',' + (cy - 16) + ' ' + (cx - 15) + ',' + (cy - 13) + ' Z" fill="#2A303B" ' + INK + '/>' +
-      '<circle cx="' + cx + '" cy="' + (cy - 18) + '" r="4" fill="#EAB838" ' + INK2 + '/>' +
-      cuteEyes(cx - 10, cx + 10, cy - 2, delay, false) +
-      /* Mõm heo hồng nâu tròn to */
-      '<ellipse cx="' + cx + '" cy="' + (cy + 5.5) + '" rx="9.5" ry="6.2" fill="#DF9E92" ' + INK2 + '/>' +
-      '<ellipse cx="' + (cx - 3.3) + '" cy="' + (cy + 5.2) + '" rx="1.6" ry="2.2" fill="#4A2724"/>' +
-      '<ellipse cx="' + (cx + 3.3) + '" cy="' + (cy + 5.2) + '" rx="1.6" ry="2.2" fill="#4A2724"/>' +
-      /* Miệng cười kiên định + 2 CHIẾC RĂNG NANH NHỎ TRẮNG XINH ĐẶC TRƯNG TIỂU TRƯ YÊU! */
-      '<path d="M' + (cx - 8) + ',' + (cy + 13) + ' Q' + cx + ',' + (cy + 17) + ' ' + (cx + 8) + ',' + (cy + 13) + '" fill="none" stroke="#241712" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path d="M' + (cx - 7.5) + ',' + (cy + 13.5) + ' L' + (cx - 9.5) + ',' + (cy + 8.5) + ' L' + (cx - 4.5) + ',' + (cy + 13.5) + ' Z" fill="#FFFDF7" ' + INK2 + '/>' +
-      '<path d="M' + (cx + 7.5) + ',' + (cy + 13.5) + ' L' + (cx + 9.5) + ',' + (cy + 8.5) + ' L' + (cx + 4.5) + ',' + (cy + 13.5) + ' Z" fill="#FFFDF7" ' + INK2 + '/>' +
-      '</g>';
-  }
-
-  /* Chiếc hồ lô nước nhỏ mẹ trao (đeo bên hông Tiểu Trư Yêu!) */
-  function waterGourd(x, y) {
-    return '<g transform="translate(' + x + ',' + y + ')"><g class="rig-sway" style="--ox:50%;--oy:10%;animation-duration:1.2s">' +
-      '<circle cx="0" cy="-4" r="4" fill="#F0A832" ' + INK2 + '/>' +
-      '<circle cx="0" cy="4" r="6" fill="#F0A832" ' + INK2 + '/>' +
-      '<line x1="-4" y1="0" x2="4" y2="0" stroke="#D43D2F" stroke-width="2.2" stroke-linecap="round"/>' +
-      '</g></g>';
+  /* Đinh ba sắt SỨT RĂNG (缺口钉耙 — 1 răng giữa gãy cụt đặc trưng!) */
+  function notchedRakeHead(x, y, rot) {
+    return '<g transform="translate(' + x + ',' + y + ') rotate(' + rot + ')">' +
+      '<path d="M-15,0 C-15,-7 15,-7 15,0 L14,10 L10,2 L7,10 L3,2 L1,5 L-2,2 L-6,10 L-9,2 L-13,10 Z" fill="#8A9194" ' + INK2 + '/>' +
+      '<path d="M-12,-2 H12" stroke="#535A5E" stroke-width="1.3"/>' +
+    '</g>';
   }
 
   function buildLittlePigStand() {
-    return svg(112, 120,
-      '<ellipse class="rig-shadow" cx="48" cy="113" rx="28" ry="5.5" fill="#10291D"/>' +
-      '<rect x="31" y="90" width="13" height="15" rx="6" fill="#2A303B" ' + INK + '/><ellipse cx="36" cy="107" rx="8.5" ry="5" fill="#3B2E28" ' + INK + '/>' +
-      '<rect x="52" y="90" width="13" height="15" rx="6" fill="#2A303B" ' + INK + '/><ellipse cx="59" cy="107" rx="8.5" ry="5" fill="#3B2E28" ' + INK + '/>' +
+    return svg(110, 108,
+      PIG_DEFS +
+      '<ellipse class="rig-shadow" cx="48" cy="102" rx="26" ry="5" fill="#0E2419"/>' +
+      /* Quần vải thô tối màu + xà cạp quấn chân + giày cỏ */
+      '<path d="M33,80 L31,95 H43 L44,80 Z" fill="#4B4643" ' + INK + '/>' +
+      '<path d="M32,89 L43,92 M32,93 L43,95" stroke="#B59F7A" stroke-width="1.5"/>' +
+      '<ellipse cx="37" cy="98" rx="7.5" ry="4.2" fill="#3A2F28" ' + INK + '/>' +
+      '<path d="M52,80 L53,95 H65 L63,80 Z" fill="#4B4643" ' + INK + '/>' +
+      '<path d="M53,89 L64,92 M53,93 L64,95" stroke="#B59F7A" stroke-width="1.5"/>' +
+      '<ellipse cx="59" cy="98" rx="7.5" ry="4.2" fill="#3A2F28" ' + INK + '/>' +
       '<g class="rig-idle-body">' +
-        '<ellipse cx="48" cy="78" rx="24" ry="20" fill="#333C4A" ' + INK + '/>' +
-        '<ellipse cx="48" cy="79" rx="14.5" ry="15" fill="#C9A694" ' + INK2 + '/>' +
-        '<path d="M45,83 Q48,86 51,83" fill="none" stroke="#8C6B5C" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M27,84 Q48,92 69,84" fill="none" stroke="#A6743D" stroke-width="5" stroke-linecap="round"/>' +
-        waterGourd(25, 90) +
-        '<path d="M26,70 Q18,78 24,86" fill="none" stroke="#241712" stroke-width="11" stroke-linecap="round"/>' +
-        '<path d="M26,70 Q18,78 24,86" fill="none" stroke="#333C4A" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<circle cx="25" cy="86" r="5" fill="#756054" ' + INK2 + '/>' +
-        littlePigHead(48, 42, -0.7) +
-        /* Cây cào cỏ nông cụ mộc mạc */
+        /* Cánh tay trái */
+        '<path d="M27,60 C18,67 19,78 26,83" fill="none" stroke="#231D19" stroke-width="9.5" stroke-linecap="round"/>' +
+        '<path d="M27,60 C18,67 19,78 26,83" fill="none" stroke="#A6867C" stroke-width="5.2" stroke-linecap="round"/>' +
+        /* Thân tròn mặc ÁO VẢI ĐỎ NGŨ HÀNH (赤色粗布坎肩) */
+        '<path d="M26,56 C26,51 70,51 70,56 L73,83 C62,88 34,88 23,83 Z" fill="url(#ll-pig-tunic)" ' + INK + '/>' +
+        /* Cổ áo vải gai thô bên trong */
+        '<path d="M38,53 L48,64 L58,53" fill="#DDD0B6" ' + INK2 + '/>' +
+        /* Miếng vá khâu tay trên vạt áo đỏ */
+        '<rect x="53" y="66" width="11" height="9" rx="1.5" fill="#8C4838" ' + INKF + '/>' +
+        '<path d="M55,69 L62,69 M55,73 L62,73" stroke="#E8D8B8" stroke-width="1"/>' +
+        /* Dây thừng gai buộc bụng */
+        '<path d="M24,75 Q48,82 72,75" fill="none" stroke="#231D19" stroke-width="5.2" stroke-linecap="round"/>' +
+        '<path d="M24,75 Q48,82 72,75" fill="none" stroke="#C4AB7E" stroke-width="3" stroke-dasharray="5 2" stroke-linecap="round"/>' +
+        /* Hồ lô nước xanh lá mẹ trao */
+        greenGourd(25, 81) +
+        /* Đầu Tiểu Trư Yêu */
+        littlePigHead(48, 36, -0.7, false) +
+        /* Tay phải cầm Đinh Ba Sắt Sứt Răng */
         '<g class="rig-idle-arm">' +
-          '<rect x="86" y="24" width="5.5" height="86" rx="2.7" fill="#8C5932" ' + INK2 + '/>' +
-          '<path d="M74,26 C74,17 104,17 104,26 L101,34 L97,27 L93,34 L89,27 L85,34 L81,27 L77,34 Z" fill="#C4CDD4" ' + INK2 + '/>' +
-          '<path d="M68,70 Q77,74 86,70" fill="none" stroke="#241712" stroke-width="10" stroke-linecap="round"/>' +
-          '<path d="M68,70 Q77,74 86,70" fill="none" stroke="#333C4A" stroke-width="6" stroke-linecap="round"/>' +
-          '<circle cx="87" cy="70" r="5.5" fill="#756054" ' + INK2 + '/>' +
+          '<path d="M87,24 Q89,60 86,99" fill="none" stroke="#231D19" stroke-width="6.5" stroke-linecap="round"/>' +
+          '<path d="M87,24 Q89,60 86,99" fill="none" stroke="#7E5430" stroke-width="3.6" stroke-linecap="round"/>' +
+          notchedRakeHead(87, 22, 0) +
+          '<path d="M68,60 Q78,66 86,62" fill="none" stroke="#231D19" stroke-width="9.5" stroke-linecap="round"/>' +
+          '<path d="M68,60 Q78,66 86,62" fill="none" stroke="#A6867C" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<circle cx="87" cy="62" r="4.6" fill="#A6867C" ' + INK2 + '/>' +
         '</g>' +
       '</g>'
     );
   }
 
   function buildLittlePigWalk() {
-    return svg(140, 124,
-      '<ellipse class="rig-walk-shd" cx="62" cy="116" rx="30" ry="6" fill="#10291D"/>' +
-      '<g class="rig-leg-b"><rect x="65" y="90" width="13" height="16" rx="6" fill="#222730" ' + INK + '/><ellipse cx="70" cy="108" rx="8.5" ry="5" fill="#3B2E28" ' + INK + '/></g>' +
-      '<g class="rig-leg-a"><rect x="46" y="90" width="13" height="16" rx="6" fill="#2D3542" ' + INK + '/><ellipse cx="50" cy="108" rx="8.5" ry="5" fill="#3B2E28" ' + INK + '/></g>' +
+    return svg(132, 110,
+      PIG_DEFS +
+      '<ellipse class="rig-walk-shd" cx="60" cy="104" rx="28" ry="5" fill="#0E2419"/>' +
+      '<g class="rig-leg-b"><path d="M63,80 L64,96 H75 L74,80 Z" fill="#3B3734" ' + INK + '/><ellipse cx="69" cy="99" rx="7.5" ry="4.2" fill="#2E251F" ' + INK + '/></g>' +
+      '<g class="rig-leg-a"><path d="M46,80 L45,96 H57 L58,80 Z" fill="#4B4643" ' + INK + '/><ellipse cx="50" cy="99" rx="7.5" ry="4.2" fill="#3A2F28" ' + INK + '/></g>' +
       '<g class="rig-walk-body">' +
-        '<g class="rig-arm-b"><path d="M78,72 Q90,79 88,88" fill="none" stroke="#241712" stroke-width="11" stroke-linecap="round"/><path d="M78,72 Q90,79 88,88" fill="none" stroke="#2D3542" stroke-width="6.5" stroke-linecap="round"/><circle cx="88" cy="89" r="5" fill="#756054" ' + INK2 + '/></g>' +
-        '<ellipse cx="62" cy="79" rx="24" ry="20" fill="#333C4A" ' + INK + '/>' +
-        '<ellipse cx="59" cy="80" rx="14" ry="14.5" fill="#C9A694" ' + INK2 + '/>' +
-        '<path d="M40,86 Q62,93 84,86" fill="none" stroke="#A6743D" stroke-width="5" stroke-linecap="round"/>' +
-        waterGourd(79, 92) +
-        littlePigHead(60, 42, -2.0) +
-        '<g class="rig-arm-a" style="transform-origin:48% 55%">' +
-          '<g transform="translate(74,56) rotate(-22)">' +
-            '<rect x="-52" y="-3" width="102" height="6" rx="3" fill="#8C5932" ' + INK2 + '/>' +
-            '<path d="M40,-15 C54,-16 62,-8 60,12 L52,14 L54,5 L47,12 L49,2 L42,10 L44,-1 L37,7 L40,-5 Z" fill="#C4CDD4" ' + INK2 + '/>' +
+        '<g class="rig-arm-b"><path d="M75,62 Q86,70 84,81" fill="none" stroke="#231D19" stroke-width="9" stroke-linecap="round"/><path d="M75,62 Q86,70 84,81" fill="none" stroke="#96776E" stroke-width="5" stroke-linecap="round"/></g>' +
+        /* Áo vải đỏ ngũ hành bước hăng hái */
+        '<path d="M39,56 C39,51 81,51 81,56 L84,83 C73,88 47,88 36,83 Z" fill="url(#ll-pig-tunic)" ' + INK + '/>' +
+        '<path d="M51,53 L59,63 L68,53" fill="#DDD0B6" ' + INK2 + '/>' +
+        '<path d="M37,76 Q60,83 83,76" fill="none" stroke="#231D19" stroke-width="5.2" stroke-linecap="round"/>' +
+        '<path d="M37,76 Q60,83 83,76" fill="none" stroke="#C4AB7E" stroke-width="3" stroke-dasharray="5 2" stroke-linecap="round"/>' +
+        /* Hồ lô xanh lá đung đưa bên hông */
+        greenGourd(81, 82) +
+        /* Đầu Tiểu Trư Yêu hướng sang trái */
+        littlePigHead(58, 36, -1.9, true) +
+        /* Tay vác Đinh Ba Sắt Sứt Răng chéo vai */
+        '<g class="rig-arm-a" style="transform-origin:48% 58%">' +
+          '<g transform="translate(72,56) rotate(-18)">' +
+            '<path d="M-46,0 Q0,-2 48,0" fill="none" stroke="#231D19" stroke-width="6.2" stroke-linecap="round"/>' +
+            '<path d="M-46,0 Q0,-2 48,0" fill="none" stroke="#7E5430" stroke-width="3.4" stroke-linecap="round"/>' +
+            notchedRakeHead(49, -1, 90) +
           '</g>' +
-          '<path d="M48,70 Q42,67 43,62" fill="none" stroke="#241712" stroke-width="10" stroke-linecap="round"/>' +
-          '<path d="M48,70 Q42,67 43,62" fill="none" stroke="#333C4A" stroke-width="6" stroke-linecap="round"/>' +
-          '<circle cx="43" cy="62" r="5.5" fill="#756054" ' + INK2 + '/>' +
+          '<path d="M51,64 Q44,62 45,58" fill="none" stroke="#231D19" stroke-width="9" stroke-linecap="round"/>' +
+          '<path d="M51,64 Q44,62 45,58" fill="none" stroke="#A6867C" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="45" cy="59" r="4.6" fill="#A6867C" ' + INK2 + '/>' +
         '</g>' +
       '</g>'
     );
   }
 
   /* =========================================================================
-     5. HOÀNG THỬ LANG TINH (Chồn Vàng Tinh lắm mồm — đeo râu giả đóng vai Sa Tăng!)
+     3 & 4. CÁP MÔ TINH (蛤蟆精 · Cóc Tinh vai Đường Tăng)
+            + LÃO BẠCH MÃ (草根老白马 · Ngựa trắng già thủy mặc — Thành viên thứ 5!)
+        Cóc tinh lùn mập, bụng phệ hơi gù, đầu cóc DẸT RỘNG NGANG, mắt cóc lồi mí cụp
+        khôn ngoan, miệng rộng ngang má, mũ Tỳ Lư giấy nhỏ lệch, cà sa đỏ vàng rộng
+        thùng thình cài khóa đồng, thẻ gỗ "9981", thiền trượng gỗ cong.
      ========================================================================= */
-  function weaselHead(cx, cy, delay) {
-    return '<g class="rig-head">' +
-      /* Đôi tai chồn tròn nhỏ dựng đứng tinh anh */
-      '<circle cx="' + (cx - 15) + '" cy="' + (cy - 17) + '" r="6.5" fill="#E39E38" ' + INK + '/><circle cx="' + (cx - 15) + '" cy="' + (cy - 17) + '" r="3.2" fill="#FFF0CE"/>' +
-      '<circle cx="' + (cx + 15) + '" cy="' + (cy - 17) + '" r="6.5" fill="#E39E38" ' + INK + '/><circle cx="' + (cx + 15) + '" cy="' + (cy - 17) + '" r="3.2" fill="#FFF0CE"/>' +
-      /* Đầu chồn vàng thon lanh lợi */
-      mochiHead(cx, cy, '#E39E38', '#C47F22', 0.94, 0.92) +
-      /* Mõm & má kem sáng của chồn vàng */
-      '<path d="M' + (cx - 15) + ',' + (cy + 3) + ' C' + (cx - 14) + ',' + (cy + 16) + ' ' + (cx + 14) + ',' + (cy + 16) + ' ' + (cx + 15) + ',' + (cy + 3) + ' Q' + cx + ',' + (cy - 2) + ' ' + (cx - 15) + ',' + (cy + 3) + ' Z" fill="#FFF0CE"/>' +
-      /* Băng trán vải vàng */
-      '<path d="M' + (cx - 18) + ',' + (cy - 10) + ' Q' + cx + ',' + (cy - 15) + ' ' + (cx + 18) + ',' + (cy - 10) + ' L' + (cx + 17) + ',' + (cy - 6) + ' Q' + cx + ',' + (cy - 10) + ' ' + (cx - 17) + ',' + (cy - 6) + ' Z" fill="#F8CA3E" ' + INK2 + '/>' +
-      /* Mắt lanh lợi tinh quái + ria mép chồn */
-      cuteEyes(cx - 7, cx + 7, cy - 1, delay, false) +
-      '<ellipse cx="' + cx + '" cy="' + (cy + 4.5) + '" rx="3.2" ry="2.2" fill="#241712"/>' +
-      '<path d="M' + (cx - 18) + ',' + (cy + 5) + ' L' + (cx - 10) + ',' + (cy + 6) + ' M' + (cx + 18) + ',' + (cy + 5) + ' L' + (cx + 10) + ',' + (cy + 6) + '" stroke="#241712" stroke-width="1.5" stroke-linecap="round"/>' +
-      /* BỘ RÂU GIẢ ĐEN XỒM XOÀM BUỘC DÂY QUA TAI ĐỂ COSPLAY SA TĂNG!! */
-      '<path d="M' + (cx - 17) + ',' + (cy + 9) + ' L' + (cx - 18) + ',' + (cy - 12) + ' M' + (cx + 17) + ',' + (cy + 9) + ' L' + (cx + 18) + ',' + (cy - 12) + '" stroke="#EFE6D0" stroke-width="1.4" stroke-dasharray="2.5 2"/>' +
-      '<path d="M' + (cx - 16) + ',' + (cy + 9) + ' C' + (cx - 17) + ',' + (cy + 22) + ' ' + (cx - 6) + ',' + (cy + 26) + ' ' + cx + ',' + (cy + 24) + ' C' + (cx + 6) + ',' + (cy + 26) + ' ' + (cx + 17) + ',' + (cy + 22) + ' ' + (cx + 16) + ',' + (cy + 9) + ' Q' + cx + ',' + (cy + 14) + ' ' + (cx - 16) + ',' + (cy + 9) + ' Z" fill="#2B2422" ' + INK + '/>' +
-      '<path d="M' + (cx - 3.5) + ',' + (cy + 15) + ' Q' + cx + ',' + (cy + 18) + ' ' + (cx + 3.5) + ',' + (cy + 15) + '" fill="none" stroke="#FFF0CE" stroke-width="1.8" stroke-linecap="round"/>' +
-      '</g>';
+  var TOAD_DEFS =
+    '<defs>' +
+      '<linearGradient id="ll-toad-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7EA171"/><stop offset="60%" stop-color="#5F8256"/><stop offset="100%" stop-color="#486642"/></linearGradient>' +
+      '<linearGradient id="ll-toad-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F2EBC4"/><stop offset="100%" stop-color="#D6CC9E"/></linearGradient>' +
+      '<linearGradient id="ll-toad-robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CC4332"/><stop offset="65%" stop-color="#A62F22"/><stop offset="100%" stop-color="#822217"/></linearGradient>' +
+      '<linearGradient id="ll-hrs-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7F2E6"/><stop offset="68%" stop-color="#E6DEC9"/><stop offset="100%" stop-color="#CFC5AE"/></linearGradient>' +
+    '</defs>';
+
+  function toadMonkHead(cx, cy, delay) {
+    var d = delay ? ' style="animation-delay:' + delay + 's"' : '';
+    return '<g transform="translate(' + cx + ',' + cy + ')"><g class="rig-head">' +
+      /* 2 dải lụa đỏ mũ giấy đung đưa */
+      '<g transform="translate(0,-14)"><g class="rig-sway" style="--ox:50%;--oy:8%;animation-duration:1.7s">' +
+        '<path d="M-12,0 C-18,9 -20,18 -16,24 M12,0 C18,9 20,18 16,24" fill="none" stroke="#B83528" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</g></g>' +
+      /* Đầu cóc DẸT RỘNG NGANG (tỉ lệ rộng:cao ≈ 1.7:1, KHÔNG tròn như chibi!) */
+      '<path d="M-24,2 C-25,-9 -12,-13 0,-13 C12,-13 25,-9 24,2 C25,11 15,15 0,15 C-15,15 -25,11 -24,2 Z" fill="url(#ll-toad-skin)" ' + INK + '/>' +
+      /* Cổ & cằm cóc phồng màu vàng kem nhạt */
+      '<path d="M-20,5 C-15,14 15,14 20,5 Q0,10 -20,5 Z" fill="url(#ll-toad-belly)"/>' +
+      /* Vài nốt da cóc lấm tấm nét thủy mặc mờ */
+      '<circle cx="-17" cy="0" r="2.1" fill="#3B5735" opacity=".5"/><circle cx="18" cy="-1" r="2.2" fill="#3B5735" opacity=".5"/>' +
+      '<circle cx="-13" cy="-5" r="1.4" fill="#3B5735" opacity=".45"/><circle cx="14" cy="-5" r="1.5" fill="#3B5735" opacity=".45"/>' +
+      /* 2 bầu mắt cóc LỒI CAO hai bên đỉnh đầu */
+      '<circle cx="-13.5" cy="-11.5" r="7.6" fill="url(#ll-toad-skin)" ' + INK + '/>' +
+      '<circle cx="13.5" cy="-11.5" r="7.6" fill="url(#ll-toad-skin)" ' + INK + '/>' +
+      /* Tròng mắt vàng kem + con ngươi ngang + mí cụp khôn ngoan đặc trưng Cáp Mô Tinh! */
+      '<g class="rig-blink"' + d + '>' +
+        '<circle cx="-13.5" cy="-11.5" r="5.3" fill="#F8F1CE" ' + INKF + '/>' +
+        '<ellipse cx="-13" cy="-11" rx="2.9" ry="1.8" fill="#1F1916"/>' +
+        '<path d="M-19,-13.5 Q-13.5,-11.5 -8,-13.5 L-8,-17.5 Q-13.5,-19.5 -19,-17.5 Z" fill="#5D7F54" ' + INKF + '/>' +
+        '<circle cx="13.5" cy="-11.5" r="5.3" fill="#F8F1CE" ' + INKF + '/>' +
+        '<ellipse cx="14" cy="-11" rx="2.9" ry="1.8" fill="#1F1916"/>' +
+        '<path d="M8,-13.5 Q13.5,-11.5 19,-13.5 L19,-17.5 Q13.5,-19.5 8,-17.5 Z" fill="#5D7F54" ' + INKF + '/>' +
+      '</g>' +
+      /* Mũ Tỳ Lư gấp giấy nhỏ hơi lệch kẹp giữa 2 mắt cóc */
+      '<g transform="translate(0,-17) rotate(-5)">' +
+        '<path d="M-11,4 L-9,-6 L-4,-2 L0,-11 L4,-2 L9,-6 L11,4 Q0,1 -11,4 Z" fill="#E3B13E" ' + INK2 + '/>' +
+        '<path d="M-8,3 C-7,-3 7,-3 8,3 Z" fill="#C23A2C" ' + INKF + '/>' +
+        '<circle cx="0" cy="-3.5" r="2.1" fill="#C23A2C"/>' +
+      '</g>' +
+      /* Miệng cóc RỘNG NGANG HẾT MÁ (扁平大嘴) + 2 lỗ mũi nhỏ */
+      '<circle cx="-3.5" cy="-2" r="1" fill="#2E452A"/><circle cx="3.5" cy="-2" r="1" fill="#2E452A"/>' +
+      '<path d="M-19.5,3.5 C-11,7.5 11,7.5 19.5,3.5" fill="none" stroke="#231D19" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M-20.5,2.5 L-18.5,4.5 M20.5,2.5 L18.5,4.5" stroke="#231D19" stroke-width="1.5" stroke-linecap="round"/>' +
+    '</g></g>';
   }
 
-  function prayerBeads(cx, cy) {
-    var pts = [[-13,0],[-9,5],[-3,8],[3,8],[9,5],[13,0]];
+  /* Thẻ gỗ Đại Vương Động "9981" đeo trước ngực Cáp Mô Tinh */
+  function tag9981(x, y, unmirror) {
+    return '<g transform="translate(' + x + ',' + y + ') rotate(6)">' +
+      '<line x1="0" y1="-8" x2="0" y2="-1" stroke="#3B2B1B" stroke-width="1.2"/>' +
+      '<rect x="-5" y="-1" width="10" height="14" rx="2" fill="#CFA15E" ' + INKF + '/>' +
+      '<text x="0" y="9"' + (unmirror ? ' transform="scale(-1,1)"' : '') + ' font-family="Arial,sans-serif" font-weight="800" font-size="4.4" fill="#3B2210" text-anchor="middle">9981</text>' +
+    '</g>';
+  }
+
+  /* Cáp Mô Tinh đứng riêng (Slide 4 — LÙN MẬP RÕ RỆT khi đứng cạnh Khỉ Đột Tinh!) */
+  function buildFrogMonkStand() {
+    return svg(104, 110,
+      TOAD_DEFS +
+      '<ellipse class="rig-shadow" cx="46" cy="103" rx="27" ry="5" fill="#0E2419"/>' +
+      /* Đôi giày vải lấp ló dưới vạt cà sa dài quét đất */
+      '<ellipse cx="34" cy="100" rx="8.5" ry="4.2" fill="#5E422B" ' + INK + '/>' +
+      '<ellipse cx="57" cy="100" rx="8.5" ry="4.2" fill="#5E422B" ' + INK + '/>' +
+      '<g class="rig-idle-body">' +
+        /* Áo lót nhà sư rộng lụng thụng màu kem nâu */
+        '<path d="M23,55 C20,70 18,86 19,98 C35,101 59,101 73,97 C74,85 71,70 67,55 Z" fill="#E6D5AA" ' + INK + '/>' +
+        /* Cà sa đỏ vàng RỘNG THÙNG THÌNH vắt chéo vai phủ bụng phệ */
+        '<path d="M21,55 C34,53 56,53 69,55 C74,70 76,84 74,95 C56,100 32,99 17,94 C17,82 18,68 21,55 Z" fill="url(#ll-toad-robe)" ' + INK + '/>' +
+        '<path d="M22,62 L73,82 M19,79 L72,93 M46,56 L38,97" stroke="#E5B242" stroke-width="1.9" opacity=".82"/>' +
+        /* Cổ áo chữ V lộ ngực cóc kem + vòng khóa đồng cà sa + thẻ gỗ 9981 */
+        '<path d="M35,54 L46,66 L57,54" fill="url(#ll-toad-belly)" ' + INK2 + '/>' +
+        '<circle cx="34" cy="63" r="4" fill="none" stroke="#E5B242" stroke-width="2.4"/>' +
+        tag9981(51, 68) +
+        /* Tay trái cóc xanh chắp trước bụng phệ */
+        '<circle cx="40" cy="75" r="4.6" fill="#688B5E" ' + INK2 + '/>' +
+        /* Đầu Cóc Tinh rộng ngang */
+        toadMonkHead(46, 40, -1.6) +
+        /* Tay phải cầm Thiền Trượng gỗ cong ngoằn ngoèo buộc vòng đồng */
+        '<g class="rig-idle-arm">' +
+          '<path d="M84,29 C81,46 86,66 83,86 C82,92 84,97 83,102" fill="none" stroke="#231D19" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M84,29 C81,46 86,66 83,86 C82,92 84,97 83,102" fill="none" stroke="#7A5A32" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path d="M84,12 C75,12 73,27 84,31 C95,27 93,12 84,12 Z" fill="none" stroke="#231D19" stroke-width="4.4"/>' +
+          '<path d="M84,12 C75,12 73,27 84,31 C95,27 93,12 84,12 Z" fill="none" stroke="#DFA938" stroke-width="2.1"/>' +
+          '<circle cx="74" cy="23" r="2.6" fill="#F4D372" ' + INKF + '/><circle cx="94" cy="23" r="2.6" fill="#F4D372" ' + INKF + '/>' +
+          '<path d="M67,65 Q75,71 83,68" fill="none" stroke="#231D19" stroke-width="9" stroke-linecap="round"/>' +
+          '<path d="M67,65 Q75,71 83,68" fill="none" stroke="#B8372A" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="83" cy="68" r="4.6" fill="#688B5E" ' + INK2 + '/>' +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  /* Cáp Mô Tinh cưỡi Lão Bạch Mã Lãng Lãng (Ngựa trắng già thủy mặc võng lưng mắt lờ đờ!) */
+  function buildFrogOnPony(walking, mirrorRight) {
+    var bodyCls = walking ? 'rig-walk-body' : 'rig-idle-body';
+    var la = walking ? 'rig-trot-a' : '';
+    var lb = walking ? 'rig-trot-b' : '';
+    var inner =
+      TOAD_DEFS +
+      '<ellipse class="' + (walking ? 'rig-walk-shd' : 'rig-shadow') + '" cx="78" cy="147" rx="48" ry="7" fill="#0E2419"/>' +
+      /* Đuôi ngựa xơ thủy mặc phất phơ */
+      '<g transform="translate(120,94)"><g class="rig-sway" style="--ox:8%;--oy:15%;animation-duration:1.35s">' +
+        '<path d="M0,0 C17,2 25,18 20,37 L15,31 L11,38 C8,28 8,15 0,9 Z" fill="#E6DEC9" ' + INK2 + '/>' +
+        '<path d="M5,6 C13,11 16,20 14,31" fill="none" stroke="#A69B86" stroke-width="1.6" stroke-linecap="round"/>' +
+      '</g></g>' +
+      /* 4 chân ngựa gầy hơi khẳng khiu có khớp gối gồ & móng sẫm */
+      '<g class="' + lb + '">' +
+        '<path d="M47,111 L44,127 L42,141 H49 L52,126 L54,111 Z" fill="#D4CBB6" ' + INK2 + '/>' +
+        '<path d="M41,140 H50 L51,145 H40 Z" fill="#524338" ' + INKF + '/>' +
+      '</g>' +
+      '<g class="' + la + '">' +
+        '<path d="M100,111 L97,127 L96,141 H103 L105,126 L107,111 Z" fill="#D4CBB6" ' + INK2 + '/>' +
+        '<path d="M95,140 H104 L105,145 H94 Z" fill="#524338" ' + INKF + '/>' +
+      '</g>' +
+      '<g class="' + la + '">' +
+        '<path d="M55,112 L53,128 L52,143 H59 L61,127 L63,112 Z" fill="url(#ll-hrs-coat)" ' + INK + '/>' +
+        '<path d="M51,142 H60 L61,147 H50 Z" fill="#42342B" ' + INKF + '/>' +
+      '</g>' +
+      '<g class="' + lb + '">' +
+        '<path d="M109,112 L111,128 L113,143 H120 L118,127 L116,112 Z" fill="url(#ll-hrs-coat)" ' + INK + '/>' +
+        '<path d="M112,142 H121 L122,147 H111 Z" fill="#42342B" ' + INKF + '/>' +
+      '</g>' +
+      '<g class="' + bodyCls + '">' +
+        /* Thân Lão Bạch Mã dáng hơi võng lưng dưới sức nặng Cóc Tinh, loang mực xám ấm */
+        '<path d="M38,83 C40,66 51,61 60,76 C75,83 96,83 112,79 C124,81 128,108 113,116 C97,122 65,122 49,116 C37,111 36,97 38,83 Z" fill="url(#ll-hrs-coat)" ' + INK + '/>' +
+        '<path d="M46,111 C67,118 98,117 118,106 C113,116 98,119 78,119 C60,119 49,116 46,111 Z" fill="#BFB59F" opacity=".68"/>' +
+        /* Đầu ngựa già thuôn dài, bờm rơm lởm chởm & đôi mắt lim dim hiền khô */
+        '<g transform="translate(46,72)"><g class="rig-head" style="transform-origin:75% 75%;animation-duration:1.8s">' +
+          '<path d="M-4,-15 L-11,-26 L0,-19 Z" fill="#EFE8D8" ' + INK2 + '/>' +
+          '<path d="M3,-16 L4,-27 L10,-18 Z" fill="#EFE8D8" ' + INK2 + '/>' +
+          /* Khuôn mặt ngựa dài kiểu vẽ tranh liên hoàn họa */
+          '<path d="M-8,-14 C2,-21 15,-16 14,-2 C12,8 -3,17 -16,19 C-27,20 -34,14 -33,6 C-32,-2 -19,-7 -8,-14 Z" fill="url(#ll-hrs-coat)" ' + INK + '/>' +
+          '<path d="M-32,5 C-26,3 -22,7 -23,15 C-29,18 -33,13 -32,5 Z" fill="#E6C9BC"/>' +
+          /* Mũi ngựa & nét miệng hơi hờ hững buồn cười */
+          '<ellipse cx="-27" cy="9" rx="1.7" ry="1.2" fill="#5E463A"/>' +
+          '<path d="M-31,14 Q-24,15 -19,13" fill="none" stroke="#4D392E" stroke-width="1.4" stroke-linecap="round"/>' +
+          /* Bờm rơm lởm chởm xơ xác */
+          '<path d="M-9,-17 L-17,-20 L-11,-12 L-16,-11 L-8,-8 M5,-16 C17,-14 23,-3 18,9 L13,4 L14,-5 L9,-10 Z" fill="#C9C0AA" ' + INKF + '/>' +
+          /* Mắt ngựa lờ đờ mí sụp chớp chậm */
+          '<g class="rig-blink" style="animation-delay:-2.3s">' +
+            '<circle cx="-10" cy="-3" r="3.6" fill="#FAF6EA" ' + INKF + '/>' +
+            '<circle cx="-10.5" cy="-2.2" r="1.8" fill="#231D19"/>' +
+            '<path d="M-15,-5.2 L-5,-3.6" stroke="#231D19" stroke-width="2" stroke-linecap="round"/>' +
+          '</g>' +
+          /* Dây cương thừng gai mộc mạc */
+          '<path d="M-26,7 L-7,-10 M-25,15 L-5,5 L26,10" fill="none" stroke="#8C6235" stroke-width="2.1" stroke-linecap="round"/>' +
+        '</g></g>' +
+        /* Tấm chăn vải vá thổ cẩm làm yên ngựa */
+        '<path d="M63,83 H108 L113,108 H58 Z" fill="#D9A53E" ' + INK2 + '/>' +
+        '<path d="M66,86 H105 L108,104 H63 Z" fill="#A63226"/>' +
+        '<rect x="88" y="90" width="13" height="10" rx="1.5" fill="#4E6F78" ' + INKF + '/>' +
+        /* Cáp Mô Tinh lùn mập ngồi chễm chệ trên lưng ngựa */
+        '<path d="M64,61 C74,58 94,58 102,61 L108,97 C94,104 72,104 60,97 Z" fill="url(#ll-toad-robe)" ' + INK + '/>' +
+        '<path d="M65,67 L104,86 M62,82 L106,96" stroke="#E5B242" stroke-width="1.8" opacity=".85"/>' +
+        '<path d="M74,60 L84,71 L94,60" fill="url(#ll-toad-belly)" ' + INK2 + '/>' +
+        tag9981(89, 73, mirrorRight) +
+        /* Thiền trượng cong gài chéo bên hông yên */
+        '<path d="M98,64 L117,34" stroke="#7A5A32" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<circle cx="119" cy="30" r="5" fill="none" stroke="#DFA938" stroke-width="2.1"/>' +
+        '<circle cx="68" cy="78" r="4.5" fill="#688B5E" ' + INK2 + '/>' +
+        '<ellipse cx="83" cy="105" rx="6.8" ry="3.8" fill="#523824" ' + INK2 + '/>' +
+        toadMonkHead(84, 46, walking ? -0.9 : -2.5) +
+      '</g>';
+    return svg(156, 156, mirrorRight ? '<g transform="translate(156,0) scale(-1,1)">' + inner + '</g>' : inner);
+  }
+
+  /* =========================================================================
+     5. HOÀNG THỬ LANG TINH (黄鼠狼精 · Chồn Vàng Tinh vai Sa Tăng)
+        Gầy còm mảnh khảnh khom lưng ("瘦高精瘦"), MÕM CHỒN NHỌN DÀI ("尖嘴猴腮"),
+        mắt nhỏ lanh lợi lắm mồm, bộ râu giả đen xồm buộc dây qua tai treo DƯỚI CẰM
+        để mõm nhọn nhô rõ phía trên, đuôi chồn vàng xù dài, gùi hành lý khổng lồ
+        vá chằng chịt đè nặng sau lưng & nguyệt nha sạn mộc!
+     ========================================================================= */
+  var WEA_DEFS =
+    '<defs>' +
+      '<linearGradient id="ll-wea-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9A043"/><stop offset="65%" stop-color="#BA822B"/><stop offset="100%" stop-color="#96641A"/></linearGradient>' +
+      '<linearGradient id="ll-wea-robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#768578"/><stop offset="65%" stop-color="#58675D"/><stop offset="100%" stop-color="#3E4B43"/></linearGradient>' +
+      '<linearGradient id="ll-wea-pack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DFB977"/><stop offset="100%" stop-color="#B08748"/></linearGradient>' +
+    '</defs>';
+
+  /* Đầu chồn vàng góc nghiêng 3/4 với MÕM NHỌN DÀI rõ nét (KHÔNG mặt gấu tròn!) */
+  function weaselHead(cx, cy, delay, faceLeft) {
+    var d = delay ? ' style="animation-delay:' + delay + 's"' : '';
+    var dir = faceLeft ? -1 : 1;
+    return '<g transform="translate(' + cx + ',' + cy + ') scale(' + dir + ',1)"><g class="rig-head">' +
+      /* Đôi tai chồn nhỏ tròn thấp phía sau đỉnh đầu */
+      '<ellipse cx="-11" cy="-12" rx="4.5" ry="5.5" transform="rotate(-18 -11 -12)" fill="#BA822B" ' + INK2 + '/>' +
+      '<ellipse cx="-11" cy="-12" rx="2.2" ry="3" transform="rotate(-18 -11 -12)" fill="#F3E4C2"/>' +
+      '<ellipse cx="-2" cy="-14" rx="4.2" ry="5.2" transform="rotate(8 -2 -14)" fill="#D2993D" ' + INK2 + '/>' +
+      /* Dải băng trán phất phơ phía sau */
+      '<path d="M-16,-7 L-25,-4 L-22,1 L-15,-3 Z" fill="#8C7B5C" ' + INKF + '/>' +
+      /* Hộp sọ mảnh + MÕM CHỒN NHỌN DÀI nhô hẳn về phía trước! */
+      '<path d="M-15,-2 C-16,-13 -3,-16 7,-10 C13,-6 21,-3 26,0 C26,4 18,9 8,10 C-2,12 -14,10 -15,-2 Z" fill="url(#ll-wea-fur)" ' + INK + '/>' +
+      /* Phần dưới mõm & cổ họng màu kem sáng đặc trưng chồn vàng */
+      '<path d="M-9,5 C0,4 12,3 24,2 C21,7 13,10 3,11 C-5,11 -11,9 -9,5 Z" fill="#F3E5C4"/>' +
+      /* Chóp mũi đen nhọn ở tận đầu mõm + 3 sợi ria chồn mảnh */
+      '<path d="M23,-1.5 L27.5,0.5 L24,3.5 Z" fill="#231D19"/>' +
+      '<path d="M19,4 L29,5.5 M18,6 L27,9 M17,2 L26,1.5" stroke="#231D19" stroke-width="1.1" stroke-linecap="round"/>' +
+      /* Băng trán vải xám nâu hơi cũ quấn ngang trán hẹp */
+      '<path d="M-15,-5 Q-3,-11 9,-7 L8,-3 Q-3,-6 -15,-1 Z" fill="#968463" ' + INKF + '/>' +
+      /* Mắt chồn nhỏ xếch tinh anh lắm lời + mày nhướng */
+      '<g class="rig-blink"' + d + '>' +
+        '<ellipse cx="4.5" cy="-2.8" rx="3" ry="2.2" fill="#F7F1DE" ' + INKF + '/>' +
+        '<circle cx="5.6" cy="-2.8" r="1.45" fill="#1F1916"/>' +
+      '</g>' +
+      '<path d="M0,-6.5 Q5,-8.5 9.5,-5.5" fill="none" stroke="#231D19" stroke-width="1.7" stroke-linecap="round"/>' +
+      /* Miệng cười lanh lợi nói liên hồi */
+      '<path d="M7,6.5 Q14,8.5 20,5" fill="none" stroke="#231D19" stroke-width="1.5" stroke-linecap="round"/>' +
+      /* BỘ RÂU GIẢ ĐEN XỒM BUỘC DÂY GAI QUA TAI TREO DƯỚI CẰM (mõm nhọn lòi ra phía trên!) */
+      '<path d="M-9,-8 L-3,11" stroke="#EFE6D0" stroke-width="1.3" stroke-dasharray="2.5 2"/>' +
+      '<path d="M-8,9 C-7,19 2,24 9,22 C15,20 17,14 14,9 C8,12 -1,12 -8,9 Z" fill="#2A2421" ' + INK2 + '/>' +
+      '<path d="M-2,13 L-3,19 M4,13 L4,20 M10,12 L11,18" stroke="#453D39" stroke-width="1.1"/>' +
+    '</g></g>';
+  }
+
+  /* Tràng hạt gỗ nâu to kiểu Sa Tăng */
+  function walnutBeads(cx, cy) {
+    var pts = [[-9,0],[-5,4],[0,6],[5,5],[10,2]];
     return pts.map(function (p) {
-      return '<circle cx="' + (cx + p[0]) + '" cy="' + (cy + p[1]) + '" r="4.2" fill="#9E5B28" ' + INK2 + '/>';
+      return '<circle cx="' + (cx + p[0]) + '" cy="' + (cy + p[1]) + '" r="3.8" fill="#7D4A23" ' + INKF + '/>';
     }).join('');
   }
 
+  /* Gùi hành lý khổng lồ vá chằng chịt + chiếu cuộn + ấm đất đè nặng trên lưng gầy */
+  function giantLuggagePack(x, y, sideDir) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + sideDir + ',1)"><g class="rig-sway" style="--ox:75%;--oy:55%;animation-duration:1.1s">' +
+      /* Chiếu cói cuộn tròn vắt trên đỉnh gùi */
+      '<ellipse cx="-14" cy="-20" rx="16" ry="6.5" transform="rotate(-12 -14 -20)" fill="#D8BC7A" ' + INK2 + '/>' +
+      '<ellipse cx="-28" cy="-17" rx="3" ry="5.5" transform="rotate(-12 -28 -17)" fill="#A88948" ' + INKF + '/>' +
+      /* Gùi mây + bọc hành lý vải vá phồng to hơn cả thân người! */
+      '<path d="M-2,-15 C-18,-18 -34,-8 -33,10 C-32,26 -18,32 -2,27 Z" fill="url(#ll-wea-pack)" ' + INK + '/>' +
+      /* Miếng vá vải chàm & nâu đỏ khâu tay trên bọc hành lý */
+      '<rect x="-27" y="-2" width="12" height="10" rx="1.5" fill="#4B6A75" ' + INKF + '/>' +
+      '<rect x="-19" y="12" width="11" height="9" rx="1.5" fill="#A84938" ' + INKF + '/>' +
+      '<path d="M-28,6 L-4,2 M-25,18 L-3,14" stroke="#7A5528" stroke-width="1.6"/>' +
+      /* Chiếc ấm đất / nồi con treo lủng lẳng bên ngoài gùi */
+      '<circle cx="-30" cy="24" r="6.5" fill="#7E6B5A" ' + INK2 + '/>' +
+      '<path d="M-33,18 H-27" stroke="#231D19" stroke-width="2"/>' +
+    '</g></g>';
+  }
+
   function buildWeaselStand() {
-    return svg(102, 120,
-      '<ellipse class="rig-shadow" cx="46" cy="113" rx="25" ry="5.5" fill="#10291D"/>' +
-      /* Đuôi chồn vàng bông xù vẫy phía sau bên trái */
-      '<g class="rig-sway" style="--ox:88%;--oy:85%;animation-duration:1.05s">' +
-        '<path d="M32,86 C12,90 4,76 11,62 C17,52 26,56 23,68 C21,74 26,78 33,80 Z" fill="#E39E38" ' + INK + '/>' +
-        '<path d="M11,62 C14,56 20,56 21,62 C18,65 13,66 11,62 Z" fill="#FFF0CE"/>' +
-      '</g>' +
-      '<rect x="33" y="90" width="11" height="15" rx="5" fill="#2A404B" ' + INK + '/><ellipse cx="37" cy="107" rx="7.5" ry="5" fill="#24272E" ' + INK + '/>' +
-      '<rect x="50" y="90" width="11" height="15" rx="5" fill="#2A404B" ' + INK + '/><ellipse cx="55" cy="107" rx="7.5" ry="5" fill="#24272E" ' + INK + '/>' +
+    return svg(120, 118,
+      WEA_DEFS +
+      '<ellipse class="rig-shadow" cx="56" cy="111" rx="28" ry="5" fill="#0E2419"/>' +
+      /* Đuôi chồn vàng bông xù dài cong chữ S vẫy phía sau */
+      '<g transform="translate(46,85)"><g class="rig-sway" style="--ox:92%;--oy:82%;animation-duration:1.1s">' +
+        '<path d="M0,0 C-18,6 -36,-2 -34,-18 C-32,-28 -22,-27 -22,-17 C-22,-10 -12,-7 0,-5 Z" fill="url(#ll-wea-fur)" ' + INK + '/>' +
+        '<path d="M-33,-18 C-30,-25 -23,-25 -23,-18 C-26,-16 -31,-15 -33,-18 Z" fill="#F3E5C4"/>' +
+      '</g></g>' +
+      /* Đôi chân khẳng khiu quấn xà cạp + dép cỏ */
+      '<path d="M47,86 L45,104 H53 L55,86 Z" fill="#3B4942" ' + INK2 + '/>' +
+      '<path d="M46,96 L53,99 M46,100 L53,103" stroke="#C4AE84" stroke-width="1.4"/>' +
+      '<ellipse cx="49" cy="107" rx="7" ry="3.8" fill="#6E5233" ' + INK2 + '/>' +
+      '<path d="M60,86 L61,104 H69 L68,86 Z" fill="#3B4942" ' + INK2 + '/>' +
+      '<path d="M61,96 L68,99 M61,100 L68,103" stroke="#C4AE84" stroke-width="1.4"/>' +
+      '<ellipse cx="66" cy="107" rx="7" ry="3.8" fill="#6E5233" ' + INK2 + '/>' +
       '<g class="rig-idle-body">' +
-        '<path d="M30,63 C30,59 62,59 62,63 L65,90 C65,94 27,94 27,90 Z" fill="#467E8F" ' + INK + '/>' +
-        '<rect x="29" y="79" width="34" height="6" rx="3" fill="#B57E42" ' + INK2 + '/>' +
-        '<path d="M29,67 Q21,76 27,84" fill="none" stroke="#241712" stroke-width="9.5" stroke-linecap="round"/>' +
-        '<path d="M29,67 Q21,76 27,84" fill="none" stroke="#467E8F" stroke-width="5.5" stroke-linecap="round"/>' +
-        '<circle cx="28" cy="85" r="4.5" fill="#E39E38" ' + INK2 + '/>' +
-        prayerBeads(46, 65) +
-        weaselHead(46, 40, -1.5) +
+        /* Gùi hành lý khổng lồ đeo sau lưng gầy */
+        giantLuggagePack(45, 62, 1) +
+        /* Thân chồn vàng mảnh khảnh hơi khom vai mặc áo hành giả xám đất vá */
+        '<path d="M44,54 C46,48 68,49 71,56 L73,88 C63,91 50,91 42,87 Z" fill="url(#ll-wea-robe)" ' + INK + '/>' +
+        /* Dây quai gùi chéo ngực + đai vải */
+        '<path d="M47,54 L67,82 M43,75 Q58,80 72,75" fill="none" stroke="#B5935A" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<rect x="46" y="77" width="10" height="8" rx="1.5" fill="#9E7E4E" ' + INKF + '/>' +
+        /* Tràng hạt gỗ nâu to */
+        walnutBeads(59, 56) +
+        /* Cổ gầy & Đầu chồn mõm nhọn nghiêng về trước */
+        '<path d="M53,45 L62,45 L64,56 L51,56 Z" fill="#BA822B" ' + INKF + '/>' +
+        weaselHead(61, 34, -1.4, false) +
+        /* Tay gầy chống cây Nguyệt Nha Sạn mộc */
         '<g class="rig-idle-arm">' +
-          '<rect x="79" y="20" width="5.5" height="90" rx="2.7" fill="#7D4C25" ' + INK2 + '/>' +
-          '<path d="M70,14 C75,26 89,26 94,14 C94,28 70,28 70,14 Z" fill="#CFD8E0" ' + INK2 + '/>' +
-          '<path d="M75,104 L88,104 L81.5,113 Z" fill="#CFD8E0" ' + INK2 + '/>' +
-          '<path d="M61,69 Q70,73 79,70" fill="none" stroke="#241712" stroke-width="9.5" stroke-linecap="round"/>' +
-          '<path d="M61,69 Q70,73 79,70" fill="none" stroke="#467E8F" stroke-width="5.5" stroke-linecap="round"/>' +
-          '<circle cx="80" cy="70" r="4.8" fill="#E39E38" ' + INK2 + '/>' +
+          '<path d="M94,20 Q96,62 93,108" fill="none" stroke="#231D19" stroke-width="5.8" stroke-linecap="round"/>' +
+          '<path d="M94,20 Q96,62 93,108" fill="none" stroke="#7A4C25" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path d="M84,12 C89,23 101,23 106,12 C106,26 84,26 84,12 Z" fill="#AEB8BC" ' + INK2 + '/>' +
+          '<path d="M88,101 H99 L93.5,111 Z" fill="#AEB8BC" ' + INK2 + '/>' +
+          '<path d="M68,61 Q81,66 93,62" fill="none" stroke="#231D19" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M68,61 Q81,66 93,62" fill="none" stroke="#58675D" stroke-width="4.4" stroke-linecap="round"/>' +
+          '<circle cx="93" cy="62" r="4" fill="#D2993D" ' + INKF + '/>' +
         '</g>' +
       '</g>'
     );
   }
 
   function buildWeaselWalk() {
-    return svg(146, 124,
-      '<ellipse class="rig-walk-shd" cx="68" cy="116" rx="28" ry="6" fill="#10291D"/>' +
-      /* Đuôi chồn vàng bông xù vẫy phía sau bên phải */
-      '<g class="rig-sway" style="--ox:10%;--oy:80%;animation-duration:.8s">' +
-        '<path d="M82,88 C102,94 114,82 108,68 C104,60 95,64 98,74 C98,80 90,82 82,82 Z" fill="#E39E38" ' + INK + '/>' +
-      '</g>' +
-      '<g class="rig-leg-b"><rect x="70" y="90" width="11" height="16" rx="5" fill="#233742" ' + INK + '/><ellipse cx="75" cy="108" rx="7.5" ry="5" fill="#20242C" ' + INK + '/></g>' +
-      '<g class="rig-leg-a"><rect x="52" y="90" width="11" height="16" rx="5" fill="#2E4A57" ' + INK + '/><ellipse cx="56" cy="108" rx="7.5" ry="5" fill="#20242C" ' + INK + '/></g>' +
+    return svg(150, 124,
+      WEA_DEFS +
+      '<ellipse class="rig-walk-shd" cx="72" cy="117" rx="32" ry="5.5" fill="#0E2419"/>' +
+      /* Đuôi chồn vàng bông xù dài phất phơ phía sau bên phải */
+      '<g transform="translate(86,90)"><g class="rig-sway" style="--ox:8%;--oy:80%;animation-duration:.85s">' +
+        '<path d="M0,0 C19,7 38,-1 36,-17 C34,-27 24,-26 24,-16 C24,-9 13,-6 0,-5 Z" fill="url(#ll-wea-fur)" ' + INK + '/>' +
+        '<path d="M35,-17 C32,-24 25,-24 25,-17 C28,-15 33,-14 35,-17 Z" fill="#F3E5C4"/>' +
+      '</g></g>' +
+      '<g class="rig-leg-b"><path d="M72,90 L73,109 H81 L80,90 Z" fill="#323F39" ' + INK2 + '/><ellipse cx="76" cy="112" rx="7" ry="3.8" fill="#5E462C" ' + INK2 + '/></g>' +
+      '<g class="rig-leg-a"><path d="M55,90 L53,109 H61 L63,90 Z" fill="#42524A" ' + INK2 + '/><ellipse cx="56" cy="112" rx="7" ry="3.8" fill="#6E5233" ' + INK2 + '/></g>' +
       '<g class="rig-walk-body">' +
-        '<g class="rig-arm-b"><path d="M79,70 Q90,78 89,88" fill="none" stroke="#241712" stroke-width="9.5" stroke-linecap="round"/><path d="M79,70 Q90,78 89,88" fill="none" stroke="#366473" stroke-width="5.5" stroke-linecap="round"/><circle cx="89" cy="89" r="4.5" fill="#E39E38" ' + INK2 + '/></g>' +
-        '<path d="M51,64 C51,60 83,60 83,64 L86,91 C86,95 48,95 48,91 Z" fill="#467E8F" ' + INK + '/>' +
-        '<rect x="50" y="80" width="34" height="6" rx="3" fill="#B57E42" ' + INK2 + '/>' +
-        prayerBeads(66, 66) +
-        weaselHead(66, 40, -2.7) +
-        '<g class="rig-arm-a" style="transform-origin:48% 55%">' +
-          '<g transform="translate(68,58) rotate(-22)">' +
-            '<rect x="-56" y="-3" width="114" height="6" rx="3" fill="#7D4C25" ' + INK2 + '/>' +
-            '<path d="M-64,-12 C-54,-4 -54,4 -64,12 C-52,10 -50,-10 -64,-12 Z" fill="#CFD8E0" ' + INK2 + '/>' +
-            '<path d="M52,-10 L66,0 L52,10 Z" fill="#CFD8E0" ' + INK2 + '/>' +
+        /* Gùi hành lý khổng lồ vá chằng chịt đè nặng phía sau bên phải */
+        giantLuggagePack(88, 66, -1) +
+        /* Thân chồn gầy khom người bước sang trái */
+        '<path d="M54,58 C57,52 78,52 82,58 L84,92 C74,95 61,95 52,91 Z" fill="url(#ll-wea-robe)" ' + INK + '/>' +
+        '<path d="M78,57 L58,85 M53,79 Q68,84 83,79" fill="none" stroke="#B5935A" stroke-width="3.2" stroke-linecap="round"/>' +
+        walnutBeads(66, 60) +
+        '<path d="M60,48 L70,48 L72,59 L58,59 Z" fill="#BA822B" ' + INKF + '/>' +
+        /* Đầu chồn mõm nhọn hướng sang trái */
+        weaselHead(62, 37, -2.5, true) +
+        /* Tay vác Nguyệt Nha Sạn mộc chéo vai */
+        '<g class="rig-arm-a" style="transform-origin:48% 58%">' +
+          '<g transform="translate(62,61) rotate(-17)">' +
+            '<path d="M-54,0 Q0,-2 54,0" fill="none" stroke="#231D19" stroke-width="5.6" stroke-linecap="round"/>' +
+            '<path d="M-54,0 Q0,-2 54,0" fill="none" stroke="#7A4C25" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M-62,-10 C-53,-3 -53,3 -62,10 C-51,9 -49,-9 -62,-10 Z" fill="#AEB8BC" ' + INK2 + '/>' +
+            '<path d="M50,-8 L63,0 L50,8 Z" fill="#AEB8BC" ' + INK2 + '/>' +
           '</g>' +
-          /* Bọc hành lý vải vá to tướng đung đưa */
-          '<g class="rig-sway" style="--ox:50%;--oy:10%;animation-duration:.7s">' +
-            '<circle cx="102" cy="67" r="14.5" fill="#DFB676" ' + INK + '/>' +
-            '<rect x="96" y="64" width="10" height="8" rx="1.5" fill="#B85242" ' + INK2 + '/>' +
-            '<path d="M96,54 L108,54 L102,46 Z" fill="#C99B57" ' + INK2 + '/>' +
-            '<path d="M93,56 Q102,62 111,56" fill="none" stroke="#7D4C25" stroke-width="2.2"/>' +
-          '</g>' +
-          '<path d="M53,68 Q45,67 45,61" fill="none" stroke="#241712" stroke-width="9.5" stroke-linecap="round"/>' +
-          '<path d="M53,68 Q45,67 45,61" fill="none" stroke="#467E8F" stroke-width="5.5" stroke-linecap="round"/>' +
-          '<circle cx="45" cy="61" r="4.8" fill="#E39E38" ' + INK2 + '/>' +
+          '<path d="M58,67 Q49,65 49,61" fill="none" stroke="#231D19" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M58,67 Q49,65 49,61" fill="none" stroke="#58675D" stroke-width="4.4" stroke-linecap="round"/>' +
+          '<circle cx="49" cy="61" r="4" fill="#D2993D" ' + INKF + '/>' +
         '</g>' +
       '</g>'
     );
@@ -518,7 +736,7 @@
           '<path d="M44,19 L51,12 L58,19 Z" fill="#F8CA3E" ' + INK2 + '/>' +
           '<circle cx="51" cy="31" r="1.7" fill="#E03B2F"/>' +
           cuteEyes(44.5, 57.5, 39, -1.6, false) +
-          '<path d="M48,46 Q51,48.5 54,46" fill="none" stroke="#241712" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<path d="M48,46 Q51,48.5 54,46" fill="none" stroke="#231D19" stroke-width="1.8" stroke-linecap="round"/>' +
         '</g>' +
         '<g class="rig-sway" style="--ox:60%;--oy:80%;animation-duration:1.8s">' +
           '<path d="M33,74 C24,62 20,50 22,42" fill="none" stroke="#3FA35D" stroke-width="2.4" stroke-linecap="round"/>' +
@@ -538,7 +756,7 @@
       '<g class="rig-idle-body">' +
         '<path d="M27,60 L69,60 L75,98 C62,102 34,102 21,98 Z" fill="#5998CC" ' + INK + '/>' +
         '<path d="M39,60 L57,60 L60,99 L36,99 Z" fill="#F5FAFF" ' + INK2 + '/>' +
-        '<circle cx="48" cy="82" r="6" fill="#241712"/><path d="M48,76 A6,6 0 0 1 48,88 A3,3 0 0 1 48,82 A3,3 0 0 0 48,76 Z" fill="#FFFFFF"/>' +
+        '<circle cx="48" cy="82" r="6" fill="#231D19"/><path d="M48,76 A6,6 0 0 1 48,88 A3,3 0 0 1 48,82 A3,3 0 0 0 48,76 Z" fill="#FFFFFF"/>' +
         '<g class="rig-head">' +
           '<path d="M40,18 L43,9 L53,9 L56,18 Z" fill="#F8CA3E" ' + INK2 + '/>' +
           mochiHead(48, 36, '#FFE2C6', '#F4C29B', 0.94, 0.94) +
@@ -606,10 +824,10 @@
           mochiHead(59, 36, '#FFE2C6', '#F4C29B', 0.92, 0.88) +
           '<path d="M41,25 C46,16 74,16 77,28 C68,22 50,22 41,25 Z" fill="#2B1C16" ' + INK2 + '/>' +
           cuteEyes(53, 66, 36, -1.1, false) +
-          '<circle cx="53" cy="36" r="6" fill="none" stroke="#241712" stroke-width="2"/>' +
-          '<circle cx="66" cy="36" r="6" fill="none" stroke="#241712" stroke-width="2"/>' +
-          '<line x1="59" y1="36" x2="60" y2="36" stroke="#241712" stroke-width="2"/>' +
-          '<path d="M56,44 Q60,47 64,44" fill="none" stroke="#241712" stroke-width="1.9" stroke-linecap="round"/>' +
+          '<circle cx="53" cy="36" r="6" fill="none" stroke="#231D19" stroke-width="2"/>' +
+          '<circle cx="66" cy="36" r="6" fill="none" stroke="#231D19" stroke-width="2"/>' +
+          '<line x1="59" y1="36" x2="60" y2="36" stroke="#231D19" stroke-width="2"/>' +
+          '<path d="M56,44 Q60,47 64,44" fill="none" stroke="#231D19" stroke-width="1.9" stroke-linecap="round"/>' +
         '</g>' +
       '</g>' +
       '<rect x="26" y="84" width="118" height="10" rx="4" fill="#C98A4B" ' + INK + '/>' +
@@ -623,20 +841,20 @@
     );
   }
 
-  /* Đăng ký đủ bộ 5 thầy trò Núi Lãng Lãng + 4 Chư vị Cố vấn */
+  /* Đăng ký đủ bộ 5 thầy trò Núi Lãng Lãng với tỉ lệ chiều cao chuẩn phim + 4 Chư vị Cố vấn */
   var gorStand = buildGorillaStand();
-  PX.def('ngokhong-di',    { wPx: 100, hPx: 96,  svg: buildGorillaWalk() });
-  PX.def('tang-di',        { wPx: 126, hPx: 136, svg: buildFrogOnPony(true, false) });
-  PX.def('batgioi-di',     { wPx: 116, hPx: 102, svg: buildLittlePigWalk() });
-  PX.def('satang-di',      { wPx: 120, hPx: 102, svg: buildWeaselWalk() });
+  PX.def('ngokhong-di',    { wPx: 122, hPx: 120, svg: buildGorillaWalk() });
+  PX.def('tang-di',        { wPx: 134, hPx: 134, svg: buildFrogOnPony(true, false) });
+  PX.def('batgioi-di',     { wPx: 110, hPx: 92,  svg: buildLittlePigWalk() });
+  PX.def('satang-di',      { wPx: 128, hPx: 106, svg: buildWeaselWalk() });
 
-  PX.def('ngokhong-dung',  { wPx: 76,  hPx: 92,  svg: gorStand });
-  PX.def('tang-dung',      { wPx: 116, hPx: 130, svg: buildFrogOnPony(false, true) });
-  PX.def('batgioi-dung',   { wPx: 88,  hPx: 94,  svg: buildLittlePigStand() });
-  PX.def('satang-dung',    { wPx: 78,  hPx: 92,  svg: buildWeaselStand() });
+  PX.def('ngokhong-dung',  { wPx: 104, hPx: 116, svg: gorStand });
+  PX.def('tang-dung',      { wPx: 128, hPx: 128, svg: buildFrogOnPony(false, true) });
+  PX.def('batgioi-dung',   { wPx: 92,  hPx: 88,  svg: buildLittlePigStand() });
+  PX.def('satang-dung',    { wPx: 102, hPx: 100, svg: buildWeaselStand() });
 
-  PX.def('tang-chibi',     { wPx: 82,  hPx: 126, svg: buildFrogMonkStand() });
-  PX.def('ngokhong-chibi', { wPx: 86,  hPx: 108, svg: gorStand });
+  PX.def('tang-chibi',     { wPx: 88,  hPx: 94,  svg: buildFrogMonkStand() });
+  PX.def('ngokhong-chibi', { wPx: 110, hPx: 124, svg: gorStand });
 
   PX.def('chuyengia-ban',  { wPx: 170, hPx: 124, svg: buildChuyenGia() });
   PX.def('chuyengia-dau',  { wPx: 1,   hPx: 1,   svg: '' });

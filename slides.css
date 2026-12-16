@@ -405,8 +405,8 @@ px-art canvas, px-art img, px-art svg { display: block; width: 100%; height: 100
   font: 700 16px/23px var(--f-body); transform: translate(-50%, -50%);
 }
 
-/* bầu trời mượt cho cảnh hành trình (slide 8) */
-.troi-xanh { background: linear-gradient(180deg, #53b2f6 0, #53b2f6 55px, #6cc1f8 175px, #88d1f9 272px, #a0ddfa 365px, #a0ddfa 100%); }
+/* bầu trời giấy Tuyên & thanh lục thủy mặc sáng sớm cho cảnh hành trình (slide 8) */
+.troi-xanh { background: linear-gradient(180deg, #CFE0D4 0%, #E3ECE0 36%, #F5ECD4 74%, #F0DCB2 100%); }
 
 /* cảnh cuộn ngang parallax mượt */
 .px-scroll { background-repeat: repeat-x; animation: px-scroll var(--dur) linear infinite; }
@@ -760,10 +760,13 @@ svg.a4g { overflow: visible; }
   display: flex; align-items: flex-end; justify-content: center; height: 120px;
 }
 .char-stage-art px-art {
-  scale: 1.18; transform-origin: center bottom;
+  scale: 1.06; transform-origin: center bottom;
   filter: drop-shadow(0 8px 12px rgba(0,0,0,.45));
 }
+.char-stage-art px-art[name="ngokhong-dung"] { scale: 1.0; }
 .char-stage-art px-art[name="tang-dung"] { scale: .92; }
+.char-stage-art px-art[name="satang-dung"] { scale: 1.06; }
+.char-stage-art px-art[name="batgioi-dung"] { scale: 1.14; }
 .char-hero.is-advisors { width: 274px; }
 .char-hero.is-advisors .char-stage-art px-art { scale: .84; margin: 0 -6px; }
 .char-pedestal {
@@ -774,6 +777,7 @@ svg.a4g { overflow: visible; }
 .char-alias {
   margin-top: 4px; font: 700 10.5px/13px var(--f-body);
   letter-spacing: .12em; color: #E6B325; text-transform: uppercase;
+  text-align: center; white-space: nowrap;
 }
 .char-info {
   flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px;
@@ -815,8 +819,11 @@ svg.a4g { overflow: visible; }
   box-shadow: 0 0 18px rgba(230,179,37,.45), inset 0 2px 0 #E6B325;
 }
 .roster-ava { height: 44px; display: flex; align-items: flex-end; justify-content: center; }
-.roster-ava px-art { scale: .46; transform-origin: center bottom; }
-.roster-ava px-art[name="tang-dung"] { scale: .36; }
+.roster-ava px-art { scale: .42; transform-origin: center bottom; }
+.roster-ava px-art[name="ngokhong-dung"] { scale: .37; }
+.roster-ava px-art[name="tang-dung"] { scale: .34; }
+.roster-ava px-art[name="satang-dung"] { scale: .42; }
+.roster-ava px-art[name="batgioi-dung"] { scale: .46; }
 .roster-ava px-art[name="quan-am"] { scale: .42; }
 .roster-name { font: 700 11.8px/14px var(--f-body); color: #f4f6f3; white-space: nowrap; }
 .roster-slot.is-active .roster-name { color: #E6B325; }

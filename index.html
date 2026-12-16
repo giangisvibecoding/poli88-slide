@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=8">
-  <link rel="stylesheet" href="slides.css?v=20">
-  <!-- nhân vật hoạt hình 2D có khớp chuyển động & cảnh nền vector mượt -->
+  <link rel="stylesheet" href="slides.css?v=21">
+  <!-- nhân vật hoạt hình 2D phong cách thủy mặc Núi Lãng Lãng & cảnh nền sơn thủy -->
   <script src="pixel/px.js?v=2"></script>
-  <script src="pixel/cast.js?v=10"></script>
+  <script src="pixel/cast.js?v=11"></script>
   <script src="pixel/walk.js?v=4"></script>
-  <script src="pixel/props.js?v=2"></script>
-  <script src="pixel/scenes.js?v=4"></script>
+  <script src="pixel/props.js?v=3"></script>
+  <script src="pixel/scenes.js?v=5"></script>
 </head>
 
 <body>
@@ -185,13 +185,36 @@
             <stop offset="0%" stop-color="#f5d47a" stop-opacity=".16"/>
             <stop offset="100%" stop-color="#f5d47a" stop-opacity="0"/>
           </linearGradient>
+          <linearGradient id="ll-cv-m1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#194B34" stop-opacity=".86"/>
+            <stop offset="72%" stop-color="#123827" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#0C261A" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ll-cv-mist" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E6EEDB" stop-opacity="0"/>
+            <stop offset="48%" stop-color="#E6EEDB" stop-opacity=".13"/>
+            <stop offset="100%" stop-color="#E6EEDB" stop-opacity="0"/>
+          </linearGradient>
         </defs>
         <circle cx="572" cy="158" r="205" fill="url(#cover-sun)"/>
         <circle cx="572" cy="158" r="138" fill="none" stroke="#e9b748" stroke-opacity=".24" stroke-width="1.5" stroke-dasharray="6 8"/>
         <polygon points="572,148 230,492 385,492" fill="url(#guide-ray)"/>
         <polygon points="572,148 410,492 545,492" fill="url(#guide-ray)"/>
-        <path d="M0 418L110 374L215 400L345 342L470 390L605 324L735 378L860 336L960 372V540H0Z" fill="#113224"/>
-        <path d="M0 446L95 412L205 434L320 396L445 430L575 382L695 420L825 392L960 426V540H0Z" fill="#0d271c"/>
+        <!-- Dãy Núi Lãng Lãng sơn thủy thủy mặc 3 lớp uốn lượn + sương mù lưu bạch -->
+        <path d="M0,414 C95,356 170,350 255,392 C350,318 445,308 545,368 C630,302 720,306 810,362 C875,326 922,332 960,358 V540 H0 Z" fill="url(#ll-cv-m1)"/>
+        <path d="M0,388 Q240,356 480,384 Q720,352 960,382 V458 H0 Z" fill="url(#ll-cv-mist)"/>
+        <path d="M0,444 C105,398 195,396 290,428 C390,378 485,374 585,416 C690,372 785,376 885,412 C922,398 944,402 960,414 V540 H0 Z" fill="#103122"/>
+        <path d="M0,468 C145,436 270,442 405,462 C550,432 690,436 820,458 C885,446 930,450 960,460 V540 H0 Z" fill="#0B2419"/>
+        <!-- Cành tùng vách đá thủy mặc & khóm lau sậy dọc đường mòn Lãng Lãng -->
+        <g opacity=".62">
+          <path d="M640,468 C642,448 634,432 642,414 C646,406 634,402 620,400 M642,424 C654,418 664,418 672,420" fill="none" stroke="#081C13" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M608,402 C620,391 644,391 656,400 C640,404 620,405 608,402 Z" fill="#123927"/>
+          <path d="M648,421 C658,412 676,412 684,420 C672,423 658,423 648,421 Z" fill="#143E2B"/>
+        </g>
+        <g stroke="#29593F" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8">
+          <path d="M68,494 Q63,472 56,464"/><path d="M74,494 Q77,472 84,465"/>
+          <path d="M598,494 Q594,474 587,466"/><path d="M606,494 Q610,473 618,466"/>
+        </g>
         <rect x="0" y="492" width="960" height="48" fill="#2c2312"/>
         <rect x="0" y="492" width="960" height="4" fill="#6b562a"/>
         <rect x="0" y="496" width="960" height="10" fill="#3a2f18"/>
@@ -236,10 +259,10 @@
           <text x="25" y="18.8" font-family="Arial,sans-serif" font-weight="800" font-size="6.6" fill="#2B180B" text-anchor="middle">LÃNG LÃNG</text>
         </g>
       </svg>
-      <px-art name="ngokhong-di" fps="6" frame="2" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:76px;top:427px"></px-art>
-      <px-art name="tang-di" fps="5" frame="0" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng" style="left:194px;top:386px"></px-art>
-      <px-art name="batgioi-di" fps="5" frame="1" title="Tiểu Trư Yêu · vai Bát Giới" style="left:332px;top:420px"></px-art>
-      <px-art name="satang-di" fps="6" frame="3" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:442px;top:420px"></px-art>
+      <px-art name="ngokhong-di" fps="6" frame="2" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:66px;top:402px"></px-art>
+      <px-art name="tang-di" fps="5" frame="0" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng" style="left:198px;top:388px"></px-art>
+      <px-art name="batgioi-di" fps="5" frame="1" title="Tiểu Trư Yêu · vai Bát Giới" style="left:342px;top:430px"></px-art>
+      <px-art name="satang-di" fps="6" frame="3" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:456px;top:416px"></px-art>
 
       <ol class="cover-flow" style="left:734px;top:92px">
         <li><i><img src="assets/img/icon-vanban.png" alt=""></i><span>Văn bản</span></li>
@@ -288,9 +311,9 @@
       <px-art name="canh-kinh-thu" class="bgimg"></px-art>
       <px-art name="cuon-giay-lon" style="left:35px;top:45px"></px-art>
       <px-art name="dong-ho-so" style="left:505px;top:200px"></px-art>
-      <px-art name="tang-chibi" class="anim hop" title="Đường Tăng" style="left:95px;top:347.5px;--px:5px"></px-art>
-      <px-art name="ngokhong-chibi" class="anim hop" title="Ngộ Không"
-        style="left:165px;top:367.5px;--px:5px;animation-delay:-.3s"></px-art>
+      <px-art name="tang-chibi" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:82px;top:384px"></px-art>
+      <px-art name="ngokhong-chibi" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không"
+        style="left:174px;top:354px;animation-delay:-.3s"></px-art>
       <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
       <div class="scroll-text" style="left:124px;top:106px;width:456px">
         <div class="scroll-lead">Các phòng ban ngày ngày cầu lời giải<br>về chính sách sản phẩm</div>
@@ -310,13 +333,13 @@
      ====================================================================== -->
     <section class="slide">
       <px-art name="canh-tay-tien" class="bgimg"></px-art>
-      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"
-        style="left:48.75px;top:412.5px;animation-delay:-.23s"></px-art>
-      <px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="left:123.75px;top:371.25px"></px-art>
-      <px-art name="batgioi-dung" class="anim hop" title="Bát Giới"
-        style="left:251.25px;top:408.75px;animation-delay:-.46s"></px-art>
-      <px-art name="satang-dung" class="anim hop" title="Sa Tăng"
-        style="left:337.5px;top:412.5px;animation-delay:-.69s"></px-art>
+      <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không"
+        style="left:36px;top:389px;animation-delay:-.23s"></px-art>
+      <px-art name="tang-dung" class="anim hop" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng" style="left:146px;top:377px"></px-art>
+      <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới"
+        style="left:282px;top:417px;animation-delay:-.46s"></px-art>
+      <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng"
+        style="left:378px;top:405px;animation-delay:-.69s"></px-art>
       <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
       <div class="quote-bar kinh"></div>
       <div class="quote" style="color:#26180a">“Kinh thư tuy nhiều, chân kinh tìm khó.<br>Bản đồ tuy có, đường đi chưa tỏ”</div>
@@ -328,7 +351,7 @@
     <section class="slide dark s-three-q">
       <div class="topbar">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
       <h1 class="title-d" style="left:46px;top:44px">Ba câu hỏi – Ba cửa ải</h1>
-      <div class="char-badge" style="left:858px;top:30px;transform:scale(.62)">
+      <div class="char-badge" style="left:852px;top:26px;transform:scale(.55)">
         <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art>
       </div>
 
@@ -430,10 +453,10 @@
         style="left:656.25px;top:255px;--from:-716.25px;--to:303.75px;--dur:340.0s;--steps:544;animation-delay:-238.8s"></px-art>
       <px-art name="may-3" class="anim may-troi"
         style="left:712.5px;top:266.25px;--from:-783.75px;--to:247.5px;--dur:294.6s;--steps:550;animation-delay:-223.9s"></px-art>
-      <px-art name="ngokhong-di" fps="6" frame="2" title="Ngộ Không" style="left:243.75px;top:401.25px"></px-art>
-      <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng" style="left:363.75px;top:360px"></px-art>
-      <px-art name="batgioi-di" fps="5" frame="1" title="Bát Giới" style="left:510px;top:393.75px"></px-art>
-      <px-art name="satang-di" fps="6" frame="3" title="Sa Tăng" style="left:626.25px;top:393.75px"></px-art>
+      <px-art name="ngokhong-di" fps="6" frame="2" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:220px;top:377px"></px-art>
+      <px-art name="tang-di" fps="5" frame="0" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng" style="left:354px;top:363px"></px-art>
+      <px-art name="batgioi-di" fps="5" frame="1" title="Tiểu Trư Yêu · vai Bát Giới" style="left:500px;top:405px"></px-art>
+      <px-art name="satang-di" fps="6" frame="3" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:618px;top:391px"></px-art>
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
       <div class="quote-bar"></div>
       <div class="quote">“Vạn dặm đường xa, muốn tới đích phải<br>chung một chí hướng"</div>
@@ -540,7 +563,7 @@
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
       <h1 class="title-d" style="left:47px;top:48px">Vì sao Web thay cho Excel + VBA?</h1>
-      <div class="char-badge" style="left:848px;top:32px;transform:scale(.78)">
+      <div class="char-badge" style="left:844px;top:26px;transform:scale(.64)">
         <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art>
       </div>
 
@@ -936,7 +959,7 @@
         <div><i>IV</i><svg class="ic ic4 card-ic"><use href="#ic-users"/></svg><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
         <div><i>V</i><svg class="ic ic4 card-ic"><use href="#ic-server"/></svg><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
       </div>
-      <div class="char-badge" style="left:102px;top:454px;transform:scale(.76)">
+      <div class="char-badge" style="left:102px;top:444px;transform:scale(.66)">
         <px-art name="ngokhong-di" fps="6" title="Ngộ Không hành trình"></px-art>
       </div>
       <div class="phase-no">PHẦN I / V</div>
@@ -1007,7 +1030,7 @@
         <div><i>IV</i><svg class="ic ic4 card-ic"><use href="#ic-users"/></svg><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
         <div><i>V</i><svg class="ic ic4 card-ic"><use href="#ic-server"/></svg><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
       </div>
-      <div class="char-badge" style="left:277px;top:454px;transform:scale(.76)">
+      <div class="char-badge" style="left:277px;top:444px;transform:scale(.66)">
         <px-art name="ngokhong-di" fps="6" title="Ngộ Không hành trình"></px-art>
       </div>
       <div class="phase-no">PHẦN II / V</div>
@@ -1186,7 +1209,7 @@
         <div><i>IV</i><svg class="ic ic4 card-ic"><use href="#ic-users"/></svg><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
         <div><i>V</i><svg class="ic ic4 card-ic"><use href="#ic-server"/></svg><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
       </div>
-      <div class="char-badge" style="left:452px;top:454px;transform:scale(.76)">
+      <div class="char-badge" style="left:452px;top:444px;transform:scale(.66)">
         <px-art name="ngokhong-di" fps="6" title="Ngộ Không hành trình"></px-art>
       </div>
       <div class="phase-no">PHẦN III / V</div>
@@ -1270,7 +1293,7 @@
         <div class="on anim glow-pulse"><i>IV</i><svg class="ic ic4 card-ic"><use href="#ic-users"/></svg><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
         <div><i>V</i><svg class="ic ic4 card-ic"><use href="#ic-server"/></svg><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
       </div>
-      <div class="char-badge" style="left:627px;top:454px;transform:scale(.76)">
+      <div class="char-badge" style="left:627px;top:444px;transform:scale(.66)">
         <px-art name="ngokhong-di" fps="6" title="Ngộ Không hành trình"></px-art>
       </div>
       <div class="phase-no">PHẦN IV / V</div>
@@ -1375,7 +1398,7 @@
         <div><i>IV</i><svg class="ic ic4 card-ic"><use href="#ic-users"/></svg><b>Quản trị dữ<br>liệu<br>&amp; người dùng</b></div>
         <div class="on anim glow-pulse"><i>V</i><svg class="ic ic4 card-ic"><use href="#ic-server"/></svg><b>Khai thác dữ<br>liệu<br>&amp; hạ tầng</b></div>
       </div>
-      <div class="char-badge" style="left:802px;top:454px;transform:scale(.76)">
+      <div class="char-badge" style="left:802px;top:444px;transform:scale(.66)">
         <px-art name="ngokhong-di" fps="6" title="Ngộ Không hành trình"></px-art>
       </div>
       <div class="phase-no">PHẦN V / V</div>
@@ -1652,7 +1675,7 @@
 
       <!-- gác cửa -->
       <div class="a4z" style="left:532px;top:158px">GÁC CỬA TỰ ĐỘNG</div>
-      <px-art name="satang-dung" class="anim hop" title="Sa Tăng giữ hành lý" style="left:836px;top:124px"></px-art>
+      <px-art name="satang-dung" class="anim hop" title="Sa Tăng giữ hành lý" style="left:834px;top:112px;transform:scale(.86);transform-origin:0 0"></px-art>
 
       <svg class="a4g ic ic4" style="left:532px;top:190px;width:54px;height:54px" viewBox="0 0 48 48">
         <use href="#ic-cal" width="48" height="48" />
@@ -1740,7 +1763,7 @@
           bộ</text>
       </svg>
       <px-art name="cuon-giay" class="anim float" style="left:199px;top:285px;--fy:-4px"></px-art>
-      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không canh vòng" style="left:30px;top:398px"></px-art>
+      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không canh vòng" style="left:28px;top:398px;transform:scale(.82);transform-origin:0 0"></px-art>
 
       <div class="a4row" style="top:150px"><i>1</i><svg class="ic ic4">
           <use href="#ic-lock" />
