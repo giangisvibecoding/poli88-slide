@@ -235,11 +235,12 @@ test('Task 3: index.html preserves all 52 slides, Slide 3 photo, and resolves 10
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
   assert.equal(slides.length, 52, 'deck must preserve exact existing count of 52 <section class="slide"> elements');
 
-  assert.ok(slides[2].includes('assets/img/s05-photo.jpeg?v=6'), 'Slide 3 real-photo 3K celestial composite must remain mounted');
-  assert.ok(slides[2].includes('s3-quote') && slides[2].includes('Bất thủ chân kinh, thệ bất hồi Đông Thổ'), 'Slide 3 must render the sacred quote via .s3-quote');
+  assert.ok(slides[4].includes('Ba câu hỏi – Ba cửa ải'), 'Slide 5 must be Ba câu hỏi – Ba cửa ải immediately before Tang Sanzang oath slide');
+  assert.ok(slides[5].includes('assets/img/s05-photo.jpeg?v=6'), 'Slide 6 real-photo 3K celestial composite must remain mounted after Ba câu hỏi');
+  assert.ok(slides[5].includes('s3-quote') && slides[5].includes('Bất thủ chân kinh, thệ bất hồi Đông Thổ'), 'Slide 6 must render the sacred quote via .s3-quote');
   const s03Buf = fs.readFileSync(path.join(ROOT, 'assets/img/s05-photo.jpeg'));
-  assert.ok(s03Buf.length > 300000, 'Slide 3 3K Retina composite should be high-bitrate JPEG (>300KB)');
-  assert.ok(!slides[2].includes('<px-art'), 'Slide 3 must not gain unexpected <px-art> elements');
+  assert.ok(s03Buf.length > 300000, 'Slide 6 3K Retina composite should be high-bitrate JPEG (>300KB)');
+  assert.ok(!slides[5].includes('<px-art'), 'Slide 6 must not gain unexpected <px-art> elements');
 
   const artNames = [...html.matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(artNames.length > 20, 'expected px-art references across deck');
@@ -252,7 +253,7 @@ test('Task 3: Slides 1 and 5 stage the full poster cast in back-to-front z-order
   const html = readText('index.html');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
 
-  for (const [label, slide] of [['Slide 1 (cover)', slides[0]], ['Slide 5 (Tây Thiên)', slides[4]]]) {
+  for (const [label, slide] of [['Slide 1 (cover)', slides[0]], ['Slide 4 (Tây Thiên)', slides[3]]]) {
     const names = [...slide.matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
     for (const req of ['co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
       assert.ok(names.includes(req), `${label} missing <px-art name="${req}">`);
@@ -386,7 +387,7 @@ test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanli
     assert.ok(parseInt(m[1], 10) >= 450, `phase overview ngokhong-di top:${m[1]}px overlaps yellow bar at 447.4px (need >= 450px)`);
   }
 
-  for (const [label, idx] of [['Slide 6', 5], ['Slide 11', 10]]) {
+  for (const [label, idx] of [['Slide 5', 4], ['Slide 11', 10]]) {
     const topMatch = slides[idx].match(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-dung"/);
     assert.ok(topMatch, `${label} missing top-right ngokhong-dung corner badge`);
     assert.ok(parseInt(topMatch[1], 10) >= 29, `${label} ngokhong-dung top:${topMatch[1]}px grazes .topbar border at 28.5px (need >= 29px)`);
