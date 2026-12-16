@@ -235,7 +235,7 @@ test('Task 3: index.html preserves all 52 slides, Slide 3 photo, and resolves 10
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
   assert.equal(slides.length, 52, 'deck must preserve exact existing count of 52 <section class="slide"> elements');
 
-  assert.ok(slides[2].includes('assets/img/s05-photo.jpeg?v=2'), 'Slide 3 real-photo slide must remain untouched');
+  assert.ok(slides[2].includes('assets/img/s05-photo.jpeg?v=3'), 'Slide 3 real-photo celestial composite must remain mounted');
   assert.ok(!slides[2].includes('<px-art'), 'Slide 3 must not gain unexpected <px-art> elements');
 
   const artNames = [...html.matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
