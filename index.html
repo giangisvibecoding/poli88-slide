@@ -183,9 +183,9 @@
             <stop offset="100%" stop-color="#1D4357"/>
           </linearGradient>
           <radialGradient id="ll2-cv-moonglow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFF9DC" stop-opacity=".56"/>
-            <stop offset="40%" stop-color="#F7D26A" stop-opacity=".28"/>
-            <stop offset="72%" stop-color="#4C8EA8" stop-opacity=".10"/>
+            <stop offset="0%" stop-color="#FFF9DC" stop-opacity=".58"/>
+            <stop offset="42%" stop-color="#F7D26A" stop-opacity=".28"/>
+            <stop offset="74%" stop-color="#4C8EA8" stop-opacity=".10"/>
             <stop offset="100%" stop-color="#0C1E33" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="ll2-cv-moon" cx="38%" cy="34%" r="68%">
@@ -194,10 +194,12 @@
             <stop offset="85%" stop-color="#F7DA7E"/>
             <stop offset="100%" stop-color="#EBB94B"/>
           </radialGradient>
-          <radialGradient id="ll2-cv-ray" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFF6C8" stop-opacity=".44"/>
-            <stop offset="65%" stop-color="#F7CF65" stop-opacity=".14"/>
-            <stop offset="100%" stop-color="#F7CF65" stop-opacity="0"/>
+          <radialGradient id="ll2-cv-corona" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF0" stop-opacity=".75"/>
+            <stop offset="66%" stop-color="#FFF7CE" stop-opacity=".58"/>
+            <stop offset="80%" stop-color="#FCE085" stop-opacity=".26"/>
+            <stop offset="92%" stop-color="#F5C756" stop-opacity=".08"/>
+            <stop offset="100%" stop-color="#F5C756" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="ll2-cv-cl1" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#274B64"/>
@@ -292,13 +294,10 @@
           <path d="M786,30.5 Q786,36 791.5,36 Q786,36 786,41.5 Q786,36 780.5,36 Q786,36 786,30.5 Z" fill="#FFFDF2"/>
         </g>
 
-        <!-- Vầng trăng rằm khổng lồ & hào quang Phật quang tỏa sáng sau 4 chư vị thần phật -->
-        <circle cx="556" cy="114" r="245" fill="url(#ll2-cv-moonglow)"/>
+        <!-- Vầng trăng rằm khổng lồ phát sáng dịu tỏa sau 4 chư vị thần phật -->
+        <circle cx="556" cy="114" r="260" fill="url(#ll2-cv-moonglow)"/>
         <g class="cv-moon-halo">
-          <!-- 12 tia hào quang vàng mềm tỏa đều quanh trăng rằm -->
-          <polygon points="556,-62 567,20 644,-38 607,38 708,26 636,78 732,114 646,125 708,202 632,165 644,266 592,194 556,290 545,204 468,266 505,190 404,202 476,150 380,114 466,103 404,26 480,63 468,-38 520,34" fill="url(#ll2-cv-ray)" opacity=".72"/>
-          <circle cx="556" cy="114" r="128" fill="none" stroke="#FCE592" stroke-opacity=".32" stroke-width="1.2" stroke-dasharray="6 5"/>
-          <circle cx="556" cy="114" r="114" fill="none" stroke="#FFF6CC" stroke-opacity=".52" stroke-width="1.8"/>
+          <circle cx="556" cy="114" r="154" fill="url(#ll2-cv-corona)"/>
         </g>
         <!-- Đĩa mặt trăng rằm rất to (đường kính 208px) + vân nguyệt cung gouache -->
         <circle cx="556" cy="114" r="104" fill="url(#ll2-cv-moon)" stroke="#FFFBE0" stroke-width="2" stroke-opacity=".90"/>
@@ -308,8 +307,6 @@
           <ellipse cx="526" cy="158" rx="26" ry="15" transform="rotate(-14 526 158)"/>
           <circle cx="614" cy="76" r="14"/>
         </g>
-        <!-- Dải tường vân vàng ngà lượn nhẹ chân mặt trăng -->
-        <path d="M418,196 C446,180 482,182 512,194 C540,184 576,186 604,198 C634,186 668,188 696,204 C664,210 622,208 584,212 C536,216 468,214 418,196 Z" fill="#FFF3C4" opacity=".28"/>
 
         <!-- Biển mây đêm ánh trăng viền bạc–vàng nằm thấp ở chân trời (mở thoáng toàn bộ bầu trời sao phía trên) -->
         <path d="M-20,382 C52,324 148,314 238,342 C308,284 416,262 520,282 C594,254 688,266 764,306 C836,282 910,286 975,314 V465 H-20 Z" fill="url(#ll2-cv-cl1)"/>
