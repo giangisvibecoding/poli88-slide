@@ -198,6 +198,10 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   from { transform: rotate(-9deg); }
   to   { transform: rotate(9deg); }
 }
+@keyframes rig-banner-wave {
+  0%   { transform: rotate(-2.2deg) skewX(-1.2deg); }
+  100% { transform: rotate(2.0deg) skewX(1.3deg); }
+}
 @keyframes rig-ear-l {
   from { transform: rotate(-10deg); }
   to   { transform: rotate(8deg); }
@@ -239,6 +243,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .rig-arm-b     { transform-box: fill-box; transform-origin: 50% 18%; animation: rig-arm-b .54s ease-in-out infinite; }
 .rig-idle-arm  { transform-box: fill-box; transform-origin: 50% 22%; animation: rig-idle-arm 2.0s ease-in-out -.3s infinite; }
 .rig-sway      { transform-box: fill-box; transform-origin: var(--ox, 15%) var(--oy, 50%); animation: rig-sway 1.3s ease-in-out infinite alternate; }
+.rig-banner-wave { transform-box: view-box; transform-origin: 31px 23px; animation: rig-banner-wave 2.6s ease-in-out infinite alternate; }
 .rig-ear-l     { transform-box: fill-box; transform-origin: 90% 45%; animation: rig-ear-l .85s ease-in-out infinite alternate; }
 .rig-ear-r     { transform-box: fill-box; transform-origin: 10% 45%; animation: rig-ear-r .85s ease-in-out infinite alternate; }
 .rig-orb       { transform-box: fill-box; transform-origin: 50% 50%; animation: rig-orb 1.7s ease-in-out infinite alternate; }
