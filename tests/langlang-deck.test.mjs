@@ -294,8 +294,8 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
   assert.ok(slides[0].includes('#06101E') && slides[0].includes('#0C1E33'), 'Slide 1 cover must render starry night sky gradient');
   assert.ok(slides[0].includes('ll2-cv-moon') && slides[0].includes('cv-star-a'), 'Slide 1 cover must include giant glowing moon and twinkling starfield');
   assert.ok(/F88\s+THIỀN\s+VIỆN/i.test(slides[0]) && slides[0].includes('ll2-cv-templeglow') && slides[0].includes('ll2-cv-templehalo') && slides[0].includes('ll2-cv-troof') && slides[0].includes('ll2-cv-troad'), 'Slide 1 cover must include glowing emerald-gold F88 Thien Vien monastery and clear winding road');
-  assert.ok(slides[0].includes('#FFF6D6'), 'Slide 1 cover title 88POLI must use luminous moonlight #FFF6D6 on dark night sky');
-  assert.ok(contrastRatio('#FFF6D6', '#0C1E33') >= 12, 'Slide 1 cover title #FFF6D6 must achieve >= 12:1 contrast on #0C1E33 night sky');
+  assert.ok(slides[0].includes('#FFE394') && slides[0].includes('#FCE8B2'), 'Slide 1 cover titles must use warm moonlight-honey gold (#FFE394 / #FCE8B2) on dark night sky');
+  assert.ok(contrastRatio('#FFE394', '#0C1E33') >= 12, 'Slide 1 cover title #FFE394 must achieve >= 12:1 contrast on #0C1E33 night sky');
 
   assert.ok(!slides[11].includes('background:#0a3929'), 'Slide 12 must drop dark inline background:#0a3929');
   assert.ok(slides[11].includes('#153B28'), 'Slide 12 heading must use high-contrast #153B28 on daylight sky');
@@ -408,11 +408,11 @@ test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanli
   }
 });
 
-test('Japanese shodo brush calligraphy font is bundled offline and applied to cover & narrative titles', () => {
+test('Classic warm brush calligraphy font (Merienda) is bundled offline and applied to cover & narrative titles', () => {
   for (const rel of [
-    'assets/fonts/protest-revolution-vi.woff2',
-    'assets/fonts/protest-revolution-latin-ext.woff2',
-    'assets/fonts/protest-revolution-latin.woff2',
+    'assets/fonts/merienda-vi.woff2',
+    'assets/fonts/merienda-latin-ext.woff2',
+    'assets/fonts/merienda-latin.woff2',
   ]) {
     const full = path.join(ROOT, rel);
     assert.ok(fs.existsSync(full), `missing offline font file ${rel}`);
@@ -426,10 +426,11 @@ test('Japanese shodo brush calligraphy font is bundled offline and applied to co
   const html = readText('index.html');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
 
-  assert.ok(/--f-brush:\s*"Protest Revolution"/.test(baseCss), 'styles.css must define --f-brush with "Protest Revolution"');
-  assert.ok(baseCss.includes('assets/fonts/protest-revolution-vi.woff2'), 'styles.css must load offline Vietnamese woff2');
-  assert.ok(baseCss.includes('assets/fonts/protest-revolution-latin.woff2'), 'styles.css must load offline Latin woff2');
-  assert.ok(/\.brush\s*\{[^}]*font-weight:\s*400[^}]*font-synthesis:\s*none/i.test(baseCss), 'styles.css .brush must use font-weight: 400 and font-synthesis: none');
+  assert.ok(/--f-brush:\s*"Merienda"/.test(baseCss), 'styles.css must define --f-brush with "Merienda"');
+  assert.ok(!/Protest Revolution/i.test(baseCss), 'styles.css must no longer reference Protest Revolution');
+  assert.ok(baseCss.includes('assets/fonts/merienda-vi.woff2'), 'styles.css must load offline Vietnamese woff2');
+  assert.ok(baseCss.includes('assets/fonts/merienda-latin.woff2'), 'styles.css must load offline Latin woff2');
+  assert.ok(/\.brush\s*\{[^}]*font-weight:\s*700[^}]*font-synthesis:\s*none/i.test(baseCss), 'styles.css .brush must use font-weight: 700 and font-synthesis: none');
 
   assert.ok(/<div class="brush"[^>]*>DỰ ÁN NỀN TẢNG<\/div>/.test(slides[0]), 'Slide 1 "DỰ ÁN NỀN TẢNG" must use class="brush"');
   assert.ok(/<div class="brush"[^>]*>88POLI<\/div>/.test(slides[0]), 'Slide 1 "88POLI" must use class="brush"');
