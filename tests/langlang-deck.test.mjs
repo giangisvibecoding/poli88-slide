@@ -205,3 +205,81 @@ test('Task 2: SVG <defs> IDs are globally unique across cast.js + props.js + sce
     }
   }
 });
+
+test('Task 3: index.html preserves all 52 slides, Slide 3 photo, and resolves 100% of <px-art name>', () => {
+  const lib = loadPxLib();
+  const html = readText('index.html');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+  assert.equal(slides.length, 52, 'deck must preserve exact existing count of 52 <section class="slide"> elements');
+
+  assert.ok(slides[2].includes('assets/img/s05-photo.jpeg?v=2'), 'Slide 3 real-photo slide must remain untouched');
+  assert.ok(!slides[2].includes('<px-art'), 'Slide 3 must not gain unexpected <px-art> elements');
+
+  const artNames = [...html.matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(artNames.length > 20, 'expected px-art references across deck');
+  for (const name of artNames) {
+    assert.ok(lib[name], `<px-art name="${name}"> in index.html does not exist in PX.lib`);
+  }
+});
+
+test('Task 3: Slides 1 and 5 stage the full poster cast in back-to-front z-order and Slide 8 carries the hero banner', () => {
+  const html = readText('index.html');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  for (const [label, slide] of [['Slide 1 (cover)', slides[0]], ['Slide 5 (Tây Thiên)', slides[4]]]) {
+    const names = [...slide.matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
+    for (const req of ['co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
+      assert.ok(names.includes(req), `${label} missing <px-art name="${req}">`);
+    }
+    const iFlag = names.indexOf('co-anh-hung');
+    const iPony = names.indexOf('bach-ma');
+    const iGor = names.indexOf('ngokhong-dung');
+    const iPig = names.indexOf('batgioi-dung');
+    const iFrog = names.indexOf('tang-dung');
+    const iWea = names.indexOf('satang-dung');
+    assert.ok(iFlag < iGor && iPony < iGor, `${label}: co-anh-hung and bach-ma must sit behind ngokhong-dung`);
+    assert.ok(iGor < iPig && iGor < iFrog && iGor < iWea, `${label}: ngokhong-dung must sit behind foreground trio`);
+  }
+
+  const s8Names = [...slides[7].matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
+  for (const req of ['co-anh-hung', 'ngokhong-di', 'tang-di', 'batgioi-di', 'satang-di']) {
+    assert.ok(s8Names.includes(req), `Slide 8 missing <px-art name="${req}">`);
+  }
+});
+
+test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero window, .s-kinh roller integrity, and global SVG ID uniqueness', () => {
+  const lib = loadPxLib();
+  const html = readText('index.html');
+  const css = readText('slides.css');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  assert.ok(slides[0].includes('#153B28'), 'Slide 1 cover titles must use dark forest-ink #153B28 on daylight sky');
+  assert.ok(!slides[0].includes('#f6e7c5'), 'Slide 1 must not use pale #f6e7c5 title on daylight sky');
+
+  assert.ok(!slides[11].includes('background:#0a3929'), 'Slide 12 must drop dark inline background:#0a3929');
+  assert.ok(slides[11].includes('#153B28'), 'Slide 12 heading must use high-contrast #153B28 on daylight sky');
+
+  assert.ok(/\.s-cover\s*\{[\s\S]*?#7FBFBE/i.test(css), 'slides.css .s-cover must use #7FBFBE daylight sky');
+  assert.ok(/\.troi-xanh\s*\{[\s\S]*?#7FBFBE/i.test(css), 'slides.css .troi-xanh must use #7FBFBE daylight sky');
+  assert.ok(/\.char-hero\s*\{[\s\S]*?#7FBFBE[\s\S]*?#95B34F/i.test(css), 'slides.css .char-hero must render daylight sky + grass window');
+  assert.ok(/\.char-alias\s*\{[\s\S]*?rgba\(18,\s*48,\s*34/i.test(css) || /\.char-alias\s*\{[\s\S]*?#153B28/i.test(css), 'slides.css .char-alias must have dark pill backdrop over grass');
+  assert.ok(/prefers-reduced-motion:\s*reduce/.test(css), 'slides.css must pause px-art SVG animations under prefers-reduced-motion: reduce');
+
+  const kinhCount = (html.match(/data-fx="cuon"/g) || []).length;
+  assert.equal(kinhCount, 5, 'all 5 Act opener slides must preserve data-fx="cuon"');
+  assert.ok(css.includes('.kinh-roller'), 'slides.css must preserve .kinh-roller for deck.js');
+
+  const seen = new Map();
+  for (const [key, spec] of Object.entries(lib)) {
+    if (!spec.svg) continue;
+    for (const id of extractDefsIds(spec.svg)) {
+      assert.ok(!seen.has(id), `duplicate SVG <defs> id="${id}" in '${key}' (already used in '${seen.get(id)}')`);
+      seen.set(id, key);
+    }
+  }
+  const htmlDefsIds = extractDefsIds(html);
+  for (const id of htmlDefsIds) {
+    assert.ok(!seen.has(id), `inline index.html <defs> id="${id}" collides with PX.lib['${seen.get(id)}']`);
+    seen.set(id, 'index.html');
+  }
+});
