@@ -2,53 +2,82 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Kho hình pixel · Poli88</title>
+<title>Kho hình 2D SVG · Poli88 Núi Lãng Lãng</title>
+<link rel="stylesheet" href="../styles.css">
 <script src="px.js"></script>
 <script src="cast.js"></script>
 <script src="walk.js"></script>
 <script src="props.js"></script>
 <script src="scenes.js"></script>
 <style>
-  body { margin: 0; padding: 32px; background: #14291d; color: #f4f7f2; font: 14px/1.4 Arial, sans-serif; }
+  html, body { height: auto; overflow: auto; }
+  body { margin: 0; padding: 28px 32px; background: #7FBFBE; color: #153B28; font: 14px/1.4 Arial, sans-serif; transition: background .25s ease, color .25s ease; }
+  body.dark-bg { background: #14291d; color: #f4f7f2; }
+  .head-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   h1 { margin: 0 0 4px; font-size: 22px; }
-  p.lead { margin: 0 0 24px; color: #a9c2b3; }
-  h2 { margin: 28px 0 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #e3b341; }
+  p.lead { margin: 0 0 20px; opacity: .88; }
+  #toggleBg {
+    padding: 8px 14px; border-radius: 8px; border: 1.5px solid #153B28;
+    background: #F3F8F3; color: #153B28; font: 700 13px/1 Arial, sans-serif; cursor: pointer;
+  }
+  body.dark-bg #toggleBg { background: #1f3b2b; color: #f4f7f2; border-color: #e3b341; }
+  h2 { margin: 26px 0 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9E391B; }
+  body.dark-bg h2 { color: #e3b341; }
   .grid { display: flex; flex-wrap: wrap; gap: 14px; }
-  .card { background: #1f3b2b; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .card .art { display: flex; align-items: flex-end; justify-content: center; min-height: 60px; }
-  .card code { color: #fff; font: 700 13px/1 Consolas, monospace; }
-  .card small { color: #a9c2b3; }
+  .card {
+    background: rgba(255,255,255,.55); border: 1px solid rgba(21,59,40,.2);
+    border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    min-width: 132px;
+  }
+  body.dark-bg .card { background: #1f3b2b; border-color: #355845; }
+  .card .art { display: flex; align-items: flex-end; justify-content: center; min-height: 78px; }
+  .card.is-scene { width: 280px; }
+  .card.is-scene .art { width: 256px; height: 144px; overflow: hidden; border-radius: 6px; border: 1px solid rgba(21,59,40,.22); }
+  .card.is-scene px-art { width: 256px !important; height: 144px !important; }
+  .card code { font: 700 13px/1 Consolas, monospace; color: #153B28; }
+  body.dark-bg .card code { color: #fff; }
+  .card small { opacity: .8; font-size: 11.5px; }
   px-art { display: block; }
-  px-art canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-  .hop { transform-origin: 50% 100%; animation: hop .8s steps(1, end) infinite; }
-  @keyframes hop { 50% { transform: scale(1.02, .96); } }
+  px-art svg, px-art img, px-art canvas { display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
-<h1>Kho hình pixel</h1>
-<p class="lead">Mọi hình dưới đây là code (pixel/cast.js, props.js, scenes.js). Dùng trên slide:
-  <code>&lt;px-art name="tên" style="left:..px;top:..px"&gt;&lt;/px-art&gt;</code> — thêm <code>class="anim hop"</code> để nhún, <code>fps="6"</code> để đi bộ,
-  <code>flip</code> để quay mặt, <code>px="5"</code> để phóng to, <code>recolor="a:#c00"</code> để đổi màu.</p>
+<div class="head-bar">
+  <div>
+    <h1>Kho nhân vật, đạo cụ &amp; cảnh nền · 88POLI Núi Lãng Lãng</h1>
+    <p class="lead">Tất cả hình bên dưới là SVG vector trong <code>pixel/cast.js</code>, <code>props.js</code>, <code>scenes.js</code>.</p>
+  </div>
+  <button id="toggleBg" type="button">Đổi nền: Trời Lãng Lãng / F88 Tối</button>
+</div>
 <div id="out"></div>
 <script>
+  document.getElementById('toggleBg').addEventListener('click', function () {
+    document.body.classList.toggle('dark-bg');
+  });
   var out = document.getElementById('out');
-  var names = Object.keys(PX.lib);
+  var names = Object.keys(PX.lib).filter(function (n) { return n !== 'chuyengia-dau'; });
   var isScene = function (n) { return n.indexOf('canh-') === 0; };
-  var isCast = function (n) { return /^(tang|ngokhong|batgioi|satang|chuyengia)/.test(n); };
-  [['Nhân vật', isCast], ['Đạo cụ', function (n) { return !isCast(n) && !isScene(n); }], ['Cảnh nền', isScene]].forEach(function (g) {
+  var isCast = function (n) { return /^(tang|ngokhong|batgioi|satang|bach-ma|chuyengia|bo-de|quan-am|thai-|nguyen-|thien-)/.test(n); };
+  [['Nhân vật & Bạch Mã', isCast], ['Đạo cụ & Cờ', function (n) { return !isCast(n) && !isScene(n); }], ['Cảnh nền', isScene]].forEach(function (g) {
     var h = document.createElement('h2'); h.textContent = g[0]; out.appendChild(h);
     var grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
     names.filter(g[1]).forEach(function (n) {
       var spec = PX.lib[n], scene = isScene(n);
-      var card = document.createElement('div'); card.className = 'card';
+      var card = document.createElement('div'); card.className = 'card' + (scene ? ' is-scene' : '');
       var wrap = document.createElement('div'); wrap.className = 'art';
       var el = document.createElement('px-art'); el.setAttribute('name', n);
-      if (scene) el.setAttribute('px', spec.px * 0.5);
-      else if (spec.frames) el.setAttribute('fps', 6);   // có khung đi bộ -> đi tại chỗ
-      else if (g[0] === 'Nhân vật') el.className = 'hop';
+      if (scene && spec.scrollSvg) {
+        el.setAttribute('rows', '106-144');
+        el.setAttribute('scroll', '12');
+      }
       wrap.appendChild(el); card.appendChild(wrap);
-      grid.appendChild(card);  // connected -> drawn, so spec.w / spec.h are known
-      card.insertAdjacentHTML('beforeend', '<code>' + n + '</code><small>' + spec.w + '×' + spec.h + ' ô · ' + Object.keys(spec.palette).length + ' màu</small>');
+      grid.appendChild(card);
+      var meta = spec.svg
+        ? (spec.wPx + '×' + spec.hPx + 'px · SVG')
+        : (spec.scrollSvg
+            ? (spec.wPx + '×' + spec.hPx + 'px · Parallax SVG')
+            : (spec.palette ? (spec.w + '×' + spec.h + ' ô · ' + Object.keys(spec.palette).length + ' màu') : (spec.wPx + '×' + spec.hPx + 'px')));
+      card.insertAdjacentHTML('beforeend', '<code>' + n + '</code><small>' + meta + '</small>');
     });
   });
 </script>
