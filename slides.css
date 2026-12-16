@@ -1153,6 +1153,667 @@ svg.a4g { overflow: visible; }
   background: #132a1f; border: 1.2px solid #E6B325; color: #E6B325;
 }
 
+/* =========================================================================
+   Hệ thống Concept Tây Du Cổ Đồ (.td-scroll) & Bảo Kính Triển Lãm (.section)
+   Đồng bộ toàn bộ 52 slide theo phong cách cổ đồ giấy da + sơn mài ngọc bích
+   ========================================================================= */
+.slide.td-scroll {
+  background-color: #EFE0B9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540' preserveAspectRatio='none'%3E%3Cg stroke='%23B89458' stroke-opacity='.15' stroke-width='1' fill='none'%3E%3Cellipse cx='480' cy='284' rx='442' ry='210'/%3E%3Cellipse cx='480' cy='284' rx='338' ry='154' stroke-dasharray='5 6'/%3E%3C/g%3E%3Cg fill='%23D7BD89' stroke='%239C7A46' stroke-opacity='.34' stroke-width='1.1' opacity='.46'%3E%3Cpath d='M18,526 Q74,460 134,488 Q192,440 262,526 Z'/%3E%3Cpath d='M676,526 Q738,448 798,480 Q860,430 942,526 Z'/%3E%3Cpath d='M368,144 Q414,98 462,126 Q504,94 552,144 Z' opacity='.38'/%3E%3C/g%3E%3Cg fill='%23FBF5E4' stroke='%23B69458' stroke-width='1' opacity='.62'%3E%3Cpath d='M788,128 Q798,116 814,121 Q826,112 840,121 Q850,121 852,128 Z'/%3E%3C/g%3E%3Crect x='14' y='31' width='932' height='500' rx='6' fill='none' stroke='%239A6E36' stroke-width='1.8'/%3E%3Crect x='19' y='35' width='922' height='492' rx='4' fill='none' stroke='%23BA9356' stroke-width='.9' stroke-dasharray='6 3'/%3E%3Cg fill='none' stroke='%238F2D1E' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M22,51 V38 H35'/%3E%3Cpath d='M938,51 V38 H925'/%3E%3Cpath d='M22,511 V524 H35'/%3E%3Cpath d='M938,511 V524 H925'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 46%, #FAF0D7 0%, #F0DFB8 56%, #DEC189 100%);
+  background-size: 100% 100%, 100% 100%;
+  color: #1A2E23;
+}
+.slide.td-scroll.act4,
+.slide.td-scroll.act5 {
+  background-color: #EFE0B9 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540' preserveAspectRatio='none'%3E%3Cg stroke='%23B89458' stroke-opacity='.15' stroke-width='1' fill='none'%3E%3Cellipse cx='480' cy='284' rx='442' ry='210'/%3E%3Cellipse cx='480' cy='284' rx='338' ry='154' stroke-dasharray='5 6'/%3E%3C/g%3E%3Cg fill='%23D7BD89' stroke='%239C7A46' stroke-opacity='.34' stroke-width='1.1' opacity='.46'%3E%3Cpath d='M18,526 Q74,460 134,488 Q192,440 262,526 Z'/%3E%3Cpath d='M676,526 Q738,448 798,480 Q860,430 942,526 Z'/%3E%3C/g%3E%3Cg fill='%23FBF5E4' stroke='%23B69458' stroke-width='1' opacity='.62'%3E%3Cpath d='M788,128 Q798,116 814,121 Q826,112 840,121 Q850,121 852,128 Z'/%3E%3C/g%3E%3Crect x='14' y='31' width='932' height='500' rx='6' fill='none' stroke='%239A6E36' stroke-width='1.8'/%3E%3Crect x='19' y='35' width='922' height='492' rx='4' fill='none' stroke='%23BA9356' stroke-width='.9' stroke-dasharray='6 3'/%3E%3Cg fill='none' stroke='%238F2D1E' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M22,51 V38 H35'/%3E%3Cpath d='M938,51 V38 H925'/%3E%3Cpath d='M22,511 V524 H35'/%3E%3Cpath d='M938,511 V524 H925'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 46%, #FAF0D7 0%, #F0DFB8 56%, #DEC189 100%) !important;
+  color: #1A2E23;
+}
+
+.td-eyebrow {
+  font: 700 10.6px/13px var(--f-body); letter-spacing: 1.4px; color: #9E2F20;
+  white-space: nowrap; z-index: 4;
+}
+.td-seal {
+  padding: 4px 8px; border-radius: 4px; text-align: center;
+  background: #B53326; border: 1.2px solid #7A1F16;
+  box-shadow: inset 0 0 0 1.4px rgba(248, 231, 190, .85), 0 3px 8px rgba(74, 30, 12, .2);
+  font: 800 8.5px/11px var(--f-body); letter-spacing: .7px; color: #FFF4D4;
+  pointer-events: none; z-index: 4;
+}
+.td-seal em { display: block; font-style: normal; color: #FFE082; }
+
+.td-scroll .title-d,
+.td-scroll .title-xl,
+.td-scroll .a4-title,
+.td-scroll .a5-title { color: #163A2A; }
+.td-scroll .subtitle-d,
+.td-scroll .a4-sub,
+.td-scroll .a5-sub { color: #4F3D24; }
+.td-scroll .eyebrow,
+.td-scroll .a4z { color: #9E2F20; }
+.td-scroll .a4z.bad { color: #A6241C; }
+.td-scroll .pgno { color: #785020 !important; }
+.td-scroll .vsep { background: #C29B5B; }
+
+/* ---------- Hồi 1 · Slide 5 (Ba câu hỏi – Ba cửa ải trên cổ đồ) ---------- */
+.td-scroll.s-three-q .gate-row {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.5px solid #A88342;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+}
+.td-scroll.s-three-q .gate-ic { background: #12291E; border-color: #E6B325; }
+.td-scroll.s-three-q .gate-chips span { background: #12291E; border-color: #426E54; color: #E2F4E8; }
+.td-scroll.s-three-q .gate-pain {
+  background: linear-gradient(180deg, #562018 0%, #38140F 100%);
+  border: 1.4px solid #D96E5B; color: #FFE4DC;
+}
+.td-scroll.s-three-q .banner {
+  background: linear-gradient(90deg, #7C2217 0%, #9E2F20 50%, #7C2217 100%);
+  border: 1.6px solid #E6B325; color: #FFF5DA;
+  box-shadow: 0 4px 12px rgba(74, 30, 12, .22);
+}
+
+/* ---------- Hồi 2 · Slide 9 (Một nguồn tri thức chung trên cổ đồ) ---------- */
+.td-scroll.s-hub .hub {
+  background: radial-gradient(circle at 38% 30%, #245A3E 0%, #153525 100%);
+  border: 3px solid #D49B27;
+  box-shadow: 0 10px 26px rgba(54, 35, 10, .28), inset 0 0 0 4px rgba(230, 179, 37, .22);
+  color: #FFF6DF;
+}
+.td-scroll.s-hub .hub small { color: #FFE394; }
+.td-scroll.s-hub .tree-h,
+.td-scroll.s-hub .tree-v,
+.td-scroll.s-hub .tree-arrow::before { background: #9E2F20; }
+.td-scroll.s-hub .tree-arrow::after { border-left-color: #9E2F20; }
+.td-scroll.s-hub .pillar {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.5px solid #A88342;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+  color: #FAF6EC;
+}
+.td-scroll.s-hub .pillar .no { color: #FFE394; }
+.td-scroll.s-hub .pillar p { color: #D4E6DA; }
+
+/* ---------- Hồi 2 · Slide 10 (Mô hình 3C trên cổ đồ) ---------- */
+.td-scroll.s-3c .c3-card {
+  background: linear-gradient(165deg, #1E4431 0%, #142E21 100%);
+  border: 1.5px solid #A88342;
+  box-shadow: 0 10px 22px rgba(54, 35, 10, .24);
+}
+.td-scroll.s-3c .c3-card.hi {
+  border-color: #E6B325;
+  box-shadow: 0 10px 24px rgba(54, 35, 10, .26), inset 0 0 0 1px rgba(230, 179, 37, .35);
+}
+.td-scroll.s-3c.has-step .c3-card { opacity: .52; }
+.td-scroll.s-3c.has-step .c3-card.step-lit {
+  opacity: 1; border-color: #E6B325;
+  box-shadow: 0 16px 32px rgba(54, 35, 10, .34), 0 0 24px rgba(230, 179, 37, .48), inset 0 0 0 1px rgba(230, 179, 37, .42);
+}
+
+/* ---------- Hồi 2 · Slide 11 (Web vs Excel + VBA trên cổ đồ) ---------- */
+.td-scroll.s-vs .vs-panel.bad {
+  background: linear-gradient(180deg, #4B211A 0%, #2F140E 100%);
+  border: 1.6px solid #C6524A;
+  box-shadow: 0 8px 18px rgba(74, 30, 12, .24);
+}
+.td-scroll.s-vs .vs-lbl.bad { color: #FFB8A6; }
+.td-scroll.s-vs .vs-panel.bad .vs-sub { color: #F2D2C7; }
+.td-scroll.s-vs .vs-chip {
+  background: rgba(255, 160, 138, .12);
+  border-color: rgba(242, 146, 124, .48);
+  color: #FFE4DC;
+}
+.td-scroll.s-vs .vs-panel.good {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.8px solid #D49B27;
+  box-shadow: 0 8px 18px rgba(54, 35, 10, .24);
+}
+.td-scroll.s-vs .vs-tile { background: #12291E; border-color: #3E6B50; }
+.td-scroll.s-vs .vs-tile small { color: #CFE2D5; }
+
+/* ---------- Hồi 2 · Slide 14 (OKR 3 trụ cột trên cổ đồ) ---------- */
+.td-scroll.s-okr .okr3 {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.5px solid #A88342;
+  box-shadow: 0 8px 18px rgba(54, 35, 10, .22);
+}
+.td-scroll.s-okr .okr3.hi {
+  border-color: #E6B325;
+  box-shadow: 0 10px 22px rgba(54, 35, 10, .26), inset 0 0 0 1px rgba(230, 179, 37, .3);
+}
+.td-scroll.s-okr .okr3-hero,
+.td-scroll.s-okr .okr3-kr { background: #12291E; border-color: #3B664C; }
+.td-scroll.s-okr .okr3-kr small { color: #C2D9CA; }
+
+/* ---------- Hồi 2 · Slide 15 (Phân vai & chuyển giao trên cổ đồ) ---------- */
+.td-scroll.s-roles .char-card {
+  background: linear-gradient(135deg, #1D4330 0%, #142D20 65%, #1B3D2C 100%);
+  border: 1.6px solid #A88342;
+  box-shadow: 0 8px 18px rgba(54, 35, 10, .22);
+}
+.td-scroll.s-roles .char-card.step-lit {
+  border-color: #D49B27;
+  box-shadow: 0 8px 20px rgba(54, 35, 10, .24), inset 0 0 26px rgba(230, 179, 37, .14);
+}
+.td-scroll.s-roles .roster-slot {
+  background: rgba(255, 251, 240, .92);
+  border: 1.3px solid #C29B5B;
+  opacity: .84;
+  box-shadow: 0 3px 8px rgba(74, 48, 16, .12);
+}
+.td-scroll.s-roles .roster-name { color: #163A2A; }
+.td-scroll.s-roles .roster-slot.is-active {
+  opacity: 1;
+  background: linear-gradient(180deg, #1F4733 0%, #153224 100%);
+  border-color: #E6B325;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .25), inset 0 2px 0 #E6B325;
+}
+.td-scroll.s-roles .roster-slot.is-active .roster-name { color: #FFE394; }
+.td-scroll.s-roles .ho-step {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.3px solid #A88342;
+  box-shadow: 0 4px 10px rgba(54, 35, 10, .18);
+}
+.td-scroll.s-roles .ho-step small { color: #D2E4D8; }
+
+/* ---------- Hồi 3 · Slides 17, 19, 28, 33, 39 (5 chặng hành trình cổ đồ) ---------- */
+.td-scroll.s-act3-map .phases > div {
+  background: rgba(255, 251, 240, .93);
+  border: 1.4px solid #C29B5B;
+  border-top: 3.5px solid #1F5C3F;
+  border-radius: 8px;
+  color: #163A2A;
+  box-shadow: 0 5px 12px rgba(74, 48, 16, .14);
+}
+.td-scroll.s-act3-map .phases > div::before { border-top-color: #D5BA84; }
+.td-scroll.s-act3-map .phases > div::after { background: #C29B5B; border-radius: 2px; }
+.td-scroll.s-act3-map .phases i { color: #9A6E36; }
+.td-scroll.s-act3-map .phases > div .card-ic { color: #1F5C3F; opacity: .88; }
+.td-scroll.s-act3-map .phases > .on {
+  background: linear-gradient(180deg, #1E4632 0%, #132E20 100%);
+  border: 2px solid #E6B325;
+  border-top: 3.5px solid #E6B325;
+  color: #FAF6EC;
+  box-shadow: 0 10px 22px rgba(54, 35, 10, .28), 0 0 18px rgba(230, 179, 37, .42);
+}
+.td-scroll.s-act3-map .phases > .on i { color: #FFE394; }
+.td-scroll.s-act3-map .phases > .on .card-ic { color: #FFE394; opacity: 1; }
+.td-scroll.s-act3-map .phases > .on::before { border-color: rgba(230, 179, 37, .42); }
+.td-scroll.s-act3-map .phases > .on::after { background: #B53326; box-shadow: 0 0 8px rgba(230, 179, 37, .65); }
+.td-scroll.s-act3-map .phase-no {
+  padding: 4px 11px; border-radius: 99px;
+  background: #8F2D1E; border: 1.2px solid #E6B325;
+  color: #FFF5DA; font-weight: 700;
+  box-shadow: 0 3px 8px rgba(60, 24, 10, .2);
+}
+
+/* ---------- Hồi 3 · Slide 18 (Toàn cảnh 88POLI trên cổ đồ) ---------- */
+.td-scroll.s-overview .kpi {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.4px solid #A88342; border-top: 3px solid #E6B325;
+  border-radius: 8px;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .2);
+}
+.td-scroll.s-overview .kpi b { color: #FFE394; }
+.td-scroll.s-overview .mix {
+  background: rgba(255, 251, 240, .94);
+  border: 1.3px solid #C29B5B; border-top: 3px solid #1F5C3F;
+  border-radius: 8px;
+  box-shadow: 0 5px 12px rgba(74, 48, 16, .14);
+}
+.td-scroll.s-overview .mix > b { color: #163A2A; }
+.td-scroll.s-overview .mix .bar { border-radius: 4px; overflow: hidden; }
+.td-scroll.s-overview .mix .bar span:nth-child(1) { background: #D49B27; }
+.td-scroll.s-overview .mix .bar span:nth-child(2) { background: #2E7D57; }
+.td-scroll.s-overview .mix .bar span:nth-child(3) { background: #163A2A; }
+.td-scroll.s-overview .mix li { color: #4A3820; font-weight: 600; }
+.td-scroll.s-overview .mix li::before { background: #D49B27; border-radius: 2px; }
+.td-scroll.s-overview .mix li:nth-child(2)::before { background: #2E7D57; }
+.td-scroll.s-overview .mix li:nth-child(3)::before { background: #163A2A; }
+.td-scroll.s-overview .mix li em { color: #163A2A; }
+.td-scroll.s-overview .fmap {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.4px solid #A88342; border-radius: 8px;
+  box-shadow: 0 5px 12px rgba(54, 35, 10, .18);
+}
+.td-scroll.s-overview .fmap i { color: #FFE394; }
+
+/* ---------- Hồi 3 · Slides 20–40 (18 trang Bảo Kính Triển Lãm Cổ Đồ) ---------- */
+.slide.dark.section,
+.slide.dark.section.part-v {
+  background-color: #EFE0B9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540' preserveAspectRatio='none'%3E%3Cg stroke='%23B89458' stroke-opacity='.14' stroke-width='1' fill='none'%3E%3Cellipse cx='480' cy='286' rx='452' ry='218'/%3E%3C/g%3E%3Cg fill='%23D7BD89' stroke='%239C7A46' stroke-opacity='.3' stroke-width='1' opacity='.42'%3E%3Cpath d='M10,530 Q58,468 112,494 Q158,452 212,530 Z'/%3E%3Cpath d='M758,92 Q804,54 854,76 Q896,48 946,92 Z' opacity='.48'/%3E%3C/g%3E%3Crect x='7' y='31' width='946' height='503' rx='5' fill='none' stroke='%239A6E36' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%238F2D1E' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12,47 V36 H23'/%3E%3Cpath d='M948,47 V36 H937'/%3E%3Cpath d='M12,518 V529 H23'/%3E%3Cpath d='M948,518 V529 H937'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 48%, #FAF0D7 0%, #F0DFB8 58%, #DEC189 100%);
+  background-size: 100% 100%, 100% 100%;
+  color: #163A2A;
+  border-top: 0; box-shadow: none;
+}
+.section::before {
+  display: block;
+  content: "BẢO KÍNH 88POLI";
+  position: absolute; right: 20px; top: 46px; z-index: 4;
+  padding: 4px 12px; border-radius: 99px;
+  background: #8F2D1E; border: 1.2px solid #E6B325;
+  color: #FFF5DA; font: 700 10.2px/14px var(--f-body); letter-spacing: 1.1px;
+  box-shadow: 0 3px 8px rgba(60, 24, 10, .18);
+}
+.section::after {
+  left: 190px; top: 103.1px; width: 1.5px; height: 418.5px;
+  background: linear-gradient(180deg, #8F2D1E 0%, #C29B5B 18%, #C29B5B 82%, #8F2D1E 100%);
+}
+.section .sec-title { color: #163A2A; top: 47px; }
+.section .sec-label { color: #9E2F20; }
+.section .sec-menu li {
+  background: rgba(255, 251, 240, .92);
+  border: 1.2px solid #C29B5B;
+  color: #1A3528;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(74, 48, 16, .1);
+}
+.section .sec-menu li.on {
+  background: linear-gradient(180deg, #1F5C3F 0%, #143625 100%);
+  border: 1.5px solid #E6B325;
+  color: #FFE394;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(54, 35, 10, .24);
+}
+.section .shot {
+  border: 2px solid #9A6E36;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(54, 35, 10, .24), 0 0 0 1px rgba(230, 179, 37, .45);
+}
+
+/* ---------- Hồi 4 · Slides 42–47 (Truyền kinh, thụ pháp trên cổ đồ) ---------- */
+.td-scroll.act4 .pillar5 {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.4px solid #A88342;
+  box-shadow: 0 5px 12px rgba(54, 35, 10, .18);
+}
+.td-scroll.act4 .pillar5::after { background: rgba(230, 179, 37, .3); }
+.td-scroll.act4 .pillar5 i { color: #FFE394; }
+.td-scroll.act4 .pillar5 p { color: #D4E6DA; }
+
+.td-scroll.act4 .a4n { color: #163A2A; }
+.td-scroll.act4 .a4n small { color: #544026; }
+.td-scroll.act4 .a4c { color: #4F3D24; }
+.td-scroll.act4 .a4c b { color: #9E2F20; }
+.td-scroll.act4 .a4num { color: #9E2F20; }
+.td-scroll.act4 .ic4 { color: #1F5C3F; }
+.td-scroll.act4 .a4g .ic:not(.ic4) { color: #9A6E36; }
+.td-scroll.act4 .blk .ic4,
+.td-scroll.act4 .a4strip .ic4,
+.td-scroll.act4 .card4 .ic4,
+.td-scroll.act4 .m-panel .ic4,
+.td-scroll.act4 .s45-cabinet.ic4 { color: #E6B325; }
+.td-scroll.act4 .blk.gold .ic4 { color: #11291f; }
+.td-scroll.act4 .f88-badge {
+  background: rgba(255, 251, 240, .94);
+  border: 1.4px solid #C29B5B;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(54, 35, 10, .16);
+}
+.td-scroll.act4 .blk {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border-color: #D49B27;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .2);
+}
+.td-scroll.act4 .blk::before,
+.td-scroll.act4 .blk::after { background: #1D3F2E; border-color: #D49B27; }
+.td-scroll.act4 .blk.gold,
+.td-scroll.act4 .blk.gold::before,
+.td-scroll.act4 .blk.gold::after { background: #E6B325; border-color: #9A6E36; }
+.td-scroll.act4 .plate {
+  background: linear-gradient(180deg, #153123 0%, #0E2218 100%);
+  border-color: #D49B27;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+}
+.td-scroll.act4 .a4strip {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.4px solid #A88342;
+  box-shadow: 0 5px 12px rgba(54, 35, 10, .18);
+}
+.td-scroll.act4 .a4row {
+  background: rgba(255, 251, 240, .88);
+  border: 1.2px solid #C29B5B;
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: 0 3px 8px rgba(74, 48, 16, .1);
+}
+.td-scroll.act4 .a4row i { left: 10px; top: 13px; background: #1F5C3F; color: #FFE394; border: 1.2px solid #E6B325; line-height: 24px; }
+.td-scroll.act4 .a4row svg { left: 46px; top: 6px; width: 40px; height: 40px; color: #1F5C3F; }
+.td-scroll.act4 .a4row b { left: 98px; top: 6px; color: #163A2A; }
+.td-scroll.act4 .a4row small { left: 98px; top: 29px; color: #544026; }
+.td-scroll.act4 .card4 {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.5px solid #D49B27;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+}
+.td-scroll.act4 .m-head b { color: #163A2A; }
+.td-scroll.act4 .m-head span {
+  background: #8F2D1E; border-color: #E6B325; color: #FFF5DA;
+}
+.td-scroll.act4 .m-chip {
+  background: rgba(255, 251, 240, .92);
+  border: 1.1px solid #C29B5B;
+  color: #163A2A; font-weight: 600;
+  box-shadow: 0 2px 6px rgba(74, 48, 16, .1);
+}
+.td-scroll.act4 .m-chip svg { color: #1F5C3F; }
+.td-scroll.act4 .m-panel {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.5px solid #A88342;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+}
+.td-scroll.act4 .m-panel.gold { border-color: #E6B325; }
+.td-scroll.act4 .a4-tabs li {
+  background: rgba(255, 251, 240, .9);
+  border: 1px solid #C29B5B;
+  color: #4A3820; font-weight: 600;
+  line-height: 21px;
+}
+.td-scroll.act4 .a4-tabs li.on {
+  background: linear-gradient(180deg, #1F5C3F 0%, #143625 100%);
+  border-color: #E6B325; color: #FFE394; font-weight: 700;
+  box-shadow: 0 3px 8px rgba(54, 35, 10, .2);
+}
+
+/* ---------- Hồi 5 · Slides 48–52 (Luyện Hỏa Nhãn Kim Tinh & Chặng Cuối) ---------- */
+.s-act5-furnace .a5-title,
+.s-act5-bridge .a5-title,
+.s-act5-case .a5-title {
+  left: 42px; top: 42px; font: 700 30px/34px var(--f-body); color: #163A2A;
+}
+.s-act5-furnace .a5-sub,
+.s-act5-bridge .a5-sub {
+  left: 42px; top: 82px; font: 600 14.8px/18px var(--f-body); font-style: normal; color: #4F3D24;
+}
+.a5-in-card {
+  left: 42px; width: 256px; border-radius: 10px; padding: 12px 14px;
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.5px solid #A88342;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+  display: flex; flex-direction: column; gap: 8px; z-index: 3;
+}
+.a5-in-card.hi { border-color: #E6B325; }
+.a5-in-head { display: flex; align-items: center; gap: 10px; }
+.a5-in-ic {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  background: #12291E; border: 1.5px solid #E6B325;
+  display: grid; place-items: center;
+}
+.a5-in-ic svg { width: 18px; height: 18px; color: #FFE394; }
+.a5-in-head b { font: 700 15.5px/18px var(--f-body); color: #FAF6EC; }
+.a5-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.a5-chips span {
+  padding: 3px 8px; border-radius: 5px;
+  background: #12291E; border: .9px solid #426E54;
+  font: 700 11px/14px var(--f-body); color: #E2F4E8; white-space: nowrap;
+}
+.a5-plus {
+  left: 156px; top: 277px; width: 28px; height: 28px; border-radius: 50%; z-index: 4;
+  background: #B53326; border: 1.8px solid #E6B325; color: #FFF5DA;
+  font: 800 18px/24px var(--f-body); text-align: center;
+  box-shadow: 0 3px 8px rgba(74, 30, 12, .25);
+}
+.a5-furnace {
+  left: 356px; top: 182px; width: 232px; height: 232px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.a5-furnace svg.a5-cauldron { position: absolute; inset: 0; width: 232px; height: 232px; pointer-events: none; }
+.a5-furnace-core {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 18px;
+}
+.a5-furnace-eye {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle, #5A2218 0%, #2B120C 100%);
+  border: 1.8px solid #F2BE38;
+  display: grid; place-items: center;
+  box-shadow: 0 0 16px rgba(230, 179, 37, .55);
+}
+.a5-furnace-eye svg { width: 26px; height: 26px; color: #FFE394; }
+.a5-furnace-core small {
+  font: 700 8px/11.5px var(--f-body); letter-spacing: 1px; color: #D8E8DD;
+}
+.a5-furnace-core b {
+  font: 800 28px/30px var(--f-head); letter-spacing: 1px; color: #FFE394;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+}
+.a5-out-card {
+  left: 644px; width: 274px; height: 80px; border-radius: 10px; padding: 11px 13px;
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.6px solid #D49B27;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+  display: flex; align-items: center; gap: 11px; z-index: 3;
+}
+.a5-out-num {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  background: #E6B325; color: #13281D;
+  font: 800 13.5px/34px var(--f-body); text-align: center;
+}
+.a5-out-body { min-width: 0; }
+.a5-out-body b { display: block; font: 700 14.5px/17px var(--f-body); color: #FFE394; margin-bottom: 3px; }
+.a5-out-body small { display: block; font: 400 11.4px/14.5px var(--f-body); color: #D8EAE0; }
+
+/* Slide 50 · Cầu nối Bronze 6 chặng */
+.a5-zone {
+  top: 118px; height: 24px; border-radius: 6px; padding: 0 10px;
+  display: flex; align-items: center; justify-content: center;
+  font: 700 9.6px/12px var(--f-body); letter-spacing: .75px; white-space: nowrap; z-index: 3;
+}
+.a5-zone.pol { left: 42px; width: 572px; background: rgba(31, 92, 63, .13); border: 1.2px solid #1F5C3F; color: #163A2A; }
+.a5-zone.bi  { left: 634px; width: 284px; background: rgba(181, 51, 38, .12); border: 1.2px solid #9E2F20; color: #8F2D1E; }
+.a5-shield-line {
+  left: 622px; top: 118px; width: 2px; height: 224px; z-index: 4;
+  border-left: 2px dashed #B53326;
+}
+.a5-shield-tag {
+  left: 595px; top: 324px; padding: 2px 8px; border-radius: 99px; z-index: 5;
+  background: #8F2D1E; border: 1.2px solid #E6B325;
+  font: 700 8.8px/12px var(--f-body); letter-spacing: .6px; color: #FFF5DA; white-space: nowrap;
+}
+.a5-pipe {
+  left: 42px; top: 152px; width: 876px; height: 170px; z-index: 3;
+  display: flex; gap: 13px; list-style: none;
+}
+.a5-pipe li {
+  position: relative; flex: 1; border-radius: 9px; padding: 12px 9px 10px;
+  background: rgba(255, 251, 240, .94);
+  border: 1.3px solid #C29B5B; border-top: 3.5px solid #1F5C3F;
+  box-shadow: 0 5px 12px rgba(74, 48, 16, .14);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+}
+.a5-pipe li:not(:last-child)::after {
+  content: "▶"; position: absolute; right: -12px; top: 74px; width: 11px;
+  font: 700 10px/1 var(--f-body); color: #9E2F20; text-align: center;
+}
+.a5-pipe li.hi {
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.6px solid #E6B325; border-top: 3.5px solid #E6B325;
+  box-shadow: 0 7px 16px rgba(54, 35, 10, .24);
+}
+.a5-pipe .p-no {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #1F5C3F; color: #FFE394;
+  font: 700 11px/22px var(--f-body); text-align: center;
+}
+.a5-pipe li.hi .p-no { background: #E6B325; color: #13281D; }
+.a5-pipe svg { width: 26px; height: 26px; color: #1F5C3F; }
+.a5-pipe li.hi svg { color: #FFE394; }
+.a5-pipe b { font: 700 12.6px/15.5px var(--f-body); color: #163A2A; }
+.a5-pipe li.hi b { color: #FAF6EC; }
+.a5-pipe small { font: 400 10.6px/13.5px var(--f-body); color: #544026; }
+.a5-pipe li.hi small { color: #CFE2D5; }
+
+.a5-bronze-note {
+  left: 42px; top: 356px; width: 876px; height: 102px; border-radius: 10px; padding: 13px 16px;
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
+  border: 1.6px solid #D49B27;
+  box-shadow: 0 7px 16px rgba(54, 35, 10, .24);
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; z-index: 3;
+}
+.a5-bronze-tag {
+  align-self: flex-start; padding: 2px 10px; border-radius: 99px;
+  background: #E6B325; color: #13281D;
+  font: 800 9.6px/14px var(--f-body); letter-spacing: .7px;
+}
+.a5-bronze-note p { font: 400 13px/18px var(--f-body); color: #FAF6EC; max-width: 720px; }
+.a5-bronze-note p b { color: #FFE394; }
+.a5-bronze-note small { font: 400 11.2px/15px var(--f-body); color: #C6DCD0; max-width: 720px; }
+
+/* Slide 51 · Kiếp nạn 11/9 (3 cửa ải tương tác) */
+.a5-demo-pill {
+  right: 42px; top: 47px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: 99px;
+  background: #8F2D1E; border: 1.4px solid #E6B325;
+  color: #FFF5DA; font: 700 10.4px/14px var(--f-body); letter-spacing: .7px;
+  box-shadow: 0 3px 8px rgba(74, 30, 12, .22);
+}
+.a5-demo-pill i { width: 8px; height: 8px; border-radius: 50%; background: #FFE394; display: inline-block; }
+.a5-case-bar {
+  left: 42px; top: 96px; width: 876px; height: 66px; border-radius: 10px;
+  background: linear-gradient(135deg, #4B2118 0%, #2F140E 100%);
+  border: 1.6px solid #D49B27; padding: 10px 18px 10px 22px;
+  box-shadow: 0 6px 14px rgba(74, 30, 12, .22);
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; z-index: 3;
+}
+.a5-case-bar::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  border-radius: 10px 0 0 10px; background: linear-gradient(180deg, #E6B325, #C65C34);
+}
+.a5-case-bar small { font: 700 9.8px/12px var(--f-body); letter-spacing: 1.3px; color: #FFE394; }
+.a5-case-bar b { font: 700 20px/24px var(--f-body); color: #FFF8EA; }
+
+.a5-gate {
+  top: 180px; width: 270px; height: 288px; border-radius: 11px; padding: 15px 15px 14px;
+  background: linear-gradient(165deg, #1E4431 0%, #142E21 100%);
+  border: 1.6px solid #A88342;
+  box-shadow: 0 8px 18px rgba(54, 35, 10, .24);
+  display: flex; flex-direction: column; justify-content: space-between;
+  cursor: pointer; z-index: 3;
+  transition: transform .38s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.slide.on .a5-gate { animation: c3-in .55s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) backwards; }
+.a5-gate-top { display: flex; align-items: center; justify-content: space-between; }
+.a5-gate-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: #E6B325; color: #13281D;
+  font: 800 18px/38px var(--f-body); text-align: center;
+}
+.a5-gate-top svg { width: 32px; height: 32px; color: #FFE394; }
+.a5-gate-role {
+  display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 99px;
+  background: #8F2D1E; border: 1px solid rgba(230, 179, 37, .6);
+  font: 700 9.6px/13px var(--f-body); letter-spacing: .7px; color: #FFF5DA;
+}
+.a5-gate h3 { margin-top: 8px; font: 700 20px/25px var(--f-body); color: #FAF6EC; }
+.a5-gate-clue {
+  padding: 10px 11px; border-radius: 8px;
+  background: #12291E; border-left: 3.5px solid #E6B325;
+  font: 400 12.2px/16.8px var(--f-body); color: #D7E9DE;
+}
+.slide.has-step .a5-gate { opacity: .48; transform: scale(.97); }
+.slide.has-step .a5-gate.step-lit {
+  opacity: 1; transform: translateY(-8px) scale(1.03); border-color: #E6B325;
+  box-shadow: 0 14px 30px rgba(54, 35, 10, .34), 0 0 24px rgba(230, 179, 37, .48);
+  z-index: 5;
+}
+.a5-gate-link { top: 312px; width: 33px; height: 24px; pointer-events: none; z-index: 3; }
+
+/* Journey footer contrast on parchment (49–51) & dark bar (52) */
+.td-scroll .journey { top: 496px; z-index: 4; }
+.td-scroll .journey li { color: #544026; }
+.td-scroll .journey li::before { background: #D7C294; color: #163A2A; }
+.td-scroll .journey li.on { background: #1F5C3F; color: #FFE394; box-shadow: inset 0 0 0 1px #E6B325; }
+.td-scroll .journey li.on::before { background: #E6B325; color: #13281D; }
+.td-scroll.act5 .pgno { top: 500px; z-index: 4; }
+
+.journey.dark li { color: #C2D9CA; }
+.journey.dark li::before { background: #264B38; color: #E2F4E8; }
+.journey.dark li.on { background: #E6B325; color: #11291F; }
+.journey.dark li.on::before { background: #163827; color: #FFF3B0; }
+
+/* Slide 52 · Self reflection (Bình minh Núi Lãng Lãng — Về đích) */
+.slide.act5.s-finale {
+  background: linear-gradient(180deg, #7FBFBE 0%, #98CCC6 54%, #C2E2DA 82%, #7AA244 82.5%, #567935 100%) !important;
+  color: #153B28;
+}
+.fin-title { left: 46px; top: 36px; font: 700 28px/30px var(--f-body); color: #153B28; white-space: nowrap; z-index: 4; }
+.fin-pills {
+  right: 46px; top: 39px; display: flex; align-items: center; gap: 6px; list-style: none; z-index: 4;
+}
+.fin-pills li {
+  padding: 4px 10px; border-radius: 99px;
+  background: rgba(251, 253, 251, .92); border: 1.2px solid #1F5C3F;
+  font: 700 11px/14px var(--f-body); color: #153B28; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(21, 59, 40, .12);
+}
+.fin-lead {
+  left: 46px; top: 73px; font: italic 700 13px/16px var(--f-body); color: #153B28;
+  white-space: nowrap; z-index: 4;
+}
+.fin-card {
+  top: 100px; width: 280px; height: 282px; border-radius: 10px; padding: 14px 15px 12px;
+  background: rgba(255, 252, 245, .94);
+  border: 1.2px solid #C29B5B; border-top: 4.5px solid #0B6B37;
+  box-shadow: 0 8px 20px rgba(21, 59, 40, .18);
+  display: flex; flex-direction: column; gap: 8px; z-index: 4;
+}
+.fin-card.c2 { border-top-color: #B54A14; }
+.fin-card.c3 { border-top-color: #145B92; }
+.fin-card-head { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.fin-card h3 { font: 700 15.2px/18px var(--f-body); color: #0B6B37; white-space: nowrap; }
+.fin-card.c2 h3 { color: #9E440B; }
+.fin-card.c3 h3 { color: #12568B; }
+.fin-tag {
+  padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+  font: 700 8.8px/12px var(--f-body); letter-spacing: .5px;
+  background: #E4F3EA; border: .9px dashed #0B6B37; color: #0B6B37;
+}
+.fin-card.c2 .fin-tag { background: #FCEADE; border-color: #9E440B; color: #9E440B; }
+.fin-card.c3 .fin-tag { background: #E3EFF9; border-color: #12568B; color: #12568B; }
+.fin-list {
+  list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 2px;
+}
+.fin-list li {
+  position: relative; padding-left: 13px;
+  font: 400 12.8px/17.5px var(--f-body); color: #182920;
+}
+.fin-list li::before {
+  content: ""; position: absolute; left: 0; top: 6.5px; width: 5.5px; height: 5.5px;
+  border-radius: 50%; background: #0B6B37;
+}
+.fin-card.c2 .fin-list li::before { background: #B54A14; }
+.fin-card.c3 .fin-list li::before { background: #145B92; }
+
+.fin-quote {
+  left: 46px; top: 396px; width: 610px; height: 92px; border-radius: 10px; padding: 14px 18px 14px 20px;
+  background: rgba(255, 251, 240, .95);
+  border: 1.2px solid #C29B5B; border-left: 5px solid #C65C34;
+  box-shadow: 0 6px 16px rgba(21, 59, 40, .18), inset 3px 0 0 #E6B325;
+  display: flex; align-items: center; z-index: 4;
+}
+.fin-quote p { font: italic 700 14.8px/21.5px var(--f-body); color: #153B28; }
+.fin-crew {
+  left: 668px; top: 378px; width: 274px; height: 126px; pointer-events: none; z-index: 4;
+}
+.fin-crew px-art { position: absolute; transform-origin: 0 100%; }
+.finale-footer {
+  left: 0; top: 504px; width: 960px; height: 36px; z-index: 5;
+  background: #0E291C; border-top: 2px solid #C9A24A;
+}
+.s-finale .journey { top: 513px; z-index: 6; }
+.s-finale .pgno { top: 516px; color: #F0C65A !important; z-index: 6; }
+
 @media (prefers-reduced-motion: reduce) {
   px-art svg *, .px-scroll, .may-troi, .cv-star-a, .cv-star-b, .cv-star-c, .cv-moon-halo, .cv-temple-halo, .s-cover .deity::before,
   .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter { animation: none !important; }

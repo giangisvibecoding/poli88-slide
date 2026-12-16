@@ -505,7 +505,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
 
   const expectedMinVersions = {
     'styles.css': 10,
-    'slides.css': 27,
+    'slides.css': 28,
     'pixel/px.js': 3,
     'pixel/cast.js': 13,
     'pixel/walk.js': 4,
@@ -543,4 +543,58 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
       `pixel/catalog.html ${asset}?v=${actualV} is stale (expected >= v=${minV})`
     );
   }
+});
+
+test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept and Act 5 is complete with zero placeholders', () => {
+  const html = readText('index.html');
+  const slidesCss = readText('slides.css');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  assert.equal(slides.length, 52, 'deck must keep exact 52 slides');
+  assert.ok(!html.includes('[team bổ sung]'), 'Slide 52 must no longer contain [team bổ sung] placeholder');
+
+  // Every non-scene content slide adopts .td-scroll (parchment Tây Du scroll) or .section (Bảo Kính gallery)
+  const tdScrollIndices = [5, 9, 10, 11, 14, 15, 17, 18, 19, 28, 33, 39, 42, 43, 44, 45, 46, 47, 49, 50, 51];
+  for (const n of tdScrollIndices) {
+    assert.ok(
+      /<section class="slide[^"]*\btd-scroll\b/.test(slides[n - 1]),
+      `Slide ${n} must use .td-scroll Tây Du parchment concept`
+    );
+  }
+
+  // All 18 Act 3 screenshot slides retain .section Bảo Kính frame
+  const sectionSlides = slides.filter((s) => /<section class="slide[^"]*\bsection\b/.test(s));
+  assert.equal(sectionSlides.length, 18, 'expected 18 Act 3 Bảo Kính screenshot slides');
+  assert.ok(slidesCss.includes('BẢO KÍNH 88POLI'), 'slides.css must style .section with BẢO KÍNH 88POLI Tây Du crest');
+
+  // Act 5 verification (Slides 48-52)
+  assert.ok(slides[47].includes('ll2-a5-s48-glow') && slides[47].includes('name="thai-thuong"'), 'Slide 48 must feature Hỏa Nhãn halo and Thái Thượng Lão Quân');
+  assert.ok(slides[48].includes('a5-furnace') && slides[48].includes('name="ngokhong-dung"') && slides[48].includes('NAMTD.JR'), 'Slide 49 must render NAMTD.JR Bát Quái furnace with Ngộ Không');
+  assert.ok(slides[49].includes('CẦU NỐI BRONZE') && slides[49].includes('239 gói vay LOS') && slides[49].includes('name="satang-dung"'), 'Slide 50 must show updated Bronze bridge and Sa Tăng');
+  assert.ok(slides[50].includes('data-step="1"') && slides[50].includes('data-step="2"') && slides[50].includes('data-step="3"'), 'Slide 51 must provide 3 interactive spotlight gates');
+  for (const n of [49, 50, 51, 52]) {
+    assert.ok(slides[n - 1].includes('<span class="pgno"></span>'), `Slide ${n} must use empty auto-numbered <span class="pgno"></span>`);
+  }
+
+  // Slide 52 finale reflection content & full crew
+  const s52 = slides[51];
+  assert.ok(s52.includes('s-finale') && s52.includes('ll2-a5-fin-hill'), 'Slide 52 must use sunrise Langlang .s-finale backdrop');
+  for (const phrase of [
+    'HỒI I · DÁM THỬ',
+    'HỒI II · VA VẤP',
+    'HỒI III · TRƯỞNG THÀNH',
+    'Dám bước ra khỏi giải pháp quen thuộc',
+    'Module hóa hệ thống để tăng khả năng phát triển song song.',
+    'Quản trị rủi ro không chỉ là ngăn điều xấu xảy ra',
+  ]) {
+    assert.ok(s52.includes(phrase), `Slide 52 missing verbatim reflection text: ${phrase}`);
+  }
+  for (const member of ['co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
+    assert.ok(s52.includes(`name="${member}"`), `Slide 52 finale crew missing ${member}`);
+  }
+
+  // WCAG AA contrast check on warm parchment (#F0DFB8)
+  assert.ok(contrastRatio('#163A2A', '#F0DFB8') >= 7.0, 'parchment title ink #163A2A must achieve >= 7:1 contrast');
+  assert.ok(contrastRatio('#9E2F20', '#F0DFB8') >= 4.5, 'parchment vermilion eyebrow #9E2F20 must achieve >= 4.5:1 contrast');
+  assert.ok(contrastRatio('#4F3D24', '#F0DFB8') >= 7.0, 'parchment subtitle #4F3D24 must achieve >= 7:1 contrast');
 });
