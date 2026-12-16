@@ -465,3 +465,36 @@ test('Wind-drifting leaves and swaying meadow grass animate cleanly with reduced
     assert.ok(rmBlock.includes(cls), `slides.css reduced-motion block missing ${cls}`);
   }
 });
+
+test('Slide 13 Westward tribulation map renders 4 rigged demon guardians, parchment map, and 5 Phase 2 sub-checkpoints', () => {
+  const lib = loadPxLib(['pixel/px.js', 'pixel/cast.js']);
+  const html = readText('index.html');
+  const slidesCss = readText('slides.css');
+  const catalog = readText('pixel/catalog.html');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+  const s13 = slides[12];
+
+  for (const boss of ['yeu-nhen', 'yeu-bachcot', 'yeu-nguu', 'yeu-thanhnguu']) {
+    assert.ok(lib[boss], `missing PX.lib['${boss}']`);
+    assert.ok(lib[boss].wPx >= 90 && lib[boss].hPx >= 90, `${boss} must be large readable boss sprite`);
+    assert.ok(lib[boss].svg.includes('rig-idle-body') && lib[boss].svg.includes('rig-head'), `${boss} must include rigged animation groups`);
+    assert.ok(s13.includes(`name="${boss}"`), `Slide 13 missing <px-art name="${boss}">`);
+  }
+  assert.ok(catalog.includes('yeu-'), 'pixel/catalog.html must categorize yeu-* demon guardians under cast');
+
+  assert.ok(s13.includes('class="slide s-roadmap-map"'), 'Slide 13 must use .s-roadmap-map ancient parchment map layout');
+  assert.ok(s13.includes('name="tang-di"') && s13.includes('map-pilgrim'), 'Slide 13 must include marching tang-di pilgrim on trail');
+  for (const trib of ['ĐỘNG BÀN TƠ', 'BẠCH CỐT LĨNH', 'HỎA DIỆM SƠN', 'KIM ĐÂU SƠN']) {
+    assert.ok(s13.includes(trib), `Slide 13 missing tribulation stronghold "${trib}"`);
+  }
+  for (const phase of ['Excel + VBA', 'Web lõi &amp; tra cứu', 'Quản trị &amp; 5C', 'Nối dữ liệu danh mục', 'So sánh &amp; 5C', 'Tổng quan &amp; Tìm kiếm', 'Bộ quản trị', 'Tính năng &amp; Văn bản', 'Đóng gói &amp; 2FA']) {
+    assert.ok(s13.includes(phase), `Slide 13 missing roadmap milestone "${phase}"`);
+  }
+
+  const titleColor = slidesCss.match(/\.map-title\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
+  assert.ok(titleColor, 'missing .map-title hex color');
+  assert.ok(
+    contrastRatio(titleColor, '#F0DFB8') >= 7.0,
+    `.map-title ${titleColor} on #F0DFB8 parchment has contrast ${contrastRatio(titleColor, '#F0DFB8').toFixed(2)}:1 (< 7.0:1)`
+  );
+});

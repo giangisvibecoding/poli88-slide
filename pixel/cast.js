@@ -774,7 +774,273 @@
     );
   }
 
-  /* Đăng ký đủ bộ 4 thầy trò Núi Lãng Lãng + Bạch Mã + 4 Chư vị Tiên Phật Cố vấn với ID <defs> duy nhất */
+  /* =========================================================================
+     7. TỨ ĐẠI YÊU QUÁI TRẤN ẢI (Slide 13 · Bản đồ kiếp nạn triển khai)
+        Đồng bộ phong cách hoạt hình 2D gouache "Tiểu Yêu Quái Núi Lãng Lãng"
+        với viền mực nâu ấm #261F1B và rig chuyển động (thở, chớp mắt, vung phép).
+     ========================================================================= */
+
+  /* 7a. NHỆN TINH · ĐỘNG BÀN TƠ (Ải 1: Excel + VBA — tơ bảng tính cục bộ chằng chịt) */
+  function buildYeuNhen(p) {
+    return svg(96, 92,
+      '<defs>' +
+        '<linearGradient id="' + p + '-robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8D4B9E"/><stop offset="55%" stop-color="#6B327D"/><stop offset="100%" stop-color="#4B2159"/></linearGradient>' +
+        '<linearGradient id="' + p + '-sash" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D94B6A"/><stop offset="100%" stop-color="#9E2A45"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse class="rig-shadow" cx="46" cy="87" rx="28" ry="4.2" fill="#5C4422" opacity=".26"/>' +
+      /* Mạng nhện bạc căng phía sau */
+      '<g stroke="#8E795E" stroke-opacity=".55" stroke-width="1" fill="none">' +
+        '<line x1="12" y1="22" x2="80" y2="66"/><line x1="80" y1="22" x2="12" y2="66"/>' +
+        '<line x1="46" y1="10" x2="46" y2="74"/><line x1="10" y1="44" x2="82" y2="44"/>' +
+        '<polygon points="46,24 62,33 62,55 46,64 30,55 30,33" stroke="#FFFDF6" stroke-opacity=".75"/>' +
+        '<polygon points="46,15 70,29 70,59 46,72 22,59 22,29"/>' +
+      '</g>' +
+      /* 6 chân nhện tím sẫm xòe cân xứng 2 bên lưng */
+      '<g class="rig-idle-body">' +
+        '<g fill="none" stroke="#261F1B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M31,52 L17,37 L10,48"/><path d="M29,59 L13,52 L8,64"/><path d="M31,66 L17,67 L13,78"/>' +
+          '<path d="M61,52 L75,37 L82,48"/><path d="M63,59 L79,52 L84,64"/><path d="M61,66 L75,67 L79,78"/>' +
+        '</g>' +
+        '<g fill="none" stroke="#533261" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M31,52 L17,37 L10,48"/><path d="M29,59 L13,52 L8,64"/><path d="M31,66 L17,67 L13,78"/>' +
+          '<path d="M61,52 L75,37 L82,48"/><path d="M63,59 L79,52 L84,64"/><path d="M61,66 L75,67 L79,78"/>' +
+        '</g>' +
+        /* Áo cổ trang tím mận + dải lụa đỏ thẫm viền kim tuyến */
+        '<path d="M32,54 C28,66 25,77 25,84 C36,87 56,87 67,84 C67,77 64,66 60,54 Z" fill="url(#' + p + '-robe)" ' + INK + '/>' +
+        '<path d="M37,54 L46,66 L55,54" fill="#F2D7EE" ' + INK2 + '/>' +
+        '<path d="M33,66 Q46,70 59,66 L61,72 Q46,76 31,72 Z" fill="url(#' + p + '-sash)" ' + INK2 + '/>' +
+        '<path d="M46,69 L42,84 M46,69 L50,84" stroke="#E8BE57" stroke-width="1.8" stroke-linecap="round"/>' +
+        /* Tay trái chống hông */
+        '<path d="M32,58 Q25,65 29,72" fill="none" stroke="#6B327D" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="29" cy="72" r="3.6" fill="#F5E8F7" ' + INK2 + '/>' +
+        /* Tay phải giăng tơ giữ thẻ bảng tính Excel cục bộ */
+        '<g class="rig-idle-arm">' +
+          '<path d="M59,57 Q69,56 75,49" fill="none" stroke="#261F1B" stroke-width="6.4" stroke-linecap="round"/>' +
+          '<path d="M59,57 Q69,56 75,49" fill="none" stroke="#7B3F8C" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<circle cx="76" cy="48" r="3.8" fill="#F5E8F7" ' + INK2 + '/>' +
+          '<line x1="76" y1="51" x2="82" y2="66" stroke="#FFFDF6" stroke-width="1.2" stroke-dasharray="2 1.5"/>' +
+          '<g transform="translate(73,63) rotate(-10)">' +
+            '<rect x="0" y="0" width="15" height="14" rx="2" fill="#1F6E43" ' + INKF + '/>' +
+            '<path d="M4,4 L11,10 M11,4 L4,10" stroke="#FFFDF6" stroke-width="1.6" stroke-linecap="round"/>' +
+          '</g>' +
+        '</g>' +
+        /* Đầu Nhện Tinh: búi tóc đôi cài trâm vàng, 4 mắt phụ đỏ trên trán, 2 mắt hổ phách tinh quái & 2 nanh nhỏ */
+        '<g class="rig-head">' +
+          '<circle cx="31" cy="24" r="9.5" fill="#2A1B2E" ' + INK + '/>' +
+          '<circle cx="61" cy="24" r="9.5" fill="#2A1B2E" ' + INK + '/>' +
+          '<path d="M22,20 L34,27 M70,20 L58,27" stroke="#E8BE57" stroke-width="2" stroke-linecap="round"/>' +
+          '<circle cx="22" cy="20" r="2.2" fill="#E53935" ' + INKF + '/>' +
+          '<circle cx="70" cy="20" r="2.2" fill="#E53935" ' + INKF + '/>' +
+          '<path d="M29,34 C29,21 63,21 63,34 C65,44 60,54 46,55 C32,54 27,44 29,34 Z" fill="#F5E8F7" ' + INK + '/>' +
+          '<path d="M29,32 C35,23 57,23 63,32 C56,28 50,30 46,26 C42,30 36,28 29,32 Z" fill="#2A1B2E"/>' +
+          /* 4 mắt nhện đỏ tí hon trên trán */
+          '<circle cx="39" cy="31.5" r="1.5" fill="#E53935"/><circle cx="43.5" cy="30" r="1.7" fill="#E53935"/>' +
+          '<circle cx="48.5" cy="30" r="1.7" fill="#E53935"/><circle cx="53" cy="31.5" r="1.5" fill="#E53935"/>' +
+          /* Đôi mắt hổ phách tinh ranh */
+          '<ellipse cx="33.5" cy="44" rx="3.4" ry="1.8" fill="#E88BA8" opacity=".46"/>' +
+          '<ellipse cx="58.5" cy="44" rx="3.4" ry="1.8" fill="#E88BA8" opacity=".46"/>' +
+          '<g class="rig-blink" style="animation-delay:-.7s">' +
+            '<ellipse cx="39" cy="39.5" rx="3.8" ry="4.1" fill="#F5C442" ' + INKF + '/>' +
+            '<ellipse cx="39.4" cy="39.6" rx="1.4" ry="2.4" fill="#261F1B"/>' +
+            '<circle cx="38.2" cy="38.2" r="1" fill="#FFFDF7"/>' +
+            '<ellipse cx="53" cy="39.5" rx="3.8" ry="4.1" fill="#F5C442" ' + INKF + '/>' +
+            '<ellipse cx="52.6" cy="39.6" rx="1.4" ry="2.4" fill="#261F1B"/>' +
+            '<circle cx="51.8" cy="38.2" r="1" fill="#FFFDF7"/>' +
+          '</g>' +
+          '<path d="M35,34.5 L42,36 M57,34.5 L50,36" stroke="#261F1B" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M41,47 Q46,50.5 51,47" fill="none" stroke="#261F1B" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M42.5,48 L43.4,50.8 L44.6,48.3 Z M49.5,48 L48.6,50.8 L47.4,48.3 Z" fill="#FFFDF7"/>' +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  /* 7b. BẠCH CỐT TINH · BẠCH CỐT LĨNH (Ải 2: Web lõi & tra cứu — dẹp ảo ảnh bản ghi trùng/lệch) */
+  function buildYeuBachCot(p) {
+    return svg(92, 94,
+      '<defs>' +
+        '<linearGradient id="' + p + '-cloak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#537A7C"/><stop offset="100%" stop-color="#2E4B4E"/></linearGradient>' +
+        '<linearGradient id="' + p + '-robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FAF7EE"/><stop offset="100%" stop-color="#DCD6C6"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse class="rig-shadow" cx="44" cy="89" rx="24" ry="3.8" fill="#5C4422" opacity=".25"/>' +
+      /* Mây sương bảng lảng sau lưng */
+      '<g class="rig-cloud">' +
+        '<path d="M10,74 Q22,64 38,72 Q54,62 72,72 Q78,80 66,84 H18 Q8,81 10,74 Z" fill="#C4DBD8" opacity=".55"/>' +
+      '</g>' +
+      '<g class="rig-idle-body">' +
+        /* Áo choàng khói ngọc + áo lụa trắng ngà + đai đỏ son */
+        '<path d="M25,52 C19,65 16,78 16,86 C34,89 54,89 70,86 C70,76 66,64 60,52 Z" fill="url(#' + p + '-cloak)" ' + INK + '/>' +
+        '<path d="M32,53 L26,85 C37,88 51,88 60,85 L55,53 Z" fill="url(#' + p + '-robe)" ' + INK2 + '/>' +
+        '<path d="M35,54 L44,66 L53,54" fill="#3D5E61" ' + INKF + '/>' +
+        '<path d="M31,66 Q44,70 57,66 L58,72 Q44,75 30,72 Z" fill="#9E2E3E" ' + INK2 + '/>' +
+        '<circle cx="44" cy="69.5" r="3.4" fill="#F2EBD9" ' + INKF + '/>' +
+        /* Tay phải cầm quyền trượng xương trắng */
+        '<g class="rig-idle-arm">' +
+          '<path d="M56,58 Q66,60 72,53" fill="none" stroke="#261F1B" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M56,58 Q66,60 72,53" fill="none" stroke="#EFECE4" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path d="M74,26 L70,84" fill="none" stroke="#261F1B" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M74,26 L70,84" fill="none" stroke="#EFE7D2" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="74.5" cy="23" r="5.2" fill="#F5EFE0" ' + INK2 + '/>' +
+          '<circle cx="72.8" cy="22.5" r="1.2" fill="#261F1B"/><circle cx="76.2" cy="22.5" r="1.2" fill="#261F1B"/>' +
+          '<circle cx="72" cy="53" r="3.5" fill="#FAF8F2" ' + INK2 + '/>' +
+        '</g>' +
+        /* Cuộn thư ảo ảnh chồng đôi lơ lửng bên trái (biểu tượng "thật giả lẫn lộn") */
+        '<g class="rig-orb" style="animation-delay:-.8s">' +
+          '<rect x="9" y="34" width="14" height="18" rx="2" fill="#E8F3F1" stroke="#436668" stroke-width="1.2" opacity=".68" transform="rotate(-10 16 43)"/>' +
+          '<rect x="13" y="37" width="14" height="18" rx="2" fill="#FFFDF5" ' + INKF + ' transform="rotate(6 20 46)"/>' +
+          '<path d="M16,42 H24 M16,46 H22 M16,50 H24" stroke="#9E2E3E" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</g>' +
+        /* Đầu Bạch Cốt Tinh: khuôn mặt sứ trắng cổ phong, vương miện xương ngà, mắt xanh ngọc sắc sảo */
+        '<g class="rig-head">' +
+          '<path d="M27,32 C25,18 63,18 61,32 L63,50 C56,47 32,47 25,50 Z" fill="#231F20" ' + INK + '/>' +
+          /* Vương miện xương ngà nhỏ tạo hình hoạt hình duyên dáng */
+          '<path d="M33,22 L37,10 L44,16 L51,10 L55,22 Z" fill="#EFE7D2" ' + INK2 + '/>' +
+          '<circle cx="44" cy="17.5" r="2.2" fill="#52B782" ' + INKF + '/>' +
+          '<path d="M30,33 C30,22 58,22 58,33 C59,43 54,53 44,54 C34,53 29,43 30,33 Z" fill="#FAF8F2" ' + INK + '/>' +
+          '<path d="M30,31 C36,24 52,24 58,31 C52,28 47,29 44,26 C41,29 36,28 30,31 Z" fill="#231F20"/>' +
+          '<g class="rig-blink" style="animation-delay:-1.4s">' +
+            '<ellipse cx="38.5" cy="39" rx="3.4" ry="3.2" fill="#7FD6C2" ' + INKF + '/>' +
+            '<circle cx="38.7" cy="39" r="1.4" fill="#1C2927"/>' +
+            '<ellipse cx="49.5" cy="39" rx="3.4" ry="3.2" fill="#7FD6C2" ' + INKF + '/>' +
+            '<circle cx="49.3" cy="39" r="1.4" fill="#1C2927"/>' +
+          '</g>' +
+          '<path d="M34,34 Q38.5,32 42,35 M54,34 Q49.5,32 46,35" fill="none" stroke="#261F1B" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<path d="M40.5,46.5 Q44,49.2 47.5,46.5" fill="none" stroke="#9E2E3E" stroke-width="1.8" stroke-linecap="round"/>' +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  /* 7c. NGƯU MA VƯƠNG · HỎA DIỆM SƠN (Ải 3: Quản trị & 5C — lửa thử vàng, quạt Ba Tiêu) */
+  function buildYeuNguu(p) {
+    return svg(104, 98,
+      '<defs>' +
+        '<linearGradient id="' + p + '-armor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A4E57"/><stop offset="100%" stop-color="#292C33"/></linearGradient>' +
+        '<linearGradient id="' + p + '-cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9452B"/><stop offset="100%" stop-color="#9A2616"/></linearGradient>' +
+        '<linearGradient id="' + p + '-horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF0D4"/><stop offset="100%" stop-color="#C89B49"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse class="rig-shadow" cx="48" cy="93" rx="28" ry="4.2" fill="#5C4422" opacity=".28"/>' +
+      '<g class="rig-idle-body">' +
+        /* Áo choàng đỏ lửa bay sau lưng */
+        '<path d="M22,52 L11,86 Q48,92 80,86 L72,52 Z" fill="url(#' + p + '-cape)" ' + INK + '/>' +
+        /* Đôi chân giáp vững chãi */
+        '<rect x="33" y="79" width="11" height="12" rx="4" fill="#3B2B22" ' + INK2 + '/>' +
+        '<rect x="52" y="79" width="11" height="12" rx="4" fill="#3B2B22" ' + INK2 + '/>' +
+        /* Thân giáp sắt đồng vạm vỡ + thắt lưng da hổ */
+        '<path d="M24,52 C24,44 72,44 72,52 L70,82 C58,86 38,86 26,82 Z" fill="url(#' + p + '-armor)" ' + INK + '/>' +
+        '<path d="M26,70 H70 L68,78 H28 Z" fill="#E09F3E" ' + INK2 + '/>' +
+        '<path d="M35,70 L37,78 M46,70 L48,78 M58,70 L60,78" stroke="#3B2818" stroke-width="2"/>' +
+        '<circle cx="48" cy="60" r="6.8" fill="#E8BE57" ' + INK2 + '/>' +
+        '<circle cx="48" cy="60" r="3" fill="#C63D28"/>' +
+        /* Cầu vai giáp nạm đinh vàng */
+        '<path d="M18,55 C19,45 31,45 32,55 Z" fill="#C63D28" ' + INK2 + '/>' +
+        '<path d="M64,55 C65,45 77,45 78,55 Z" fill="#C63D28" ' + INK2 + '/>' +
+        /* Tay trái chống nạnh */
+        '<path d="M24,57 Q15,66 24,74" fill="none" stroke="#261F1B" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M24,57 Q15,66 24,74" fill="none" stroke="#5A3E30" stroke-width="4.8" stroke-linecap="round"/>' +
+        /* Tay phải vung Quạt Ba Tiêu xanh ngọc viền lửa Tam Muội */
+        '<g class="rig-idle-arm">' +
+          '<path d="M71,58 Q81,56 85,46" fill="none" stroke="#261F1B" stroke-width="7.8" stroke-linecap="round"/>' +
+          '<path d="M71,58 Q81,56 85,46" fill="none" stroke="#5A3E30" stroke-width="4.6" stroke-linecap="round"/>' +
+          '<g transform="translate(86,44) rotate(14)">' +
+            '<line x1="0" y1="10" x2="0" y2="-4" stroke="#7A5230" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<path d="M0,-2 C-12,-8 -14,-24 0,-30 C14,-24 12,-8 0,-2 Z" fill="#2E8B57" ' + INK2 + '/>' +
+            '<path d="M0,-3 V-28 M0,-10 L-7,-14 M0,-16 L-8,-20 M0,-10 L7,-14 M0,-16 L8,-20" stroke="#A8E6B8" stroke-width="1.2" stroke-linecap="round"/>' +
+            '<path d="M-9,-24 Q-13,-31 -6,-33 Q-3,-38 2,-33 Q9,-35 8,-25" fill="none" stroke="#FF7A2F" stroke-width="1.8" stroke-linecap="round"/>' +
+          '</g>' +
+        '</g>' +
+        /* Đầu Ngưu Ma Vương: cặp sừng trâu cong vút, mắt rực, mõm rộng đeo khuyên mũi vàng rực */
+        '<g class="rig-head">' +
+          '<path d="M27,26 C14,22 10,11 18,4 C17,12 22,17 32,19 Z" fill="url(#' + p + '-horn)" ' + INK + '/>' +
+          '<path d="M69,26 C82,22 86,11 78,4 C79,12 74,17 64,19 Z" fill="url(#' + p + '-horn)" ' + INK + '/>' +
+          '<g class="rig-ear-l"><ellipse cx="25" cy="31" rx="6" ry="3.5" transform="rotate(-18 25 31)" fill="#4E3629" ' + INK2 + '/></g>' +
+          '<g class="rig-ear-r"><ellipse cx="71" cy="31" rx="6" ry="3.5" transform="rotate(18 71 31)" fill="#4E3629" ' + INK2 + '/></g>' +
+          '<path d="M27,27 C27,15 69,15 69,27 C71,40 65,50 48,51 C31,50 25,40 27,27 Z" fill="#4E3629" ' + INK + '/>' +
+          '<path d="M40,17 L48,11 L56,17 Z" fill="#E8BE57" ' + INK2 + '/>' +
+          /* Đôi mắt oai vệ kiểu Lãng Lãng */
+          '<g class="rig-blink" style="animation-delay:-.4s">' +
+            '<circle cx="38" cy="31" r="4.2" fill="#FFF4C2" ' + INKF + '/>' +
+            '<circle cx="38.5" cy="31.2" r="1.8" fill="#1E1612"/>' +
+            '<circle cx="58" cy="31" r="4.2" fill="#FFF4C2" ' + INKF + '/>' +
+            '<circle cx="57.5" cy="31.2" r="1.8" fill="#1E1612"/>' +
+          '</g>' +
+          '<path d="M32,25 L43,27.5 M64,25 L53,27.5" stroke="#261F1B" stroke-width="2.6" stroke-linecap="round"/>' +
+          /* Mõm trâu rộng + khuyên mũi vàng rực */
+          '<ellipse cx="48" cy="42.5" rx="14.5" ry="8.5" fill="#7D5844" ' + INK2 + '/>' +
+          '<ellipse cx="42.5" cy="40.5" rx="2.2" ry="1.6" fill="#2A1912"/>' +
+          '<ellipse cx="53.5" cy="40.5" rx="2.2" ry="1.6" fill="#2A1912"/>' +
+          '<circle cx="48" cy="46.5" r="4.8" fill="none" stroke="#261F1B" stroke-width="3.6"/>' +
+          '<circle cx="48" cy="46.5" r="4.8" fill="none" stroke="#FFD24C" stroke-width="2"/>' +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  /* 7d. THANH NGƯU TINH · ĐỘC GIÁC TỶ · KIM ĐÂU SƠN (Ải 4: Phase 3 NAMTD.JR — Vòng Kim Cang) */
+  function buildYeuThanhNguu(p) {
+    return svg(104, 98,
+      '<defs>' +
+        '<linearGradient id="' + p + '-hide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5B859C"/><stop offset="100%" stop-color="#385A6D"/></linearGradient>' +
+        '<linearGradient id="' + p + '-armor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2D4F61"/><stop offset="100%" stop-color="#19303D"/></linearGradient>' +
+        '<linearGradient id="' + p + '-horn" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#C98E2B"/><stop offset="55%" stop-color="#F6DC8C"/><stop offset="100%" stop-color="#FFFBE0"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse class="rig-shadow" cx="46" cy="93" rx="28" ry="4.2" fill="#5C4422" opacity=".28"/>' +
+      '<g class="rig-idle-body">' +
+        /* Áo choàng tím hoàng gia viền vàng */
+        '<path d="M21,53 L10,86 Q46,92 78,86 L70,53 Z" fill="#5B3973" ' + INK + '/>' +
+        '<path d="M14,83 Q46,89 74,83" fill="none" stroke="#E8BE57" stroke-width="2"/>' +
+        /* Chân giáp */
+        '<rect x="31" y="79" width="11" height="12" rx="4" fill="#233C4A" ' + INK2 + '/>' +
+        '<rect x="50" y="79" width="11" height="12" rx="4" fill="#233C4A" ' + INK2 + '/>' +
+        /* Thân giáp thanh đồng + gương hộ tâm vàng */
+        '<path d="M23,52 C23,44 69,44 69,52 L67,82 C55,86 37,86 25,82 Z" fill="url(#' + p + '-armor)" ' + INK + '/>' +
+        '<path d="M25,70 H67 L65,77 H27 Z" fill="#C65C34" ' + INK2 + '/>' +
+        '<circle cx="46" cy="60" r="7.5" fill="#F2C14E" ' + INK2 + '/>' +
+        '<circle cx="46" cy="60" r="3.8" fill="#FFF3B0"/>' +
+        /* Cầu vai giáp vàng */
+        '<path d="M17,55 C18,45 30,45 31,55 Z" fill="#D49B35" ' + INK2 + '/>' +
+        '<path d="M61,55 C62,45 74,45 75,55 Z" fill="#D49B35" ' + INK2 + '/>' +
+        /* Tay trái cầm giáo nhẹ / nắm đấm */
+        '<path d="M23,58 Q15,67 23,74" fill="none" stroke="#261F1B" stroke-width="7.8" stroke-linecap="round"/>' +
+        '<path d="M23,58 Q15,67 23,74" fill="none" stroke="#4D7489" stroke-width="4.6" stroke-linecap="round"/>' +
+        /* Tay phải giơ cao Vòng Kim Cang (金刚琢) phát sáng chói lọi */
+        '<path d="M68,58 Q77,55 81,46" fill="none" stroke="#261F1B" stroke-width="7.8" stroke-linecap="round"/>' +
+        '<path d="M68,58 Q77,55 81,46" fill="none" stroke="#4D7489" stroke-width="4.6" stroke-linecap="round"/>' +
+        '<g class="rig-orb">' +
+          '<circle cx="84" cy="34" r="15.5" fill="#FFE680" opacity=".44"/>' +
+          '<circle cx="84" cy="34" r="10.2" fill="none" stroke="#261F1B" stroke-width="6.8"/>' +
+          '<circle cx="84" cy="34" r="10.2" fill="none" stroke="#FFD54F" stroke-width="4.2"/>' +
+          '<circle cx="84" cy="34" r="10.2" fill="none" stroke="#FFFCE0" stroke-width="1.3" stroke-dasharray="9 24"/>' +
+        '</g>' +
+        /* Đầu Thanh Ngưu Tinh: da xanh thép, 1 sừng Độc Giác vàng ngà vươn giữa trán, 2 nanh trắng */
+        '<g class="rig-head">' +
+          '<g class="rig-ear-l"><path d="M26,28 L17,22 L23,34 Z" fill="#466D82" ' + INK2 + '/></g>' +
+          '<g class="rig-ear-r"><path d="M66,28 L75,22 L69,34 Z" fill="#466D82" ' + INK2 + '/></g>' +
+          '<path d="M25,28 C25,16 67,16 67,28 C69,41 63,51 46,52 C29,51 23,41 25,28 Z" fill="url(#' + p + '-hide)" ' + INK + '/>' +
+          /* Độc Giác (sừng giữa trán uy mãnh) */
+          '<path d="M40,22 C41,11 45,3 49,2 C51,8 52,15 52,22 C48,24 44,24 40,22 Z" fill="url(#' + p + '-horn)" ' + INK + '/>' +
+          '<path d="M43,17 Q46,16 49,17 M44,12 Q47,11 49,12" fill="none" stroke="#9C6A1A" stroke-width="1" stroke-linecap="round"/>' +
+          /* Mắt vàng sắc bén */
+          '<g class="rig-blink" style="animation-delay:-1.1s">' +
+            '<circle cx="36.5" cy="32.5" r="4" fill="#FFE066" ' + INKF + '/>' +
+            '<circle cx="37" cy="32.5" r="1.6" fill="#182329"/>' +
+            '<circle cx="55.5" cy="32.5" r="4" fill="#FFE066" ' + INKF + '/>' +
+            '<circle cx="55" cy="32.5" r="1.6" fill="#182329"/>' +
+          '</g>' +
+          '<path d="M31,27 L41,29 M61,27 L51,29" stroke="#261F1B" stroke-width="2.4" stroke-linecap="round"/>' +
+          /* Mõm xanh nhạt + 2 nanh ngà cong lên */
+          '<ellipse cx="46" cy="43.5" rx="13.5" ry="7.8" fill="#6E97AD" ' + INK2 + '/>' +
+          '<path d="M34,44 C30,42 29,37 32,34 C33,38 35,40 38,42 Z" fill="#FFFDF5" ' + INKF + '/>' +
+          '<path d="M58,44 C62,42 63,37 60,34 C59,38 57,40 54,42 Z" fill="#FFFDF5" ' + INKF + '/>' +
+          '<ellipse cx="41.5" cy="41.5" rx="1.9" ry="1.4" fill="#1C313D"/>' +
+          '<ellipse cx="50.5" cy="41.5" rx="1.9" ry="1.4" fill="#1C313D"/>' +
+          '<path d="M39,47 Q46,45 53,47" fill="none" stroke="#261F1B" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  /* Đăng ký đủ bộ 4 thầy trò Núi Lãng Lãng + Bạch Mã + 4 Chư vị Tiên Phật + 4 Yêu Quái Trấn Ải với ID <defs> duy nhất */
   PX.def('ngokhong-dung',  { wPx: 116, hPx: 132, svg: buildGorillaStand('ll2-gor-s') });
   PX.def('ngokhong-chibi', { wPx: 116, hPx: 132, svg: buildGorillaStand('ll2-gor-c') });
   PX.def('ngokhong-di',    { wPx: 128, hPx: 132, svg: buildGorillaWalk('ll2-gor-w') });
@@ -801,4 +1067,9 @@
   PX.def('nguyen-thuy',    { wPx: 68,  hPx: 84,  svg: nt });
   PX.def('thai-bach',      { wPx: 68,  hPx: 84,  svg: tt });
   PX.def('thien-than',     { wPx: 68,  hPx: 84,  svg: nt });
+
+  PX.def('yeu-nhen',       { wPx: 96,  hPx: 92,  svg: buildYeuNhen('ll2-yok-nhen') });
+  PX.def('yeu-bachcot',    { wPx: 92,  hPx: 94,  svg: buildYeuBachCot('ll2-yok-cot') });
+  PX.def('yeu-nguu',       { wPx: 104, hPx: 98,  svg: buildYeuNguu('ll2-yok-nguu') });
+  PX.def('yeu-thanhnguu',  { wPx: 104, hPx: 98,  svg: buildYeuThanhNguu('ll2-yok-ty') });
 })();

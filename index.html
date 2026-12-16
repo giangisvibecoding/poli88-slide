@@ -1030,72 +1030,227 @@
     </section>
 
     <!-- ======================================================================
-     13 · Lộ trình triển khai qua từng phase
+     13 · Lộ trình triển khai qua từng phase — Bản đồ kiếp nạn Tây Du Ký
      ====================================================================== -->
-    <section class="slide dark">
+    <section class="slide s-roadmap-map">
+      <!-- Cuộn cổ đồ giấy da vàng ấm: địa hình núi sông, 4 đại ải kiếp nạn, đường mòn thỉnh kinh & la bàn cổ -->
+      <svg class="bgimg" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="ll2-s13-map-paper" cx="50%" cy="46%" r="72%">
+            <stop offset="0%" stop-color="#FAF0D7"/>
+            <stop offset="56%" stop-color="#F0DFB8"/>
+            <stop offset="100%" stop-color="#DEC189"/>
+          </radialGradient>
+          <linearGradient id="ll2-s13-map-river" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B9D6CC" stop-opacity=".62"/>
+            <stop offset="55%" stop-color="#8EB6AA" stop-opacity=".56"/>
+            <stop offset="100%" stop-color="#B9D6CC" stop-opacity=".35"/>
+          </linearGradient>
+          <radialGradient id="ll2-s13-map-fire" cx="50%" cy="52%" r="54%">
+            <stop offset="0%" stop-color="#FF943D" stop-opacity=".44"/>
+            <stop offset="58%" stop-color="#E85A2A" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#E85A2A" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ll2-s13-map-battle" cx="50%" cy="50%" r="54%">
+            <stop offset="0%" stop-color="#FFE066" stop-opacity=".52"/>
+            <stop offset="55%" stop-color="#E6A825" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#E6A825" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Nền giấy da cổ & vân bản đồ nhẹ -->
+        <rect width="960" height="540" fill="url(#ll2-s13-map-paper)"/>
+        <g stroke="#B89458" stroke-opacity=".18" stroke-width="1" fill="none">
+          <ellipse cx="480" cy="282" rx="440" ry="210"/>
+          <ellipse cx="480" cy="282" rx="340" ry="155" stroke-dasharray="5 6"/>
+        </g>
+
+        <!-- Khung viền cổ đồ 2 lớp + hoa văn góc son cổ -->
+        <rect x="14" y="35" width="932" height="493" rx="6" fill="none" stroke="#9A6E36" stroke-width="1.8"/>
+        <rect x="19" y="40" width="922" height="483" rx="4" fill="none" stroke="#BA9356" stroke-width=".9" stroke-dasharray="6 3"/>
+        <g fill="none" stroke="#8F2D1E" stroke-width="2" stroke-linecap="round">
+          <path d="M22,56 V43 H35"/><path d="M938,56 V43 H925"/>
+          <path d="M22,507 V520 H35"/><path d="M938,507 V520 H925"/>
+        </g>
+
+        <!-- Sông ngọc bắt nguồn từ rặng núi xa & cầu gỗ cổ nối Ải 1 sang Ải 2 -->
+        <path d="M236,136 C252,172 258,214 246,256 C234,308 206,352 192,394 L214,394 C228,352 256,308 268,256 C278,214 268,170 250,136 Z" fill="url(#ll2-s13-map-river)"/>
+        <g stroke="#5B8C82" stroke-opacity=".42" stroke-width="1" fill="none" stroke-linecap="round">
+          <path d="M248,154 Q254,170 254,184"/><path d="M254,204 Q256,222 252,240"/><path d="M232,318 Q222,340 214,362"/>
+        </g>
+        <!-- Dãy núi thủy mặc xa đặt phủ nhẹ đầu nguồn sông -->
+        <g fill="#D7BD89" stroke="#9C7A46" stroke-opacity=".46" stroke-width="1.15" opacity=".82">
+          <path d="M174,154 Q212,106 248,132 Q278,98 316,154 Z"/>
+          <path d="M428,148 Q466,100 502,126 Q536,96 574,148 Z"/>
+          <path d="M652,138 Q686,96 718,124 Q748,100 780,138 Z"/>
+          <path d="M712,386 Q746,344 778,366 Q806,338 842,386 Z"/>
+        </g>
+        <!-- Mây cuốn cổ phong & cây tùng điểm xuyết trên bản đồ -->
+        <g fill="#FBF5E4" stroke="#B69458" stroke-width="1.05" opacity=".82">
+          <path d="M40,126 Q48,114 64,119 Q76,110 90,119 Q102,118 104,126 Z"/>
+          <path d="M454,196 Q462,186 476,190 Q486,182 498,190 Q508,190 510,196 Z"/>
+          <path d="M666,292 Q674,282 688,286 Q700,278 712,286 Q720,286 722,292 Z"/>
+        </g>
+        <g fill="#647B46" stroke="#3B4D26" stroke-width=".7" opacity=".82">
+          <path d="M36,248 L43,230 L50,248 Z"/><path d="M48,252 L54,237 L60,252 Z"/>
+          <path d="M266,224 L272,208 L278,224 Z"/><path d="M476,228 L482,213 L488,228 Z"/>
+          <path d="M724,376 L730,360 L736,376 Z"/><path d="M736,380 L742,366 L748,380 Z"/>
+        </g>
+
+        <!-- ===== ĐỊA HÌNH 4 ĐẠI ẢI KIẾP NẠN ===== -->
+        <!-- Ải 1 · Động Bàn Tơ (x=52..146, y=194..268) -->
+        <g aria-label="Địa hình Động Bàn Tơ">
+          <path d="M46,268 Q56,204 96,196 Q138,200 148,268 Z" fill="#63534B" stroke="#342823" stroke-width="1.5"/>
+          <path d="M68,268 Q74,224 96,220 Q118,224 124,268 Z" fill="#2A1F1D"/>
+          <!-- Tơ nhện bạc giăng cửa động -->
+          <g stroke="#F8F3E4" stroke-opacity=".8" stroke-width="1" fill="none">
+            <path d="M70,236 Q96,248 122,236"/><path d="M74,226 Q96,238 118,226"/>
+            <line x1="78" y1="222" x2="112" y2="256"/><line x1="114" y1="222" x2="80" y2="256"/>
+          </g>
+        </g>
+
+        <!-- Ải 2 · Bạch Cốt Lĩnh (x=282..374, y=156..236) -->
+        <g aria-label="Địa hình Bạch Cốt Lĩnh">
+          <path d="M280,236 L300,174 L318,196 L338,156 L360,190 L376,236 Z" fill="#C6C0B2" stroke="#5A554A" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M300,174 L310,204 L318,196 M338,156 L346,198 L360,190" fill="none" stroke="#857E70" stroke-width="1.1"/>
+          <path d="M276,226 Q304,216 334,224 Q362,216 382,226" fill="none" stroke="#F8FAF8" stroke-width="3" stroke-linecap="round" opacity=".76"/>
+        </g>
+
+        <!-- Ải 3 · Hỏa Diệm Sơn (x=512..608, y=162..252) -->
+        <g aria-label="Địa hình Hỏa Diệm Sơn">
+          <ellipse cx="566" cy="212" rx="68" ry="44" fill="url(#ll2-s13-map-fire)"/>
+          <path d="M510,252 L532,188 L550,210 L570,168 L592,204 L610,252 Z" fill="#C24528" stroke="#6E1E10" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M532,188 Q536,172 544,178 Q550,164 556,176 M564,168 Q570,150 578,164 Q584,154 588,168" fill="none" stroke="#FF8F33" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M536,184 Q541,174 547,181 M569,167 Q573,156 579,165" fill="none" stroke="#FFE169" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Ải 4 · Kim Đâu Sơn (x=744..840, y=114..204) + Tây Thiên xa ở góc đông bắc -->
+        <g aria-label="Địa hình Kim Đâu Sơn">
+          <ellipse cx="818" cy="162" rx="74" ry="48" fill="url(#ll2-s13-map-battle)"/>
+          <path d="M744,204 L764,142 L784,160 L806,118 L828,154 L844,204 Z" fill="#B88730" stroke="#5E4010" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M764,142 L776,172 M806,118 L814,166" fill="none" stroke="#F6D879" stroke-width="1.3" opacity=".8"/>
+          <!-- Biểu tượng tháp Tây Thiên xa mờ ở chân trời đông bắc -->
+          <g transform="translate(904,88) scale(.56)" opacity=".72">
+            <path d="M8,46 Q24,38 40,46 L34,36 H14 Z" fill="#C65C34" stroke="#5E3614" stroke-width="1.6"/>
+            <path d="M12,34 Q24,26 36,34 L31,26 H17 Z" fill="#C65C34" stroke="#5E3614" stroke-width="1.6"/>
+            <line x1="24" y1="12" x2="24" y2="25" stroke="#D49B27" stroke-width="2.4"/>
+            <circle cx="24" cy="12" r="3" fill="#FFE066"/>
+          </g>
+        </g>
+
+        <!-- ===== ĐƯỜNG MÒN THỈNH KINH UỐN LƯỢN NỐI 4 ĐẠI ẢI ===== -->
+        <path d="M36,336 C68,312 96,282 132,272 C178,258 214,256 248,250 C292,242 322,240 364,238 C416,236 442,258 482,258 C524,258 552,254 596,254 C644,254 684,232 726,218 C762,206 792,206 828,204" fill="none" stroke="#FAF0D7" stroke-width="7.2" stroke-linecap="round"/>
+        <path d="M36,336 C68,312 96,282 132,272 C178,258 214,256 248,250 C292,242 322,240 364,238 C416,236 442,258 482,258 C524,258 552,254 596,254 C644,254 684,232 726,218 C762,206 792,206 828,204" fill="none" stroke="#B53326" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <path class="anim flow" d="M36,336 C68,312 96,282 132,272 C178,258 214,256 248,250 C292,242 322,240 364,238 C416,236 442,258 482,258 C524,258 552,254 596,254 C644,254 684,232 726,218 C762,206 792,206 828,204" fill="none" stroke="#E6B325" stroke-width="2" stroke-opacity=".85"/>
+        <!-- Nhánh mở tiếp tới Tây Thiên -->
+        <path d="M828,204 C872,188 896,154 916,118" fill="none" stroke="#A88246" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+        <!-- Cầu gỗ nhỏ bắc qua sông tại (248, 250) -->
+        <g transform="translate(248,250) rotate(-10)">
+          <path d="M-13,4 Q0,-5 13,4" fill="none" stroke="#6E4420" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M-12,3 Q0,-5 12,3" fill="none" stroke="#C9944E" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Chốt mốc tròn trên đường mòn tại 4 Đại Ải -->
+        <g stroke="#FAF0D7" stroke-width="2">
+          <circle cx="132" cy="272" r="5.5" fill="#1F5C3F"/>
+          <circle cx="364" cy="238" r="5.5" fill="#1F5C3F"/>
+          <circle cx="596" cy="254" r="5.5" fill="#1F5C3F"/>
+          <circle cx="828" cy="204" r="6.5" fill="#C63D28" stroke="#FFE394"/>
+        </g>
+
+        <!-- Đường dẫn nối từ Ải 3 (Phase 2) xuống dải 5 tiểu ải bên dưới -->
+        <path d="M596,353 V416" fill="none" stroke="#9E2F20" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="596" cy="354" r="3.5" fill="#E6B325" stroke="#8F2D1E" stroke-width="1.2"/>
+        <circle cx="596" cy="415" r="3.5" fill="#8F2D1E" stroke="#FAF0D7" stroke-width="1.2"/>
+        <!-- Đường nối ngang sau 5 tiểu ải Phase 2 -->
+        <line x1="90" y1="466" x2="870" y2="466" stroke="#B68B4C" stroke-width="2.4" stroke-dasharray="6 4"/>
+        <line class="anim flow" x1="90" y1="466" x2="870" y2="466" stroke="#B53326" stroke-width="2" stroke-opacity=".75"/>
+
+        <!-- La bàn cổ Đông–Tây & ấn triện Tây Du Địa Đồ ở khoảng trống dưới Ải 4 -->
+        <g transform="translate(888,362)" opacity=".88">
+          <circle cx="0" cy="0" r="22" fill="#FAF2DC" fill-opacity=".78" stroke="#9A6E36" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="17.5" fill="none" stroke="#BA9356" stroke-width=".7" stroke-dasharray="2 2"/>
+          <path d="M0,-16.5 L3.4,-3.4 L16.5,0 L3.4,3.4 L0,16.5 L-3.4,3.4 L-16.5,0 L-3.4,-3.4 Z" fill="#B53326" stroke="#5C2418" stroke-width=".7"/>
+          <path d="M0,-11 L2.3,-2.3 L11,0 L2.3,2.3 L0,11 L-2.3,2.3 L-11,0 L-2.3,-2.3 Z" fill="#F2C14E"/>
+          <text x="0" y="-25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.2" fill="#785020">BẮC</text>
+          <text x="-31" y="2.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.2" fill="#785020">ĐÔNG</text>
+          <text x="30" y="2.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.2" fill="#9E2F20">TÂY</text>
+        </g>
+        <g transform="translate(790,348)" opacity=".88">
+          <rect x="0" y="0" width="38" height="28" rx="3" fill="#B53326" stroke="#7A1F16" stroke-width="1"/>
+          <rect x="2.2" y="2.2" width="33.6" height="23.6" rx="1.6" fill="none" stroke="#F8E7BE" stroke-width=".8"/>
+          <text x="19" y="12.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="7.4" fill="#FFF4D4" letter-spacing=".5">TÂY DU</text>
+          <text x="19" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="7.4" fill="#FFE082" letter-spacing=".5">ĐỊA ĐỒ</text>
+        </g>
+      </svg>
+
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:58px;font-size:30px;color:#f1f5f0">Lộ trình triển khai qua từng phase
-      </h1>
-      <div class="char-badge" style="left:814px;top:30px;transform:scale(.58)">
-        <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng lên đường"></px-art>
+      <div class="map-eyebrow">BẢN ĐỒ THỈNH KINH · 4 ĐẠI KIẾP NẠN TRIỂN KHAI</div>
+      <h1 class="map-title">Lộ trình triển khai qua từng phase</h1>
+      <div class="map-legend">
+        <span><i class="ok"></i>Đã thu phục (Ải 1–3)</span>
+        <span><i class="fight"></i>Đang công phá (Ải 4)</span>
       </div>
 
-      <!-- staircase of phases with icons -->
-      <div class="ph-card anim rise" style="left:46px;top:216px;--d:.05s">
-        <div class="ph-top"><span>TRƯỚC 08/2026</span><svg class="ic4"><use href="#ic-sheet"/></svg></div>
+      <!-- 4 Đại Yêu Quái đứng canh tại 4 ải + Đoàn thỉnh kinh (Đường Tăng cưỡi Bạch Mã) tiến đánh Ải 4 -->
+      <px-art name="yeu-nhen" class="map-boss" title="Nhện Tinh · Động Bàn Tơ" style="left:114px;top:180px"></px-art>
+      <px-art name="yeu-bachcot" class="map-boss" title="Bạch Cốt Tinh · Bạch Cốt Lĩnh" style="left:348px;top:144px"></px-art>
+      <px-art name="yeu-nguu" class="map-boss" title="Ngưu Ma Vương · Hỏa Diệm Sơn" style="left:574px;top:156px"></px-art>
+      <div class="map-pilgrim" style="left:744px;top:154px;transform:scale(-.45,.45)">
+        <px-art name="tang-di" fps="5" frame="0" title="Đoàn thỉnh kinh tiến đánh Kim Đâu Sơn"></px-art>
+      </div>
+      <px-art name="yeu-thanhnguu" class="map-boss" title="Thanh Ngưu Tinh (Độc Giác Tỷ) · Kim Đâu Sơn" style="left:806px;top:108px"></px-art>
+
+      <!-- 4 Thẻ mốc kiếp nạn ứng với 4 Phase -->
+      <div class="map-plaque cleared anim rise" style="left:26px;top:274px;--d:.05s">
+        <div class="mp-head"><span class="mp-ai">ẢI 1 · ĐỘNG BÀN TƠ</span><span class="mp-st ok">✓ Đã qua</span></div>
+        <div class="mp-phase"><span>TRƯỚC 08/2026</span><svg class="ic4"><use href="#ic-sheet"/></svg></div>
         <b>Excel + VBA</b>
         <small>Nhập &amp; quản lý cục bộ</small>
       </div>
-      <div class="ph-card hi anim rise" style="left:266px;top:180px;--d:.14s">
-        <div class="ph-top"><span>PHASE 1 · 01/09–31/10</span><svg class="ic4"><use href="#ic-web"/></svg></div>
+      <div class="map-plaque cleared hi anim rise" style="left:258px;top:240px;--d:.13s">
+        <div class="mp-head"><span class="mp-ai">ẢI 2 · BẠCH CỐT LĨNH</span><span class="mp-st ok">✓ Đã qua</span></div>
+        <div class="mp-phase"><span>PHASE 1 · 01/09–31/10</span><svg class="ic4"><use href="#ic-web"/></svg></div>
         <b>Web lõi &amp; tra cứu</b>
         <small>Chuẩn hóa luồng nhập liệu</small>
       </div>
-      <div class="ph-card hi anim rise" style="left:486px;top:144px;--d:.23s">
-        <div class="ph-top"><span>PHASE 2 · 01/10–30/11</span><svg class="ic4"><use href="#ic-sliders"/></svg></div>
+      <div class="map-plaque cleared hi anim rise" style="left:490px;top:256px;--d:.21s">
+        <div class="mp-head"><span class="mp-ai">ẢI 3 · HỎA DIỆM SƠN</span><span class="mp-st ok">✓ Đã qua</span></div>
+        <div class="mp-phase"><span>PHASE 2 · 01/10–30/11</span><svg class="ic4"><use href="#ic-sliders"/></svg></div>
         <b>Quản trị &amp; 5C</b>
         <small>So sánh · LTV · Phân quyền</small>
       </div>
-      <div class="ph-card anim rise" style="left:706px;top:108px;--d:.32s">
-        <div class="ph-top"><span>PHASE 3 · ĐANG LÀM</span><svg class="ic4"><use href="#ic-chart"/></svg></div>
+      <div class="map-plaque active anim glow-pulse" style="left:722px;top:208px">
+        <div class="mp-head"><span class="mp-ai">ẢI 4 · KIM ĐÂU SƠN</span><span class="mp-st fight">⚔ Đang phá</span></div>
+        <div class="mp-phase"><span>PHASE 3 · ĐANG LÀM</span><svg class="ic4"><use href="#ic-chart"/></svg></div>
         <b>Nối dữ liệu danh mục</b>
         <small>Dự án NAMTD.JR</small>
       </div>
 
-      <!-- phase 2 visual milestones -->
-      <div class="eyebrow" style="left:46px;top:334px;font-size:12.8px">CHI TIẾT PHASE 2 · ĐÃ XÂY &amp; THÍ ĐIỂM</div>
-      <svg style="left:46px;top:384px;width:868px;height:12px;pointer-events:none" viewBox="0 0 868 12" aria-hidden="true">
-        <line x1="80" y1="6" x2="788" y2="6" stroke="#355845" stroke-width="2.5"/>
-        <line class="anim flow" x1="80" y1="6" x2="788" y2="6" stroke="#e9b748" stroke-width="2.5" stroke-opacity=".8"/>
-      </svg>
+      <!-- Dải 5 trạm nhỏ chi tiết Phase 2 (Ải 3 · Hỏa Diệm Sơn) gọn dưới chân bản đồ -->
+      <div class="map-sub-label">CHI TIẾT ẢI 3 (PHASE 2) · 5 TIỂU ẢI ĐÃ XÂY &amp; THÍ ĐIỂM</div>
       <div class="tl5">
         <div class="tl5-item anim rise" style="--d:.10s">
-          <div class="tl5-dot"><svg class="ic4"><use href="#ic-eye"/></svg></div>
-          <time>01/10 – 15/10</time>
+          <div class="tl5-head"><div class="tl5-dot"><svg class="ic4"><use href="#ic-eye"/></svg></div><time>01/10 – 15/10</time></div>
           <b>So sánh &amp; 5C</b>
           <small>Sản phẩm · Phiên bản</small>
         </div>
         <div class="tl5-item anim rise" style="--d:.16s">
-          <div class="tl5-dot"><svg class="ic4"><use href="#ic-web"/></svg></div>
-          <time>16/10 – 31/10</time>
+          <div class="tl5-head"><div class="tl5-dot"><svg class="ic4"><use href="#ic-web"/></svg></div><time>16/10 – 31/10</time></div>
           <b>Tổng quan &amp; Tìm kiếm</b>
           <small>Trang chủ tra cứu</small>
         </div>
         <div class="tl5-item anim rise" style="--d:.22s">
-          <div class="tl5-dot"><svg class="ic4"><use href="#ic-sliders"/></svg></div>
-          <time>01/11 – 15/11</time>
+          <div class="tl5-head"><div class="tl5-dot"><svg class="ic4"><use href="#ic-sliders"/></svg></div><time>01/11 – 15/11</time></div>
           <b>Bộ quản trị</b>
           <small>LTV · Hồ sơ · Điểm 5C</small>
         </div>
         <div class="tl5-item anim rise" style="--d:.28s">
-          <div class="tl5-dot"><svg class="ic4"><use href="#ic-book"/></svg></div>
-          <time>16/11 – 30/11</time>
+          <div class="tl5-head"><div class="tl5-dot"><svg class="ic4"><use href="#ic-book"/></svg></div><time>16/11 – 30/11</time></div>
           <b>Tính năng &amp; Văn bản</b>
           <small>Tổng hợp ban hành</small>
         </div>
         <div class="tl5-item anim rise" style="--d:.34s">
-          <div class="tl5-dot"><svg class="ic4"><use href="#ic-shield"/></svg></div>
-          <time>01/12 – 11/12</time>
+          <div class="tl5-head"><div class="tl5-dot"><svg class="ic4"><use href="#ic-shield"/></svg></div><time>01/12 – 11/12</time></div>
           <b>Đóng gói &amp; 2FA</b>
           <small>Xuất bản · Phân quyền</small>
         </div>

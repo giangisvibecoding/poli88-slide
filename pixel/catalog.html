@@ -57,7 +57,7 @@
   var out = document.getElementById('out');
   var names = Object.keys(PX.lib).filter(function (n) { return n !== 'chuyengia-dau'; });
   var isScene = function (n) { return n.indexOf('canh-') === 0; };
-  var isCast = function (n) { return /^(tang|ngokhong|batgioi|satang|bach-ma|chuyengia|bo-de|quan-am|thai-|nguyen-|thien-)/.test(n); };
+  var isCast = function (n) { return /^(tang|ngokhong|batgioi|satang|bach-ma|chuyengia|bo-de|quan-am|thai-|nguyen-|thien-|yeu-)/.test(n); };
   [['Nhân vật & Bạch Mã', isCast], ['Đạo cụ & Cờ', function (n) { return !isCast(n) && !isScene(n); }], ['Cảnh nền', isScene]].forEach(function (g) {
     var h = document.createElement('h2'); h.textContent = g[0]; out.appendChild(h);
     var grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
