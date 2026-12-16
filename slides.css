@@ -605,9 +605,9 @@ svg.a4g { overflow: visible; }
 }
 .kinh-stamp { width: 36px; height: 36px; border-radius: 4px; }
 
-/* ---------- 01 · Bìa concept Núi Lãng Lãng ban ngày ---------- */
+/* ---------- 01 · Bìa concept Núi Lãng Lãng đêm trăng rằm đầy sao ---------- */
 .s-cover {
-  background: linear-gradient(180deg, #7FBFBE 0%, #96CBC5 56%, #BCE0D9 100%);
+  background: linear-gradient(180deg, #06101E 0%, #0C1E33 36%, #143047 72%, #1D4357 100%);
   border-top: 4px solid #C65C34;
   box-shadow: inset 0 2px 0 #E6B325;
 }
@@ -621,34 +621,35 @@ svg.a4g { overflow: visible; }
 }
 .s-cover .logo-box img {
   left: 0; top: 0; width: 124px; height: 52px;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .45));
+  filter: brightness(1.26) saturate(1.08) drop-shadow(0 0 10px rgba(46, 213, 132, .28));
 }
 .cover-eyebrow {
   left: 58px; top: 109px;
-  font: 400 14.5px/18px var(--f-brush); font-synthesis: none; color: #782710; letter-spacing: 1.6px; word-spacing: 2px;
+  font: 400 14.5px/18px var(--f-brush); font-synthesis: none; color: #F3C969; letter-spacing: 1.6px; word-spacing: 2px;
   white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(4, 10, 20, .82);
 }
 .s-cover .cover-flow {
-  background: rgba(247, 251, 247, .86);
-  border: 1.5px solid rgba(21, 59, 40, .22);
+  background: rgba(11, 29, 40, .78);
+  border: 1.5px solid rgba(230, 179, 37, .42);
   border-radius: 14px;
   padding: 14px 18px 4px 14px;
   width: 204px;
-  box-shadow: 0 8px 22px rgba(15, 48, 34, .14);
+  box-shadow: 0 12px 28px rgba(3, 10, 18, .52), inset 0 1px 0 rgba(255, 244, 196, .14);
 }
 .s-cover .cover-flow li { height: 86px; }
 .s-cover .cover-flow i {
-  background: #1F5C3F;
-  border: 1.5px solid #E6B325;
+  background: #194A35;
+  border: 1.5px solid rgba(230, 179, 37, .68);
 }
 .s-cover .cover-flow li.on i {
-  background: #FFF6DC; border-color: #C65C34;
-  box-shadow: 0 0 14px rgba(198, 92, 52, .35);
+  background: #FFF6DC; border-color: #E6B325;
+  box-shadow: 0 0 16px rgba(230, 179, 37, .48);
 }
-.s-cover .cover-flow span { color: #153B28; }
-.s-cover .cover-flow li.on span { color: #9E391B; }
-.s-cover .cover-flow li:not(:last-child)::after { background: #C65C34; top: 58px; height: 19px; }
-.s-cover .cover-flow li:not(:last-child)::before { border-top-color: #C65C34; top: 76px; }
+.s-cover .cover-flow span { color: #E8F3ED; }
+.s-cover .cover-flow li.on span { color: #F6CF65; }
+.s-cover .cover-flow li:not(:last-child)::after { background: #E6B325; top: 58px; height: 19px; }
+.s-cover .cover-flow li:not(:last-child)::before { border-top-color: #E6B325; top: 76px; }
 .cover-footer {
   left: 0; top: 448px; width: 960px; height: 92px;
   background: #0c2117; border-top: 2px solid #c9a24a;
@@ -657,10 +658,45 @@ svg.a4g { overflow: visible; }
   font-size: 12.2px; line-height: 17px; color: #e8b86d;
 }
 .deity { transform-origin: 0 0; }
-.deity px-art { position: relative; }
+.deity px-art { position: relative; z-index: 1; }
 .deity.near { transform: scale(1.02); opacity: 1; z-index: 3; filter: drop-shadow(0 4px 8px rgba(21, 59, 40, .22)); }
 .deity.mid  { transform: scale(.78); opacity: .92; z-index: 2; filter: drop-shadow(0 3px 6px rgba(21, 59, 40, .18)); }
 .deity.far  { transform: scale(.60); opacity: .78; z-index: 1; filter: drop-shadow(0 2px 5px rgba(21, 59, 40, .14)); }
+
+/* Hào quang tỏa sáng của 4 chư vị thần phật & sao đêm lấp lánh trên Slide 1 */
+.s-cover .deity.near,
+.s-cover .deity.mid,
+.s-cover .deity.far {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 242, 175, .88)) drop-shadow(0 0 20px rgba(246, 198, 72, .45));
+}
+.s-cover .deity::before {
+  content: ""; position: absolute; inset: -16px; border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle, rgba(255, 250, 214, .76) 0%, rgba(248, 209, 92, .34) 46%, rgba(248, 209, 92, 0) 74%);
+  pointer-events: none;
+  animation: cv-deity-glow 2.8s ease-in-out infinite alternate;
+}
+.s-cover .deity.mid::before { animation-delay: -.9s; }
+.s-cover .deity.far::before { animation-delay: -1.7s; }
+
+@keyframes cv-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .34; }
+}
+@keyframes cv-moon-pulse {
+  0%, 100% { opacity: .88; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.03); }
+}
+@keyframes cv-deity-glow {
+  0%   { opacity: .72; transform: scale(.94); }
+  100% { opacity: 1;   transform: scale(1.08); }
+}
+.cv-star-a { animation: cv-twinkle 2.4s ease-in-out infinite; }
+.cv-star-b { animation: cv-twinkle 3.2s ease-in-out -1.1s infinite; }
+.cv-star-c { animation: cv-twinkle 4.0s ease-in-out -2.2s infinite; }
+.cv-moon-halo { transform-box: view-box; transform-origin: 556px 114px; animation: cv-moon-pulse 4.6s ease-in-out infinite; }
+.slide.s-cover:not(.on) svg *,
+.slide.s-cover:not(.on) .deity::before { animation-play-state: paused !important; }
 
 /* ---------- Đồng bộ nền Kinh Thư & bảng màu F88 cho Hồi 5 ---------- */
 .slide.light.act5 {
@@ -1044,5 +1080,5 @@ svg.a4g { overflow: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  px-art svg *, .px-scroll, .may-troi { animation: none !important; }
+  px-art svg *, .px-scroll, .may-troi, .cv-star-a, .cv-star-b, .cv-star-c, .cv-moon-halo, .s-cover .deity::before { animation: none !important; }
 }

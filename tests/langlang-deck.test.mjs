@@ -291,13 +291,15 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
   const css = readText('slides.css');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
 
-  assert.ok(slides[0].includes('#153B28'), 'Slide 1 cover titles must use dark forest-ink #153B28 on daylight sky');
-  assert.ok(!slides[0].includes('#f6e7c5'), 'Slide 1 must not use pale #f6e7c5 title on daylight sky');
+  assert.ok(slides[0].includes('#06101E') && slides[0].includes('#0C1E33'), 'Slide 1 cover must render starry night sky gradient');
+  assert.ok(slides[0].includes('ll2-cv-moon') && slides[0].includes('cv-star-a'), 'Slide 1 cover must include giant glowing moon and twinkling starfield');
+  assert.ok(slides[0].includes('#FFF6D6'), 'Slide 1 cover title 88POLI must use luminous moonlight #FFF6D6 on dark night sky');
+  assert.ok(contrastRatio('#FFF6D6', '#0C1E33') >= 12, 'Slide 1 cover title #FFF6D6 must achieve >= 12:1 contrast on #0C1E33 night sky');
 
   assert.ok(!slides[11].includes('background:#0a3929'), 'Slide 12 must drop dark inline background:#0a3929');
   assert.ok(slides[11].includes('#153B28'), 'Slide 12 heading must use high-contrast #153B28 on daylight sky');
 
-  assert.ok(/\.s-cover\s*\{[\s\S]*?#7FBFBE/i.test(css), 'slides.css .s-cover must use #7FBFBE daylight sky');
+  assert.ok(/\.s-cover\s*\{[\s\S]*?#06101E/i.test(css), 'slides.css .s-cover must use #06101E dark night sky');
   assert.ok(/\.troi-xanh\s*\{[\s\S]*?#7FBFBE/i.test(css), 'slides.css .troi-xanh must use #7FBFBE daylight sky');
   assert.ok(/\.char-hero\s*\{[\s\S]*?#7FBFBE[\s\S]*?#95B34F/i.test(css), 'slides.css .char-hero must render daylight sky + grass window');
   assert.ok(/\.char-alias\s*\{[\s\S]*?rgba\(18,\s*48,\s*34/i.test(css) || /\.char-alias\s*\{[\s\S]*?#153B28/i.test(css), 'slides.css .char-alias must have dark pill backdrop over grass');
@@ -371,8 +373,8 @@ test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanli
   const eyebrowColor = css.match(/\.cover-eyebrow\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
   assert.ok(eyebrowColor, 'missing .cover-eyebrow hex color');
   assert.ok(
-    contrastRatio(eyebrowColor, '#7FBFBE') >= 4.5,
-    `.cover-eyebrow color ${eyebrowColor} on #7FBFBE sky has contrast ${contrastRatio(eyebrowColor, '#7FBFBE').toFixed(2)}:1 (< 4.5:1)`
+    contrastRatio(eyebrowColor, '#0C1E33') >= 7.0,
+    `.cover-eyebrow color ${eyebrowColor} on #0C1E33 night sky has contrast ${contrastRatio(eyebrowColor, '#0C1E33').toFixed(2)}:1 (< 7.0:1)`
   );
 
   const catH2Color = catalog.match(/\bh2\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
