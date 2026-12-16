@@ -253,7 +253,7 @@ test('Task 3: Slides 1 and 5 stage the full poster cast in back-to-front z-order
   const html = readText('index.html');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
 
-  for (const [label, slide] of [['Slide 1 (cover)', slides[0]], ['Slide 4 (Tây Thiên)', slides[3]]]) {
+  for (const [label, slide] of [['Slide 1 (cover)', slides[0]], ['Slide 3 (Tây Thiên)', slides[2]]]) {
     const names = [...slide.matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
     for (const req of ['co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
       assert.ok(names.includes(req), `${label} missing <px-art name="${req}">`);
