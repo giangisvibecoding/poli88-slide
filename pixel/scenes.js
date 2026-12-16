@@ -16,8 +16,8 @@ PX.def('canh-tay-tien', {
        '<rect width="960" height="540" fill="url(#ll2-sc-tt-sky)"/>' +
        /* Khối mây trắng cuộn chéo khổng lồ đúng chất tranh poster phim */
        '<path d="M-20,395 C30,335 125,310 215,342 C255,270 335,235 415,245 C445,150 535,96 635,112 C695,38 820,12 975,35 V445 H-20 Z" fill="url(#ll2-sc-tt-cl)"/>' +
-       '<path d="M120,375 C195,328 295,318 370,348 C430,272 525,240 618,262 C685,188 815,168 975,205 V445 H120 Z" fill="#D2E3DB" opacity=".76"/>' +
-       '<path d="M440,360 C520,310 620,295 725,318 C805,268 895,258 975,286 V445 H440 Z" fill="#ACC8C2" opacity=".52"/>' +
+       '<path d="M70,436 C155,338 280,318 370,348 C430,272 525,240 618,262 C685,188 815,168 975,205 V445 H70 Z" fill="#D2E3DB" opacity=".76"/>' +
+       '<path d="M380,436 C475,326 605,295 725,318 C805,268 895,258 975,286 V445 H380 Z" fill="#ACC8C2" opacity=".52"/>' +
        /* Cụm mây trôi nhẹ tầng trời cao bên trái */
        '<g class="anim drift" style="--t:10s;--dx:12px" opacity=".88">' +
          '<path d="M45,76 C75,54 118,52 148,66 C178,44 226,46 254,68 C280,62 308,72 320,86 C266,94 182,94 108,92 C72,91 52,85 45,76 Z" fill="#F3F8F3"/>' +
@@ -72,8 +72,8 @@ PX.def('canh-kinh-thu', {
        '<rect width="960" height="540" fill="url(#ll2-sc-ck-sky)"/>' +
        /* Mây trắng cuộn chéo làm nền sáng mềm cho cuộn kinh & đống hồ sơ */
        '<path d="M-20,382 C55,318 165,300 265,332 C340,248 455,212 565,244 C640,145 775,92 975,118 V445 H-20 Z" fill="url(#ll2-sc-ck-cl)"/>' +
-       '<path d="M210,386 C315,326 435,310 555,334 C665,260 805,232 975,268 V450 H210 Z" fill="#D2E3DB" opacity=".76"/>' +
-       '<path d="M510,418 C610,348 725,312 835,342 C895,312 935,316 965,338 V462 H510 Z" fill="#88A5A1" opacity=".72"/>' +
+       '<path d="M150,444 C270,336 420,310 555,334 C665,260 805,232 975,268 V450 H150 Z" fill="#D2E3DB" opacity=".76"/>' +
+       '<path d="M490,444 C598,350 720,312 835,342 C895,312 935,316 965,338 V462 H490 Z" fill="#88A5A1" opacity=".72"/>' +
        /* Sườn đồi cỏ xanh nắng ấm */
        '<path d="M0,432 Q240,406 490,424 Q745,442 960,416 V540 H0 Z" fill="url(#ll2-sc-ck-hill)"/>' +
        '<path d="M0,472 Q280,454 575,470 Q795,482 960,462 V540 H0 Z" fill="#567935" opacity=".76"/>' +
@@ -93,32 +93,30 @@ PX.def('canh-len-duong', {
   scrollSvg: function (r0, r1, w, h) {
     if (r0 <= 110) {
       return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 960 49" preserveAspectRatio="none">' +
-        '<defs><linearGradient id="ll2-sc-ld-m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#88A5A1"/><stop offset="72%" stop-color="#739391" stop-opacity=".86"/><stop offset="100%" stop-color="#BCE0D9" stop-opacity=".3"/></linearGradient></defs>' +
+        '<defs><linearGradient id="ll2-sc-ld-m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#88A5A1"/><stop offset="65%" stop-color="#739391"/><stop offset="100%" stop-color="#739391"/></linearGradient></defs>' +
         '<path d="M0,34 C85,12 165,8 250,24 C340,38 410,10 500,14 C590,18 665,36 755,16 C835,2 900,18 960,34 V49 H0 Z" fill="url(#ll2-sc-ld-m1)"/>' +
-        '<path d="M0,40 C125,26 215,24 320,36 C430,46 540,22 660,28 C780,35 875,26 960,40 V49 H0 Z" fill="#739391" opacity=".78"/>' +
+        '<path d="M0,37 C125,25 215,24 320,35 C430,44 540,22 660,28 C780,34 875,26 960,37 V49 H0 Z" fill="#739391"/>' +
         '</svg>';
     }
     if (r0 <= 122) {
       return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 960 30" preserveAspectRatio="none">' +
-        '<defs><linearGradient id="ll2-sc-ld-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BACD7C"/><stop offset="55%" stop-color="#95B34F"/><stop offset="100%" stop-color="#6F943E"/></linearGradient></defs>' +
-        '<rect width="960" height="30" fill="#88A5A1" opacity=".35"/>' +
-        '<path d="M0,10 C120,2 240,16 360,9 C480,2 600,16 720,9 C840,2 900,14 960,10 V30 H0 Z" fill="url(#ll2-sc-ld-g1)"/>' +
-        '<path d="M0,20 C160,14 320,24 480,18 C640,12 800,24 960,20 V30 H0 Z" fill="#6F943E" opacity=".62"/>' +
-        '<g stroke="#365420" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7">' +
+        '<defs><linearGradient id="ll2-sc-ld-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BACD7C"/><stop offset="55%" stop-color="#95B34F"/><stop offset="100%" stop-color="#7EA144"/></linearGradient></defs>' +
+        '<path d="M0,5 C120,1 240,7 360,4 C480,1 600,7 720,4 C840,1 900,6 960,5 V30 H0 Z" fill="url(#ll2-sc-ld-g1)"/>' +
+        '<path d="M0,20 C160,16 320,23 480,19 C640,15 800,23 960,20 V30 H0 Z" fill="#7EA144"/>' +
+        '<g stroke="#365420" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".68">' +
           '<path d="M180,14 L176,6 M184,14 L189,7 M540,12 L536,5 M544,12 L549,6 M812,13 L808,5"/>' +
         '</g>' +
         '</svg>';
     }
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 960 64" preserveAspectRatio="none">' +
-      '<defs><linearGradient id="ll2-sc-ld-rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#95B34F"/><stop offset="42%" stop-color="#608639"/><stop offset="100%" stop-color="#567935"/></linearGradient></defs>' +
-      '<rect width="960" height="10" fill="#6F943E"/>' +
-      '<path d="M0,8 C120,5 240,12 360,8 C480,4 600,12 720,8 C840,4 900,11 960,8 V64 H0 Z" fill="url(#ll2-sc-ld-rd)"/>' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 960 71" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="ll2-sc-ld-rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7EA144"/><stop offset="42%" stop-color="#608639"/><stop offset="100%" stop-color="#567935"/></linearGradient></defs>' +
+      '<path d="M0,4 C120,1 240,6 360,3 C480,1 600,6 720,3 C840,1 900,5 960,4 V71 H0 Z" fill="url(#ll2-sc-ld-rd)"/>' +
       /* Lối mòn đất thảo nguyên nhẹ nằm giữa thảm cỏ */
-      '<path d="M0,34 Q240,29 480,34 Q720,39 960,34 V49 Q720,54 480,49 Q240,44 0,49 Z" fill="#C9AD6E" opacity=".48"/>' +
+      '<path d="M0,38 Q240,33 480,38 Q720,43 960,38 V54 Q720,59 480,54 Q240,49 0,54 Z" fill="#C9AD6E" opacity=".48"/>' +
       '<g stroke="#365420" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".82">' +
-        '<path d="M72,58 L66,44 M78,58 L84,45 M286,60 L280,47 M292,60 L299,48 M544,58 L538,44 M552,58 L558,46 M822,59 L816,45 M830,59 L836,47"/>' +
+        '<path d="M72,64 L66,50 M78,64 L84,51 M286,65 L280,52 M292,65 L299,53 M544,64 L538,50 M552,64 L558,52 M822,65 L816,51 M830,65 L836,53"/>' +
       '</g>' +
-      '<rect y="56" width="960" height="8" fill="#365420" opacity=".38"/>' +
+      '<rect y="63" width="960" height="8" fill="#365420" opacity=".38"/>' +
       '</svg>';
   }
 });

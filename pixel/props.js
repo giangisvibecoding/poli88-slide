@@ -13,24 +13,24 @@ PX.def('co-anh-hung', {
        '<path d="M24,6 L22,193" fill="none" stroke="#261F1B" stroke-width="6.2" stroke-linecap="round"/>' +
        '<path d="M24,6 L22,193" fill="none" stroke="#7A5C3E" stroke-width="3.4" stroke-linecap="round"/>' +
        '<circle cx="24" cy="6" r="2.8" fill="#8C6C49" stroke="#261F1B" stroke-width="1.3"/>' +
-       /* Cụm thanh ngang & thân cờ cam răng cưa bay nhẹ theo gió */
+       /* Cụm thanh ngang & thân cờ cam răng cưa bay nhẹ theo gió (nâng cao hơn để thân cột cắm sâu vào cỏ & không chạm đầu Chồn Vàng) */
        '<g class="rig-sway" style="--ox:25%;--oy:6%;animation-duration:2.7s">' +
          /* Dây thừng treo 2 đầu thanh ngang vào đỉnh cột */
-         '<path d="M9,23 L24,9 L59,15" fill="none" stroke="#261F1B" stroke-width="1.3" stroke-linecap="round"/>' +
+         '<path d="M9,20 L24,7 L59,13" fill="none" stroke="#261F1B" stroke-width="1.3" stroke-linecap="round"/>' +
          /* Thanh ngang gỗ treo mép trên cờ */
-         '<path d="M6,23 L62,15" fill="none" stroke="#261F1B" stroke-width="4.4" stroke-linecap="round"/>' +
-         '<path d="M6,23 L62,15" fill="none" stroke="#8A6947" stroke-width="2.2" stroke-linecap="round"/>' +
+         '<path d="M6,20 L62,13" fill="none" stroke="#261F1B" stroke-width="4.4" stroke-linecap="round"/>' +
+         '<path d="M6,20 L62,13" fill="none" stroke="#8A6947" stroke-width="2.2" stroke-linecap="round"/>' +
          /* Viền răng cưa màu cát khaki #C4B082 phía sau lá cờ */
-         '<path d="M12,23 L56,17 C60,42 74,78 88,116 C92,132 94,148 92,162 L84,151 L78,162 L71,152 L64,162 L57,151 L51,161 L48,145 L42,135 L46,122 L38,111 L43,98 L33,87 L37,74 L26,64 L29,51 L19,42 L21,31 Z" fill="url(#ll2-pr-flag-trim)" stroke="#261F1B" stroke-width="1.7" stroke-linejoin="round"/>' +
+         '<path d="M12,20 L56,15 C60,36 73,67 86,100 C90,113 92,126 90,138 L82,128 L76,138 L69,129 L62,138 L56,128 L50,137 L47,123 L41,114 L45,102 L37,92 L42,81 L32,71 L36,60 L26,51 L29,40 L19,33 L21,25 Z" fill="url(#ll2-pr-flag-trim)" stroke="#261F1B" stroke-width="1.7" stroke-linejoin="round"/>' +
          /* Thân vải cờ cam đất #DC5E32 → #C65C34 */
-         '<path d="M15,24 L54,18 C58,42 71,78 84,116 C87,128 89,140 87,150 L53,147 C51,122 44,96 34,74 C24,54 17,39 15,24 Z" fill="url(#ll2-pr-flag-cloth)" stroke="#261F1B" stroke-width="1.5" stroke-linejoin="round"/>' +
-         '<path d="M16,24 L54,18" stroke="#F0E4CA" stroke-width="2.4" stroke-linecap="round"/>' +
+         '<path d="M15,21 L54,16 C58,36 70,67 82,99 C85,110 87,120 85,128 L52,125 C50,104 43,82 34,63 C24,46 17,33 15,21 Z" fill="url(#ll2-pr-flag-cloth)" stroke="#261F1B" stroke-width="1.5" stroke-linejoin="round"/>' +
+         '<path d="M16,21 L54,16" stroke="#F0E4CA" stroke-width="2.4" stroke-linecap="round"/>' +
          /* 4 chữ thư pháp mực đen 「盖 世 英 雄」 viết dọc theo độ uốn lá cờ */
          '<g fill="#1A1613" font-family="\'KaiTi\',\'STKaiti\',\'DFKai-SB\',\'Noto Serif SC\',\'SimSun\',serif" font-weight="900" text-anchor="middle">' +
-           '<text x="38" y="49" font-size="22" transform="rotate(-11 38 49)">盖</text>' +
-           '<text x="48" y="77" font-size="22" transform="rotate(-9 48 77)">世</text>' +
-           '<text x="60" y="106" font-size="22" transform="rotate(-7 60 106)">英</text>' +
-           '<text x="70" y="135" font-size="22" transform="rotate(-5 70 135)">雄</text>' +
+           '<text x="38" y="43" font-size="19.5" transform="rotate(-11 38 43)">盖</text>' +
+           '<text x="47" y="67" font-size="19.5" transform="rotate(-9 47 67)">世</text>' +
+           '<text x="58" y="92" font-size="19.5" transform="rotate(-7 58 92)">英</text>' +
+           '<text x="67" y="116" font-size="19.5" transform="rotate(-5 67 116)">雄</text>' +
          '</g>' +
        '</g>' +
        '</svg>'

@@ -264,6 +264,7 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
   assert.ok(/\.char-hero\s*\{[\s\S]*?#7FBFBE[\s\S]*?#95B34F/i.test(css), 'slides.css .char-hero must render daylight sky + grass window');
   assert.ok(/\.char-alias\s*\{[\s\S]*?rgba\(18,\s*48,\s*34/i.test(css) || /\.char-alias\s*\{[\s\S]*?#153B28/i.test(css), 'slides.css .char-alias must have dark pill backdrop over grass');
   assert.ok(/prefers-reduced-motion:\s*reduce/.test(css), 'slides.css must pause px-art SVG animations under prefers-reduced-motion: reduce');
+  assert.ok(/\.char-head\s+\.char-badge\s*\{/.test(css), 'slides.css must scope yellow P1/P2 pill to .char-head .char-badge so corner .char-badge has no yellow circle');
 
   const kinhCount = (html.match(/data-fx="cuon"/g) || []).length;
   assert.equal(kinhCount, 5, 'all 5 Act opener slides must preserve data-fx="cuon"');
