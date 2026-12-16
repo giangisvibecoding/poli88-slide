@@ -55,11 +55,46 @@
     g.fillStyle = '#fae08c'; g.fillRect(x + 8, 6, 10, 18); g.fillRect(x + 8, H - 24, 10, 18);
   }
 
+  var step = 0;
+  function startStepOf(s) {
+    var q = location.search && new URLSearchParams(location.search).get('step');
+    var max = stepsOf(s);
+    if (q && max > 0) {
+      var qn = parseInt(q, 10);
+      if (qn >= 1 && qn <= max) return qn;
+    }
+    return parseInt(s.getAttribute('data-step-start') || '0', 10);
+  }
+  function stepsOf(s) {
+    var els = s.querySelectorAll('[data-step]'), max = 0;
+    for (var j = 0; j < els.length; j++) {
+      var n = parseInt(els[j].getAttribute('data-step'), 10);
+      if (n > max) max = n;
+    }
+    return max;
+  }
+  function applyStep(s, n) {
+    step = n;
+    var els = s.querySelectorAll('[data-step]');
+    var picks = s.querySelectorAll('[data-pick]');
+    s.classList.toggle('has-step', n > 0);
+    for (var j = 0; j < els.length; j++) {
+      var k = parseInt(els[j].getAttribute('data-step'), 10);
+      els[j].classList.toggle('step-lit', k === n);
+      els[j].classList.toggle('step-prev', n > 0 && k < n);
+      els[j].classList.toggle('step-next', n > 0 && k > n);
+    }
+    for (var j = 0; j < picks.length; j++) {
+      picks[j].classList.toggle('is-active', parseInt(picks[j].getAttribute('data-pick'), 10) === n);
+    }
+  }
   function show(i, instant) {
     if (instant) stage.classList.add('instant');
+    applyStep(slides[cur], 0);
     slides[cur].classList.remove('on');
     cur = i;
     slides[cur].classList.add('on');
+    applyStep(slides[cur], startStepOf(slides[cur]));
     restart(slides[cur]);
     if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('instant'); }); });
   }
@@ -125,13 +160,23 @@
     hudT = setTimeout(function () { hud.classList.remove('show'); }, 1200);
   }
 
+  function next() {
+    var max = !run ? stepsOf(slides[cur]) : 0;
+    if (max > 0 && step < max) { applyStep(slides[cur], step + 1); return; }
+    go(at() + 1);
+  }
+  function prev() {
+    if (!run && step > startStepOf(slides[cur])) { applyStep(slides[cur], step - 1); return; }
+    go(at() - 1);
+  }
+
   addEventListener('resize', fit);
   fit();
 
   addEventListener('keydown', function (e) {
     var k = e.key;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(k) >= 0) { e.preventDefault(); go(at() + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) >= 0) { e.preventDefault(); go(at() - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(k) >= 0) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) >= 0) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0);
     else if (k === 'End') go(slides.length - 1);
     else if (k === 'f' || k === 'F') {
@@ -139,13 +184,20 @@
       else document.exitFullscreen();
     }
   });
-  addEventListener('click', function (e) { go(e.clientX < innerWidth / 3 ? at() - 1 : at() + 1); });
+  addEventListener('click', function (e) {
+    var pick = e.target.closest && e.target.closest('[data-pick]');
+    if (pick && slides[cur].contains(pick)) {
+      applyStep(slides[cur], parseInt(pick.getAttribute('data-pick'), 10));
+      return;
+    }
+    e.clientX < innerWidth / 3 ? prev() : next();
+  });
   var tx = null;
   addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 40) go(dx < 0 ? at() + 1 : at() - 1);
+    if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
     tx = null;
   });
   addEventListener('hashchange', function () {

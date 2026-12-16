@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="slides.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="slides.css?v=17">
   <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
   <script src="pixel/px.js"></script>
-  <script src="pixel/cast.js?v=2"></script>
-  <script src="pixel/walk.js"></script>
+  <script src="pixel/cast.js?v=7"></script>
+  <script src="pixel/walk.js?v=3"></script>
   <script src="pixel/props.js"></script>
   <script src="pixel/scenes.js"></script>
 </head>
@@ -208,13 +208,16 @@
       </svg>
 
       <div class="deity far" style="left:392px;top:44px">
-        <px-art name="thai-bach" class="anim float" title="Thái Bạch Kim Tinh" style="--t:5.8s;--fy:-3px;animation-delay:-.9s"></px-art>
+        <px-art name="thai-thuong" class="anim float" title="Thái Thượng Lão Quân" style="--t:5.8s;--fy:-3px;animation-delay:-.9s"></px-art>
       </div>
       <div class="deity near" style="left:528px;top:96px">
         <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-8px"></px-art>
       </div>
+      <div class="deity mid" style="left:442px;top:236px">
+        <px-art name="bo-de" class="anim float" title="Bồ Đề Tổ Sư" style="--t:5.1s;--fy:-6px;animation-delay:-2.5s"></px-art>
+      </div>
       <div class="deity mid" style="left:626px;top:274px">
-        <px-art name="thien-than" class="anim float" title="Thiên Thần Hộ Pháp" style="--t:4.6s;--fy:-5px;animation-delay:-1.8s"></px-art>
+        <px-art name="nguyen-thuy" class="anim float" title="Nguyên Thủy Thiên Tôn" style="--t:4.6s;--fy:-5px;animation-delay:-1.8s"></px-art>
       </div>
 
       <div class="logo-box"><img src="assets/img/logo-f88.png" alt="F88"></div>
@@ -264,20 +267,11 @@
     </section>
 
     <!-- ======================================================================
-     03 · Quote — Kinh thư tuy nhiều (pixel scene)
+     03 · Quote — ảnh Đường Tăng
      ====================================================================== -->
     <section class="slide">
-      <px-art name="canh-tay-tien" class="bgimg"></px-art>
-      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"
-        style="left:48.75px;top:412.5px;animation-delay:-.23s"></px-art>
-      <px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="left:123.75px;top:371.25px"></px-art>
-      <px-art name="batgioi-dung" class="anim hop" title="Bát Giới"
-        style="left:251.25px;top:408.75px;animation-delay:-.46s"></px-art>
-      <px-art name="satang-dung" class="anim hop" title="Sa Tăng"
-        style="left:337.5px;top:412.5px;animation-delay:-.69s"></px-art>
+      <img class="bgimg" src="assets/img/s05-photo.jpeg?v=2" alt="">
       <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
-      <div class="quote-bar kinh"></div>
-      <div class="quote" style="color:#26180a">“Kinh thư tuy nhiều, chân kinh tìm khó.<br>Bản đồ tuy có, đường đi chưa tỏ”</div>
     </section>
 
     <!-- ======================================================================
@@ -305,11 +299,20 @@
     </section>
 
     <!-- ======================================================================
-     05 · Quote — ảnh Đường Tăng
+     05 · Quote — Kinh thư tuy nhiều (pixel scene)
      ====================================================================== -->
     <section class="slide">
-      <img class="bgimg" src="assets/img/s05-photo.jpeg" alt="">
+      <px-art name="canh-tay-tien" class="bgimg"></px-art>
+      <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"
+        style="left:48.75px;top:412.5px;animation-delay:-.23s"></px-art>
+      <px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="left:123.75px;top:371.25px"></px-art>
+      <px-art name="batgioi-dung" class="anim hop" title="Bát Giới"
+        style="left:251.25px;top:408.75px;animation-delay:-.46s"></px-art>
+      <px-art name="satang-dung" class="anim hop" title="Sa Tăng"
+        style="left:337.5px;top:412.5px;animation-delay:-.69s"></px-art>
       <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
+      <div class="quote-bar kinh"></div>
+      <div class="quote" style="color:#26180a">“Kinh thư tuy nhiều, chân kinh tìm khó.<br>Bản đồ tuy có, đường đi chưa tỏ”</div>
     </section>
 
     <!-- ======================================================================
@@ -465,8 +468,8 @@
         <p>Hướng tới gắn chính sách với khoản vay,<br>theo dõi tăng trưởng và rủi ro.</p>
         <svg class="ic ic4 card-ic"><use href="#ic-chart"/></svg>
       </div>
-      <div class="char-badge" style="left:44px;top:410px;transform:scale(.72)">
-        <px-art name="tang-chibi" class="anim hop" title="Đường Tăng"></px-art>
+      <div class="char-badge" style="left:36px;top:404px;transform:scale(.64)">
+        <px-art name="tang-dung" class="anim hop" title="Đường Tăng"></px-art>
       </div>
     </section>
 
@@ -475,21 +478,32 @@
      ====================================================================== -->
     <section class="slide dark">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
+      <svg class="ic anim drift" style="left:170px;top:92px;width:110px;height:48px;color:#e9b748;opacity:.12;--t:7.5s;--dx:14px">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift" style="left:600px;top:82px;width:96px;height:42px;color:#e9b748;opacity:.12;--t:6.5s;--dx:-12px;animation-delay:-2s">
+        <use href="#ic-may" />
+      </svg>
       <h1 class="title-d" style="left:47px;top:46px">Ba nguyên lý kiến tạo Poli88 · Mô hình 3C</h1>
       <div class="char-badge" style="left:844px;top:30px;transform:scale(.74)">
         <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-6px"></px-art>
       </div>
 
-      <div class="c3-card hi anim rise" style="left:46px;--d:.06s">
+      <div class="c3-card hi" data-step="1" data-pick="1" style="left:46px;--d:.06s;--sd:0s">
         <div>
           <div class="c3-top"><div class="c3-badge">C1</div><svg class="ic4"><use href="#ic-sliders"/></svg></div>
           <div class="c3-title"><b>Chuẩn nghiệp vụ</b><span>ĐẶC THÙ POLI88</span></div>
         </div>
-        <div class="c3-slogan">“Thiết kế ngược từ quyết định và bản chất tín dụng — không sao chép bảng Excel.”</div>
-        <div class="c3-pill">Quyết định ← Nghiệp vụ ≠ Excel</div>
+        <div class="c3-slogan">“Khởi nguồn từ bản chất tín dụng và đích đến của quyết định — kiến tạo chuẩn mực thay vì chắp vá lối cũ.”</div>
+        <div class="c3-pill">Bản chất tín dụng → Quyết định</div>
       </div>
 
-      <div class="c3-card anim rise" style="left:340px;--d:.15s">
+      <svg class="c3-link" style="left:314px" viewBox="0 0 32 24" aria-hidden="true">
+        <path class="c3-dash" d="M2 12H24" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 6L28 12L20 18" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="c3-card" data-step="2" data-pick="2" style="left:346px;--d:.22s;--sd:1.6s">
         <div>
           <div class="c3-top"><div class="c3-badge">C2</div><svg class="ic4"><use href="#ic-db"/></svg></div>
           <div class="c3-title"><b>Cấu trúc một nguồn</b></div>
@@ -498,7 +512,12 @@
         <div class="c3-pill">Nhập 1 lần → Tra cứu · 5C · BI</div>
       </div>
 
-      <div class="c3-card anim rise" style="left:634px;--d:.24s">
+      <svg class="c3-link" style="left:614px" viewBox="0 0 32 24" aria-hidden="true">
+        <path class="c3-dash" d="M2 12H24" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 6L28 12L20 18" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="c3-card" data-step="3" data-pick="3" style="left:646px;--d:.38s;--sd:3.2s">
         <div>
           <div class="c3-top"><div class="c3-badge">C3</div><svg class="ic4"><use href="#ic-history"/></svg></div>
           <div class="c3-title"><b>Chuỗi lịch sử</b></div>
@@ -714,7 +733,7 @@
       <h1 class="title-d" style="left:47px;top:46px;font-size:30px;color:#f3f6f2">Thành công được đo bằng gì?</h1>
       <div class="eyebrow" style="left:47px;top:88px">OKR &amp; GAP ANALYSIS</div>
       <div class="char-badge" style="left:848px;top:32px;transform:scale(.84)">
-        <px-art name="thai-bach" class="anim float" title="Thái Bạch Kim Tinh" style="--t:4.2s;--fy:-5px"></px-art>
+        <px-art name="thai-thuong" class="anim float" title="Thái Thượng Lão Quân" style="--t:4.2s;--fy:-5px"></px-art>
       </div>
 
       <div class="okr3 anim rise" style="left:46px;--d:.06s">
@@ -758,40 +777,97 @@
     <!-- ======================================================================
      15 · Phân vai và chuyển giao (4 thẻ nhân vật + luồng chuyển giao)
      ====================================================================== -->
-    <section class="slide dark">
+    <section class="slide dark" data-step-start="1">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:44px;color:#f2f5f1">Phân vai và chuyển giao</h1>
-      <div class="eyebrow" style="left:47px;top:88px">PHÂN CÔNG TRIỂN KHAI</div>
+      <h1 class="title-d" style="left:47px;top:38px;color:#f2f5f1">Phân vai và chuyển giao</h1>
+      <div class="eyebrow" style="left:47px;top:76px">CHỌN NHÂN VẬT · PHÂN CÔNG TRIỂN KHAI</div>
 
-      <div class="team-card anim rise" style="left:46px;--d:.05s">
-        <div class="team-avatar"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
-        <div class="team-meta"><i>P1</i><b>Minh Anh</b></div>
-        <p>Luồng nhập liệu sản phẩm chính; thiết kế giao diện &amp; trải nghiệm (UI/UX)</p>
-        <div class="team-to">→ Sản phẩm</div>
+      <div class="char-stage">
+        <div class="char-card" data-step="1">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">TÔN NGỘ KHÔNG</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P1</span><b class="char-name">Minh Anh</b><span class="char-step-num">01 / 05</span></div>
+            <p class="char-desc">Luồng nhập liệu sản phẩm chính; thiết kế giao diện &amp; trải nghiệm (UI/UX)</p>
+            <div class="char-to">→ Sản phẩm</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="2">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="tang-dung" class="anim hop" title="Đường Tăng"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">ĐƯỜNG TĂNG</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P1</span><b class="char-name">Thùy Dương</b><span class="char-step-num">02 / 05</span></div>
+            <p class="char-desc">Luồng nhập tính năng, bậc hồ sơ; xây phương pháp chấm điểm 5C</p>
+            <div class="char-to">→ Chính sách, Rủi ro</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="3">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="satang-dung" class="anim hop" title="Sa Tăng"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">SA TĂNG</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P2</span><b class="char-name">Trường Giang</b><span class="char-step-num">03 / 05</span></div>
+            <p class="char-desc">Thiết kế website &amp; kiến trúc CSDL lưu trữ, quản lý thông tin</p>
+            <div class="char-to">→ Dữ liệu, Hệ thống</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="4">
+          <div class="char-hero">
+            <div class="char-stage-art"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới"></px-art></div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">TRƯ BÁT GIỚI</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">P2</span><b class="char-name">Ngọc Hằng</b><span class="char-step-num">04 / 05</span></div>
+            <p class="char-desc">Quản lý dự án; lập kế hoạch phát triển &amp; front-end giai đoạn đầu</p>
+            <div class="char-to">→ Quản lý dự án</div>
+          </div>
+        </div>
+
+        <div class="char-card" data-step="5">
+          <div class="char-hero is-advisors">
+            <div class="char-stage-art">
+              <px-art name="bo-de" class="anim hop" title="Bồ Đề Tổ Sư"></px-art>
+              <px-art name="quan-am" class="anim hop" style="animation-delay:-.22s" title="Quan Âm Bồ Tát"></px-art>
+              <px-art name="thai-thuong" class="anim hop" style="animation-delay:-.44s" title="Thái Thượng Lão Quân"></px-art>
+              <px-art name="nguyen-thuy" class="anim hop" style="animation-delay:-.66s" title="Nguyên Thủy Thiên Tôn"></px-art>
+            </div>
+            <div class="char-pedestal"></div>
+            <div class="char-alias">CHƯ VỊ CỐ VẤN</div>
+          </div>
+          <div class="char-info">
+            <div class="char-head"><span class="char-badge">CỐ VẤN</span><b class="char-name">Đội ngũ Cố vấn chuyên môn</b><span class="char-step-num">05 / 05</span></div>
+            <div class="char-adv-grid">
+              <div class="char-adv-chip">Trần Đức Nam <em>QTRR</em></div>
+              <div class="char-adv-chip">Phan Thị Thanh Hà <em>CSTD</em></div>
+              <div class="char-adv-chip">Nguyễn Tùng Lâm <em>QTRR</em></div>
+              <div class="char-adv-chip">Nguyễn Thị Minh Hằng <em>QTRR</em></div>
+            </div>
+            <div class="char-to">→ Định hướng nghiệp vụ &amp; kiểm soát rủi ro</div>
+          </div>
+        </div>
       </div>
 
-      <div class="team-card anim rise" style="left:266px;--d:.12s">
-        <div class="team-avatar"><px-art name="tang-dung" class="anim hop" title="Đường Tăng" style="animation-delay:-.2s"></px-art></div>
-        <div class="team-meta"><i>P1</i><b>Thùy Dương</b></div>
-        <p>Luồng nhập tính năng, bậc hồ sơ; xây phương pháp chấm điểm 5C</p>
-        <div class="team-to">→ Chính sách, Rủi ro</div>
+      <div class="char-roster">
+        <div class="roster-slot" data-pick="1"><div class="roster-ava"><px-art name="ngokhong-dung"></px-art></div><span class="roster-name">Minh Anh</span></div>
+        <div class="roster-slot" data-pick="2"><div class="roster-ava"><px-art name="tang-dung"></px-art></div><span class="roster-name">Thùy Dương</span></div>
+        <div class="roster-slot" data-pick="3"><div class="roster-ava"><px-art name="satang-dung"></px-art></div><span class="roster-name">Trường Giang</span></div>
+        <div class="roster-slot" data-pick="4"><div class="roster-ava"><px-art name="batgioi-dung"></px-art></div><span class="roster-name">Ngọc Hằng</span></div>
+        <div class="roster-slot" data-pick="5"><div class="roster-ava"><px-art name="quan-am"></px-art></div><span class="roster-name">Cố vấn (4)</span></div>
       </div>
 
-      <div class="team-card anim rise" style="left:486px;--d:.19s">
-        <div class="team-avatar"><px-art name="satang-dung" class="anim hop" title="Sa Tăng" style="animation-delay:-.4s"></px-art></div>
-        <div class="team-meta"><i>P2</i><b>Trường Giang</b></div>
-        <p>Thiết kế website &amp; kiến trúc CSDL lưu trữ, quản lý thông tin</p>
-        <div class="team-to">→ Dữ liệu, Hệ thống</div>
-      </div>
-
-      <div class="team-card anim rise" style="left:706px;--d:.26s">
-        <div class="team-avatar"><px-art name="batgioi-dung" class="anim hop" title="Bát Giới" style="animation-delay:-.6s"></px-art></div>
-        <div class="team-meta"><i>P2</i><b>Ngọc Hằng</b></div>
-        <p>Quản lý dự án; lập kế hoạch phát triển &amp; front-end giai đoạn đầu</p>
-        <div class="team-to">→ Quản lý dự án</div>
-      </div>
-
-      <div class="eyebrow" style="left:47px;top:378px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
+      <div class="eyebrow" style="left:47px;top:404px">VẬN HÀNH &amp; CHUYỂN ĐỔI</div>
       <div class="ho-strip">
         <div class="ho-step anim rise" style="--d:.30s">
           <svg class="ic4"><use href="#ic-users"/></svg>
@@ -867,7 +943,7 @@
       <div class="topbar">HỒI 3 · VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
       <h1 class="title-xl" style="left:40px;top:52px">Toàn cảnh 88POLI</h1>
       <div class="char-badge" style="left:856px;top:34px;transform:scale(.82)">
-        <px-art name="thien-than" class="anim float" title="Thiên Thần Hộ Pháp" style="--t:3.8s;--fy:-5px"></px-art>
+        <px-art name="nguyen-thuy" class="anim float" title="Nguyên Thủy Thiên Tôn" style="--t:3.8s;--fy:-5px"></px-art>
       </div>
 
       <div class="kpi anim rise" style="left:39.8px;--d:.05s"><svg class="ic ic4 card-ic"><use href="#ic-book"/></svg><b>54</b>Sản phẩm</div>
@@ -2023,7 +2099,7 @@
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=10"></script>
+  <script src="deck.js?v=13"></script>
 </body>
 
 </html>

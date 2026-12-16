@@ -197,20 +197,20 @@ PX.def('ngokhong-dung', {
   rows: [
     '.......giiii....m',
     '.....iggiqisi...q',
-    '.....mmpqpqpqr..m',
-    '.....iiinniglr..l',
-    '....nnilffjjfj.te',
-    '....lniioaoobjttf',
-    '.....iiiinoooittf',
-    '......giioiiorttf',
-    '.....fffiloootttf',
-    '....ilnfffffjtttf',
-    '...sppppnfflmmtlnn',
+    '.....mmpqpqpq...m',
+    '.....iiinnigl...l',
+    '....nnilffjjfj..e',
+    '....lniioaoobj..f',
+    '.....iiiinoooi..f',
+    '......giioiio...f',
+    '.....fffilooo...f',
+    '....ilnfffffj...f',
+    '...sppppnfflmm.lnn',
     '...ppkkpempfmkbgnn',
-    'g..mbtkpppppkkbgf',
-    'i..babimpppqrtttf',
-    'i.hhilaaaaaahhhhe',
-    'ighhgikkqabmihhhe',
+    'g..mb.kpppppkkbgf',
+    'i..babimpppq....f',
+    'i...ilaaaaaa....e',
+    'ig..gikkqabmi...e',
     '.igggmmqaiacp...f',
     '.....eecbcceec..f',
     '....cffc..beec..m',
@@ -562,6 +562,111 @@ PX.def('thien-than', {
     '....fiiihhhhiiif....',
     '...fiii......iiif...',
     '...fggf......fggf...',
+    '....kkkkkkkkkkkk....',
+    '..kkkkkkkkkkkkkkkk..',
+    '.kkkllllllllllllkkk.',
+    '..llllllllllllllll..',
+    '...mmmm..mm..mmmm...'
+  ]
+});
+
+/* Bồ Đề Tổ Sư — đạo sĩ râu tóc bạc, đạo bào tím chàm, cầm phất trần trên mây */
+PX.def('bo-de', {
+  px: 3.0,
+  palette: {
+    a: '#1c1614', b: '#f4c498', c: '#d6976e', d: '#ffffff', e: '#d9e2ec',
+    f: '#7c5fa8', g: '#533b7a', h: '#f5cf5b', i: '#c98e26', j: '#8f5d2e',
+    k: '#fae6a2', l: '#e4b856', m: '#b5802b'
+  },
+  rows: [
+    '........dddd........',
+    '.......dhhhhd.......',
+    '......eeaaaaee......',
+    '.....ebbbbbbbbe.....',
+    '.....ebbabbbabe.....',
+    '.....eddbbbbdde.....',
+    '....eeddddddddee....',
+    '..dd.edddddddde.....',
+    '.dddd.edddddde......',
+    '.edddfggggggggf.....',
+    '..ddjgffhhhhffgf....',
+    '..ejjgffhdhhffggf...',
+    '...jjgfffhhfffggf...',
+    '....fgffffffffggf...',
+    '....fgggggggggggf...',
+    '....fgffhhhhffggf...',
+    '....fgggggggggggf...',
+    '.....gggggggggg.....',
+    '....kkkkkkkkkkkk....',
+    '..kkkkkkkkkkkkkkkk..',
+    '.kkkllllllllllllkkk.',
+    '..llllllllllllllll..',
+    '...mmmm..mm..mmmm...'
+  ]
+});
+
+/* Thái Thượng Lão Quân — đạo quan vàng, râu bạc dài, áo lam Thái Cực, cầm phất trần & hồ lô vàng */
+PX.def('thai-thuong', {
+  px: 3.0,
+  palette: {
+    a: '#1c1816', b: '#f4c498', c: '#d6976e', d: '#ffffff', e: '#dde5ea',
+    f: '#5b8fc2', g: '#38638f', h: '#f5cf5b', i: '#c98e26', j: '#8f5d2e',
+    k: '#fae6a2', l: '#e4b856', m: '#b5802b'
+  },
+  rows: [
+    '........hhhh........',
+    '.......hiiiih.......',
+    '......eeaaaaee......',
+    '.....ebbbbbbbbe.....',
+    '.....ebbabbbabe.....',
+    '.....eddbbbbdde.....',
+    '....eeddddddddee....',
+    '..dd.edddddddde.....',
+    '.dddd.edddddde..hh..',
+    '.edddfggggggggf.ii..',
+    '..ddjgffhhhhffgfhh..',
+    '..ejjgffhdahffghhh..',
+    '...jjgfffhhfffghih..',
+    '....fgffffffffggih..',
+    '....fgggggggggggf...',
+    '....fgffffffffggf...',
+    '....fgggggggggggf...',
+    '.....gggggggggg.....',
+    '....kkkkkkkkkkkk....',
+    '..kkkkkkkkkkkkkkkk..',
+    '.kkkllllllllllllkkk.',
+    '..llllllllllllllll..',
+    '...mmmm..mm..mmmm...'
+  ]
+});
+
+/* Nguyên Thủy Thiên Tôn — mũ Đạo Tôn vàng kim, đạo bào ngọc bích viền vàng, nâng Hỗn Nguyên Châu */
+PX.def('nguyen-thuy', {
+  px: 3.0,
+  palette: {
+    a: '#1c1512', b: '#f2bf92', c: '#cf8e60', d: '#d9483b', e: '#a62a21',
+    f: '#2e7d57', g: '#1a4f36', h: '#f7cf5b', i: '#c98e26', j: '#fff7cc',
+    k: '#fae59e', l: '#e4b750', m: '#b07a24'
+  },
+  rows: [
+    '........dddd........',
+    '.......hiiiih.......',
+    '.....hhiiiiiiih.....',
+    '....hhihhhhhhihh....',
+    '.....iaabbbbaai.....',
+    '.....abbbabbbba.....',
+    '.....abbbcbbbca.....',
+    '....ddaabbbbaadd....',
+    '...dddihhhhhhiddd...',
+    '..dddfgffffffgfddd..',
+    '..ddhffhhjjhhffhdd..',
+    '..ddhffhjjjjhffhdd..',
+    '...dhffhhjjhhffhd...',
+    '....hgfggggggfgh....',
+    '....hihhhhhhhhih....',
+    '....hggffffffggh....',
+    '....hggggggggggh....',
+    '.....gggggggggg.....',
     '....kkkkkkkkkkkk....',
     '..kkkkkkkkkkkkkkkk..',
     '.kkkllllllllllllkkk.',
