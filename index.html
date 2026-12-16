@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="slides.css?v=17">
-  <!-- pixel art: engine + data (nhân vật, đạo cụ, cảnh nền) -->
-  <script src="pixel/px.js"></script>
-  <script src="pixel/cast.js?v=7"></script>
-  <script src="pixel/walk.js?v=3"></script>
-  <script src="pixel/props.js"></script>
-  <script src="pixel/scenes.js"></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="slides.css?v=19">
+  <!-- minh họa HD & vector mượt (nhân vật, đạo cụ, cảnh nền) -->
+  <script src="pixel/px.js?v=2"></script>
+  <script src="pixel/cast.js?v=8"></script>
+  <script src="pixel/walk.js?v=4"></script>
+  <script src="pixel/props.js?v=2"></script>
+  <script src="pixel/scenes.js?v=2"></script>
 </head>
 
 <body>
@@ -255,8 +255,8 @@
       <div class="kinh-title">ĐÔNG THỔ THIẾU CHÂN KINH</div>
       <div class="kinh-rule"></div>
 
-      <px-art name="cuon-giay" class="anim float" style="left:674px;top:172px;transform:scale(1.65);transform-origin:0 0;image-rendering:pixelated;--t:3.2s;--fy:-7px;--rot:-2deg"></px-art>
-      <px-art name="cuon-giay-do" class="anim float" style="left:758px;top:248px;transform:scale(1.8);transform-origin:0 0;image-rendering:pixelated;--t:2.8s;--fy:-6px;--rot:2.5deg;animation-delay:-1.1s"></px-art>
+      <px-art name="cuon-giay" class="anim float" style="left:674px;top:172px;transform:scale(1.65);transform-origin:0 0;--t:3.2s;--fy:-7px;--rot:-2deg"></px-art>
+      <px-art name="cuon-giay-do" class="anim float" style="left:758px;top:248px;transform:scale(1.8);transform-origin:0 0;--t:2.8s;--fy:-6px;--rot:2.5deg;animation-delay:-1.1s"></px-art>
       <svg class="ic anim drift" style="left:782px;top:148px;width:96px;height:42px;color:#c9983a;--t:5.5s;--dx:11px">
         <use href="#ic-may" />
       </svg>
@@ -318,9 +318,9 @@
     <!-- ======================================================================
      06 · Ba câu hỏi – Ba cửa ải (bản hình tượng)
      ====================================================================== -->
-    <section class="slide light s-three-q">
+    <section class="slide dark s-three-q">
       <div class="topbar">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
-      <h1 class="title" style="left:46px;top:44px">Ba câu hỏi – Ba cửa ải</h1>
+      <h1 class="title-d" style="left:46px;top:44px">Ba câu hỏi – Ba cửa ải</h1>
       <div class="char-badge" style="left:858px;top:30px;transform:scale(.62)">
         <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không"></px-art>
       </div>
@@ -330,7 +330,7 @@
           <div class="gate-badge"><i>ẢI 1</i>CHÍNH SÁCH</div>
           <p>“Ngày 11/9, điều kiện vay ô tô đối với KH mới thay đổi thế nào?”</p>
         </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#E6B325" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="gate-mid">
           <div class="gate-ic"><svg class="ic4"><use href="#ic-doc"/></svg></div>
           <div class="gate-src">
@@ -338,7 +338,7 @@
             <div class="gate-chips"><span>Tìm văn bản</span><span>Dò phiên bản</span><span>So hiệu lực</span></div>
           </div>
         </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#E6B325" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="gate-pain">Khó truy vết<br>lịch sử chính sách</div>
       </div>
 
@@ -347,7 +347,7 @@
           <div class="gate-badge"><i>ẢI 2</i>KINH DOANH</div>
           <p>“Đến ngày báo cáo, gói vay đã đạt bao nhiêu % kế hoạch?”</p>
         </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#E6B325" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="gate-mid">
           <div class="gate-ic"><svg class="ic4"><use href="#ic-sheet"/></svg></div>
           <div class="gate-src">
@@ -355,7 +355,7 @@
             <div class="gate-chips"><span>Đọc điều khoản</span><span>Tìm gói vay</span><span>So thủ công</span></div>
           </div>
         </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#E6B325" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="gate-pain">Khó phân tích,<br>so sánh sản phẩm</div>
       </div>
 
@@ -364,7 +364,7 @@
           <div class="gate-badge"><i>ẢI 3</i>RỦI RO</div>
           <p>“Chất lượng tín dụng thay đổi ra sao trước và sau điều chỉnh?”</p>
         </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#E6B325" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="gate-mid">
           <div class="gate-ic"><svg class="ic4"><use href="#ic-db"/></svg></div>
           <div class="gate-src">
@@ -372,12 +372,12 @@
             <div class="gate-chips"><span>Trích dữ liệu</span><span>Ghép chính sách</span><span>Gộp báo cáo</span></div>
           </div>
         </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#b53326" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#b53326" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#E6B325" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#E6B325" stroke-width="2.2" stroke-linecap="round"/></svg>
         <div class="gate-pain">Khó đánh giá<br>tác động chính sách</div>
       </div>
 
       <div class="banner anim rise" style="left:46px;top:450px;width:868px;--d:.34s">MỖI CÂU HỎI MỚI, MỘT HÀNH TRÌNH THỦ CÔNG LẶP LẠI</div>
-      <span class="pgno">03</span>
+      <span class="pgno" style="color:#8fb89f">03</span>
     </section>
 
     <!-- ======================================================================
@@ -642,9 +642,8 @@
       <div class="px-label" style="left:152.5px;top:207.5px;width:167.5px;height:55px">50 chính sách<br>sản phẩm</div>
       <div class="px-label" style="left:342.5px;top:165px;width:180px;height:42.5px">100 sản phẩm</div>
       <div class="px-label" style="left:547.5px;top:112.5px;width:212.5px;height:40px">1000 phiên bản</div>
-      <px-art name="chuyengia-ban" style="left:32.5px;top:330px"></px-art>
-      <px-art name="chuyengia-dau" class="anim nod" title="Chuyên gia chính sách"
-        style="left:67.5px;top:285px"></px-art>
+      <px-art name="chuyengia-ban" class="anim float" title="Chuyên gia chính sách"
+        style="left:32.5px;top:282px;--t:3.4s;--fy:-3px"></px-art>
       <div class="px-label" style="left:25px;top:405px;width:222.5px;height:35px">Chuyên gia chính sách</div>
       <px-art name="mui-ten-phai" style="left:777.5px;top:307.5px"></px-art>
       <px-art name="trinh-duyet" style="left:817.5px;top:270px"></px-art>
@@ -1408,7 +1407,7 @@
       <svg class="ic ic4 anim float" viewBox="0 0 48 48" style="left:688px;top:186px;width:108px;height:108px;color:#b87e1e;--t:3.4s;--fy:-6px">
         <use href="#ic-book" />
       </svg>
-      <px-art name="cuon-giay-do" class="anim float" style="left:776px;top:264px;transform:scale(1.7);transform-origin:0 0;image-rendering:pixelated;--t:2.9s;--fy:-5px;animation-delay:-1.1s"></px-art>
+      <px-art name="cuon-giay-do" class="anim float" style="left:776px;top:264px;transform:scale(1.7);transform-origin:0 0;--t:2.9s;--fy:-5px;animation-delay:-1.1s"></px-art>
       <svg class="ic anim drift" style="left:768px;top:154px;width:98px;height:42px;color:#c9983a;--t:5.4s;--dx:10px">
         <use href="#ic-may" />
       </svg>

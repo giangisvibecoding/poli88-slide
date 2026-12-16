@@ -384,28 +384,35 @@
   font: 700 12px/15px var(--f-body); color: #7a5a12;
 }
 
-/* ---------- pixel art (px-art) ---------- */
+/* ---------- art container (px-art — smooth HD & vector) ---------- */
 px-art { display: block; }
-px-art canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-/* nhãn & thẻ kiểu pixel (slide 12): góc khuyết 1 ô = 2.5px */
+px-art canvas, px-art img, px-art svg { display: block; width: 100%; height: 100%; }
+/* nhãn & thẻ mượt (slide 12) */
 .px-label, .px-tag {
-  --c: 2.5px;
-  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, calc(100% - var(--c)) var(--c), 100% var(--c),
-    100% calc(100% - var(--c)), calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c)) 100%,
-    var(--c) 100%, var(--c) calc(100% - var(--c)), 0 calc(100% - var(--c)), 0 var(--c), var(--c) var(--c));
+  border-radius: 8px;
   color: #16382a; text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
 }
-.px-label { display: flex; align-items: center; justify-content: center; background: #fae6b5; font: 600 20px/24px var(--f-body); }
-.px-tag { height: 25px; padding: 0 6px; background: #f3d99c; font: 700 18px/25px var(--f-body); transform: translate(-50%, -50%); }
+.px-label {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #fdf1ce 0%, #f5dc9f 100%);
+  border: 1.2px solid #d4a13c;
+  font: 700 18px/22px var(--f-body);
+}
+.px-tag {
+  height: 25px; padding: 0 8px; border-radius: 6px;
+  background: #f5de9f; border: 1px solid #c9942d;
+  font: 700 16px/23px var(--f-body); transform: translate(-50%, -50%);
+}
 
-/* bầu trời mượt cho cảnh pixel (slide 8): 4 màu trời gốc, chuyển dần thay cho các dải dither */
+/* bầu trời mượt cho cảnh hành trình (slide 8) */
 .troi-xanh { background: linear-gradient(180deg, #53b2f6 0, #53b2f6 55px, #6cc1f8 175px, #88d1f9 272px, #a0ddfa 365px, #a0ddfa 100%); }
 
-/* cảnh pixel cuộn ngang — xem renderScroll trong pixel/px.js */
-.px-scroll { background-repeat: repeat-x; image-rendering: pixelated; animation: px-scroll var(--dur) steps(var(--steps)) infinite; }
+/* cảnh cuộn ngang parallax mượt */
+.px-scroll { background-repeat: repeat-x; animation: px-scroll var(--dur) linear infinite; }
 @keyframes px-scroll { from { background-position-x: 0; } to { background-position-x: var(--tile); } }
-/* mây pixel trôi chậm qua bầu trời theo cùng hướng cảnh cuộn (từ --from tới --to, lặp lại) */
-.may-troi { animation: may-troi var(--dur) steps(var(--steps)) infinite; }
+/* mây trôi chậm mượt qua bầu trời */
+.may-troi { animation: may-troi var(--dur) linear infinite; }
 @keyframes may-troi { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
 
 /* ---------- 42–45 · Hồi 4 bản hình tượng (ít chữ, nhiều hình) ---------- */
@@ -446,7 +453,7 @@ svg.a4g { overflow: visible; }
 .a4row b { left: 94px; top: 1px; font: 700 18px/21px var(--f-body); color: #f4f6f3; }
 .a4row small { left: 94px; top: 25px; font: 400 14px/17px var(--f-body); color: #bdd0c3; }
 /* chuyển động */
-.blink { animation: blink 1.6s steps(1, end) infinite; }
+.blink { animation: blink 1.8s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 .flow { stroke-dasharray: 10 9; animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -19; } }
@@ -532,7 +539,7 @@ svg.a4g { overflow: visible; }
   left: 0; width: 960px; height: 48px;
   background-color: #1F5C3F;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23E6B325' d='M3 0h18v3H3zM3 12h18v3H3zM3 0h3v15H3zM18 3h3v9h-3z'/%3E%3Cpath fill='%23FFF3B0' d='M9 6h6v3H9z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='15'%3E%3Cpath fill='%23E6B325' d='M3 0h18v3H3zM3 12h18v3H3zM3 0h3v15H3zM18 3h3v9h-3z'/%3E%3Cpath fill='%23FFF3B0' d='M9 6h6v3H9z'/%3E%3C/svg%3E"),
     radial-gradient(#16422D 35%, transparent 36%);
   background-size: 24px 15px, 12px 12px;
   background-repeat: repeat-x, repeat;
@@ -576,7 +583,7 @@ svg.a4g { overflow: visible; }
   left: 78px; top: 308px; width: 132px; height: 4px;
   background: #A23A34; box-shadow: 28px 0 0 #E6B325;
 }
-.kinh-stamp { width: 36px; height: 36px; shape-rendering: crispEdges; }
+.kinh-stamp { width: 36px; height: 36px; border-radius: 4px; }
 
 /* ---------- 01 · Bìa concept Tây Du Ký ---------- */
 .s-cover {
@@ -753,12 +760,12 @@ svg.a4g { overflow: visible; }
   display: flex; align-items: flex-end; justify-content: center; height: 120px;
 }
 .char-stage-art px-art {
-  scale: .95; transform-origin: center bottom;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,.45));
+  scale: 1.18; transform-origin: center bottom;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.45));
 }
-.char-stage-art px-art[name="tang-dung"] { scale: .72; }
-.char-hero.is-advisors { width: 252px; }
-.char-hero.is-advisors .char-stage-art px-art { scale: .56; margin: 0 -11px; }
+.char-stage-art px-art[name="tang-dung"] { scale: .92; }
+.char-hero.is-advisors { width: 274px; }
+.char-hero.is-advisors .char-stage-art px-art { scale: .84; margin: 0 -6px; }
 .char-pedestal {
   width: 140px; height: 6px; border-radius: 99px;
   background: radial-gradient(ellipse at center, rgba(230,179,37,.75), rgba(230,179,37,0) 75%);
@@ -934,38 +941,42 @@ svg.a4g { overflow: visible; }
 .tl5-item b { font: 700 13.5px/16.5px var(--f-body); color: #f4f6f3; }
 .tl5-item small { font: 400 11.2px/14.5px var(--f-body); color: #bdd0c3; }
 
-/* ---------- 06 · Ba câu hỏi – Ba cửa ải (bản hình tượng F88) ---------- */
+/* ---------- 06 · Ba câu hỏi – Ba cửa ải (đồng bộ bảng màu F88) ---------- */
 .gate-row {
   left: 46px; width: 868px; height: 96px; border-radius: 10px;
-  background: #EEF2F0; border: 1px solid #DDE6E1;
+  background: linear-gradient(135deg, #16422D 0%, #132c20 100%);
+  border: 1.2px solid #2E7D57;
   padding: 10px 14px; display: flex; align-items: center; gap: 12px;
 }
 .gate-q { width: 272px; flex: none; }
 .gate-badge {
   display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px;
-  font: 700 11px/1 var(--f-body); color: #A23A34; letter-spacing: .8px;
+  font: 700 11px/1 var(--f-body); color: #E6B325; letter-spacing: .8px;
 }
 .gate-badge i {
-  padding: 2px 6px; border-radius: 99px; background: #1F5C3F; color: #FFF3B0; font-style: normal;
+  padding: 2px 7px; border-radius: 99px; background: #E6B325; color: #11291f; font-style: normal;
 }
-.gate-q p { font: 700 14.5px/18.5px var(--f-body); color: #25322B; }
+.gate-q p { font: 700 14.5px/18.5px var(--f-body); color: #f4f6f3; }
 .gate-arrow { width: 24px; height: 14px; flex: none; }
 .gate-mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
 .gate-ic {
-  width: 42px; height: 42px; border-radius: 50%; background: #1F5C3F; border: 1.5px solid #E6B325;
+  width: 42px; height: 42px; border-radius: 50%; background: #132a1f; border: 1.5px solid #E6B325;
   display: grid; place-items: center; flex: none;
 }
 .gate-ic svg { width: 22px; height: 22px; }
 .gate-src { min-width: 0; }
-.gate-src b { display: block; font: 700 14.5px/17px var(--f-body); color: #1F5C3F; margin-bottom: 5px; }
+.gate-src b { display: block; font: 700 14.5px/17px var(--f-body); color: #f4f6f3; margin-bottom: 5px; }
 .gate-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .gate-chips span {
-  padding: 3px 7px; border-radius: 4px; background: #D8F3DC; border: .8px solid #B7E4C7;
-  font: 700 11px/13px var(--f-body); color: #1F5C3F; white-space: nowrap;
+  padding: 3px 7px; border-radius: 4px; background: #132a1f; border: .8px solid #2E7D57;
+  font: 700 11px/13px var(--f-body); color: #D8F3DC; white-space: nowrap;
 }
 .gate-pain {
   width: 184px; height: 68px; flex: none; border-radius: 8px;
-  background: #FFCDD2; border: 1.2px solid #C6524A; padding: 8px 10px;
+  background: #331c1b; border: 1.2px solid #C6524A; padding: 8px 10px;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  font: 700 14.2px/18px var(--f-body); color: #A23A34;
+  font: 700 14.2px/18px var(--f-body); color: #FFCDD2;
+}
+.s-three-q .banner {
+  background: #132a1f; border: 1.2px solid #E6B325; color: #E6B325;
 }

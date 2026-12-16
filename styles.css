@@ -116,27 +116,40 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .anim { will-change: transform; }
 .slide:not(.on) .anim { animation-play-state: paused; }  /* only the visible slide animates */
 
-/* pixel characters: nhún tại chỗ — chân luôn chạm đất, người hơi co xuống rồi đứng lại */
+/* smooth character idle breathing & bobbing */
 .hop {
   transform-origin: 50% 100%;
-  animation: hop .8s steps(1, end) infinite;
+  animation: hop 2.4s ease-in-out infinite;
 }
 @keyframes hop {
-  0%   { transform: scale(1, 1); }
-  50%  { transform: scale(1.02, .96); }
-  100% { transform: scale(1, 1); }
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50%      { transform: translateY(-4px) scale(1.01, .99); }
 }
-/* seated character: head nods down one art-pixel */
-.nod { animation: nod .7s steps(1, end) infinite; }
-@keyframes nod { 0% { transform: translateY(0); } 50% { transform: translateY(var(--px, 2.5px)); } 100% { transform: translateY(0); } }
+/* smooth walking stride for HD characters (fps attribute) */
+@keyframes hd-walk {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-4px) rotate(-1.4deg); }
+  50%      { transform: translateY(0) rotate(0deg); }
+  75%      { transform: translateY(-4px) rotate(1.4deg); }
+}
+@keyframes hd-walk-flip {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+  25%      { transform: scaleX(-1) translateY(-4px) rotate(-1.4deg); }
+  50%      { transform: scaleX(-1) translateY(0) rotate(0deg); }
+  75%      { transform: scaleX(-1) translateY(-4px) rotate(1.4deg); }
+}
+px-art img.hd-walk { animation: hd-walk .76s ease-in-out infinite; transform-origin: 50% 96%; }
+px-art[flip] img.hd-walk { animation-name: hd-walk-flip; }
+/* seated character gentle nod */
+.nod { animation: nod 2s ease-in-out infinite; }
+@keyframes nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
 /* floating scrolls / staff: smooth bob + tilt */
 .float { animation: float var(--t, 3.2s) ease-in-out infinite alternate; }
 @keyframes float { from { transform: translateY(0) rotate(0); } to { transform: translateY(var(--fy, -7px)) rotate(var(--rot, 0deg)); } }
-/* drifting line clouds */
+/* drifting clouds */
 .drift { animation: drift var(--t, 5s) ease-in-out infinite alternate; }
-/* pixel clouds: drift in whole art-pixel steps */
-.pxdrift { animation: drift var(--t, 8s) steps(8, end) infinite alternate; }
+.pxdrift { animation: drift var(--t, 8s) ease-in-out infinite alternate; }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--dx, 11px)); } }
 
 @media (prefers-reduced-motion: reduce) { .anim { animation: none !important; } }

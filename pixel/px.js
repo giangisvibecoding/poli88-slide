@@ -1,26 +1,4 @@
-/* PX — tiny pixel-art engine for the Poli88 deck.
- *
- * Every character, prop and pixel backdrop is plain data: a palette plus rows of
- * palette keys, drawn crisp onto a <canvas>. Define art once, place it anywhere:
- *
- *   PX.def('tang', { px: 3.75, palette: { a: '#2b1d16', b: '#d23b2a', ... },
- *                    rows: [ '..aab..', '.abbba.', ... ] });
- *
- *   <px-art name="tang" style="left:240px;top:356px"></px-art>
- *
- * Row syntax: one character per art-pixel, '.' = transparent. A count before a key
- * repeats it ("12a3.b" = 12×a, 3×transparent, 1×b) — large backdrops use that.
- *
- * <px-art> attributes:
- *   name     art to draw (required)
- *   px       size of one art-pixel in slide px (default: the art's own px, else 3.75)
- *   flip     mirror horizontally
- *   recolor  swap palette entries for this copy, e.g. recolor="b:#1f5c3f; c:#e3b341"
- *   frame    which frame to show, for art with `frames` (e.g. walk frames from PX.walk)
- *   hd       smoothing passes (Scale2x), default PX.hd = 1; hd="0" shows the raw pixels
- *   fps      play the frames in a loop at this rate (only while its slide is on);
- *            for a character with walk frames, fps="6" makes it walk in place
- */
+/* PX — art engine for the Poli88 deck (supports smooth HD illustrations, vector SVGs, and canvas fallback). */
 (function () {
   var LIB = {};
   var NUM = /[0-9]/;
@@ -53,9 +31,8 @@
     return map;
   }
 
-  /* compile once: rows -> expanded strings */
   function compile(spec) {
-    if (spec._frames) return spec;
+    if (spec.src || spec.svg || spec.scrollSvg || spec._frames) return spec;
     var frames = spec.frames || [spec.rows];
     spec._frames = frames.map(function (rows) { return rows.map(expand); });
     spec._still = spec.rows ? spec.rows.map(expand) : spec._frames[0];
@@ -64,8 +41,6 @@
     return spec;
   }
 
-  /* Scale2x (AdvMAME): every art-pixel becomes 2×2, stair-steps on diagonals and curves get
-     finer. Runs on palette keys, so palette / recolor still work afterwards. */
   function scale2x(rows) {
     var h = rows.length, w = rows[0].length, out = [], y, x;
     for (y = 0; y < h; y++) {
@@ -83,7 +58,6 @@
     return out;
   }
 
-  /* rows to draw: frame (or still pose), mirrored if flipped, smoothed `hd` times — cached */
   function rowsFor(spec, frameIdx, flip, hd) {
     var key = frameIdx + '|' + (flip ? 1 : 0) + '|' + hd;
     spec._cache = spec._cache || {};
@@ -98,7 +72,6 @@
     return (spec._cache[key] = rows);
   }
 
-  /* frameIdx < 0 = the still pose; hd = how many Scale2x passes (0 = raw pixels) */
   function paint(canvas, spec, frameIdx, recolor, flip, hd) {
     var rows = rowsFor(spec, frameIdx, flip, hd);
     var w = rows[0].length, h = rows.length;
@@ -120,15 +93,8 @@
     ctx.putImageData(img, 0, 0);
   }
 
-  /* Walk cycle from a single standing pose: 4 frames [đứng, nhấc chân A, đứng, nhấc chân B].
-   *   top    first row of the legs (everything above stays put)
-   *   ground rows at the very bottom that never move (shadow / ground patch), default 0
-   *   a, b   the two leg groups, as column ranges [[from, to], ...] (inclusive)
-   *   lift   how many rows a raised foot goes up (default 1)
-   *   step   how far a raised foot swings forward (default 1); dir: -1 = facing left, 1 = right
-   *   bob    body dips one row while both feet are down (default true)
-   * The still pose (no fps) stays the original drawing. */
   function walkFrames(spec, o) {
+    if (!spec || spec.src || spec.svg || !spec.rows) return null;
     var rows = spec.rows.map(expand);
     var h = rows.length, w = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
     var base = rows.map(function (r) { return (r + new Array(w + 1).join('.')).slice(0, w).split(''); });
@@ -144,11 +110,11 @@
         if (ch === '.' || !inG(groups, x)) continue;
         var ty = y - lift, tx = x + dir * step;
         if (tx < 0 || tx >= w) continue;
-        if (ty >= o.top || g[ty][tx] === '.') g[ty][tx] = ch;   // above the hip: tuck behind the body
+        if (ty >= o.top || g[ty][tx] === '.') g[ty][tx] = ch;
       }
       return g;
     }
-    function dip(g) {   // body (rows above the legs) one row lower, legs unchanged
+    function dip(g) {
       var d = copy(g), y, x;
       for (y = o.top; y > 0; y--) for (x = 0; x < w; x++) {
         if (y === o.top) { if (g[y - 1][x] !== '.') d[y][x] = g[y - 1][x]; }
@@ -165,21 +131,30 @@
 
   var PX = window.PX = {
     lib: LIB,
-    /* độ mịn mặc định: số lần Scale2x (1 = mỗi ô thành 2×2; 2 = 4×4, mịn hơn; 0 = pixel thô như ảnh gốc).
-       Từng hình có thể đặt riêng: <px-art hd="0"> */
-    hd: 1,
+    hd: 2,
     def: function (name, spec) { LIB[name] = spec; },
-    /* add walk frames to an existing character: PX.walk('ngokhong-di', { top: 19, a: [[9, 12]], b: [[13, 18]] })
-       then <px-art name="ngokhong-di" fps="6"> walks in place */
     walk: function (name, o) {
       var spec = LIB[name];
+      if (!spec || spec.src || spec.svg || !spec.rows) return;
       spec.frames = walkFrames(spec, o);
       delete spec._frames; delete spec._cache;
     },
-    /* draw art onto any canvas (for scripted scenes) */
+    arrowDown: function (h) {
+      var px = 2.5, wPx = 18, hPx = Math.round(h * px);
+      var shaft = Math.max(8, hPx - 8);
+      return {
+        wPx: wPx, hPx: hPx, basePx: px,
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + wPx + ' ' + hPx + '" width="100%" height="100%">' +
+             '<path d="M9 3 V' + shaft + '" stroke="#E6B325" stroke-width="3.6" stroke-linecap="round"/>' +
+             '<path d="M3 ' + (hPx - 12) + ' L9 ' + (hPx - 3) + ' L15 ' + (hPx - 12) + '" fill="none" stroke="#E6B325" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+             '</svg>'
+      };
+    },
     paint: function (canvas, name, opts) {
       opts = opts || {};
-      paint(canvas, compile(LIB[name]), opts.frame === undefined ? -1 : opts.frame, opts.recolor || {}, !!opts.flip,
+      var spec = compile(LIB[name]);
+      if (!spec || !spec._still) return;
+      paint(canvas, spec, opts.frame === undefined ? -1 : opts.frame, opts.recolor || {}, !!opts.flip,
             opts.hd === undefined ? PX.hd : opts.hd);
     }
   };
@@ -203,8 +178,48 @@
     if (!spec) { this.title = 'px-art: no art named "' + this.getAttribute('name') + '"'; return; }
     compile(spec);
     if (this.hasAttribute('scroll')) return this.renderScroll(spec);
+
+    var attrPx = parseFloat(this.getAttribute('px'));
+    var ratio = (attrPx && spec.basePx) ? (attrPx / spec.basePx) : 1;
+
+    /* 1) HD illustration image mode */
+    if (spec.src) {
+      this.innerHTML = '';
+      var img = document.createElement('img');
+      img.src = spec.src;
+      img.alt = this.getAttribute('title') || '';
+      img.draggable = false;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = spec.fit || 'contain';
+      img.style.objectPosition = spec.pos || 'center bottom';
+      img.style.display = 'block';
+      if (this.hasAttribute('flip')) img.style.transform = 'scaleX(-1)';
+      if (parseFloat(this.getAttribute('fps'))) {
+        img.classList.add('hd-walk', 'anim');
+        var fIdx = parseInt(this.getAttribute('frame'), 10) || 0;
+        img.style.animationDelay = (-fIdx * 0.19) + 's';
+      }
+      this.appendChild(img);
+      this.style.width = (spec.wPx * ratio) + 'px';
+      this.style.height = (spec.hPx * ratio) + 'px';
+      return;
+    }
+
+    /* 2) Smooth vector SVG mode */
+    if (spec.svg !== undefined) {
+      this.style.width = (spec.wPx * ratio) + 'px';
+      this.style.height = (spec.hPx * ratio) + 'px';
+      this.innerHTML = spec.svg;
+      if (this.hasAttribute('flip') && this.firstElementChild) {
+        this.firstElementChild.style.transform = 'scaleX(-1)';
+      }
+      return;
+    }
+
+    /* 3) Legacy canvas fallback (smooth) */
     if (!this._cv) { this._cv = document.createElement('canvas'); this.appendChild(this._cv); }
-    var px = parseFloat(this.getAttribute('px')) || spec.px || 3.75;
+    var px = attrPx || spec.px || 3.75;
     this.style.width = spec.w * px + 'px';
     this.style.height = spec.h * px + 'px';
     if (!this.style.getPropertyValue('--px')) this.style.setProperty('--px', px + 'px');
@@ -213,15 +228,28 @@
     paint(this._cv, spec, this._frame, parseRecolor(this.getAttribute('recolor')), this.hasAttribute('flip'), this.hdLevel());
   };
 
-  /* Cảnh cuộn ngang (parallax): <px-art name="canh-len-duong" rows="127-144" scroll="20">
-     rows    dải hàng của cảnh muốn dùng (mặc định cả cảnh); đặt top = hàng đầu × px
-     scroll  tốc độ, px/giây (dương = cảnh trôi sang phải, tức nhân vật như đang đi sang trái)
-     Dải được nối với bản lật gương của nó nên lặp vô tận không lộ mối nối. */
   PxArt.prototype.renderScroll = function (spec) {
-    var px = parseFloat(this.getAttribute('px')) || spec.px || 3.75;
-    var hd = this.hdLevel(), k = Math.pow(2, hd);
+    var px = parseFloat(this.getAttribute('px')) || spec.basePx || spec.px || 3.75;
     var band = (this.getAttribute('rows') || '').split('-');
-    var r0 = parseInt(band[0], 10) || 0, r1 = parseInt(band[1], 10) || spec.h;
+    var r0 = parseInt(band[0], 10) || 0, r1 = parseInt(band[1], 10) || spec.h || 144;
+    var speed = parseFloat(this.getAttribute('scroll')) || 0;
+
+    if (spec.scrollSvg) {
+      var hPx = (r1 - r0) * px;
+      var wPx = spec.wPx || 960;
+      var svgStr = spec.scrollSvg(r0, r1, wPx, hPx);
+      this.innerHTML = '';
+      this.classList.add('px-scroll', 'anim');
+      this.style.width = wPx + 'px';
+      this.style.height = hPx + 'px';
+      this.style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svgStr) + '")';
+      this.style.backgroundSize = wPx + 'px 100%';
+      this.style.setProperty('--tile', (speed < 0 ? -wPx : wPx) + 'px');
+      this.style.setProperty('--dur', (speed ? wPx / Math.abs(speed) : 1e9) + 's');
+      return;
+    }
+
+    var hd = this.hdLevel(), k = Math.pow(2, hd);
     var rows = rowsFor(spec, -1, this.hasAttribute('flip'), hd).slice(r0 * k, r1 * k);
     var sub = { palette: spec.palette, _still: rows, w: rows[0].length, h: rows.length, _frames: [rows] };
     var one = document.createElement('canvas');
@@ -231,7 +259,7 @@
     var ctx = tile.getContext('2d');
     ctx.drawImage(one, 0, 0);
     ctx.save(); ctx.translate(tile.width, 0); ctx.scale(-1, 1); ctx.drawImage(one, 0, 0); ctx.restore();
-    var T = spec.w * px * 2, speed = parseFloat(this.getAttribute('scroll')) || 0;
+    var T = spec.w * px * 2;
     this.classList.add('px-scroll', 'anim');
     this.style.width = spec.w * px + 'px';
     this.style.height = (r1 - r0) * px + 'px';
@@ -239,13 +267,12 @@
     this.style.backgroundSize = T + 'px 100%';
     this.style.setProperty('--tile', (speed < 0 ? -T : T) + 'px');
     this.style.setProperty('--dur', (speed ? T / Math.abs(speed) : 1e9) + 's');
-    this.style.setProperty('--steps', Math.round(T / (px / k)));   // nhảy từng điểm ảnh, đúng chất pixel
   };
 
   PxArt.prototype.play = function () {
     clearInterval(this._timer);
     var fps = parseFloat(this.getAttribute('fps')), spec = LIB[this.getAttribute('name')];
-    if (!fps || !spec || spec._frames.length < 2) return;
+    if (!fps || !spec || spec.src || spec.svg || !spec._frames || spec._frames.length < 2) return;
     var self = this;
     this._timer = setInterval(function () {
       var slide = self.closest('.slide');
