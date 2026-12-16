@@ -505,7 +505,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
 
   const expectedMinVersions = {
     'styles.css': 11,
-    'slides.css': 31,
+    'slides.css': 32,
     'pixel/px.js': 3,
     'pixel/cast.js': 13,
     'pixel/walk.js': 4,
@@ -629,12 +629,24 @@ test('Act 1 & Act 2 animated scenes (Slides 3, 4, 8) feature cinema scenery laye
   }
   assert.ok(s4Svg.includes('ll2-sc-ck-riv'), 'canh-kinh-thu (Slide 4) must include shimmering valley river gradient');
 
-  // Slide 8: 7-layer parallax scene
+  // Slide 8: 7-layer parallax scene + marching order (Lợn → Đường Tăng → Sa Tăng → Khỉ vác cờ)
   const s8 = slides[7];
-  for (const cls of ['s8-sky-fx', 'sun-halo', 'sun-ray', 'crane-glide', 'crane-wing', 's8-motion-fx', 'dust-puff', 'mote-float', 'leaf-stream', 's8-fg-reeds']) {
+  for (const cls of ['s8-sky-fx', 'sun-halo', 'sun-ray', 'crane-glide', 'crane-wing', 's8-motion-fx', 'dust-puff', 'mote-float', 'leaf-stream', 's8-fg-reeds', 's8-carry-flag']) {
     assert.ok(s8.includes(cls), `Slide 8 missing 7-layer cinema class ${cls}`);
   }
-  assert.ok(slidesCss.includes('.s8-fg-reeds'), 'slides.css must define .s8-fg-reeds fast foreground parallax layer');
+  const s8Left = (name) => {
+    const m = s8.match(new RegExp(`<px-art[^>]*name="${name}"[^>]*left:(\\d+)px`));
+    assert.ok(m, `Slide 8 missing left coordinate for ${name}`);
+    return parseInt(m[1], 10);
+  };
+  assert.ok(
+    s8Left('batgioi-di') < s8Left('tang-di') &&
+    s8Left('tang-di') < s8Left('satang-di') &&
+    s8Left('satang-di') < s8Left('ngokhong-di') &&
+    s8Left('ngokhong-di') < s8Left('co-anh-hung'),
+    'Slide 8 marching formation must be Lợn (batgioi-di) → Đường Tăng (tang-di) → Sa Tăng (satang-di) → Khỉ (ngokhong-di) carrying co-anh-hung at rear'
+  );
+  assert.ok(slidesCss.includes('.s8-fg-reeds') && slidesCss.includes('.s8-carry-flag'), 'slides.css must define .s8-fg-reeds and .s8-carry-flag');
 
   // Reduced-motion guards cover all new classes in both stylesheets
   const baseRm = [...baseCss.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]).join('\n');
