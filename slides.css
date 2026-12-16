@@ -1081,5 +1081,7 @@ svg.a4g { overflow: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  px-art svg *, .px-scroll, .may-troi, .cv-star-a, .cv-star-b, .cv-star-c, .cv-moon-halo, .cv-temple-halo, .s-cover .deity::before { animation: none !important; }
+  px-art svg *, .px-scroll, .may-troi, .cv-star-a, .cv-star-b, .cv-star-c, .cv-moon-halo, .cv-temple-halo, .s-cover .deity::before,
+  .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter { animation: none !important; }
+  .leaf-stream { opacity: 0 !important; }
 }

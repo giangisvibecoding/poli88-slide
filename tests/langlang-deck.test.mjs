@@ -440,3 +440,28 @@ test('Classic warm brush calligraphy font (Merienda) is bundled offline and appl
   assert.ok(/\.s3-quote\s*\{[^}]*var\(--f-brush\)[^}]*font-synthesis:\s*none/i.test(slidesCss), 'slides.css .s3-quote must use var(--f-brush) with font-synthesis: none');
   assert.ok(/\.s-cover\s+\.logo-box\s*\{[^}]*background:\s*transparent/i.test(slidesCss), 'Slide 1 .logo-box must have transparent background without white border box');
 });
+
+test('Wind-drifting leaves and swaying meadow grass animate cleanly with reduced-motion guard', () => {
+  const baseCss = readText('styles.css');
+  const slidesCss = readText('slides.css');
+  const html = readText('index.html');
+  const lib = loadPxLib(['pixel/px.js', 'pixel/scenes.js']);
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  for (const token of ['@keyframes grass-sway', '@keyframes tree-sway', '@keyframes leaf-path-a', '@keyframes leaf-path-b', '@keyframes leaf-path-c', '@keyframes leaf-flutter', '.grass-a', '.leaf-stream', '.leaf-flutter']) {
+    assert.ok(baseCss.includes(token), `styles.css missing wind/grass motion definition ${token}`);
+  }
+
+  for (const cls of ['grass-a', 'grass-b', 'grass-c', 'tree-sway', 'leaf-stream', 'leaf-flutter', 'cv-leaves-fg']) {
+    assert.ok(slides[0].includes(cls), `Slide 1 missing swaying grass / drifting leaf class ${cls}`);
+  }
+  assert.ok(slides[0].indexOf('class="bgimg cv-leaves-fg"') < slides[0].indexOf('<ol class="cover-flow"'), 'Slide 1 foreground leaves must paint behind .cover-flow');
+
+  assert.ok(lib['canh-tay-tien'].svg.includes('grass-a') && lib['canh-tay-tien'].svg.includes('leaf-stream'), 'canh-tay-tien must include swaying grass and breeze leaves');
+  assert.ok(lib['canh-kinh-thu'].svg.includes('grass-a'), 'canh-kinh-thu must include swaying grass');
+
+  const rmBlock = slidesCss.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\}/)?.[0] || '';
+  for (const cls of ['.grass-a', '.tree-sway', '.leaf-stream', '.leaf-flutter']) {
+    assert.ok(rmBlock.includes(cls), `slides.css reduced-motion block missing ${cls}`);
+  }
+});
