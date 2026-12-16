@@ -389,3 +389,33 @@ test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanli
     assert.ok(parseInt(topMatch[1], 10) >= 29, `${label} ngokhong-dung top:${topMatch[1]}px grazes .topbar border at 28.5px (need >= 29px)`);
   }
 });
+
+test('Japanese shodo brush calligraphy font is bundled offline and applied to cover & narrative titles', () => {
+  for (const rel of [
+    'assets/fonts/protest-revolution-vi.woff2',
+    'assets/fonts/protest-revolution-latin-ext.woff2',
+    'assets/fonts/protest-revolution-latin.woff2',
+  ]) {
+    const full = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(full), `missing offline font file ${rel}`);
+    const buf = fs.readFileSync(full);
+    assert.ok(buf.length > 4000, `${rel} unexpectedly small (${buf.length} bytes)`);
+    assert.equal(buf.subarray(0, 4).toString('ascii'), 'wOF2', `${rel} must start with wOF2 magic bytes`);
+  }
+
+  const baseCss = readText('styles.css');
+  const slidesCss = readText('slides.css');
+  const html = readText('index.html');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  assert.ok(/--f-brush:\s*"Protest Revolution"/.test(baseCss), 'styles.css must define --f-brush with "Protest Revolution"');
+  assert.ok(baseCss.includes('assets/fonts/protest-revolution-vi.woff2'), 'styles.css must load offline Vietnamese woff2');
+  assert.ok(baseCss.includes('assets/fonts/protest-revolution-latin.woff2'), 'styles.css must load offline Latin woff2');
+  assert.ok(/\.brush\s*\{[^}]*font-weight:\s*400[^}]*font-synthesis:\s*none/i.test(baseCss), 'styles.css .brush must use font-weight: 400 and font-synthesis: none');
+
+  assert.ok(/<div class="brush"[^>]*>DỰ ÁN NỀN TẢNG<\/div>/.test(slides[0]), 'Slide 1 "DỰ ÁN NỀN TẢNG" must use class="brush"');
+  assert.ok(/<div class="brush"[^>]*>88POLI<\/div>/.test(slides[0]), 'Slide 1 "88POLI" must use class="brush"');
+  assert.ok(/\.cover-eyebrow\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .cover-eyebrow must use var(--f-brush)');
+  assert.ok(/\.kinh-title\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .kinh-title must use var(--f-brush)');
+  assert.ok(/\.kinh-seal\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .kinh-seal must use var(--f-brush)');
+});

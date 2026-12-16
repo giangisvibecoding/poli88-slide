@@ -576,11 +576,11 @@ svg.a4g { overflow: visible; }
   background: #AD4320; color: #FBFDFB;
   border: 3px solid #efe0ba; outline: 4px solid #AD4320;
   display: grid; place-items: center; text-align: center;
-  font: 700 16px/19px var(--f-head); letter-spacing: 1px;
+  font: 400 18px/20px var(--f-brush); font-synthesis: none; letter-spacing: 1.2px;
 }
 .kinh-title {
   left: 78px; top: 248px;
-  font: 700 36px/44px var(--f-head); color: #1F5C3F; letter-spacing: .5px;
+  font: 400 38px/46px var(--f-brush); font-synthesis: none; color: #1F5C3F; letter-spacing: .8px; word-spacing: 3px;
   white-space: nowrap;
 }
 .kinh-rule {
@@ -598,8 +598,8 @@ svg.a4g { overflow: visible; }
 .s-cover .logo-box { left: 58px; top: 34px; width: 142px; height: 58px; box-shadow: 0 4px 14px rgba(15, 48, 34, .14); }
 .s-cover .logo-box img { left: 14px; top: 5px; width: 114px; height: 48px; }
 .cover-eyebrow {
-  left: 58px; top: 112px;
-  font: 700 12px/14px var(--f-body); color: #782710; letter-spacing: 2px;
+  left: 58px; top: 109px;
+  font: 400 14.5px/18px var(--f-brush); font-synthesis: none; color: #782710; letter-spacing: 1.6px; word-spacing: 2px;
   white-space: nowrap;
 }
 .s-cover .cover-flow {
