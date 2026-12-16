@@ -235,7 +235,8 @@ test('Task 3: index.html preserves all 52 slides, Slide 3 photo, and resolves 10
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
   assert.equal(slides.length, 52, 'deck must preserve exact existing count of 52 <section class="slide"> elements');
 
-  assert.ok(slides[2].includes('assets/img/s05-photo.jpeg?v=5'), 'Slide 3 real-photo 3K celestial composite must remain mounted');
+  assert.ok(slides[2].includes('assets/img/s05-photo.jpeg?v=6'), 'Slide 3 real-photo 3K celestial composite must remain mounted');
+  assert.ok(slides[2].includes('s3-quote') && slides[2].includes('Bất thủ chân kinh, thệ bất hồi Đông Thổ'), 'Slide 3 must render the sacred quote via .s3-quote');
   const s03Buf = fs.readFileSync(path.join(ROOT, 'assets/img/s05-photo.jpeg'));
   assert.ok(s03Buf.length > 300000, 'Slide 3 3K Retina composite should be high-bitrate JPEG (>300KB)');
   assert.ok(!slides[2].includes('<px-art'), 'Slide 3 must not gain unexpected <px-art> elements');
@@ -420,5 +421,6 @@ test('Japanese shodo brush calligraphy font is bundled offline and applied to co
   assert.ok(/\.cover-eyebrow\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .cover-eyebrow must use var(--f-brush)');
   assert.ok(/\.kinh-title\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .kinh-title must use var(--f-brush)');
   assert.ok(/\.kinh-seal\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .kinh-seal must use var(--f-brush)');
+  assert.ok(/\.s3-quote\s*\{[^}]*var\(--f-brush\)[^}]*font-synthesis:\s*none/i.test(slidesCss), 'slides.css .s3-quote must use var(--f-brush) with font-synthesis: none');
   assert.ok(/\.s-cover\s+\.logo-box\s*\{[^}]*background:\s*transparent/i.test(slidesCss), 'Slide 1 .logo-box must have transparent background without white border box');
 });

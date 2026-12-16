@@ -35,6 +35,22 @@
 }
 .credits { font-size: 12px; line-height: 14px; color: var(--orange-t); }
 
+/* ---------- 03 · Quote Đường Tăng (thư pháp Nhật trên tiên cảnh) ---------- */
+.s3-quote {
+  left: 52px; top: 146px; width: 552px;
+  font: 400 29px/44px var(--f-brush);
+  font-synthesis: none;
+  color: #F8EA94;
+  letter-spacing: .5px; word-spacing: 3px;
+  text-shadow: 0 2px 4px rgba(6, 22, 16, .92), 0 6px 18px rgba(6, 22, 16, .68);
+}
+.s3-quote p { white-space: nowrap; }
+.s3-quote p + p {
+  margin-top: 32px;
+  font-size: 30.5px;
+  color: #FFF4AD;
+}
+
 /* ---------- 04 · scroll text ---------- */
 .scroll-text { font: 700 16px/23px var(--f-body); color: #2b1d0e; }
 .scroll-lead { font: 700 17.5px/24px var(--f-body); color: #163a2a; }
