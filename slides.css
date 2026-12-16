@@ -1044,42 +1044,42 @@ svg.a4g { overflow: visible; }
 }
 
 .map-plaque {
-  width: 212px; border-radius: 9px; padding: 8px 11px 9px; z-index: 4;
+  width: 194px; border-radius: 8px; padding: 6px 9px 7px; z-index: 4;
 }
 .map-plaque.cleared {
   background: linear-gradient(180deg, #1D3F2E 0%, #153023 100%);
   border: 1.4px solid #8E7340;
-  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+  box-shadow: 0 5px 12px rgba(54, 35, 10, .2);
 }
 .map-plaque.hi {
   border-color: #E6B325;
-  box-shadow: 0 6px 14px rgba(54, 35, 10, .24), inset 0 0 0 1px rgba(230, 179, 37, .28);
+  box-shadow: 0 5px 12px rgba(54, 35, 10, .22), inset 0 0 0 1px rgba(230, 179, 37, .28);
 }
 .map-plaque.active {
   background: linear-gradient(180deg, #4A2118 0%, #2F140E 100%);
-  border: 1.8px solid #F2BE38;
-  box-shadow: 0 8px 18px rgba(120, 36, 16, .34), 0 0 18px rgba(230, 179, 37, .42);
+  border: 1.7px solid #F2BE38;
+  box-shadow: 0 7px 16px rgba(120, 36, 16, .32), 0 0 16px rgba(230, 179, 37, .4);
 }
 .mp-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  margin-bottom: 5px; padding-bottom: 4px;
+  display: flex; align-items: center; justify-content: space-between; gap: 3px;
+  margin-bottom: 4px; padding-bottom: 3px;
   border-bottom: 1px solid rgba(233, 183, 72, .26);
 }
 .mp-ai {
-  font: 700 9.6px/12px var(--f-body); letter-spacing: .35px; color: #FFE394; white-space: nowrap;
+  font: 700 8.8px/11px var(--f-body); letter-spacing: .25px; color: #FFE394; white-space: nowrap;
 }
 .mp-st {
-  padding: 1.5px 6px; border-radius: 99px; font: 700 8.8px/11px var(--f-body); white-space: nowrap;
+  padding: 1px 5px; border-radius: 99px; font: 700 8.2px/10.5px var(--f-body); white-space: nowrap;
 }
 .mp-st.ok { background: rgba(46, 160, 102, .26); border: .8px solid #58C288; color: #BDF5D2; }
 .mp-st.fight { background: #E6B325; color: #2B130C; }
 .mp-phase {
   display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  font: 700 9.6px/12px var(--f-body); color: #E9B748; letter-spacing: .3px; margin-bottom: 2px;
+  font: 700 9px/11px var(--f-body); color: #E9B748; letter-spacing: .25px; margin-bottom: 1px;
 }
-.mp-phase svg { width: 17px; height: 17px; flex: none; }
-.map-plaque b { display: block; font: 700 14.6px/18px var(--f-body); color: #FAF6EC; margin-bottom: 2px; }
-.map-plaque small { display: block; font: 400 11.2px/14px var(--f-body); color: #C9DDD0; }
+.mp-phase svg { width: 15px; height: 15px; flex: none; }
+.map-plaque b { display: block; font: 700 13.4px/16px var(--f-body); color: #FAF6EC; margin-bottom: 1px; }
+.map-plaque small { display: block; font: 400 10.4px/13px var(--f-body); color: #C9DDD0; }
 .map-plaque.active small { color: #F5D6C6; }
 
 .map-sub-label {
