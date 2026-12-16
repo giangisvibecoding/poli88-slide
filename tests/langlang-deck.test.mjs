@@ -392,8 +392,8 @@ test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanli
     `.kinh-seal ${sealMatch[2]} on ${sealMatch[1]} has contrast ${contrastRatio(sealMatch[1], sealMatch[2]).toFixed(2)}:1 (< 4.5:1)`
   );
 
-  assert.ok(!slides[11].includes('<px-art name="nui"'), 'Slide 12 must not leave stray floating <px-art name="nui"> cutouts over sky/grass');
-  assert.ok(slides[11].includes('#88A5A1'), 'Slide 12 daylight inline SVG must render distant misty horizon mountain #88A5A1');
+  assert.ok(!slides[11].includes('<px-art name="nui"'), 'Slide 12 must not leave stray floating <px-art name="nui"> cutouts');
+  assert.ok(slides[11].includes('s-scale-td') && slides[11].includes('s12-pavilion'), 'Slide 12 must use Tây Du parchment 3-wave escalation to 88POLI pavilion');
 
   const phaseBadges = [...html.matchAll(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-di"/g)];
   assert.equal(phaseBadges.length, 5, 'expected 5 Act 3 phase overview ngokhong-di badges');
@@ -505,7 +505,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
 
   const expectedMinVersions = {
     'styles.css': 10,
-    'slides.css': 29,
+    'slides.css': 30,
     'pixel/px.js': 3,
     'pixel/cast.js': 13,
     'pixel/walk.js': 4,
@@ -554,7 +554,7 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
   assert.ok(!html.includes('[team bổ sung]'), 'Slide 52 must no longer contain [team bổ sung] placeholder');
 
   // Every non-scene content slide adopts .td-scroll (parchment Tây Du scroll) or .section (Bảo Kính gallery)
-  const tdScrollIndices = [5, 9, 10, 11, 14, 15, 17, 18, 19, 28, 33, 39, 42, 43, 44, 45, 46, 47, 49, 50, 51];
+  const tdScrollIndices = [5, 9, 10, 11, 12, 14, 15, 17, 18, 19, 28, 33, 39, 42, 43, 44, 45, 46, 47, 49, 50, 51];
   for (const n of tdScrollIndices) {
     assert.ok(
       /<section class="slide[^"]*\btd-scroll\b/.test(slides[n - 1]),
