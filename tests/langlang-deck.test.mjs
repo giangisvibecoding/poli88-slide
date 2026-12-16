@@ -10,11 +10,14 @@ function readText(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-function loadPxLib(files = ['pixel/px.js', 'pixel/cast.js', 'pixel/props.js', 'pixel/scenes.js']) {
+function loadPxRuntime(files = ['pixel/px.js', 'pixel/cast.js', 'pixel/props.js', 'pixel/scenes.js']) {
+  const defined = {};
   const ctx = {
     window: {},
     HTMLElement: class HTMLElement {},
-    customElements: { define() {} },
+    customElements: {
+      define(tag, ctor) { defined[tag] = ctor; },
+    },
     Reflect,
     Object,
     Array,
@@ -31,7 +34,24 @@ function loadPxLib(files = ['pixel/px.js', 'pixel/cast.js', 'pixel/props.js', 'p
   for (const rel of files) {
     vm.runInContext(readText(rel), ctx, { filename: rel });
   }
-  return ctx.PX.lib;
+  return { lib: ctx.PX.lib, PxArt: defined['px-art'] };
+}
+
+function loadPxLib(files = ['pixel/px.js', 'pixel/cast.js', 'pixel/props.js', 'pixel/scenes.js']) {
+  return loadPxRuntime(files).lib;
+}
+
+function contrastRatio(hexA, hexB) {
+  const lum = (hex) => {
+    const clean = hex.replace('#', '');
+    const rgb = [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16) / 255).map((c) =>
+      c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    );
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const l1 = Math.max(lum(hexA), lum(hexB));
+  const l2 = Math.min(lum(hexA), lum(hexB));
+  return (l1 + 0.05) / (l2 + 0.05);
 }
 
 function extractDefsIds(svg) {
@@ -181,17 +201,20 @@ test('Task 2: canh-kinh-thu, canh-tay-tien, and 3-band canh-len-duong use daylig
   }
   assert.ok(lib['canh-tay-tien'].svg.includes('TÂY THIÊN'), 'canh-tay-tien must retain TÂY THIÊN signpost/temple context');
 
-  const bands = [
-    { r0: 106, r1: 119, h: 48.75, color: '#88A5A1' },
-    { r0: 119, r1: 127, h: 30, color: '#95B34F' },
-    { r0: 127, r1: 144, h: 63.75, color: '#608639' },
-  ];
-  for (const b of bands) {
-    const out = lib['canh-len-duong'].scrollSvg(b.r0, b.r1, 960, b.h);
-    assert.ok(out.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), `band ${b.r0}-${b.r1} must start with <svg xmlns>`);
-    assert.ok(out.endsWith('</svg>'), `band ${b.r0}-${b.r1} must end with </svg>`);
-    assert.ok(out.includes(b.color), `band ${b.r0}-${b.r1} missing expected color ${b.color}`);
-  }
+  const s8Html = readText('index.html');
+  const s8Rows = [...s8Html.matchAll(/<px-art\s+name="canh-len-duong"\s+rows="(\d+)-(\d+)"/g)].map((m) => [
+    parseInt(m[1], 10),
+    parseInt(m[2], 10),
+  ]);
+  assert.equal(s8Rows.length, 3, 'Slide 8 must mount 3 canh-len-duong parallax bands');
+  const expectedColors = ['#88A5A1', '#95B34F', '#608639'];
+  s8Rows.forEach(([r0, r1], idx) => {
+    const h = (r1 - r0) * 3.75;
+    const out = lib['canh-len-duong'].scrollSvg(r0, r1, 960, h);
+    assert.ok(out.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), `band ${r0}-${r1} must start with <svg xmlns>`);
+    assert.ok(out.endsWith('</svg>'), `band ${r0}-${r1} must end with </svg>`);
+    assert.ok(out.includes(expectedColors[idx]), `band ${r0}-${r1} missing expected color ${expectedColors[idx]}`);
+  });
 });
 
 test('Task 2: SVG <defs> IDs are globally unique across cast.js + props.js + scenes.js', () => {
@@ -282,5 +305,87 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
   for (const id of htmlDefsIds) {
     assert.ok(!seen.has(id), `inline index.html <defs> id="${id}" collides with PX.lib['${seen.get(id)}']`);
     seen.set(id, 'index.html');
+  }
+});
+
+test('Final review: px.js scopes SVG <defs> IDs uniquely across all mounted <px-art> instances in index.html', () => {
+  const { PxArt } = loadPxRuntime();
+  const html = readText('index.html');
+  const mounts = [...html.matchAll(/<px-art\b([^>]*)>/g)].map((m) => m[1]);
+  const liveIds = new Map();
+  for (const id of extractDefsIds(html)) {
+    liveIds.set(id, 'index.html-inline');
+  }
+
+  let svgMounts = 0;
+  for (const attrStr of mounts) {
+    if (/\bscroll=/.test(attrStr)) continue;
+    const nameMatch = attrStr.match(/\bname="([^"]+)"/);
+    assert.ok(nameMatch, `px-art missing name attribute: ${attrStr}`);
+    const pxMatch = attrStr.match(/\bpx="([^"]+)"/);
+    const attrs = { name: nameMatch[1], ...(pxMatch ? { px: pxMatch[1] } : {}) };
+    const el = Object.create(PxArt.prototype);
+    el.style = {};
+    el.innerHTML = '';
+    el.getAttribute = (k) => (k in attrs ? attrs[k] : null);
+    el.hasAttribute = (k) => k in attrs;
+    el.render();
+    if (!el.innerHTML.includes('<svg')) continue;
+    svgMounts++;
+
+    const localIds = new Set();
+    for (const m of el.innerHTML.matchAll(/\bid="([^"]+)"/g)) {
+      const id = m[1];
+      assert.ok(!liveIds.has(id), `duplicate live DOM SVG id="${id}" when mounting <px-art name="${attrs.name}"> (already mounted by ${liveIds.get(id)})`);
+      liveIds.set(id, `${attrs.name}#${svgMounts}`);
+      localIds.add(id);
+    }
+    for (const m of el.innerHTML.matchAll(/url\(#([^)]+)\)/g)) {
+      assert.ok(localIds.has(m[1]), `broken url(#${m[1]}) inside mounted <px-art name="${attrs.name}">`);
+    }
+  }
+  assert.ok(svgMounts >= 80, `expected >= 80 mounted SVG <px-art> instances, got ${svgMounts}`);
+});
+
+test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanliness, and corner badge clearance', () => {
+  const html = readText('index.html');
+  const css = readText('slides.css');
+  const catalog = readText('pixel/catalog.html');
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  const eyebrowColor = css.match(/\.cover-eyebrow\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
+  assert.ok(eyebrowColor, 'missing .cover-eyebrow hex color');
+  assert.ok(
+    contrastRatio(eyebrowColor, '#7FBFBE') >= 4.5,
+    `.cover-eyebrow color ${eyebrowColor} on #7FBFBE sky has contrast ${contrastRatio(eyebrowColor, '#7FBFBE').toFixed(2)}:1 (< 4.5:1)`
+  );
+
+  const catH2Color = catalog.match(/\bh2\s*\{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
+  assert.ok(catH2Color, 'missing catalog.html light-mode h2 hex color');
+  assert.ok(
+    contrastRatio(catH2Color, '#7FBFBE') >= 4.5,
+    `catalog.html h2 color ${catH2Color} on #7FBFBE has contrast ${contrastRatio(catH2Color, '#7FBFBE').toFixed(2)}:1 (< 4.5:1)`
+  );
+
+  const sealMatch = css.match(/\.kinh-seal\s*\{[^}]*background:\s*(#[0-9a-fA-F]{6})\s*;\s*color:\s*(#[0-9a-fA-F]{6})/);
+  assert.ok(sealMatch, 'missing .kinh-seal background/color');
+  assert.ok(
+    contrastRatio(sealMatch[1], sealMatch[2]) >= 4.5,
+    `.kinh-seal ${sealMatch[2]} on ${sealMatch[1]} has contrast ${contrastRatio(sealMatch[1], sealMatch[2]).toFixed(2)}:1 (< 4.5:1)`
+  );
+
+  assert.ok(!slides[11].includes('<px-art name="nui"'), 'Slide 12 must not leave stray floating <px-art name="nui"> cutouts over sky/grass');
+  assert.ok(slides[11].includes('#88A5A1'), 'Slide 12 daylight inline SVG must render distant misty horizon mountain #88A5A1');
+
+  const phaseBadges = [...html.matchAll(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-di"/g)];
+  assert.equal(phaseBadges.length, 5, 'expected 5 Act 3 phase overview ngokhong-di badges');
+  for (const m of phaseBadges) {
+    assert.ok(parseInt(m[1], 10) >= 450, `phase overview ngokhong-di top:${m[1]}px overlaps yellow bar at 447.4px (need >= 450px)`);
+  }
+
+  for (const [label, idx] of [['Slide 6', 5], ['Slide 11', 10]]) {
+    const topMatch = slides[idx].match(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-dung"/);
+    assert.ok(topMatch, `${label} missing top-right ngokhong-dung corner badge`);
+    assert.ok(parseInt(topMatch[1], 10) >= 29, `${label} ngokhong-dung top:${topMatch[1]}px grazes .topbar border at 28.5px (need >= 29px)`);
   }
 });

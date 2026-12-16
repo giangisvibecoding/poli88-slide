@@ -2,6 +2,24 @@
 (function () {
   var LIB = {};
   var NUM = /[0-9]/;
+  var svgUid = 0;
+
+  function scopeSvgIds(svg) {
+    if (!svg || svg.indexOf('id="') < 0) return svg;
+    var suffix = '__u' + (++svgUid);
+    var ids = {};
+    var out = svg.replace(/\bid="([^"]+)"/g, function (_, id) {
+      ids[id] = id + suffix;
+      return 'id="' + ids[id] + '"';
+    });
+    return out
+      .replace(/url\(#([^)]+)\)/g, function (m, id) {
+        return ids[id] ? 'url(#' + ids[id] + ')' : m;
+      })
+      .replace(/((?:xlink:)?href=")#([^"]+)"/g, function (m, pfx, id) {
+        return ids[id] ? pfx + '#' + ids[id] + '"' : m;
+      });
+  }
 
   function expand(row) {
     if (!NUM.test(row)) return row;
@@ -210,7 +228,7 @@
     if (spec.svg !== undefined) {
       this.style.width = (spec.wPx * ratio) + 'px';
       this.style.height = (spec.hPx * ratio) + 'px';
-      this.innerHTML = spec.svg;
+      this.innerHTML = scopeSvgIds(spec.svg);
       if (this.hasAttribute('flip') && this.firstElementChild) {
         this.firstElementChild.style.transform = 'scaleX(-1)';
       }
