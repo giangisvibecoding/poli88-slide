@@ -114,32 +114,112 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
    Motion
    ========================================================================= */
 .anim { will-change: transform; }
-.slide:not(.on) .anim { animation-play-state: paused; }  /* only the visible slide animates */
+.slide:not(.on) .anim, .slide:not(.on) px-art svg * { animation-play-state: paused !important; }  /* only the visible slide animates */
 
-/* smooth character idle breathing & bobbing */
-.hop {
-  transform-origin: 50% 100%;
-  animation: hop 2.4s ease-in-out infinite;
-}
-@keyframes hop {
-  0%, 100% { transform: translateY(0) scale(1, 1); }
-  50%      { transform: translateY(-4px) scale(1.01, .99); }
-}
-/* smooth walking stride for HD characters (fps attribute) */
-@keyframes hd-walk {
+/* outer .hop is now handled by internal articulated 2D game rigs inside character SVGs */
+.hop { transform-origin: 50% 100%; }
+
+/* ---------- 2D Game Skeletal Puppet Rig Animations ---------- */
+@keyframes rig-walk-body {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  25%      { transform: translateY(-4px) rotate(-1.4deg); }
+  25%      { transform: translateY(-4.5px) rotate(-1.2deg); }
   50%      { transform: translateY(0) rotate(0deg); }
-  75%      { transform: translateY(-4px) rotate(1.4deg); }
+  75%      { transform: translateY(-4.5px) rotate(1.2deg); }
 }
-@keyframes hd-walk-flip {
-  0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
-  25%      { transform: scaleX(-1) translateY(-4px) rotate(-1.4deg); }
-  50%      { transform: scaleX(-1) translateY(0) rotate(0deg); }
-  75%      { transform: scaleX(-1) translateY(-4px) rotate(1.4deg); }
+@keyframes rig-idle-body {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50%      { transform: translateY(-2.5px) scale(1.015, .988); }
 }
-px-art img.hd-walk { animation: hd-walk .76s ease-in-out infinite; transform-origin: 50% 96%; }
-px-art[flip] img.hd-walk { animation-name: hd-walk-flip; }
+@keyframes rig-head {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2.4deg); }
+}
+@keyframes rig-blink {
+  0%, 90%, 99%, 100% { transform: scaleY(1); }
+  94.5%              { transform: scaleY(0.08); }
+}
+@keyframes rig-leg-a {
+  0%, 100% { transform: rotate(-22deg); }
+  50%      { transform: rotate(22deg); }
+}
+@keyframes rig-leg-b {
+  0%, 100% { transform: rotate(22deg); }
+  50%      { transform: rotate(-22deg); }
+}
+@keyframes rig-trot-a {
+  0%, 100% { transform: rotate(-18deg); }
+  50%      { transform: rotate(18deg); }
+}
+@keyframes rig-trot-b {
+  0%, 100% { transform: rotate(18deg); }
+  50%      { transform: rotate(-18deg); }
+}
+@keyframes rig-arm-a {
+  0%, 100% { transform: rotate(16deg); }
+  50%      { transform: rotate(-16deg); }
+}
+@keyframes rig-arm-b {
+  0%, 100% { transform: rotate(-14deg); }
+  50%      { transform: rotate(14deg); }
+}
+@keyframes rig-idle-arm {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(5deg); }
+}
+@keyframes rig-sway {
+  from { transform: rotate(-9deg); }
+  to   { transform: rotate(9deg); }
+}
+@keyframes rig-ear-l {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(8deg); }
+}
+@keyframes rig-ear-r {
+  from { transform: rotate(10deg); }
+  to   { transform: rotate(-8deg); }
+}
+@keyframes rig-orb {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-4.5px) scale(1.07); }
+}
+@keyframes rig-cloud {
+  from { transform: scale(1, 1); }
+  to   { transform: scale(1.045, .96); }
+}
+@keyframes rig-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .26; }
+  50%      { transform: scaleX(.9); opacity: .18; }
+}
+@keyframes rig-type-a {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-3.5px); }
+}
+@keyframes rig-type-b {
+  from { transform: translateY(-3.5px); }
+  to   { transform: translateY(0); }
+}
+
+.rig-walk-body { transform-box: fill-box; transform-origin: 50% 90%; animation: rig-walk-body .54s ease-in-out infinite; }
+.rig-idle-body { transform-box: fill-box; transform-origin: 50% 90%; animation: rig-idle-body 2.0s ease-in-out infinite; }
+.rig-head      { transform-box: fill-box; transform-origin: 50% 85%; animation: rig-head 2.0s ease-in-out -.22s infinite; }
+.rig-blink     { transform-box: fill-box; transform-origin: 50% 55%; animation: rig-blink 3.8s ease-in-out infinite; }
+.rig-leg-a     { transform-box: fill-box; transform-origin: 50% 14%; animation: rig-leg-a .54s ease-in-out infinite; }
+.rig-leg-b     { transform-box: fill-box; transform-origin: 50% 14%; animation: rig-leg-b .54s ease-in-out infinite; }
+.rig-trot-a    { transform-box: fill-box; transform-origin: 50% 10%; animation: rig-trot-a .5s ease-in-out infinite; }
+.rig-trot-b    { transform-box: fill-box; transform-origin: 50% 10%; animation: rig-trot-b .5s ease-in-out infinite; }
+.rig-arm-a     { transform-box: fill-box; transform-origin: 50% 18%; animation: rig-arm-a .54s ease-in-out infinite; }
+.rig-arm-b     { transform-box: fill-box; transform-origin: 50% 18%; animation: rig-arm-b .54s ease-in-out infinite; }
+.rig-idle-arm  { transform-box: fill-box; transform-origin: 50% 22%; animation: rig-idle-arm 2.0s ease-in-out -.3s infinite; }
+.rig-sway      { transform-box: fill-box; transform-origin: var(--ox, 15%) var(--oy, 50%); animation: rig-sway 1.3s ease-in-out infinite alternate; }
+.rig-ear-l     { transform-box: fill-box; transform-origin: 90% 45%; animation: rig-ear-l .85s ease-in-out infinite alternate; }
+.rig-ear-r     { transform-box: fill-box; transform-origin: 10% 45%; animation: rig-ear-r .85s ease-in-out infinite alternate; }
+.rig-orb       { transform-box: fill-box; transform-origin: 50% 50%; animation: rig-orb 1.7s ease-in-out infinite alternate; }
+.rig-cloud     { transform-box: fill-box; transform-origin: 50% 60%; animation: rig-cloud 2.2s ease-in-out infinite alternate; }
+.rig-shadow    { transform-box: fill-box; transform-origin: 50% 50%; animation: rig-shadow 2.0s ease-in-out infinite; }
+.rig-walk-shd  { transform-box: fill-box; transform-origin: 50% 50%; animation: rig-shadow .54s ease-in-out infinite; }
+.rig-type-a    { transform-box: fill-box; transform-origin: 50% 50%; animation: rig-type-a .26s ease-in-out infinite alternate; }
+.rig-type-b    { transform-box: fill-box; transform-origin: 50% 50%; animation: rig-type-b .26s ease-in-out infinite alternate; }
+
 /* seated character gentle nod */
 .nod { animation: nod 2s ease-in-out infinite; }
 @keyframes nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
