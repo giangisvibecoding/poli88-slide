@@ -695,7 +695,7 @@ svg.a4g { overflow: visible; }
 .cv-star-b { animation: cv-twinkle 3.2s ease-in-out -1.1s infinite; }
 .cv-star-c { animation: cv-twinkle 4.0s ease-in-out -2.2s infinite; }
 .cv-moon-halo { transform-box: view-box; transform-origin: 556px 114px; animation: cv-moon-pulse 4.6s ease-in-out infinite; }
-.cv-temple-halo { transform-box: view-box; transform-origin: 154px 324px; animation: cv-moon-pulse 3.6s ease-in-out -1.4s infinite; }
+.cv-temple-halo { transform-box: fill-box; transform-origin: 50% 50%; animation: cv-moon-pulse 3.6s ease-in-out -1.4s infinite; }
 .slide.s-cover:not(.on) svg *,
 .slide.s-cover:not(.on) .deity::before { animation-play-state: paused !important; }
 
