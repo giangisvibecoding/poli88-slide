@@ -147,3 +147,61 @@ test('Task 1: pixel/catalog.html handles SVG specs without unconditional spec.pa
   assert.ok(html.includes('bach-ma'), 'catalog.html must categorize bach-ma in cast list');
   assert.ok(html.includes('wPx') && html.includes('hPx'), 'catalog.html must display SVG wPx x hPx dimensions');
 });
+
+test('Task 2: co-anh-hung banner and updated daylight props match Spec §5.1', () => {
+  const lib = loadPxLib(['pixel/px.js', 'pixel/props.js']);
+  const flag = lib['co-anh-hung'];
+  assert.ok(flag, "missing PX.lib['co-anh-hung']");
+  assert.equal(flag.wPx, 96);
+  assert.equal(flag.hPx, 196);
+  assert.ok(flag.svg.includes('#7A5C3E'), 'co-anh-hung missing wooden pole #7A5C3E');
+  assert.ok(flag.svg.includes('#DC5E32') || flag.svg.includes('#C65C34'), 'co-anh-hung missing vermilion banner color');
+  assert.ok(flag.svg.includes('#C4B082'), 'co-anh-hung missing khaki serrated trim #C4B082');
+  for (const ch of ['盖', '世', '英', '雄']) {
+    assert.ok(flag.svg.includes(ch), `co-anh-hung missing calligraphy character ${ch}`);
+  }
+
+  for (const k of ['may-1', 'may-2', 'may-3']) {
+    assert.ok(lib[k].svg.includes('#F3F8F3') && lib[k].svg.includes('#D2E3DB'), `${k} must use gouache cumulus cloud colors`);
+  }
+  assert.ok(lib['nui'].svg.includes('#88A5A1'), 'nui must use misty teal-slate #88A5A1');
+  assert.ok(lib['mui-ten-phai'].svg.includes('#C65C34'), 'mui-ten-phai must use high-contrast #C65C34');
+  assert.ok(lib['mui-ten-xuong-19'].svg.includes('#C65C34'), 'mui-ten-xuong-19 must use high-contrast #C65C34');
+});
+
+test('Task 2: canh-kinh-thu, canh-tay-tien, and 3-band canh-len-duong use daylight gouache palette', () => {
+  const lib = loadPxLib(['pixel/px.js', 'pixel/scenes.js']);
+  for (const k of ['canh-kinh-thu', 'canh-tay-tien']) {
+    const s = lib[k].svg;
+    assert.equal(lib[k].wPx, 960);
+    assert.equal(lib[k].hPx, 540);
+    for (const hex of ['#7FBFBE', '#F3F8F3', '#D2E3DB', '#BACD7C', '#95B34F', '#567935', '#365420']) {
+      assert.ok(s.includes(hex), `${k} missing daylight gouache color ${hex}`);
+    }
+  }
+  assert.ok(lib['canh-tay-tien'].svg.includes('TÂY THIÊN'), 'canh-tay-tien must retain TÂY THIÊN signpost/temple context');
+
+  const bands = [
+    { r0: 106, r1: 119, h: 48.75, color: '#88A5A1' },
+    { r0: 119, r1: 127, h: 30, color: '#95B34F' },
+    { r0: 127, r1: 144, h: 63.75, color: '#608639' },
+  ];
+  for (const b of bands) {
+    const out = lib['canh-len-duong'].scrollSvg(b.r0, b.r1, 960, b.h);
+    assert.ok(out.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), `band ${b.r0}-${b.r1} must start with <svg xmlns>`);
+    assert.ok(out.endsWith('</svg>'), `band ${b.r0}-${b.r1} must end with </svg>`);
+    assert.ok(out.includes(b.color), `band ${b.r0}-${b.r1} missing expected color ${b.color}`);
+  }
+});
+
+test('Task 2: SVG <defs> IDs are globally unique across cast.js + props.js + scenes.js', () => {
+  const lib = loadPxLib(['pixel/px.js', 'pixel/cast.js', 'pixel/props.js', 'pixel/scenes.js']);
+  const seen = new Map();
+  for (const [key, spec] of Object.entries(lib)) {
+    if (!spec.svg) continue;
+    for (const id of extractDefsIds(spec.svg)) {
+      assert.ok(!seen.has(id), `duplicate SVG <defs> id="${id}" in '${key}' (already used in '${seen.get(id)}')`);
+      seen.set(id, key);
+    }
+  }
+});
