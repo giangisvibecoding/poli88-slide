@@ -418,4 +418,5 @@ test('Japanese shodo brush calligraphy font is bundled offline and applied to co
   assert.ok(/\.cover-eyebrow\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .cover-eyebrow must use var(--f-brush)');
   assert.ok(/\.kinh-title\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .kinh-title must use var(--f-brush)');
   assert.ok(/\.kinh-seal\s*\{[^}]*var\(--f-brush\)/.test(slidesCss), 'slides.css .kinh-seal must use var(--f-brush)');
+  assert.ok(/\.s-cover\s+\.logo-box\s*\{[^}]*background:\s*transparent/i.test(slidesCss), 'Slide 1 .logo-box must have transparent background without white border box');
 });
