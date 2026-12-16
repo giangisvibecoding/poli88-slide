@@ -249,9 +249,9 @@
             <stop offset="100%" stop-color="#08452A"/>
           </linearGradient>
           <linearGradient id="ll2-cv-troad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFF3B0"/>
-            <stop offset="45%" stop-color="#ECC462"/>
-            <stop offset="100%" stop-color="#C79E46"/>
+            <stop offset="0%" stop-color="#F7DF94"/>
+            <stop offset="48%" stop-color="#CFAF68"/>
+            <stop offset="100%" stop-color="#8D8156"/>
           </linearGradient>
         </defs>
         <rect width="960" height="540" fill="url(#ll2-cv-sky)"/>
@@ -350,22 +350,63 @@
           <!-- Quầng phát sáng rộng xanh ngọc – vàng ấm & hào quang tâm nhịp thở -->
           <ellipse cx="154" cy="326" rx="134" ry="82" fill="url(#ll2-cv-templeglow)"/>
           <ellipse class="cv-temple-halo" cx="154" cy="324" rx="82" ry="50" fill="url(#ll2-cv-templehalo)"/>
-          <!-- Đỉnh núi thiền viện ánh xanh ngọc & viền sáng hai sườn -->
-          <path d="M44,432 C72,388 94,358 118,354 L190,354 C216,358 244,386 278,432 Z" fill="url(#ll2-cv-tpeak)"/>
-          <path d="M48,426 C74,386 96,358 118,354" fill="none" stroke="#8CE0A8" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M190,354 C216,358 244,386 274,426" fill="none" stroke="#F7DC88" stroke-opacity=".38" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Bóng tùng bách xanh sẫm viền ánh sáng hai bên sườn núi -->
-          <g fill="#0D3826" stroke="#3BA874" stroke-opacity=".42" stroke-width="0.7" stroke-linejoin="round">
+          <!-- Đỉnh núi đá gồ ghề tạo khối 3D với mảng tối sườn tây & ánh trăng sườn đông -->
+          <path d="M36,432 C56,400 72,380 90,365 C100,357 109,354 120,354 L188,354 C205,356 222,369 242,390 C258,406 272,418 286,432 Z" fill="url(#ll2-cv-tpeak)"/>
+          <path d="M36,432 C56,400 72,380 90,365 L128,354 L112,388 L78,432 Z" fill="#091D22" opacity=".42"/>
+          <path d="M40,427 C58,398 74,378 90,365" fill="none" stroke="#8CE0A8" stroke-opacity=".28" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M188,354 C206,356 224,370 244,392 C258,406 270,417 282,428" fill="none" stroke="#F7DC88" stroke-opacity=".36" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Bóng tùng bách sườn núi trên -->
+          <g fill="#0D3826" stroke="#3BA874" stroke-opacity=".38" stroke-width="0.7" stroke-linejoin="round">
             <path d="M84,368 L90,352 L96,368 Z"/><path d="M90,364 L96,349 L102,364 Z"/>
             <path d="M206,364 L212,349 L218,364 Z"/><path d="M214,370 L221,354 L228,370 Z"/>
           </g>
-          <!-- Sương mờ tách hai bên sườn để mở trọn lối đi lên chùa -->
-          <path d="M46,374 C68,366 90,366 112,374 C92,380 68,382 46,374 Z" fill="#1F4D48" opacity=".46"/>
-          <path d="M178,372 C208,364 240,368 268,378 C242,386 206,384 178,372 Z" fill="#1F4D48" opacity=".46"/>
-          <!-- Nền đá xanh ngọc viền lan can vàng & bậc tam cấp vàng rực nối thẳng xuống con đường -->
+
+          <!-- Sơn đạo tạc ôm vách đá nhiều tầng (tách lớp hẳn khỏi tiền cảnh đồi cỏ) -->
+          <!-- Nhánh trên cùng uốn mềm từ khúc cua trái vào chiếu nghỉ bậc tam cấp -->
+          <path d="M120,369 C128,365.5 137,363.5 147,362.5 L148,365.5 C139,366.5 130,368.5 123,371.2 Z" fill="#EED282"/>
+          <!-- Nhánh 2 (vách đá giữa, chui gọn từ sau mỏm đá phải lên khúc cua trái) + bóng vách đá -->
+          <path d="M122,371.5 C139,378.5 157,386 177,394 L177,397.5 C157,389.5 139,382 122,374.8 Z" fill="#081E1B" opacity=".85"/>
+          <path d="M124,368.8 C141,375.8 159,383.2 178,391.5 L175,394.5 C156,386.5 138,379 121,371.5 Z" fill="url(#ll2-cv-troad)"/>
+          <path d="M124,368.8 C141,375.8 159,383.2 174,390" fill="none" stroke="#F7DF94" stroke-opacity=".55" stroke-width="0.8"/>
+          <!-- Mỏm đá & tùng trái hòa vào sườn núi, chỉ viền sáng gờ đỉnh -->
+          <path d="M90,396 C98,378 110,367 122,369 C127,371 131,378 135,392 Z" fill="#113834"/>
+          <path d="M96,384 C103,373 112,368 121,369" fill="none" stroke="#66BD92" stroke-opacity=".30" stroke-width="0.9" stroke-linecap="round"/>
+          <path d="M110,373 L115,359 L120,373 Z" fill="#0B2E20" stroke="#3BA874" stroke-opacity=".35" stroke-width="0.6"/>
+          <!-- Nhánh 1 (sườn núi dưới chui từ sau đỉnh đồi tiền cảnh lên khuất sau mỏm đá phải) + bóng vách đá -->
+          <path d="M84,427 C110,415 144,405 180,395 L180,399.5 C144,410 110,420 86,430 Z" fill="#081E1B" opacity=".82"/>
+          <path d="M78,426 C105,413 142,402 178,392 L181,395.5 C145,406 109,417 85,428 Z" fill="url(#ll2-cv-troad)" opacity=".92"/>
+          <!-- Mỏm đá & cụm tùng phải chồng kín khúc cua để đường chui tự nhiên vào vách núi -->
+          <path d="M158,425 C163,404 170,388 184,390 C198,393 212,408 224,425 Z" fill="#103532"/>
+          <path d="M164,405 C169,393 176,389 186,391 C196,394 206,403 215,414" fill="none" stroke="#4D9E7D" stroke-opacity=".32" stroke-width="1" stroke-linecap="round"/>
+          <g fill="#0B2E20" stroke="#3BA874" stroke-opacity=".32" stroke-width="0.6">
+            <path d="M170,395 L175,381 L180,395 Z"/><path d="M179,398 L185,383 L191,398 Z"/>
+          </g>
+          <!-- 2 trụ đèn đá nhỏ đứng vững trên mép sơn đạo -->
+          <g>
+            <line x1="148" y1="379" x2="148" y2="375.5" stroke="#103528" stroke-width="1.2"/>
+            <circle cx="148" cy="375" r="3" fill="#FFE078" opacity=".28"/><rect x="147.2" y="374.2" width="1.6" height="1.6" fill="#FFE894"/>
+            <line x1="132" y1="406.5" x2="132" y2="403" stroke="#103528" stroke-width="1.2"/>
+            <circle cx="132" cy="402.5" r="2.8" fill="#FFE078" opacity=".24"/><rect x="131.2" y="401.8" width="1.6" height="1.6" fill="#FFE688"/>
+          </g>
+          <!-- Dải sương thung lũng mờ chân núi xa tách rõ chiều sâu với đồi cỏ trước -->
+          <path d="M40,420 C88,412 138,414 188,418 C226,416 258,418 286,424 V434 H40 Z" fill="#1A4248" opacity=".42"/>
+
+          <!-- Nền đá xanh ngọc viền lan can vàng -->
           <rect x="96" y="351" width="116" height="6" rx="1.5" fill="#0F5437" stroke="#E8BE57" stroke-width="1.1"/>
-          <path d="M148,351 H160 L163,358 H145 Z" fill="#FFE89A" stroke="#B8821E" stroke-width="0.8"/>
-          <path d="M147.5,353.3 H160.5 M146.5,355.6 H161.5" stroke="#B8821E" stroke-width="0.7"/>
+          <!-- Bậc tam cấp đá chính diện thẳng trục lên cửa chánh điện + cặp trụ đèn đá cổng chùa -->
+          <path d="M143,365 L148,351 H160 L165,365 Z" fill="#FFE89A" stroke="#9E701C" stroke-width="0.8"/>
+          <path d="M147.2,354 H160.8 M146.1,357.2 H161.9 M144.9,360.4 H163.1 M143.8,363.4 H164.2" stroke="#B58020" stroke-width="0.7"/>
+          <path d="M143,365 L148,351 M165,365 L160,351" fill="none" stroke="#E8BE57" stroke-width="1.15" stroke-linecap="round"/>
+          <g>
+            <line x1="140" y1="366" x2="140" y2="361.5" stroke="#103528" stroke-width="1.4"/>
+            <path d="M138.2,361.2 L140,359.8 L141.8,361.2 Z" fill="#103528"/>
+            <circle cx="140" cy="362" r="3.2" fill="#FFE078" opacity=".28"/>
+            <rect x="139.1" y="361.2" width="1.8" height="1.8" fill="#FFF0A6"/>
+            <line x1="168" y1="366" x2="168" y2="361.5" stroke="#103528" stroke-width="1.4"/>
+            <path d="M166.2,361.2 L168,359.8 L169.8,361.2 Z" fill="#103528"/>
+            <circle cx="168" cy="362" r="3.2" fill="#FFE078" opacity=".28"/>
+            <rect x="167.1" y="361.2" width="1.8" height="1.8" fill="#FFF0A6"/>
+          </g>
           <!-- Gác chuông trái & gác trống phải (tường xanh ngọc, cửa vàng sáng, mái ngói xanh viền vàng) -->
           <rect x="98" y="340" width="20" height="11" fill="#115C3C" stroke="#D9A738" stroke-width="1"/>
           <rect x="105.5" y="343" width="5" height="6" rx="1" fill="#FFF0A6"/>
@@ -412,27 +453,12 @@
         <path d="M0,432 Q225,408 465,428 Q715,448 960,418 V540 H0 Z" fill="url(#ll2-cv-hill1)"/>
         <ellipse cx="418" cy="444" rx="280" ry="52" fill="url(#ll2-cv-lawnlight)"/>
 
-        <!-- Con đường đá vàng ánh đèn uốn lượn rõ ràng từ đồng cỏ dẫn thẳng lên cổng F88 Thiền Viện -->
+        <!-- Lối mòn đất thảo nguyên tự nhiên men qua đỉnh đồi tiền cảnh hướng về phía núi chùa -->
         <g aria-label="Đường lên F88 Thiền Viện">
-          <path d="M76,468 C94,450 116,436 113,418 C110,402 98,396 106,382 C114,369 138,365 154,357" fill="none" stroke="#FFD86B" stroke-width="20" stroke-linecap="round" opacity=".20"/>
-          <path d="M62,468 C82,450 105,436 105,418 C105,403 93,396 101,381 C109,368 134,363 147,357 L161,357 C146,365 120,371 112,383 C104,395 117,403 119,419 C121,438 102,452 88,468 Z" fill="url(#ll2-cv-troad)"/>
-          <!-- Viền đá vàng sáng hai mép con đường & bậc thang đá đoạn dốc núi -->
-          <path d="M62,468 C82,450 105,436 105,418 C105,403 93,396 101,381 C109,368 134,363 147,357" fill="none" stroke="#FFF0A8" stroke-width="1.35" stroke-linecap="round" opacity=".92"/>
-          <path d="M88,468 C102,452 121,438 119,419 C117,403 104,395 112,383 C120,371 146,365 161,357" fill="none" stroke="#FFF0A8" stroke-width="1.35" stroke-linecap="round" opacity=".92"/>
-          <g stroke="#9E731E" stroke-width="0.95" stroke-linecap="round" opacity=".55">
-            <line x1="143" y1="361" x2="154" y2="361"/><line x1="131" y1="366" x2="142" y2="366"/>
-            <line x1="119" y1="371" x2="129" y2="372"/><line x1="108" y1="377" x2="117" y2="379"/>
-            <line x1="100" y1="386" x2="110" y2="387"/><line x1="99" y1="395" x2="110" y2="395"/>
-            <line x1="103" y1="404" x2="115" y2="404"/><line x1="105" y1="414" x2="118" y2="414"/>
-          </g>
-          <!-- 6 đèn đá vàng dẫn lối tỏa sáng dọc theo con đường (từ gần ra xa) -->
-          <g>
-            <circle cx="66" cy="456" r="6" fill="#FFE078" opacity=".38"/><circle cx="66" cy="456" r="2.3" fill="#FFFBE0"/>
-            <circle cx="104" cy="435" r="5.5" fill="#FFE078" opacity=".38"/><circle cx="104" cy="435" r="2.1" fill="#FFFBE0"/>
-            <circle cx="119" cy="414" r="5" fill="#FFE078" opacity=".38"/><circle cx="119" cy="414" r="1.9" fill="#FFFBE0"/>
-            <circle cx="98" cy="391" r="4.5" fill="#FFE078" opacity=".38"/><circle cx="98" cy="391" r="1.7" fill="#FFFBE0"/>
-            <circle cx="117" cy="373" r="4.2" fill="#FFE078" opacity=".40"/><circle cx="117" cy="373" r="1.6" fill="#FFFBE0"/>
-            <circle cx="143" cy="361" r="4" fill="#FFE078" opacity=".44"/><circle cx="143" cy="361" r="1.5" fill="#FFFBE0"/>
+          <path d="M40,470 C60,456 76,442 86,423.5 L96,423 C88,442 74,456 60,470 Z" fill="#8F8852" opacity=".44"/>
+          <g stroke="#24451F" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75">
+            <path d="M56,461 Q58,456 61,453"/><path d="M74,448 Q76,444 79,441"/>
+            <path d="M69,461 Q72,457 75,455"/><path d="M84,440 Q87,436 90,434"/>
           </g>
         </g>
 
