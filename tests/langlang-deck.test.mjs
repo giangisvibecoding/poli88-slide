@@ -277,6 +277,15 @@ test('Task 3: Slides 1 and 5 stage the full poster cast in back-to-front z-order
     const iWea = names.indexOf('satang-dung');
     assert.ok(iFlag < iGor && iPony < iGor, `${label}: co-anh-hung and bach-ma must sit behind ngokhong-dung`);
     assert.ok(iGor < iPig && iGor < iFrog && iGor < iWea, `${label}: ngokhong-dung must sit behind foreground trio`);
+    const leftOf = (name) => parseInt(slide.match(new RegExp(`<px-art[^>]*name="${name}"[^>]*left:(\\d+)px`))?.[1] || '0', 10);
+    assert.ok(
+      leftOf('bach-ma') >= leftOf('satang-dung') + 100,
+      `${label}: bach-ma (left:${leftOf('bach-ma')}) must stand clear to the right of satang-dung (left:${leftOf('satang-dung')}) so its head is never hidden`
+    );
+    assert.ok(
+      leftOf('co-anh-hung') < leftOf('bach-ma') && slide.includes('horse-tether'),
+      `${label}: bach-ma must be visibly tethered beside co-anh-hung with .horse-tether rope`
+    );
   }
 
   const s8Names = [...slides[7].matchAll(/<px-art\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]);
@@ -505,7 +514,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
 
   const expectedMinVersions = {
     'styles.css': 11,
-    'slides.css': 32,
+    'slides.css': 33,
     'pixel/px.js': 3,
     'pixel/cast.js': 13,
     'pixel/walk.js': 4,

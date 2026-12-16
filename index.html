@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=11">
-  <link rel="stylesheet" href="slides.css?v=32">
+  <link rel="stylesheet" href="slides.css?v=33">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=13"></script>
@@ -561,13 +561,22 @@
         <path fill="#FFF6D6" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
       </svg>
 
-      <!-- Đội hình chuẩn poster từ sau ra trước: cờ cam + Bạch Mã → Khỉ Đột → bộ ba tiền cảnh -->
-      <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:394px;top:260px"></px-art>
-      <px-art name="bach-ma" class="anim hop" title="Bạch Mã" style="left:470px;top:404px;animation-delay:-.35s"></px-art>
-      <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:316px;top:352px;animation-delay:-.2s"></px-art>
-      <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới" style="left:140px;top:396px;animation-delay:-.45s"></px-art>
-      <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:252px;top:408px"></px-art>
-      <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:444px;top:394px;animation-delay:-.65s"></px-art>
+      <!-- Đội hình chuẩn poster từ sau ra trước: cờ cam + Bạch Mã buộc dây vào cột cờ → Khỉ Đột → bộ ba tiền cảnh -->
+      <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:486px;top:280px"></px-art>
+      <px-art name="bach-ma" class="anim hop" title="Bạch Mã buộc vào cột cờ" style="left:520px;top:410px;animation-delay:-.35s"></px-art>
+      <svg class="horse-tether" viewBox="0 0 32 28" style="left:507px;top:435px;width:32px;height:28px" aria-hidden="true">
+        <path d="M8.5,11 C13,18.5 18.5,18.5 23.5,14" fill="none" stroke="#261F1B" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M8.5,11 C13,18.5 18.5,18.5 23.5,14" fill="none" stroke="#8A6A42" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M8.2,12.2 Q10.2,18.2 8.4,23.2" fill="none" stroke="#261F1B" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M8.2,12.2 Q10.2,18.2 8.4,23.2" fill="none" stroke="#8A6A42" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#261F1B" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#9B794E" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="8.8" cy="11.4" r="2.2" fill="#8A6A42" stroke="#261F1B" stroke-width="1.1"/>
+      </svg>
+      <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:286px;top:352px;animation-delay:-.2s"></px-art>
+      <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới" style="left:112px;top:396px;animation-delay:-.45s"></px-art>
+      <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:222px;top:408px"></px-art>
+      <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:402px;top:394px;animation-delay:-.65s"></px-art>
 
       <!-- Lá cây bay bay lớp tiền cảnh (lướt nhẹ trước đội hình & lá cờ, vẫn nằm sau thẻ cover-flow) -->
       <svg class="bgimg cv-leaves-fg" viewBox="0 0 960 540" preserveAspectRatio="none" style="pointer-events:none" aria-hidden="true">
@@ -626,15 +635,24 @@
      ====================================================================== -->
     <section class="slide">
       <px-art name="canh-tay-tien" class="bgimg"></px-art>
-      <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:306px;top:260px"></px-art>
-      <px-art name="bach-ma" class="anim hop" title="Bạch Mã" style="left:382px;top:404px;animation-delay:-.35s"></px-art>
+      <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:416px;top:280px"></px-art>
+      <px-art name="bach-ma" class="anim hop" title="Bạch Mã buộc vào cột cờ" style="left:450px;top:410px;animation-delay:-.35s"></px-art>
+      <svg class="horse-tether" viewBox="0 0 32 28" style="left:437px;top:435px;width:32px;height:28px" aria-hidden="true">
+        <path d="M8.5,11 C13,18.5 18.5,18.5 23.5,14" fill="none" stroke="#261F1B" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M8.5,11 C13,18.5 18.5,18.5 23.5,14" fill="none" stroke="#8A6A42" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M8.2,12.2 Q10.2,18.2 8.4,23.2" fill="none" stroke="#261F1B" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M8.2,12.2 Q10.2,18.2 8.4,23.2" fill="none" stroke="#8A6A42" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#261F1B" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#9B794E" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="8.8" cy="11.4" r="2.2" fill="#8A6A42" stroke="#261F1B" stroke-width="1.1"/>
+      </svg>
       <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không"
-        style="left:228px;top:352px;animation-delay:-.23s"></px-art>
+        style="left:214px;top:352px;animation-delay:-.23s"></px-art>
       <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới"
-        style="left:52px;top:396px;animation-delay:-.46s"></px-art>
-      <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:164px;top:408px"></px-art>
+        style="left:40px;top:396px;animation-delay:-.46s"></px-art>
+      <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:150px;top:408px"></px-art>
       <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng"
-        style="left:356px;top:394px;animation-delay:-.69s"></px-art>
+        style="left:332px;top:394px;animation-delay:-.69s"></px-art>
       <div class="topbar kinh">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
       <div class="quote-bar kinh"></div>
       <div class="quote" style="color:#182920">“Kinh thư tuy nhiều, chân kinh tìm khó.<br>Bản đồ tuy có, đường đi chưa tỏ”</div>
@@ -3073,14 +3091,21 @@
         <p>“Quản trị rủi ro không chỉ là ngăn điều xấu xảy ra, mà còn là tạo điều kiện để những điều tốt đẹp hơn trở thành hiện thực.”</p>
       </div>
 
-      <!-- Cụm đội hình 4 tiểu yêu + Bạch Mã + cờ cam về đích trên đồi cỏ -->
+      <!-- Cụm đội hình 4 tiểu yêu + cờ cam + Bạch Mã buộc dây vào cột cờ về đích trên đồi cỏ -->
       <div class="fin-crew">
-        <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:118px;top:-70px;transform:scale(.54)"></px-art>
-        <px-art name="bach-ma" title="Bạch Mã" style="left:174px;top:38px;transform:scale(.56)"></px-art>
-        <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:74px;top:-12px;transform:scale(.58)"></px-art>
-        <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới" style="left:16px;top:24px;transform:scale(.58)"></px-art>
-        <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:72px;top:36px;transform:scale(.56)"></px-art>
-        <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:140px;top:22px;transform:scale(.58)"></px-art>
+        <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:184px;top:-76px;transform:scale(.54)"></px-art>
+        <px-art name="bach-ma" title="Bạch Mã buộc vào cột cờ" style="left:204px;top:44px;transform:scale(.56)"></px-art>
+        <svg class="horse-tether" viewBox="0 0 32 28" style="left:195px;top:92px;width:19px;height:16px" aria-hidden="true">
+          <path d="M8.5,11 C13,18.5 18.5,18.5 23.5,14" fill="none" stroke="#261F1B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M8.5,11 C13,18.5 18.5,18.5 23.5,14" fill="none" stroke="#8A6A42" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#261F1B" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#9B794E" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="8.8" cy="11.4" r="2.3" fill="#8A6A42" stroke="#261F1B" stroke-width="1.2"/>
+        </svg>
+        <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:68px;top:-12px;transform:scale(.56)"></px-art>
+        <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới" style="left:2px;top:24px;transform:scale(.56)"></px-art>
+        <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:50px;top:36px;transform:scale(.54)"></px-art>
+        <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:130px;top:22px;transform:scale(.56)"></px-art>
       </div>
 
       <div class="finale-footer"></div>

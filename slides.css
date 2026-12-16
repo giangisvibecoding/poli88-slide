@@ -1834,6 +1834,7 @@ svg.a4g { overflow: visible; }
   left: 668px; top: 378px; width: 274px; height: 126px; pointer-events: none; z-index: 4;
 }
 .fin-crew px-art { position: absolute; transform-origin: 0 100%; }
+.fin-crew svg.horse-tether, .horse-tether { position: absolute; pointer-events: none; overflow: visible; }
 .finale-footer {
   left: 0; top: 504px; width: 960px; height: 36px; z-index: 5;
   background: #0E291C; border-top: 2px solid #C9A24A;
