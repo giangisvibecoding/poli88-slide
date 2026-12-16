@@ -422,7 +422,21 @@ px-art canvas, px-art img, px-art svg { display: block; width: 100%; height: 100
 }
 
 /* bầu trời xanh ngọc ban ngày Núi Lãng Lãng cho cảnh hành trình (slide 8) */
-.troi-xanh { background: linear-gradient(180deg, #7FBFBE 0%, #96CBC5 52%, #B8DDD6 100%); }
+.troi-xanh {
+  background: linear-gradient(180deg, #6EB4B6 0%, #7FBFBE 28%, #A2D2CA 58%, #D3E9DE 82%, #EEF3DE 100%);
+}
+/* Lớp cỏ lau & hoa dại tiền cảnh cuộn nhanh parallax tạo chiều sâu điện ảnh (slide 8) */
+.s8-fg-reeds {
+  left: 0; top: 492px; width: 960px; height: 48px;
+  pointer-events: none; z-index: 4;
+  --tile: 960px; --dur: 16s;
+  background-size: 960px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='48' viewBox='0 0 960 48' preserveAspectRatio='none'%3E%3Cpath d='M0,44 Q120,40 240,44 T480,44 T720,44 T960,44 V48 H0 Z' fill='%23233C15' opacity='.72'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M18,48 Q26,26 42,14 M26,48 Q38,30 56,22 M34,48 Q42,34 52,28 M124,48 Q116,28 104,18 M132,48 Q138,24 152,13 M140,48 Q152,32 164,25 M294,48 Q286,32 276,22 M302,48 Q312,26 326,15 M310,48 Q322,34 334,27 M462,48 Q454,30 442,20 M470,48 Q478,24 494,12 M478,48 Q490,32 504,24 M646,48 Q638,32 628,22 M654,48 Q664,26 678,16 M662,48 Q674,34 688,28 M818,48 Q810,28 796,17 M826,48 Q836,22 852,11 M836,48 Q848,30 862,22 M922,48 Q916,32 908,24 M932,48 Q940,28 952,18' stroke='%23254116' stroke-width='2.4'/%3E%3Cpath d='M78,48 Q86,34 98,26 M218,48 Q228,32 242,24 M388,48 Q396,35 408,28 M566,48 Q574,33 588,25 M742,48 Q750,34 764,26 M884,48 Q892,35 904,28' stroke='%23365420' stroke-width='1.8' opacity='.88'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='44' cy='16' r='2.4' fill='%23F7D560'/%3E%3Ccircle cx='153' cy='15' r='2.2' fill='%23FFF5D6'/%3E%3Ccircle cx='327' cy='17' r='2.3' fill='%23E36C3E'/%3E%3Ccircle cx='495' cy='14' r='2.5' fill='%23F7D560'/%3E%3Ccircle cx='679' cy='18' r='2.2' fill='%23FFF5D6'/%3E%3Ccircle cx='853' cy='13' r='2.4' fill='%23E36C3E'/%3E%3C/g%3E%3C/svg%3E");
+}
+.s8-sky-fx, .s8-motion-fx { pointer-events: none; }
+.slide.troi-xanh .topbar,
+.slide.troi-xanh .quote-bar,
+.slide.troi-xanh .quote { z-index: 6; }
 /* nền ban ngày cho slide 12 (Khi quy mô nở ra) */
 .s-scale { background: linear-gradient(180deg, #7FBFBE 0%, #98CCC6 58%, #BFE0D8 100%); }
 .s-scale .px-label { border-color: #C65C34; box-shadow: 0 4px 12px rgba(21, 59, 40, .18); }
@@ -1959,7 +1973,9 @@ svg.a4g { overflow: visible; }
 .s12-banner em { font-style: normal; color: #FFE394; }
 
 @media (prefers-reduced-motion: reduce) {
-  px-art svg *, .px-scroll, .may-troi, .cv-star-a, .cv-star-b, .cv-star-c, .cv-moon-halo, .cv-temple-halo, .s-cover .deity::before,
-  .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter { animation: none !important; }
-  .leaf-stream { opacity: 0 !important; }
+  px-art svg *, .slide svg *, .px-scroll, .may-troi, .cv-star-a, .cv-star-b, .cv-star-c, .cv-moon-halo, .cv-temple-halo, .s-cover .deity::before,
+  .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter,
+  .sun-halo, .sun-ray, .mist-drift, .waterfall-flow, .wf-foam, .crane-glide, .crane-wing,
+  .lantern-sway, .mote-float, .paper-drift, .dust-puff, .s8-fg-reeds { animation: none !important; }
+  .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
 }

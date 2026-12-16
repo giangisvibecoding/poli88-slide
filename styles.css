@@ -142,7 +142,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
    Motion
    ========================================================================= */
 .anim { will-change: transform; }
-.slide:not(.on) .anim, .slide:not(.on) px-art svg * { animation-play-state: paused !important; }  /* only the visible slide animates */
+.slide:not(.on) .anim, .slide:not(.on) svg * { animation-play-state: paused !important; }  /* only the visible slide animates */
 
 /* outer .hop is now handled by internal articulated 2D game rigs inside character SVGs */
 .hop { transform-origin: 50% 100%; }
@@ -431,7 +431,128 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   animation: leaf-flutter var(--fl, 2.2s) ease-in-out var(--del, 0s) infinite;
 }
 
+/* ---------- Cinema gouache atmosphere: sunbeams, mist, waterfall, cranes, lanterns, motes, papers & road dust ---------- */
+@keyframes sun-halo-pulse {
+  0%, 100% { transform: scale(1); opacity: .82; }
+  50%      { transform: scale(1.07); opacity: 1; }
+}
+@keyframes sun-ray-pulse {
+  0%, 100% { opacity: .44; transform: scale(1, 1); }
+  50%      { opacity: .80; transform: scale(1.03, 1.02); }
+}
+@keyframes mist-drift {
+  0%   { transform: translateX(var(--mx0, -18px)); opacity: var(--mo0, .54); }
+  50%  { opacity: var(--mo1, .84); }
+  100% { transform: translateX(var(--mx1, 18px)); opacity: var(--mo0, .54); }
+}
+@keyframes waterfall-flow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -24; }
+}
+@keyframes wf-foam-pulse {
+  0%, 100% { transform: scale(1, 1); opacity: .66; }
+  50%      { transform: scale(1.12, 1.06); opacity: .94; }
+}
+@keyframes crane-glide {
+  0%   { transform: translate(1010px, 0px); opacity: 0; }
+  7%   { opacity: .94; }
+  25%  { transform: translate(730px, -11px); }
+  50%  { transform: translate(445px, 6px); }
+  75%  { transform: translate(160px, -14px); }
+  92%  { opacity: .94; }
+  100% { transform: translate(-110px, -24px); opacity: 0; }
+}
+@keyframes crane-wing {
+  0%, 100% { transform: scaleY(1) rotate(-3deg); }
+  50%      { transform: scaleY(-.52) rotate(5deg); }
+}
+@keyframes lantern-sway {
+  0%   { transform: rotate(-6.5deg); }
+  100% { transform: rotate(6.5deg); }
+}
+@keyframes mote-float {
+  0%   { transform: translate(0px, 0px) scale(.82); opacity: 0; }
+  20%  { opacity: .82; }
+  55%  { transform: translate(var(--dx, 16px), var(--dy, -16px)) scale(1.12); opacity: .95; }
+  85%  { opacity: .65; }
+  100% { transform: translate(var(--dx2, 28px), var(--dy2, -28px)) scale(.75); opacity: 0; }
+}
+@keyframes paper-drift-a {
+  0%   { transform: translate(0px, 0px) rotate(4deg); opacity: 0; }
+  9%   { opacity: .94; }
+  34%  { transform: translate(-175px, -22px) rotate(-14deg); }
+  66%  { transform: translate(-365px, 14px) rotate(12deg); }
+  90%  { opacity: .88; }
+  100% { transform: translate(-540px, -18px) rotate(-20deg); opacity: 0; }
+}
+@keyframes paper-drift-b {
+  0%   { transform: translate(0px, 0px) rotate(-6deg); opacity: 0; }
+  10%  { opacity: .90; }
+  38%  { transform: translate(-190px, 18px) rotate(16deg); }
+  70%  { transform: translate(-390px, -16px) rotate(-12deg); }
+  91%  { opacity: .84; }
+  100% { transform: translate(-560px, 12px) rotate(18deg); opacity: 0; }
+}
+@keyframes dust-puff {
+  0%   { transform: translate(0px, 0px) scale(.42); opacity: 0; }
+  18%  { opacity: .64; }
+  55%  { transform: translate(22px, -7px) scale(1.08); opacity: .42; }
+  100% { transform: translate(46px, -16px) scale(1.68); opacity: 0; }
+}
+
+.sun-halo {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: sun-halo-pulse var(--dur, 5.4s) ease-in-out infinite;
+}
+.sun-ray {
+  transform-box: fill-box;
+  transform-origin: 100% 0%;
+  animation: sun-ray-pulse var(--dur, 6.8s) ease-in-out var(--del, 0s) infinite;
+}
+.mist-drift {
+  animation: mist-drift var(--dur, 13s) ease-in-out var(--del, 0s) infinite alternate;
+}
+.waterfall-flow {
+  stroke-dasharray: 7 5;
+  animation: waterfall-flow var(--dur, 1.45s) linear var(--del, 0s) infinite;
+}
+.wf-foam {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: wf-foam-pulse 2.2s ease-in-out infinite;
+}
+.crane-glide {
+  animation: crane-glide var(--dur, 24s) linear var(--del, 0s) infinite;
+}
+.crane-wing {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: crane-wing var(--flap, .96s) ease-in-out var(--wdel, 0s) infinite;
+}
+.lantern-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: lantern-sway var(--dur, 3.1s) ease-in-out var(--del, 0s) infinite alternate;
+}
+.mote-float {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mote-float var(--dur, 6.8s) ease-in-out var(--del, 0s) infinite;
+}
+.paper-drift {
+  animation: paper-drift-a var(--dur, 11.4s) ease-in-out var(--del, 0s) infinite;
+}
+.paper-drift.path-b { animation-name: paper-drift-b; }
+.dust-puff {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: dust-puff var(--dur, 1.35s) ease-out var(--del, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  px-art svg *, .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter { animation: none !important; }
-  .leaf-stream { opacity: 0 !important; }
+  px-art svg *, .slide svg *, .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter,
+  .sun-halo, .sun-ray, .mist-drift, .waterfall-flow, .wf-foam, .crane-glide, .crane-wing,
+  .lantern-sway, .mote-float, .paper-drift, .dust-puff { animation: none !important; }
+  .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
 }

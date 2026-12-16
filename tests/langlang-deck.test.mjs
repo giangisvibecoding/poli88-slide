@@ -504,13 +504,13 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   const catalog = readText('pixel/catalog.html');
 
   const expectedMinVersions = {
-    'styles.css': 10,
-    'slides.css': 30,
+    'styles.css': 11,
+    'slides.css': 31,
     'pixel/px.js': 3,
     'pixel/cast.js': 13,
     'pixel/walk.js': 4,
     'pixel/props.js': 5,
-    'pixel/scenes.js': 7,
+    'pixel/scenes.js': 8,
     'deck.js': 14,
   };
 
@@ -526,12 +526,12 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   }
 
   const catalogAssets = {
-    '../styles.css': 10,
+    '../styles.css': 11,
     'px.js': 3,
     'cast.js': 13,
     'walk.js': 4,
     'props.js': 5,
-    'scenes.js': 7,
+    'scenes.js': 8,
   };
   for (const [asset, minV] of Object.entries(catalogAssets)) {
     const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -597,4 +597,51 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
   assert.ok(contrastRatio('#163A2A', '#F0DFB8') >= 7.0, 'parchment title ink #163A2A must achieve >= 7:1 contrast');
   assert.ok(contrastRatio('#9E2F20', '#F0DFB8') >= 4.5, 'parchment vermilion eyebrow #9E2F20 must achieve >= 4.5:1 contrast');
   assert.ok(contrastRatio('#4F3D24', '#F0DFB8') >= 7.0, 'parchment subtitle #4F3D24 must achieve >= 7:1 contrast');
+});
+
+test('Act 1 & Act 2 animated scenes (Slides 3, 4, 8) feature cinema scenery layers, motion FX, and reduced-motion guards', () => {
+  const baseCss = readText('styles.css');
+  const slidesCss = readText('slides.css');
+  const html = readText('index.html');
+  const lib = loadPxLib(['pixel/px.js', 'pixel/scenes.js']);
+  const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+
+  for (const token of [
+    '@keyframes sun-halo-pulse', '@keyframes sun-ray-pulse', '@keyframes mist-drift',
+    '@keyframes waterfall-flow', '@keyframes crane-glide', '@keyframes crane-wing',
+    '@keyframes lantern-sway', '@keyframes mote-float', '@keyframes paper-drift-a',
+    '@keyframes dust-puff',
+  ]) {
+    assert.ok(baseCss.includes(token), `styles.css missing cinema atmosphere keyframe ${token}`);
+  }
+  assert.ok(baseCss.includes('.slide:not(.on) svg *'), 'styles.css must pause inline SVG animations on hidden slides');
+
+  // Slide 3: canh-tay-tien upgraded scenery
+  const s3Svg = lib['canh-tay-tien'].svg;
+  for (const cls of ['sun-halo', 'sun-ray', 'crane-glide', 'crane-wing', 'waterfall-flow', 'wf-foam', 'lantern-sway', 'mist-drift', 'tree-sway', 'mote-float', 'leaf-stream']) {
+    assert.ok(s3Svg.includes(cls), `canh-tay-tien (Slide 3) missing cinema layer class ${cls}`);
+  }
+
+  // Slide 4: canh-kinh-thu upgraded scenery + scattering papers
+  const s4Svg = lib['canh-kinh-thu'].svg;
+  for (const cls of ['sun-halo', 'sun-ray', 'crane-glide', 'mist-drift', 'tree-sway', 'paper-drift', 'mote-float', 'leaf-stream', 'grass-a']) {
+    assert.ok(s4Svg.includes(cls), `canh-kinh-thu (Slide 4) missing cinema layer class ${cls}`);
+  }
+  assert.ok(s4Svg.includes('ll2-sc-ck-riv'), 'canh-kinh-thu (Slide 4) must include shimmering valley river gradient');
+
+  // Slide 8: 7-layer parallax scene
+  const s8 = slides[7];
+  for (const cls of ['s8-sky-fx', 'sun-halo', 'sun-ray', 'crane-glide', 'crane-wing', 's8-motion-fx', 'dust-puff', 'mote-float', 'leaf-stream', 's8-fg-reeds']) {
+    assert.ok(s8.includes(cls), `Slide 8 missing 7-layer cinema class ${cls}`);
+  }
+  assert.ok(slidesCss.includes('.s8-fg-reeds'), 'slides.css must define .s8-fg-reeds fast foreground parallax layer');
+
+  // Reduced-motion guards cover all new classes in both stylesheets
+  const baseRm = [...baseCss.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]).join('\n');
+  const slidesRm = [...slidesCss.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]).join('\n');
+  for (const cls of ['.sun-ray', '.mist-drift', '.waterfall-flow', '.crane-glide', '.lantern-sway', '.paper-drift', '.dust-puff']) {
+    assert.ok(baseRm.includes(cls), `styles.css reduced-motion guard missing ${cls}`);
+    assert.ok(slidesRm.includes(cls), `slides.css reduced-motion guard missing ${cls}`);
+  }
+  assert.ok(slidesRm.includes('.s8-fg-reeds'), 'slides.css reduced-motion guard missing .s8-fg-reeds');
 });

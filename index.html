@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <link rel="stylesheet" href="slides.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="slides.css?v=31">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=13"></script>
   <script src="pixel/walk.js?v=4"></script>
   <script src="pixel/props.js?v=5"></script>
-  <script src="pixel/scenes.js?v=7"></script>
+  <script src="pixel/scenes.js?v=8"></script>
 </head>
 
 <body>
@@ -772,27 +772,135 @@
     </section>
 
     <!-- ======================================================================
-     08 · Quote — Vạn dặm đường xa (pixel scene)
+     08 · Quote — Vạn dặm đường xa (7 lớp parallax sơn thủy điện ảnh)
      ====================================================================== -->
     <section class="slide troi-xanh">
-      <!-- cảnh cuộn 3 lớp: xa (núi) chậm, giữa (cỏ) vừa, gần (đường đất) nhanh — scroll = px/giây -->
-      <px-art name="canh-len-duong" rows="106-119" scroll="5" style="left:0;top:406px"></px-art>
-      <px-art name="canh-len-duong" rows="119-127" scroll="12" style="left:0;top:446px"></px-art>
-      <px-art name="canh-len-duong" rows="125-144" scroll="22" style="left:0;top:469px"></px-art>
+      <!-- Lớp 1: Mặt trời sớm mai, tia nắng chéo, dải mây chân trời & đàn bạch hạc bay về Tây Thiên -->
+      <svg class="bgimg s8-sky-fx" viewBox="0 0 960 540" aria-hidden="true">
+        <defs>
+          <radialGradient id="ll2-s8-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF2" stop-opacity=".96"/>
+            <stop offset="28%" stop-color="#FFE99B" stop-opacity=".68"/>
+            <stop offset="64%" stop-color="#FFE694" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ll2-s8-ray" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF7D0" stop-opacity=".38"/>
+            <stop offset="56%" stop-color="#FFF5C2" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ll2-s8-cloud" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFDF6" stop-opacity=".86"/>
+            <stop offset="58%" stop-color="#EBF5EE" stop-opacity=".72"/>
+            <stop offset="100%" stop-color="#D4E6DF" stop-opacity=".15"/>
+          </linearGradient>
+          <filter id="ll2-s8-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+        <g class="sun-halo" style="--dur:5.4s">
+          <circle cx="842" cy="86" r="120" fill="url(#ll2-s8-sun)"/>
+          <circle cx="842" cy="86" r="25" fill="#FFFDF0" opacity=".92"/>
+        </g>
+        <!-- Biển mây cuộn mềm chân trời sau rặng núi -->
+        <path d="M-20,336 C48,282 140,268 232,296 C296,238 398,214 494,244 C568,186 688,166 798,196 C862,162 924,158 980,176 V360 H-20 Z" fill="url(#ll2-s8-cloud)"/>
+        <path d="M120,352 C218,286 336,272 446,296 C546,246 672,228 796,256 C868,236 926,238 980,254 V366 H120 Z" fill="#DCECE4" opacity=".68"/>
+        <g filter="url(#ll2-s8-blur)">
+          <polygon class="sun-ray" style="--dur:6.6s;--del:0s" points="852,66 914,96 632,438 534,428" fill="url(#ll2-s8-ray)"/>
+          <polygon class="sun-ray" style="--dur:7.4s;--del:-2.2s" points="834,74 872,100 478,434 402,424" fill="url(#ll2-s8-ray)"/>
+          <polygon class="sun-ray" style="--dur:6.9s;--del:-4.1s" points="870,84 956,120 854,432 752,434" fill="url(#ll2-s8-ray)"/>
+        </g>
+        <!-- Đàn 5 bạch hạc sải cánh bay về Tây Thiên -->
+        <g transform="translate(0,164)">
+          <g class="crane-glide" style="--dur:24s;--del:-6.8s">
+            <g transform="scale(.74)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.92s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/><path d="M9,-10 L13,-13 L11,-7 Z" fill="#2D423E"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,180)">
+          <g class="crane-glide" style="--dur:24s;--del:-7.5s">
+            <g transform="translate(30,0) scale(.62)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.98s;--wdel:-.34s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/><path d="M9,-10 L13,-13 L11,-7 Z" fill="#2D423E"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,154)">
+          <g class="crane-glide" style="--dur:24s;--del:-8.1s">
+            <g transform="translate(62,0) scale(.56)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.88s;--wdel:-.62s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/><path d="M9,-10 L13,-13 L11,-7 Z" fill="#2D423E"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,206)">
+          <g class="crane-glide" style="--dur:29s;--del:-14.5s">
+            <g transform="scale(.52)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="crane-wing" style="--flap:1.04s;--wdel:-.2s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,222)">
+          <g class="crane-glide" style="--dur:29s;--del:-15.2s">
+            <g transform="translate(26,0) scale(.44)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <g class="crane-wing" style="--flap:1.08s;--wdel:-.52s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/></g>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <!-- Lớp 2: Mây cuộn trôi chậm giữa tầng núi và bầu trời -->
       <px-art name="may-1" class="anim may-troi"
-        style="left:168.75px;top:176.25px;--from:-303.75px;--to:791.25px;--dur:273.8s;--steps:584;animation-delay:-75.9s"></px-art>
+        style="left:168.75px;top:172px;--from:-303.75px;--to:791.25px;--dur:273.8s;--steps:584;animation-delay:-75.9s"></px-art>
       <px-art name="may-2" class="anim may-troi"
-        style="left:656.25px;top:255px;--from:-716.25px;--to:303.75px;--dur:340.0s;--steps:544;animation-delay:-238.8s"></px-art>
+        style="left:656.25px;top:214px;--from:-716.25px;--to:303.75px;--dur:340.0s;--steps:544;animation-delay:-238.8s"></px-art>
       <px-art name="may-3" class="anim may-troi"
-        style="left:712.5px;top:266.25px;--from:-783.75px;--to:247.5px;--dur:294.6s;--steps:550;animation-delay:-223.9s"></px-art>
+        style="left:712.5px;top:238px;--from:-783.75px;--to:247.5px;--dur:294.6s;--steps:550;animation-delay:-223.9s"></px-art>
+      <!-- Lớp 3-5: Cảnh cuộn 3 tầng parallax — chồng mí kín tuyệt đối không kẽ hở -->
+      <px-art name="canh-len-duong" rows="66-116" scroll="6" style="left:0;top:258px"></px-art>
+      <px-art name="canh-len-duong" rows="112-128" scroll="18" style="left:0;top:416px"></px-art>
+      <px-art name="canh-len-duong" rows="125-144" scroll="34" style="left:0;top:469px"></px-art>
+      <!-- Lớp 6: Đoàn thỉnh kinh hành quân + bụi bước chân, hạt nắng & lá bay -->
       <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:744px;top:308px;transform:scale(.76);transform-origin:0 100%"></px-art>
       <px-art name="ngokhong-di" fps="6" frame="2" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:200px;top:372px"></px-art>
       <px-art name="tang-di" fps="5" frame="0" title="Cóc Tinh &amp; Bạch Mã · vai Đường Tăng" style="left:344px;top:376px"></px-art>
       <px-art name="batgioi-di" fps="5" frame="1" title="Tiểu Trư Yêu · vai Bát Giới" style="left:498px;top:408px"></px-art>
       <px-art name="satang-di" fps="6" frame="3" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:618px;top:396px"></px-art>
+      <svg class="bgimg s8-motion-fx" viewBox="0 0 960 540" aria-hidden="true">
+        <!-- Bụi đất cuộn nhẹ sau bước chân & vó ngựa Bạch Mã -->
+        <g fill="#E9D6A0">
+          <g transform="translate(274,502)"><g class="dust-puff" style="--dur:1.25s;--del:0s"><circle cx="0" cy="0" r="6.5"/><circle cx="7" cy="-3" r="4.8"/><circle cx="-5" cy="-2" r="4.2"/></g></g>
+          <g transform="translate(278,504)"><g class="dust-puff" style="--dur:1.25s;--del:-.62s"><circle cx="0" cy="0" r="5.5"/><circle cx="6" cy="-2" r="4"/></g></g>
+          <g transform="translate(402,501)"><g class="dust-puff" style="--dur:1.3s;--del:-.25s"><circle cx="0" cy="0" r="7"/><circle cx="8" cy="-3" r="5"/><circle cx="-4" cy="-2" r="4.2"/></g></g>
+          <g transform="translate(454,503)"><g class="dust-puff" style="--dur:1.3s;--del:-.85s"><circle cx="0" cy="0" r="6"/><circle cx="7" cy="-2" r="4.4"/></g></g>
+          <g transform="translate(562,501)"><g class="dust-puff" style="--dur:1.28s;--del:-.42s"><circle cx="0" cy="0" r="5.8"/><circle cx="6" cy="-3" r="4.2"/></g></g>
+          <g transform="translate(684,502)"><g class="dust-puff" style="--dur:1.22s;--del:-.74s"><circle cx="0" cy="0" r="6.2"/><circle cx="7" cy="-2" r="4.5"/></g></g>
+        </g>
+        <!-- Hạt nắng vàng lấp lánh trên đường hành quân -->
+        <circle class="mote-float" cx="154" cy="368" r="2.2" fill="#FFF6C4" style="--dur:6.4s;--del:-.8s;--dx:14px;--dy:-18px;--dx2:24px;--dy2:-30px"/>
+        <circle class="mote-float" cx="318" cy="336" r="2.5" fill="#FFF6C4" style="--dur:7.2s;--del:-2.4s;--dx:18px;--dy:-16px;--dx2:30px;--dy2:-28px"/>
+        <circle class="mote-float" cx="512" cy="356" r="2.1" fill="#FFF6C4" style="--dur:6.0s;--del:-4.2s;--dx:12px;--dy:-20px;--dx2:22px;--dy2:-34px"/>
+        <circle class="mote-float" cx="688" cy="318" r="2.6" fill="#FFF6C4" style="--dur:7.5s;--del:-1.5s;--dx:16px;--dy:-18px;--dx2:28px;--dy2:-30px"/>
+        <circle class="mote-float" cx="842" cy="378" r="2.2" fill="#FFF6C4" style="--dur:6.8s;--del:-3.6s;--dx:14px;--dy:-15px;--dx2:24px;--dy2:-26px"/>
+        <!-- Lá thảo nguyên bay ngược gió theo bước tiến -->
+        <g transform="translate(0,276)"><g class="leaf-stream" style="--dur:9.6s;--del:-1.2s"><g class="leaf-flutter" style="--fl:2.0s;--del:-.4s"><g transform="scale(.9)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#6E9B3B" stroke="#284216" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#CFE396" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+        <g transform="translate(0,334)"><g class="leaf-stream path-b" style="--dur:8.8s;--del:-4.1s"><g class="leaf-flutter" style="--fl:1.9s;--del:-.9s"><g transform="scale(.86)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#D4A853" stroke="#4A3410" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#F8E2A6" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+        <g transform="translate(0,398)"><g class="leaf-stream path-c" style="--dur:10.4s;--del:-6.8s"><g class="leaf-flutter" style="--fl:2.2s;--del:-.3s"><g transform="scale(.96)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#8BB54E" stroke="#284216" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#E0F0AE" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+        <g transform="translate(0,458)"><g class="leaf-stream" style="--dur:8.4s;--del:-2.8s"><g class="leaf-flutter" style="--fl:1.85s;--del:-1.1s"><g transform="scale(1.0)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#D4A853" stroke="#4A3410" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#F8E2A6" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+      </svg>
+      <!-- Lớp 7: Dải cỏ lau & hoa dại tiền cảnh cuộn nhanh tạo chiều sâu 3D điện ảnh -->
+      <div class="s8-fg-reeds px-scroll anim" aria-hidden="true"></div>
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
       <div class="quote-bar kinh"></div>
-      <div class="quote" style="color:#152920">“Vạn dặm đường xa, muốn tới đích phải<br>chung một chí hướng"</div>
+      <div class="quote" style="color:#152920">“Vạn dặm đường xa, muốn tới đích phải<br>chung một chí hướng”</div>
     </section>
 
     <!-- ======================================================================
