@@ -307,7 +307,11 @@
         /* Thân ngựa trắng nhỏ hơi mập tròn #D5D7CC */
         '<path d="M23,36 C25,24 34,21 41,28 C51,30 65,28 74,28 C82,30 83,49 74,55 C62,59 42,59 31,54 C23,50 21,43 23,36 Z" fill="url(#' + p + '-coat)" ' + INK + '/>' +
         '<path d="M30,49 C45,55 64,55 76,48 C72,55 60,57 48,57 C37,57 32,54 30,49 Z" fill="#B9BDB4" opacity=".75"/>' +
-        /* Cổ & đầu ngựa nhỏ quay sang trái, bờm xám ngắn #78766A, dây thừng gai #8A6A42 */
+        /* Vòng dây thừng gai buộc gọn quanh cổ (không che mặt hay mõm) */
+        '<path d="M24,41 Q33,39 39,29" fill="none" stroke="#261F1B" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M24,41 Q33,39 39,29" fill="none" stroke="#8A6A42" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="24.5" cy="41.5" r="2.2" fill="#9B794E" stroke="#261F1B" stroke-width="1"/>' +
+        /* Cổ & đầu ngựa nhỏ quay sang trái, bờm xám ngắn #78766A, gương mặt thoáng rõ */
         '<g transform="translate(26,27)"><g class="rig-head" style="transform-origin:70% 70%;animation-duration:2.2s">' +
           '<path d="M-2,-11 L-7,-20 L2,-14 Z" fill="#D5D7CC" ' + INK2 + '/>' +
           '<path d="M4,-12 L5,-20 L9,-13 Z" fill="#D5D7CC" ' + INK2 + '/>' +
@@ -320,7 +324,6 @@
             '<circle cx="-7.5" cy="-1.6" r="1.35" fill="#261F1B"/>' +
             '<path d="M-10.5,-3.6 L-3.5,-2.6" stroke="#261F1B" stroke-width="1.5" stroke-linecap="round"/>' +
           '</g>' +
-          '<path d="M-17,5 L-5,-8 M-16,11 L-3,3 L12,7" fill="none" stroke="#8A6A42" stroke-width="1.8" stroke-linecap="round"/>' +
         '</g></g>' +
       '</g>'
     );
@@ -357,7 +360,8 @@
             '<circle cx="-8.6" cy="-1.5" r="1.4" fill="#261F1B"/>' +
             '<path d="M-12,-4 L-4,-2.8" stroke="#261F1B" stroke-width="1.6" stroke-linecap="round"/>' +
           '</g>' +
-          '<path d="M-20,6 L-6,-9 M-19,13 L-4,4 L24,9" fill="none" stroke="#8A6A42" stroke-width="1.9" stroke-linecap="round"/>' +
+          /* Dây cương đi gọn dưới cằm về yên, không cắt ngang mắt/trán */
+          '<path d="M-16,13 Q-2,13 24,10" fill="none" stroke="#8A6A42" stroke-width="1.8" stroke-linecap="round"/>' +
         '</g></g>' +
         /* Tấm vải đỏ vàng làm yên ngựa */
         '<path d="M55,70 H92 L95,90 H52 Z" fill="#D1A04E" ' + INK2 + '/>' +

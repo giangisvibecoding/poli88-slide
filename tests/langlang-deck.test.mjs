@@ -516,7 +516,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
     'styles.css': 11,
     'slides.css': 33,
     'pixel/px.js': 3,
-    'pixel/cast.js': 13,
+    'pixel/cast.js': 14,
     'pixel/walk.js': 4,
     'pixel/props.js': 5,
     'pixel/scenes.js': 8,
@@ -537,7 +537,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   const catalogAssets = {
     '../styles.css': 11,
     'px.js': 3,
-    'cast.js': 13,
+    'cast.js': 14,
     'walk.js': 4,
     'props.js': 5,
     'scenes.js': 8,
