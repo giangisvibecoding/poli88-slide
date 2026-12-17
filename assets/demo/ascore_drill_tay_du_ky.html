@@ -41,10 +41,10 @@ header {
 .h-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 header svg.logo { height: 34px; width: auto; flex: none; }
 .h-title { min-width: 0; }
-.h-title h1 { margin: 0; font-size: 14px; font-weight: 700; color: #163A2A; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-title h1 { margin: 0; font-size: 14px; font-weight: 800; color: #163A2A; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .h-title p { margin: 1px 0 0; font-size: 10.8px; font-weight: 600; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .h-right { display: flex; align-items: center; gap: 7px; flex: none; }
-.h-right label { font-size: 11.4px; font-weight: 700; color: #8F2D1E; white-space: nowrap; }
+.h-right label { font-size: 11.4px; font-weight: 800; color: #8F2D1E; white-space: nowrap; }
 #metric {
   height: 29px; max-width: 265px; padding: 0 8px;
   border: 1.8px solid #9A6E36; border-radius: 7px; background: #FFFDF7;
@@ -84,7 +84,7 @@ header svg.logo { height: 34px; width: auto; flex: none; }
   color: #FAF6EC; border: 1.8px solid #A88342; border-radius: 6px;
   box-shadow: inset 0 0 0 1.2px rgba(230, 179, 37, .55), 0 3px 8px rgba(30, 20, 8, .18);
 }
-.mach .top { font-weight: 700; font-size: 10.8px; line-height: 1; color: #FFE394; }
+.mach .top { font-weight: 800; font-size: 10.8px; line-height: 1; color: #FFE394; }
 .mach select, .mach em {
   display: block; width: 100%; height: 21px; padding: 0 5px;
   border: 1.4px solid #9A6E36; border-radius: 4px; background: #FFFDF7; color: #163A2A;
@@ -119,8 +119,8 @@ header svg.logo { height: 34px; width: auto; flex: none; }
 .node svg { width: 30px; height: 32px; display: block; overflow: visible; }
 .node-body { min-width: 0; }
 .node-top { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
-.node-top b { font-size: 11.5px; font-weight: 700; line-height: 1.15; color: #163A2A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.node-top span { font-size: 11.2px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.node-top b { font-size: 11.5px; font-weight: 800; line-height: 1.15; color: #163A2A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node-top span { font-size: 11.2px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
 .node-sub { margin-top: 1px; font-size: 10.1px; font-weight: 600; color: #5B4B36; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bad { color: var(--bad); }
 .good { color: var(--good); }
@@ -163,7 +163,7 @@ header svg.logo { height: 34px; width: auto; flex: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   margin-bottom: 2px;
 }
-.b-head strong { font-size: 11.4px; font-weight: 700; color: #163A2A; }
+.b-head strong { font-size: 11.4px; font-weight: 800; color: #163A2A; }
 .b-path { font-size: 10.3px; font-weight: 700; color: #8F2D1E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .b-chips { display: flex; flex-wrap: wrap; gap: 3.5px; margin-bottom: 3px; }
 .b-chip {
@@ -182,7 +182,7 @@ header svg.logo { height: 34px; width: auto; flex: none; }
   content: ""; position: absolute; left: 0; top: 4.8px;
   width: 5px; height: 5px; border-radius: 50%; background: #9E2F20;
 }
-.b-list li b { color: #163A2A; font-weight: 700; }
+.b-list li b { color: #163A2A; font-weight: 800; }
 .b-right { border-left: 1.5px solid #C29B5B; padding-left: 12px; }
 .b-right .b-list li::before { background: #1F5C3F; }
 
@@ -196,7 +196,7 @@ header svg.logo { height: 34px; width: auto; flex: none; }
     <span id="logo" style="display:contents"></span>
     <div class="h-title">
       <h1>Tây Du A_SCORE ký · Biến động Ô tô KH mới quanh mốc 11/9</h1>
-      <p>So sánh T4–5 với T10–11/2026 · Bấm vào ô nhánh để drill Tầng 1 → Tầng 2 → Tầng 3</p>
+      <p>T4–5 vs T10–11/2026 · Bấm ô nhánh để drill 3 tầng</p>
     </div>
   </div>
   <div class="h-right">
@@ -209,14 +209,14 @@ header svg.logo { height: 34px; width: auto; flex: none; }
 <section id="board">
   <div class="b-box">
     <div class="b-head">
-      <strong>NHẬN XÉT NHÁNH ĐANG CHỌN</strong>
+      <strong>NHẬN XÉT NHÁNH CHỌN</strong>
       <span class="b-path" id="b-path"></span>
     </div>
     <div class="b-chips" id="nums"></div>
     <ul class="b-list" id="bullets"></ul>
   </div>
   <div class="b-box b-right">
-    <div class="b-head"><strong>CÁCH ĐỌC &amp; DRILL TRỰC TIẾP</strong></div>
+    <div class="b-head"><strong>CÁCH ĐỌC NHANH</strong></div>
     <ul class="b-list" id="guide-bullets"></ul>
   </div>
 </section>
@@ -606,40 +606,40 @@ function board() {
   $('nums').innerHTML = chips;
 
   const bullets = [];
-  const smallNote = n.small ? ' <i>(Lưu ý: cỡ mẫu nhỏ, đọc tham khảo.)</i>' : '';
+  const smallNote = n.small ? ' <i>(Cỡ mẫu nhỏ.)</i>' : '';
   if (!path.length) {
-    bullets.push(`<li>Đang xem tổng thể <b>${ROOT_LABEL}</b>: quy mô giải ngân tăng từ <b>${vi(n.h0, 0)}</b> lên <b>${vi(n.h1, 0)} hợp đồng</b>.</li>`);
-    bullets.push(`<li>Bấm vào một ô ở <b>Tầng 1</b> (ví dụ <b>Hạng D</b> hoặc <b>Đổi sang Bậc hồ sơ</b>) để xem biến động dồn vào nhóm nào.${smallNote}</li>`);
+    bullets.push(`<li>Tổng thể <b>${ROOT_LABEL}</b>: tăng từ <b>${vi(n.h0, 0)} → ${vi(n.h1, 0)} HĐ</b>.</li>`);
+    bullets.push(`<li>Bấm ô ở <b>Tầng 1</b> (ví dụ <b>Hạng D</b>) để xem nhóm góp biến động.${smallNote}</li>`);
   } else {
     const dir = M.share
-      ? (n.c > 0 ? 'tăng' : n.c < 0 ? 'giảm' : 'gần như đi ngang')
-      : (n.imp > 0 ? 'xấu đi' : n.imp < 0 ? 'tốt lên' : 'gần như không đổi');
-    bullets.push(`<li>Nhóm <b>${vName(n.d, n.n)}</b> có số hợp đồng ${n.h1 >= n.h0 ? 'tăng' : 'giảm'} từ <b>${vi(n.h0, 0)} → ${vi(n.h1, 0)} HĐ</b>; chỉ số <b>${dir}</b> từ <b>${val(n.a)} → ${val(n.b)}</b> (${dl(n.c)}).</li>`);
+      ? (n.c > 0 ? 'tăng' : n.c < 0 ? 'giảm' : 'đi ngang')
+      : (n.imp > 0 ? 'xấu đi' : n.imp < 0 ? 'tốt lên' : 'ổn định');
+    bullets.push(`<li><b>${vName(n.d, n.n)}</b>: <b>${vi(n.h0, 0)} → ${vi(n.h1, 0)} HĐ</b>; chỉ số <b>${dir}</b> <b>${val(n.a)} → ${val(n.b)}</b> (${dl(n.c)}).</li>`);
     if (!M.share && n.ra != null && n.mi != null) {
       const driver = Math.abs(n.ra) >= Math.abs(n.mi)
-        ? `chủ yếu do <b>chất lượng bản thân nhóm thay đổi (Rate ${dl(n.ra)})</b>, phần dịch cơ cấu Mix là ${dl(n.mi)}`
-        : `chủ yếu do <b>tỷ trọng nhóm dịch chuyển (Mix ${dl(n.mi)})</b>, phần Rate là ${dl(n.ra)}`;
-      bullets.push(`<li>Biến động góp vào nhánh cha là ${driver}.${smallNote}</li>`);
+        ? `chính do <b>nội tại (Rate ${dl(n.ra)})</b>, Mix ${dl(n.mi)}`
+        : `chính do <b>cơ cấu (Mix ${dl(n.mi)})</b>, Rate ${dl(n.ra)}`;
+      bullets.push(`<li>Góp cha ${driver}.${smallNote}</li>`);
     } else if (M.share) {
       const hint119 = n.d === 'A_SCORE' && (n.n === 'D' || n.n === 'E')
-        ? 'Đây là dấu hiệu khách dồn từ D/E lên B/C sau mốc 11/9.'
+        ? 'Khách dồn từ hạng D/E sang B/C sau 11/9.'
         : n.d === 'BAC_HO_SO_TAI_DUNG' && (n.n === 'Bậc 4' || n.n === 'Bậc 5')
-          ? 'Áp Ma trận bậc 11/9 khiến nhóm phải nộp hồ sơ Bậc 4–5 co mạnh.'
+          ? 'Áp ma trận 11/9 khiến Bậc 4–5 co mạnh.'
           : path.length >= 3
-            ? 'Đã tới tầng sâu nhất (Tầng 3); bấm nhánh khác hoặc đổi chiều ở thanh đầu cột để xem góc nhìn khác.'
-            : 'Bấm tiếp tầng kế bên (hoặc đổi chiều ở thanh đầu cột) để tìm tổ hợp con đóng góp chính.';
+            ? 'Tầng sâu nhất; bấm nhánh khác hoặc đổi chiều cột để xem thêm.'
+            : 'Bấm tầng kế hoặc đổi chiều cột để khoan tiếp.';
       bullets.push(`<li>${hint119}${smallNote}</li>`);
     }
   }
   $('bullets').innerHTML = bullets.join('');
 
   $('guide-bullets').innerHTML = M.share
-    ? `<li><b>Đường Tăng:</b> Tỷ trọng tăng lên · <b>Yêu quái:</b> Tỷ trọng giảm xuống (chỉ phản ánh tăng/giảm, chưa phải tốt/xấu).</li>
-       <li><b>Bấm trực tiếp từng ô:</b> Mở sâu tới Tầng 3 hoặc đổi chiều phân tích ở thanh đầu mỗi cột.</li>
-       <li><b>Lưu ý 11/9:</b> Bậc hồ sơ ở đây được tái dựng theo ma trận 11/09/2026 để so cùng thước đo trước/sau.</li>`
-    : `<li><b>Đường Tăng:</b> Nhánh làm chỉ số tốt lên · <b>Yêu quái:</b> Làm xấu đi · <b>Sa Tăng:</b> Gần như đi ngang.</li>
-       <li><b>Rate vs Mix:</b> Tách riêng thay đổi nội tại của nhóm (Rate) khỏi thay đổi do cơ cấu tỷ trọng (Mix).</li>
-       <li><b>Lưu ý dữ liệu:</b> FPD9 T10–11 mới gồm T10; FPD30 chưa đủ ngày quan sát nên chưa đưa vào cây.</li>`;
+    ? `<li><b>Đường Tăng:</b> Tỷ trọng tăng · <b>Yêu quái:</b> Tỷ trọng giảm (chưa phải tốt/xấu).</li>
+       <li><b>Bấm từng ô:</b> Drill tới Tầng 3 hoặc đổi chiều ở đầu cột.</li>
+       <li><b>Mốc 11/9:</b> Bậc hồ sơ tái dựng cùng thước đo trước/sau 11/09/2026.</li>`
+    : `<li><b>Đường Tăng:</b> Tốt lên · <b>Yêu quái:</b> Xấu đi · <b>Sa Tăng:</b> Đi ngang.</li>
+       <li><b>Rate vs Mix:</b> Tách thay đổi nội tại (Rate) và cơ cấu tỷ trọng (Mix).</li>
+       <li><b>Dữ liệu:</b> FPD9 T10–11 mới gồm T10; FPD30 chưa đủ ngày quan sát.</li>`;
 }
 
 function pick(i, focus = true) {
