@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=13">
-  <link rel="stylesheet" href="slides.css?v=35">
+  <link rel="stylesheet" href="slides.css?v=40">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=14"></script>
@@ -417,7 +417,7 @@
             <rect x="124" y="305" width="60" height="17" fill="#115C3C" stroke="#E8BE57" stroke-width="1"/>
             <rect x="108" y="308.2" width="92" height="13.8" rx="2.3" fill="url(#ll2-cv-tplaque)" stroke="#FFE078" stroke-width="1.35"/>
             <rect x="110.3" y="310.3" width="87.4" height="9.6" rx="1.1" fill="none" stroke="#F5C449" stroke-opacity=".55" stroke-width="0.7"/>
-            <text x="154" y="318.3" text-anchor="middle" fill="#FFF9D2" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.45">F88 THIỀN VIỆN</text>
+            <text x="154" y="318.3" text-anchor="middle" fill="#FFF9D2" font-family="'Segoe UI',Arial,sans-serif" font-weight="700" font-size="8.6" letter-spacing="0.45">F88 THIỀN VIỆN</text>
             <!-- Mái đao tầng thượng xanh ngọc viền vàng + bảo tháp sen vàng phát sáng -->
             <path d="M104,306 C120,307 136,298 154,295 C172,298 188,307 204,306 L190,298 C178,293 166,290 154,289 C142,290 130,293 118,298 Z" fill="url(#ll2-cv-troof)" stroke="#07311E" stroke-width="1.25" stroke-linejoin="round"/>
             <path d="M107,305 C124,301 140,296 154,295 C168,296 184,301 201,305" fill="none" stroke="#FFD86B" stroke-width="1.35" stroke-linecap="round"/>
@@ -1445,8 +1445,8 @@
         <g transform="translate(790,348)" opacity=".88">
           <rect x="0" y="0" width="38" height="28" rx="3" fill="#B53326" stroke="#7A1F16" stroke-width="1"/>
           <rect x="2.2" y="2.2" width="33.6" height="23.6" rx="1.6" fill="none" stroke="#F8E7BE" stroke-width=".8"/>
-          <text x="19" y="12.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="7.4" fill="#FFF4D4" letter-spacing=".5">TÂY DU</text>
-          <text x="19" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="7.4" fill="#FFE082" letter-spacing=".5">ĐỊA ĐỒ</text>
+          <text x="19" y="12.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.4" fill="#FFF4D4" letter-spacing=".5">TÂY DU</text>
+          <text x="19" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.4" fill="#FFE082" letter-spacing=".5">ĐỊA ĐỒ</text>
         </g>
       </svg>
 
@@ -1525,52 +1525,92 @@
     </section>
 
     <!-- ======================================================================
-     14 · Thành công được đo bằng gì? (OKR 3 trụ cột trực quan)
+     14 · Thành công được đo bằng gì? (OKR 3 trụ cột Nhanh – Dễ – Minh)
      ====================================================================== -->
     <section class="slide td-scroll s-okr">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
-      <h1 class="title-d" style="left:47px;top:46px;font-size:30px">Thành công được đo bằng gì?</h1>
-      <div class="eyebrow" style="left:47px;top:88px">OKR &amp; GAP ANALYSIS · THƯỚC ĐO CHÍNH QUẢ</div>
-      <div class="char-badge" style="left:848px;top:32px;transform:scale(.84)">
+      <div class="td-eyebrow" style="left:46px;top:40px">OKR &amp; GAP ANALYSIS · THƯỚC ĐO CHÍNH QUẢ</div>
+      <h1 class="title-d" style="left:46px;top:56px;font-size:28.5px">Thành công được đo bằng gì? · Nhanh – Dễ – Minh</h1>
+      <div class="char-badge" style="left:848px;top:32px;transform:scale(.82)">
         <px-art name="thai-thuong" class="anim float" title="Thái Thượng Lão Quân" style="--t:4.2s;--fy:-5px"></px-art>
       </div>
 
-      <div class="okr3 anim rise" style="left:46px;--d:.06s">
-        <div class="okr3-head"><i>O1</i><b>Chuẩn hóa &amp; thống nhất tri thức</b></div>
+      <div class="okr3 anim rise" data-step="1" data-pick="1" style="left:46px;--d:.06s;--sd:0s">
+        <div class="okr3-head">
+          <i>O1</i>
+          <div class="okr3-title"><b>NHANH</b><small>TỐC ĐỘ TRA CỨU &amp; CẬP NHẬT</small></div>
+        </div>
         <div class="okr3-hero">
-          <div><em>100%</em><span>Hiện trạng: 56 SP có lịch sử</span></div>
-          <svg class="ic4"><use href="#ic-book"/></svg>
+          <div><em>≤ 3 giây</em><span>Chi tiết SP giảm 29,5s → ~1,1s</span></div>
+          <svg class="ic4" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 5"/></svg>
         </div>
         <div class="okr3-krs">
-          <div class="okr3-kr"><b>KR1</b><span>Đủ thay đổi đến 30/11</span><small>Đối soát đầy đủ với Tracking Policy</small></div>
-          <div class="okr3-kr"><b>KR2</b><span>Chuẩn hóa 100% dữ liệu</span><small>Bao phủ toàn bộ chính sách sản phẩm</small></div>
+          <div class="okr3-kr">
+            <div><b>KR1</b><span>Tra cứu &amp; so sánh tức thì</span></div>
+            <small>Trả lời “ngày X, SP Y theo văn bản nào” ≤ 3 giây ngay trên 1 màn hình.</small>
+          </div>
+          <div class="okr3-kr">
+            <div><b>KR2</b><span>Tự động làm mới hằng ngày</span></div>
+            <small>Dựng vùng BI mỗi đêm &amp; cập nhật báo cáo ngày (thay ghép tay hằng tháng).</small>
+          </div>
         </div>
+        <div class="okr3-foot">Dò tay hàng giờ → Phản hồi tức thì</div>
       </div>
 
-      <div class="okr3 hi anim rise" style="left:340px;--d:.15s">
-        <div class="okr3-head"><i>O2</i><b>Nâng cao hiệu quả quản lý &amp; khai thác</b></div>
+      <svg class="c3-link" style="left:314px;top:291px" viewBox="0 0 32 24" aria-hidden="true">
+        <path class="c3-dash" d="M2 12H24" stroke="#9E2F20" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 6L28 12L20 18" fill="none" stroke="#9E2F20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="okr3 hi anim rise" data-step="2" data-pick="2" style="left:346px;--d:.15s;--sd:1.6s">
+        <div class="okr3-head">
+          <i>O2</i>
+          <div class="okr3-title"><b>DỄ</b><small>DỄ NHẬP · DỄ HIỂU · DỄ NỐI</small></div>
+        </div>
         <div class="okr3-hero">
-          <div><em>≤ 3 giây</em><span>Từ 2 file Excel → 1 nền tảng</span></div>
-          <svg class="ic4"><use href="#ic-eye"/></svg>
+          <div><em>2 → 1</em><span>Hợp nhất 2 Excel về 1 nền tảng</span></div>
+          <svg class="ic4"><use href="#ic-web"/></svg>
         </div>
         <div class="okr3-krs">
-          <div class="okr3-kr"><b>KR3</b><span>Tra cứu &amp; so sánh siêu nhanh</span><small>Mục tiêu phản hồi ≤ 3 giây</small></div>
-          <div class="okr3-kr"><b>KR4</b><span>Gọn quy trình nhập liệu</span><small>Hợp nhất từ 2 Excel về 1 nền tảng</small></div>
+          <div class="okr3-kr">
+            <div><b>KR3</b><span>Nhập một lần, gọn thao tác</span></div>
+            <small>Wizard chuẩn hóa giảm 6 → 3 bước tác vụ mẫu, tự chặn lỗi trùng ngày hiệu lực.</small>
+          </div>
+          <div class="okr3-kr">
+            <div><b>KR4</b><span>Dữ liệu phẳng dễ khai thác</span></div>
+            <small>Tự chấm điểm 5C &amp; trải phẳng schema <code>bi</code>, nối thẳng BI và NAMTD.JR.</small>
+          </div>
         </div>
+        <div class="okr3-foot">Nhập 1 lần → Dùng chung đa phòng ban</div>
       </div>
 
-      <div class="okr3 anim rise" style="left:634px;--d:.24s">
-        <div class="okr3-head"><i>O3</i><b>Kết nối kinh doanh &amp; rủi ro (next steps)</b></div>
+      <svg class="c3-link" style="left:614px;top:291px" viewBox="0 0 32 24" aria-hidden="true">
+        <path class="c3-dash" d="M2 12H24" stroke="#9E2F20" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 6L28 12L20 18" fill="none" stroke="#9E2F20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="okr3 anim rise" data-step="3" data-pick="3" style="left:646px;--d:.24s;--sd:3.2s">
+        <div class="okr3-head">
+          <i>O3</i>
+          <div class="okr3-title"><b>MINH</b><small>MINH BẠCH LỊCH SỬ &amp; TÁC ĐỘNG</small></div>
+        </div>
         <div class="okr3-hero">
-          <div><em>Hằng ngày</em><span>Từ thủ công tháng → tự động</span></div>
-          <svg class="ic4"><use href="#ic-chart"/></svg>
+          <div><em>100%</em><span>54 SP · 114 phiên bản · 434 VB</span></div>
+          <svg class="ic4"><use href="#ic-shield"/></svg>
         </div>
         <div class="okr3-krs">
-          <div class="okr3-kr"><b>KR5</b><span>Truy nguyên nhân biến động</span><small>Tiêu chí đo lường đang chốt</small></div>
-          <div class="okr3-kr"><b>KR6</b><span>Cập nhật báo cáo hằng ngày</span><small>Tự động hóa thay cho báo cáo tháng</small></div>
-          <div class="okr3-kr"><b>KR7</b><span>Nhận diện phân khúc rủi ro</span><small>Tìm cơ hội kinh doanh (đang chốt)</small></div>
+          <div class="okr3-kr">
+            <div><b>KR5</b><span>Minh bạch hiệu lực &amp; dấu vết</span></div>
+            <small>100% điều khoản rõ ngày hiệu lực, văn bản căn cứ &amp; Tracklog sửa đổi.</small>
+          </div>
+          <div class="okr3-kr">
+            <div><b>KR6</b><span>Tường minh biến động KD &amp; rủi ro</span></div>
+            <small>Ghép khoản vay theo mốc chính sách để truy nguyên nhân &amp; phân khúc rủi ro.</small>
+          </div>
         </div>
+        <div class="okr3-foot">Rõ căn cứ · Rõ lịch sử · Rõ nhân quả</div>
       </div>
+      <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
@@ -2789,20 +2829,38 @@
       <div class="kinh-roller right"></div>
 
       <div class="kinh-seal" style="top:138px">HỒI<br>5</div>
-      <div class="kinh-title" style="top:232px;font-size:31px;line-height:40px">KIẾP NẠN THỨ 81<br>QUA SÔNG THÔNG THIÊN</div>
-      <div class="kinh-rule" style="top:328px"></div>
+      <div class="kinh-title" style="top:228px;font-size:31px;line-height:46px">KIẾP NẠN THỨ 81<br>QUA SÔNG THÔNG THIÊN</div>
+      <div class="kinh-rule" style="top:338px"></div>
 
-      <div class="deity near" style="left:694px;top:156px">
-        <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.4s;--fy:-7px"></px-art>
+      <!-- Hào quang Cửu Cửu Quy Chân, Quan Âm kiểm sổ & Sông Thông Thiên -->
+      <svg style="left:656px;top:148px;width:184px;height:184px" viewBox="0 0 184 184" aria-hidden="true">
+        <defs>
+          <radialGradient id="ll2-a5-s48-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE066" stop-opacity=".58"/>
+            <stop offset="56%" stop-color="#E67E22" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#C65C34" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="92" cy="92" r="84" fill="url(#ll2-a5-s48-glow)"/>
+        <circle class="anim spin" cx="92" cy="92" r="74" fill="none" stroke="#C65C34" stroke-width="2.4" stroke-dasharray="10 7"/>
+        <circle class="anim ring" cx="92" cy="92" r="58" fill="none" stroke="#E6B325" stroke-width="2.2"/>
+        <circle class="anim ring" cx="92" cy="92" r="44" fill="none" stroke="#1F5C3F" stroke-width="1.8" style="animation-delay:-1s"/>
+      </svg>
+      <div class="deity near" style="left:702px;top:162px">
+        <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát kiểm sổ 80 kiếp nạn" style="--t:3.4s;--fy:-7px"></px-art>
       </div>
-      <px-art name="cuon-giay-do" class="anim float" style="left:792px;top:248px;transform:scale(1.65);transform-origin:0 0;image-rendering:pixelated;--t:2.8s;--fy:-5px;animation-delay:-1s"></px-art>
-      <svg class="ic anim drift" style="left:646px;top:148px;width:92px;height:40px;color:#c9983a;--t:5.4s;--dx:-9px">
+      <px-art name="cuon-giay" class="anim float" style="left:648px;top:248px;transform:scale(1.25);transform-origin:0 0;--t:3.1s;--fy:-5px;--rot:-2deg"></px-art>
+      <px-art name="cuon-giay-do" class="anim float" style="left:792px;top:256px;transform:scale(1.5);transform-origin:0 0;--t:2.8s;--fy:-5px;--rot:2deg;animation-delay:-1s"></px-art>
+      <svg class="ic anim drift" style="left:600px;top:140px;width:96px;height:42px;color:#5B9E9A;--t:5.4s;--dx:-9px">
         <use href="#ic-may" />
       </svg>
-      <svg class="ic anim drift" style="left:668px;top:338px;width:162px;height:22px;color:#163a2a;opacity:.8;--t:3.8s;--dx:-8px">
+      <svg class="ic anim drift" style="left:778px;top:292px;width:88px;height:38px;color:#C65C34;--t:5.8s;--dx:9px;animation-delay:-1.7s">
+        <use href="#ic-may" />
+      </svg>
+      <svg class="ic anim drift" style="left:664px;top:338px;width:166px;height:22px;color:#1F5C3F;opacity:.85;--t:3.8s;--dx:-8px">
         <use href="#ic-song" />
       </svg>
-      <svg class="ic anim drift" style="left:716px;top:354px;width:136px;height:18px;color:#163a2a;opacity:.65;--t:4.4s;--dx:8px;animation-delay:-1.2s">
+      <svg class="ic anim drift" style="left:716px;top:355px;width:138px;height:18px;color:#328273;opacity:.72;--t:4.4s;--dx:8px;animation-delay:-1.2s">
         <use href="#ic-song" />
       </svg>
       <svg class="kinh-stamp" viewBox="0 0 36 36" style="left:834px;top:404px" aria-hidden="true">
@@ -2812,46 +2870,119 @@
     </section>
 
     <!-- ======================================================================
-     49 · HỒI 5 — Dẫn vào hồi 5: Kiếp nạn thứ 81 trên sông Thông Thiên
+     49 · HỒI 5 · Dẫn vào hồi 5: Kiếp nạn thứ 81 trên sông Thông Thiên
      ====================================================================== -->
-    <section class="slide dark act5">
-      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 — QUA SÔNG THÔNG THIÊN</div>
+    <section class="slide td-scroll act5">
+      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 TRÊN SÔNG THÔNG THIÊN</div>
+      <div class="td-eyebrow">CỬU CỬU QUY CHÂN · ĐƯA HỆ THỐNG VÀO THỰC TIỄN</div>
       <h1 class="a5-h1">Kiếp nạn thứ 81: Rơi xuống sông Thông Thiên</h1>
-      <div class="a5-lead">Thỉnh được chân kinh chưa phải viên mãn — hệ thống chỉ thực sự thành công khi bước vào thực tiễn.</div>
+      <div class="a5-lead">Thỉnh được chân kinh chưa phải đã viên mãn vì hệ thống chỉ thực sự thành công khi đi vào thực tiễn.</div>
+      <div class="td-seal" style="right:42px;top:42px">CỬU CỬU<em>9 × 9 = 81</em></div>
 
-      <!-- Trái: tích Tây Du Ký -->
+      <!-- Trái: tích Tây Du Ký 4 thầy trò & kinh thư trôi trên sông Thông Thiên -->
       <div class="s81-scene anim rise" style="--d:.06s">
         <div class="s81-badge">
           <span>CỬU CỬU QUY CHÂN · 9 × 9 = 81</span>
           <b>NẠN 81</b>
         </div>
         <div class="s81-canvas">
-          <svg class="ic anim drift" style="left:16px;top:16px;width:72px;height:32px;color:#e9b748;opacity:.45;--t:6s;--dx:8px">
+          <!-- Lớp 1: Bầu trời, núi xa, bờ sông và dòng nước sông Thông Thiên -->
+          <svg class="s81-bg" viewBox="0 0 324 244" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ll2-a5-s49-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7FBFBE"/>
+                <stop offset="68%" stop-color="#B9E0D8"/>
+                <stop offset="100%" stop-color="#EFF5E2"/>
+              </linearGradient>
+              <radialGradient id="ll2-a5-s49-sun" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFDF2" stop-opacity=".95"/>
+                <stop offset="45%" stop-color="#FFE694" stop-opacity=".48"/>
+                <stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ll2-a5-s49-hill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#BACD7C"/>
+                <stop offset="100%" stop-color="#6B913D"/>
+              </linearGradient>
+              <linearGradient id="ll2-a5-s49-riv" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3E969C"/>
+                <stop offset="45%" stop-color="#226B74"/>
+                <stop offset="100%" stop-color="#13454E"/>
+              </linearGradient>
+              <linearGradient id="ll2-a5-s49-w1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#358C94" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#1B5D66" stop-opacity=".86"/>
+              </linearGradient>
+              <linearGradient id="ll2-a5-s49-w2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#24717A" stop-opacity=".82"/>
+                <stop offset="100%" stop-color="#103D45" stop-opacity=".94"/>
+              </linearGradient>
+            </defs>
+            <rect width="324" height="244" fill="url(#ll2-a5-s49-sky)"/>
+            <circle cx="248" cy="40" r="50" fill="url(#ll2-a5-s49-sun)"/>
+            <path d="M-10,96 C38,70 92,68 142,84 C184,64 238,66 282,88 C304,76 320,80 334,90 V118 H-10 Z" fill="#F3F8F3" opacity=".82"/>
+            <path d="M0,108 Q86,88 178,100 Q260,110 324,94 V126 H0 Z" fill="url(#ll2-a5-s49-hill)"/>
+            <path d="M0,116 Q88,108 172,118 Q252,126 324,112 V244 H0 Z" fill="url(#ll2-a5-s49-riv)"/>
+            <path d="M10,134 Q68,128 134,136 T262,134" fill="none" stroke="#8AD7DC" stroke-width="1.3" stroke-opacity=".55" stroke-linecap="round"/>
+            <path d="M44,148 Q112,140 186,149 T310,145" fill="none" stroke="#B6EEF0" stroke-width="1.2" stroke-opacity=".42" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Lớp 2: Mây trời, Quan Âm Bồ Tát kiểm sổ & quyển kinh trên cao -->
+          <svg class="ic anim drift s81-sky-obj" style="left:12px;top:12px;width:64px;height:28px;color:#5B9E9A;--t:5.6s;--dx:8px">
             <use href="#ic-may" />
           </svg>
-          <div style="right:18px;top:14px;transform:scale(.82);transform-origin:top right">
-            <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát kiểm sổ" style="--t:3.4s;--fy:-5px"></px-art>
+          <div class="s81-sky-obj" style="right:10px;top:6px;transform:scale(.70);transform-origin:top right">
+            <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát kiểm sổ kiếp nạn" style="--t:3.4s;--fy:-4px"></px-art>
           </div>
-          <div class="s81-river-band"></div>
-          <svg class="ic anim drift" style="left:12px;bottom:52px;width:140px;height:19px;color:#8bd0d4;opacity:.7;--t:3.6s;--dx:10px">
-            <use href="#ic-song" />
+          <px-art name="cuon-giay" class="anim float s81-sky-obj" style="right:62px;top:24px;transform:scale(.68);transform-origin:0 0;--t:3s;--fy:-4px"></px-art>
+
+          <!-- Lớp 3: 4 thầy trò & cuộn kinh bị trôi nổi nghiêng ngả giữa dòng sông -->
+          <div class="s81-drifter char" style="left:10px;bottom:52px;--sc:.62;--tilt:-11deg;--tilt2:6deg;--dx:5px;--dy:-5px;--dur:2.6s;--del:0s">
+            <px-art name="batgioi-dung" title="Bát Giới trôi trên sông Thông Thiên"></px-art>
+          </div>
+          <div class="s81-drifter scroll" style="left:70px;bottom:68px;--sc:.78;--tilt:14deg;--tilt2:-8deg;--dx:6px;--dy:-4px;--dur:2.3s;--del:-.5s">
+            <px-art name="cuon-giay-do" title="Kinh thư bị ướt trôi trên sông"></px-art>
+          </div>
+          <div class="s81-drifter char" style="left:148px;bottom:52px;--sc:.60;--tilt:-9deg;--tilt2:8deg;--dx:-4px;--dy:-6px;--dur:2.9s;--del:-1.1s">
+            <px-art name="satang-dung" title="Sa Tăng trôi trên sông Thông Thiên"></px-art>
+          </div>
+          <div class="s81-drifter scroll" style="left:212px;bottom:66px;--sc:.74;--tilt:-14deg;--tilt2:10deg;--dx:5px;--dy:-5px;--dur:2.4s;--del:-1.7s">
+            <px-art name="cuon-giay" title="Cuộn kinh nổi trên sóng"></px-art>
+          </div>
+          <div class="s81-drifter char" style="left:82px;bottom:22px;--sc:.70;--tilt:10deg;--tilt2:-7deg;--dx:6px;--dy:-5px;--dur:2.7s;--del:-.4s">
+            <px-art name="tang-dung" title="Đường Tăng trôi giữa dòng"></px-art>
+          </div>
+          <div class="s81-drifter scroll" style="left:146px;bottom:20px;--sc:.76;--tilt:12deg;--tilt2:-10deg;--dx:-5px;--dy:-4px;--dur:2.5s;--del:-1.3s">
+            <px-art name="cuon-giay-do" title="Kinh thư dạt theo dòng nước"></px-art>
+          </div>
+          <div class="s81-drifter char" style="left:218px;bottom:24px;--sc:.51;--tilt:9deg;--tilt2:-8deg;--dx:5px;--dy:-5px;--dur:2.8s;--del:-.9s">
+            <px-art name="ngokhong-dung" title="Ngộ Không vùng vẫy giữa sóng"></px-art>
+          </div>
+
+          <!-- Lớp 4: Làn sóng bán trong suốt & vòng bọt nước phủ ngang nửa thân các nhân vật -->
+          <svg class="s81-water-fg" viewBox="0 0 324 244" preserveAspectRatio="none" aria-hidden="true">
+            <g class="s81-wave-sway">
+              <path d="M-12,158 Q28,148 68,158 T148,158 T228,158 T308,158 L340,158 V244 H-12 Z" fill="url(#ll2-a5-s49-w1)"/>
+              <path d="M-12,158 Q28,148 68,158 T148,158 T228,158 T308,158 L340,158" fill="none" stroke="#E2FAFC" stroke-width="2" stroke-opacity=".85"/>
+            </g>
+            <g class="s81-wave-sway" style="animation-delay:-1.7s;animation-direction:alternate-reverse">
+              <path d="M-12,196 Q32,185 76,196 T164,196 T252,196 T336,196 V244 H-12 Z" fill="url(#ll2-a5-s49-w2)"/>
+              <path d="M-12,196 Q32,185 76,196 T164,196 T252,196 T336,196" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity=".88"/>
+            </g>
+            <!-- Vòng gợn sóng & bọt nước trắng quanh từng người & kinh thư -->
+            <ellipse cx="44" cy="164" rx="22" ry="4.5" fill="none" stroke="#E7FCFD" stroke-width="1.5" stroke-opacity=".82"/>
+            <ellipse cx="182" cy="164" rx="24" ry="4.5" fill="none" stroke="#E7FCFD" stroke-width="1.5" stroke-opacity=".82"/>
+            <ellipse cx="114" cy="202" rx="24" ry="5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity=".88"/>
+            <ellipse cx="252" cy="202" rx="26" ry="5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity=".88"/>
+            <ellipse cx="170" cy="212" rx="16" ry="3.5" fill="none" stroke="#FFE394" stroke-width="1.3" stroke-opacity=".75"/>
+            <circle cx="90" cy="196" r="2.2" fill="#FFFFFF" opacity=".88"/>
+            <circle cx="136" cy="194" r="1.9" fill="#FFFFFF" opacity=".85"/>
+            <circle cx="226" cy="195" r="2.2" fill="#FFFFFF" opacity=".88"/>
+            <circle cx="276" cy="197" r="2" fill="#FFFFFF" opacity=".84"/>
+            <path d="M18,226 Q72,219 128,226 T238,225 T312,228" fill="none" stroke="#9EE6EA" stroke-width="1.6" stroke-opacity=".68" stroke-linecap="round"/>
           </svg>
-          <svg class="ic anim drift" style="left:156px;bottom:28px;width:144px;height:20px;color:#8bd0d4;opacity:.55;--t:4.2s;--dx:-10px">
-            <use href="#ic-song" />
-          </svg>
-          <px-art name="cuon-giay" class="anim float" style="left:28px;top:64px;transform:scale(1.1);transform-origin:0 0;--t:3s;--fy:-5px"></px-art>
-          <div style="left:96px;bottom:48px;transform:scale(.56);transform-origin:bottom left">
-            <px-art name="tang-di" fps="5" frame="0" title="Đường Tăng"></px-art>
-          </div>
-          <div style="left:164px;bottom:48px;transform:scale(.56);transform-origin:bottom left">
-            <px-art name="ngokhong-di" fps="6" frame="2" title="Ngộ Không"></px-art>
-          </div>
-          <div style="left:224px;bottom:48px;transform:scale(.54);transform-origin:bottom left">
-            <px-art name="satang-di" fps="6" frame="3" title="Sa Tăng"></px-art>
-          </div>
         </div>
         <div class="s81-caption">
-          Đã lấy chân kinh về Đông Thổ, Quan Âm kiểm sổ mới thấy qua <b>80 nạn</b> — buộc phải qua <b>nạn rơi sông Thông Thiên</b> để đủ 81.
+          Trên đường mang kinh về Đông Thổ, Quan Âm kiểm sổ thấy mới qua <b>80 nạn</b> nên cả đoàn phải vượt thêm <b>nạn rơi xuống sông Thông Thiên</b> cho đủ số 81.
         </div>
       </div>
 
@@ -2859,7 +2990,7 @@
       <div class="s81-right">
         <div class="s81-cmp anim rise" style="--d:.12s">
           <div class="s81-cmp-tag"><small>ĐÃ HOÀN THÀNH</small><b>80 KIẾP NẠN</b></div>
-          <p>Hành trình <b>xây dựng hệ thống 88POLI</b>: gom kinh thư rời rạc, chuẩn hóa 54 sản phẩm · 114 phiên bản · 434 văn bản lên nền tảng Web.</p>
+          <p>Hành trình <b>xây dựng hệ thống 88POLI</b> đã gom kinh thư rời rạc, chuẩn hóa 54 sản phẩm, 114 phiên bản và 434 văn bản lên nền tảng Web.</p>
         </div>
 
         <div class="s81-main anim rise" style="--d:.20s">
@@ -2870,75 +3001,91 @@
           <div class="s81-grid4">
             <div class="s81-cell">
               <svg class="ic4"><use href="#ic-users"/></svg>
-              <div><b>1. Tiếp nhận</b><small>Chính sách · Sản phẩm · Rủi ro cùng dùng chung một nguồn thật.</small></div>
+              <div><b>1. Tiếp nhận</b><small>Chính sách, Sản phẩm và Rủi ro cùng làm việc trên một nguồn dữ liệu chuẩn.</small></div>
             </div>
             <div class="s81-cell">
               <svg class="ic4"><use href="#ic-sliders"/></svg>
-              <div><b>2. Vận hành</b><small>Nhập – duyệt – cập nhật hiệu lực theo SOP, không quay lại Excel.</small></div>
+              <div><b>2. Vận hành</b><small>Nhập, duyệt và cập nhật hiệu lực đúng quy trình, không quay lại file Excel rời rạc.</small></div>
             </div>
             <div class="s81-cell">
               <svg class="ic4"><use href="#ic-chart"/></svg>
-              <div><b>3. Kiểm chứng</b><small>Cấp dữ liệu vào <b>NAMTD.JR</b> để đối chiếu trên khoản vay thật.</small></div>
+              <div><b>3. Kiểm chứng</b><small>Cấp dữ liệu vào <b>NAMTD.JR</b> để đối chiếu trực tiếp trên từng khoản vay thật.</small></div>
             </div>
             <div class="s81-cell">
               <svg class="ic4"><use href="#ic-shield"/></svg>
-              <div><b>4. Tạo giá trị</b><small>Trả lời lại 3 câu hỏi gốc &amp; hỗ trợ ra quyết định kinh doanh.</small></div>
+              <div><b>4. Tạo giá trị</b><small>Trả lời trọn vẹn 3 câu hỏi ban đầu và hỗ trợ ra quyết định kinh doanh.</small></div>
             </div>
           </div>
-          <div class="s81-quote">Xây xong website mới qua 80 nạn — tạo ra giá trị thật mới là viên mãn cửu cửu quy chân.</div>
+          <div class="s81-quote">Xây xong website mới qua 80 kiếp nạn, tạo ra giá trị thật trong vận hành mới trọn cửu cửu quy chân.</div>
         </div>
       </div>
 
-      <ol class="journey dark">
+      <ol class="journey">
         <li>Lên đường</li>
         <li>Lập đoàn</li>
         <li>Luyện phép</li>
         <li>Trao bản đồ</li>
         <li class="on">Kiếp nạn 81</li>
       </ol>
-      <span class="pgno" style="color:#c9a24a"></span>
+      <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
      50 · Bức tranh lớn: 88POLI phục vụ NAMTD.JR Engine
      ====================================================================== -->
-    <section class="slide dark act5">
-      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 — QUA SÔNG THÔNG THIÊN</div>
+    <section class="slide td-scroll act5 s-act5-furnace">
+      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 TRÊN SÔNG THÔNG THIÊN</div>
+      <div class="td-eyebrow">TAM NGUYÊN HỘI TỤ · NUÔI DƯỠNG LÒ PHÂN TÍCH</div>
       <h1 class="a5-h1">88POLI trong bức tranh lớn: Nuôi NAMTD.JR Engine</h1>
-      <div class="a5-lead">Mục đích sâu xa của 88POLI là cung cấp tri thức chính sách có cấu trúc làm đầu vào cho dự án phân tích danh mục NAMTD.JR.</div>
+      <div class="a5-lead">88POLI cung cấp nguồn tri thức chính sách có cấu trúc để nuôi hệ thống phân tích danh mục tự động NAMTD.JR.</div>
+      <div class="char-badge" style="left:850px;top:32px;transform:scale(.74)">
+        <px-art name="thai-thuong" class="anim float" title="Thái Thượng Lão Quân luyện đan" style="--t:4s;--fy:-5px"></px-art>
+      </div>
 
       <!-- Cột trái: 3 Input -->
       <div class="in3-col">
         <div class="in3-card hi anim rise" style="--d:.06s">
           <div class="in3-top"><span>INPUT 1 · NGUỒN CHÍNH SÁCH</span><svg class="ic4"><use href="#ic-book"/></svg></div>
           <b>Tri thức từ 88POLI</b>
-          <p>Mốc hiệu lực, điều khoản sửa đổi, Bộ LTV, Ma trận bậc hồ sơ, điểm/Δ 5C &amp; văn bản gốc.</p>
+          <p>Lưu mốc hiệu lực, điều khoản sửa đổi, bộ tỷ lệ vay LTV, ma trận bậc hồ sơ, điểm 5C và văn bản gốc.</p>
         </div>
         <div class="in3-card anim rise" style="--d:.14s">
           <div class="in3-top"><span>INPUT 2 · ĐO LƯỜNG CHUẨN</span><svg class="ic4"><use href="#ic-db"/></svg></div>
           <b>Tri thức tính toán Metrics</b>
-          <p>Khoản vay Bronze → Silver → Gold, chuẩn tử/mẫu M01–M07, tách Rate / Mix, kiểm soát cohort &amp; MOB.</p>
+          <p>Phủ dữ liệu khoản vay từ Bronze lên Silver tới Gold, chuẩn tử mẫu từ M01 đến M07, tách Rate với Mix theo cohort và tuổi nợ.</p>
         </div>
         <div class="in3-card anim rise" style="--d:.22s">
           <div class="in3-top"><span>INPUT 3 · NGHIỆP VỤ F88</span><svg class="ic4"><use href="#ic-sliders"/></svg></div>
           <b>Tri thức kinh doanh (Vault)</b>
-          <p>Khẩu vị &amp; ngưỡng rủi ro, đặc thù XM/Ô tô, bối cảnh vận hành, quy tắc chẩn đoán &amp; nhóm đối chứng.</p>
+          <p>Chứa khẩu vị rủi ro, đặc thù sản phẩm Xe máy với Ô tô, bối cảnh vận hành, quy tắc chẩn đoán và nhóm đối chứng.</p>
         </div>
       </div>
 
-      <!-- Mũi tên hội tụ -->
-      <svg style="left:344px;top:148px;width:44px;height:298px" viewBox="0 0 44 298" aria-hidden="true">
-        <path class="anim flow" d="M2 30H22V149H40M2 149H40M2 268H22V149" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M34 143L42 149L34 155" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Mũi tên hội tụ bên trái -->
+      <svg style="left:326px;top:116px;width:42px;height:368px;pointer-events:none;z-index:2" viewBox="0 0 42 368" aria-hidden="true">
+        <path class="anim flow" d="M0,58 H20 V184 H38" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="anim flow" d="M0,184 H38" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M0,310 H20 V184" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32,178 L40,184 L32,190" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.8" fill="#E6B325" stroke="#8F2D1E" stroke-width="1.1">
+          <animateMotion dur="2.1s" repeatCount="indefinite" path="M0,58 H20 V184 H38"/>
+        </circle>
+        <circle r="3.8" fill="#E6B325" stroke="#8F2D1E" stroke-width="1.1">
+          <animateMotion dur="2.1s" begin=".7s" repeatCount="indefinite" path="M0,184 H38"/>
+        </circle>
+        <circle r="3.8" fill="#E6B325" stroke="#8F2D1E" stroke-width="1.1">
+          <animateMotion dur="2.1s" begin="1.4s" repeatCount="indefinite" path="M0,310 H20 V184 H38"/>
+        </circle>
       </svg>
 
       <!-- Giữa: NAMTD.JR Engine -->
       <div class="namtd-hub anim glow-pulse">
         <div>
+          <div class="namtd-eye"><svg class="ic4"><use href="#ic-eye"/></svg></div>
           <small>AUTO ANALYSIS ENGINE</small>
           <b>NAMTD.JR</b>
         </div>
-        <div class="namtd-sub">So sánh kỳ T vs T−1, đối soát 100% Rate + Mix = Δ cha, gắn tri thức vào biến động.</div>
+        <div class="namtd-sub">Tự động so sánh giữa hai kỳ, tách rõ biến động do chất lượng hay do cơ cấu và gắn ngay tri thức chính sách tương ứng.</div>
         <div class="namtd-steps">
           <span><i>1.</i>Screening đa chiều</span>
           <span><i>2.</i>Adaptive Drill 5 tầng</span>
@@ -2947,94 +3094,147 @@
         </div>
       </div>
 
-      <!-- Mũi tên đi ra -->
-      <svg style="left:584px;top:148px;width:44px;height:298px" viewBox="0 0 44 298" aria-hidden="true">
-        <path class="anim flow" d="M2 149H22V56H40M2 149H40M2 149V248H40" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M34 50L42 56L34 62M34 143L42 149L34 155M34 242L42 248L34 254" fill="none" stroke="#e9b748" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- 3 mũi tên đầu ra thẳng hàng từ cạnh phải NAMTD.JR sang 3 thẻ kết quả -->
+      <svg class="s50-out-arrows" style="left:588px;top:116px;width:42px;height:368px;pointer-events:none;z-index:2" viewBox="0 0 42 368" aria-hidden="true">
+        <path class="anim flow" d="M2,127 H37" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M31,121 L39,127 L31,133" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.2" fill="#E6B325" stroke="#8F2D1E" stroke-width="1">
+          <animateMotion dur="1.8s" repeatCount="indefinite" path="M2,127 H37"/>
+        </circle>
+
+        <path class="anim flow" d="M2,221 H37" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M31,215 L39,221 L31,227" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.2" fill="#E6B325" stroke="#8F2D1E" stroke-width="1">
+          <animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M2,221 H37"/>
+        </circle>
+
+        <path class="anim flow" d="M2,315 H37" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M31,309 L39,315 L31,321" fill="none" stroke="#9E2F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.2" fill="#E6B325" stroke="#8F2D1E" stroke-width="1">
+          <animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M2,315 H37"/>
+        </circle>
       </svg>
 
-      <!-- Cột phải: Output -->
-      <div class="out3-col">
-        <div class="out3-hero anim rise" style="--d:.18s">
+      <!-- Cột phải: Khung Output thống nhất (Report Drill quanh 11/9) -->
+      <div class="out3-col anim rise" style="--d:.18s">
+        <div class="out3-hero">
           <span>OUTPUT TRỌNG TÂM · CASE 11/9</span>
           <b>Report Drill quanh 11/9</b>
-          <p>Hỗ trợ ra quyết định phân tích cho danh mục Ô tô · Khách hàng mới.</p>
+          <p>Hỗ trợ ra quyết định cho Ô tô khách hàng mới.</p>
         </div>
-        <div class="out3-item anim rise" style="--d:.24s">
-          <svg class="ic4"><use href="#ic-chart"/></svg>
-          <div><b>Giải mã cơ cấu &amp; tỷ trọng</b><small>Tách rõ nhánh tăng/giảm, phần do Rate hay do Mix dịch chuyển.</small></div>
-        </div>
-        <div class="out3-item anim rise" style="--d:.30s">
-          <svg class="ic4"><use href="#ic-eye"/></svg>
-          <div><b>Kiểm chứng tác động chính sách</b><small>Đối chứng trước/sau 11/9 theo cohort, loại trừ biến gây nhiễu.</small></div>
-        </div>
-        <div class="out3-item anim rise" style="--d:.36s">
-          <svg class="ic4"><use href="#ic-shield"/></svg>
-          <div><b>Khoanh vùng câu hỏi hành động</b><small>Cảnh báo sớm rủi ro thật &amp; chỉ rõ dữ liệu còn thiếu để chốt.</small></div>
+        <div class="out3-list">
+          <div class="out3-item">
+            <div class="out3-ic"><svg class="ic4"><use href="#ic-chart"/></svg></div>
+            <div><b>Giải mã cơ cấu và tỷ trọng</b><small>Tách rõ nhánh tăng giảm, phần do chất lượng Rate hay do cơ cấu Mix.</small></div>
+          </div>
+          <div class="out3-item">
+            <div class="out3-ic"><svg class="ic4"><use href="#ic-eye"/></svg></div>
+            <div><b>Kiểm chứng tác động chính sách</b><small>Đối chứng trước và sau 11/9 theo cùng thế hệ khoản vay.</small></div>
+          </div>
+          <div class="out3-item">
+            <div class="out3-ic"><svg class="ic4"><use href="#ic-shield"/></svg></div>
+            <div><b>Khoanh vùng câu hỏi hành động</b><small>Cảnh báo sớm rủi ro thật và chỉ rõ phần dữ liệu còn thiếu.</small></div>
+          </div>
         </div>
       </div>
 
-      <ol class="journey dark">
+      <ol class="journey">
         <li>Lên đường</li>
         <li>Lập đoàn</li>
         <li>Luyện phép</li>
         <li>Trao bản đồ</li>
         <li class="on">Kiếp nạn 81</li>
       </ol>
-      <span class="pgno" style="color:#c9a24a"></span>
+      <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
      51 · Cầu nối dữ liệu: Từ văn bản đến khoản vay & NAMTD.JR
      ====================================================================== -->
-    <section class="slide light act5">
-      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 — QUA SÔNG THÔNG THIÊN</div>
-      <h1 class="a5-h1 dark-ink">Cầu nối dữ liệu: Từ văn bản đến khoản vay</h1>
-      <div class="a5-lead dark-ink">Đưa tri thức chính sách vào đúng ngữ cảnh khoản vay — không sao chép dữ liệu khách hàng lên website 88POLI.</div>
+    <section class="slide td-scroll act5 s-act5-bridge">
+      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 TRÊN SÔNG THÔNG THIÊN</div>
+      <div class="td-eyebrow">TÁCH BẠCH BẢO MẬT · THÔNG LUỒNG DỮ LIỆU THẬT</div>
+      <h1 class="a5-h1">Cầu nối dữ liệu: Từ văn bản đến khoản vay</h1>
+      <div class="a5-lead">Đưa tri thức chính sách vào đúng ngữ cảnh khoản vay mà không sao chép dữ liệu khách hàng lên website 88POLI.</div>
+      <div class="char-badge" style="left:846px;top:32px;transform:scale(.64)">
+        <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh giữ cầu nối dữ liệu"></px-art>
+      </div>
 
       <div class="bridge-zone poli">VÙNG TRI THỨC 88POLI · KHÔNG LƯU THÔNG TIN KHÁCH HÀNG</div>
+      <div class="bridge-shield-line"></div>
+      <div class="bridge-shield-tag">CHỈ ĐỌC · 0 PII</div>
       <div class="bridge-zone f88">VÙNG PHÂN TÍCH KHO F88 &amp; NAMTD.JR</div>
+
+      <!-- Luồng ánh kim chạy dọc cầu nối 6 chặng & cổng khiên bảo mật giữa Bước 3 và Bước 4 -->
+      <svg class="bridge-flow-svg" viewBox="0 0 876 208" aria-hidden="true">
+        <line x1="68" y1="28" x2="808" y2="28" stroke="#D49B27" stroke-width="2" stroke-dasharray="6 5" opacity=".75"/>
+        <circle r="4.2" fill="#FFE394" stroke="#9E2F20" stroke-width="1.3">
+          <animateMotion dur="3.6s" repeatCount="indefinite" path="M68,28 H808"/>
+        </circle>
+        <circle r="4.2" fill="#FFE394" stroke="#9E2F20" stroke-width="1.3">
+          <animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M68,28 H808"/>
+        </circle>
+        <!-- Vòng khiên kiểm soát bảo mật ngay ranh giới giữa Vùng 88POLI và Kho F88 -->
+        <g transform="translate(438,112)">
+          <circle class="anim ring" cx="0" cy="0" r="19" fill="none" stroke="#E6B325" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="14.5" fill="#8F2D1E" stroke="#FFE394" stroke-width="1.6"/>
+          <svg class="ic4" x="-9.5" y="-9.5" width="19" height="19" style="color:#FFE394"><use href="#ic-shield"/></svg>
+        </g>
+        <circle cx="69" cy="28" r="3" fill="#1F5C3F" stroke="#FFE394" stroke-width="1"/>
+        <circle cx="216" cy="28" r="3" fill="#E6B325" stroke="#8F2D1E" stroke-width="1"/>
+        <circle cx="364" cy="28" r="3" fill="#1F5C3F" stroke="#FFE394" stroke-width="1"/>
+        <circle cx="438" cy="28" r="5" fill="#8F2D1E" stroke="#FFE394" stroke-width="1.5"/>
+        <circle cx="512" cy="28" r="3" fill="#E6B325" stroke="#8F2D1E" stroke-width="1"/>
+        <circle cx="659" cy="28" r="3" fill="#1F5C3F" stroke="#FFE394" stroke-width="1"/>
+        <circle cx="807" cy="28" r="3" fill="#E6B325" stroke="#8F2D1E" stroke-width="1"/>
+      </svg>
 
       <ol class="pipe6">
         <li class="pipe6-card anim rise" style="--d:.05s">
           <div class="pipe6-top"><span class="pipe6-num">1</span><svg class="ic4"><use href="#ic-doc"/></svg></div>
-          <div><b>Văn bản gốc</b><small>DC08 (11/9), QĐ, TB tách từng điều khoản hiệu lực</small></div>
+          <span class="pipe6-chip">434 VĂN BẢN</span>
+          <div><b>Văn bản gốc</b><small>Tách từng điều khoản hiệu lực từ DC08, QĐ và Thông báo.</small></div>
         </li>
         <li class="pipe6-card dark anim rise" style="--d:.10s">
           <div class="pipe6-top"><span class="pipe6-num">2</span><svg class="ic4"><use href="#ic-web"/></svg></div>
-          <div><b>Web 88POLI</b><small>Nhập 1 lần theo 3C, lưu lịch sử LTV &amp; Bậc hồ sơ</small></div>
+          <span class="pipe6-chip">54 SP · 114 BẢN</span>
+          <div><b>Web 88POLI</b><small>Nhập 1 lần theo 3C, lưu lịch sử LTV và Bậc hồ sơ.</small></div>
         </li>
         <li class="pipe6-card anim rise" style="--d:.15s">
           <div class="pipe6-top"><span class="pipe6-num">3</span><svg class="ic4"><use href="#ic-db"/></svg></div>
-          <div><b>Vùng BI &amp; Vault</b><small>Bảng phẳng <code>bi.v_phien_ban</code> &amp; Note đã duyệt</small></div>
+          <span class="pipe6-chip">ĐỒNG BỘ MỖI ĐÊM</span>
+          <div><b>Vùng BI &amp; Vault</b><small>Bảng phẳng <code>bi.v_phien_ban</code> và Note đã duyệt.</small></div>
         </li>
         <li class="pipe6-card dark anim rise" style="--d:.20s">
           <div class="pipe6-top"><span class="pipe6-num">4</span><svg class="ic4"><use href="#ic-server"/></svg></div>
-          <div><b>Khoản vay F88</b><small>Ghép Gold theo Mã SP &amp; Ngày tạo hợp đồng</small></div>
+          <span class="pipe6-chip">KHO GOLD 24 KỲ</span>
+          <div><b>Khoản vay F88</b><small>Ghép dữ liệu Gold theo Mã sản phẩm và Ngày tạo hợp đồng.</small></div>
         </li>
         <li class="pipe6-card anim rise" style="--d:.25s">
           <div class="pipe6-top"><span class="pipe6-num">5</span><svg class="ic4"><use href="#ic-sliders"/></svg></div>
-          <div><b>NAMTD.JR Engine</b><small>Tái dựng bậc 11/9, tách Rate / Mix trên 5 tầng</small></div>
+          <span class="pipe6-chip">TÁCH RATE &amp; MIX</span>
+          <div><b>NAMTD.JR Engine</b><small>Tái dựng bậc 11/9 và khoan sâu biến động trên 5 tầng.</small></div>
         </li>
         <li class="pipe6-card dark anim rise" style="--d:.30s">
           <div class="pipe6-top"><span class="pipe6-num">6</span><svg class="ic4"><use href="#ic-chart"/></svg></div>
-          <div><b>Report Drill 11/9</b><small>Xuất cây 5 tầng &amp; bằng chứng kiểm chứng</small></div>
+          <span class="pipe6-chip">CÂY DRILL 5 TẦNG</span>
+          <div><b>Report Drill 11/9</b><small>Xuất cây 5 tầng kèm bằng chứng kiểm chứng chính sách.</small></div>
         </li>
       </ol>
 
       <div class="bridge-notes">
         <div class="bn-card ok anim rise" style="--d:.34s">
-          <div class="bn-head"><b>Đã thông suốt trên dữ liệu thật</b><span class="bn-tag">ĐÃ CHẠY</span></div>
+          <div class="bn-head"><b>Đã thông suốt trên dữ liệu thật</b><span class="bn-tag"><i class="bn-dot"></i>ĐÃ CHẠY</span></div>
           <ul class="bn-list">
-            <li><b>Vùng BI phẳng</b> tự động dàn mốc <code>bi.v_phien_ban</code> mỗi đêm theo giờ VN.</li>
-            <li><b>Tái dựng Ma trận Bậc hồ sơ 11/9</b> (Hạng × LTV × GTKV) trên Gold 24 kỳ (<code>20261215</code>) để soi cùng thước đo trước/sau.</li>
+            <li><b>Vùng BI phẳng</b> tự động dàn mốc <code>bi.v_phien_ban</code> mỗi đêm theo giờ Việt Nam.</li>
+            <li><b>Tái dựng Ma trận Bậc hồ sơ 11/9</b> trên kho Gold 24 kỳ (<code>20261215</code>) để đối chiếu cùng thước đo trước và sau điều chỉnh.</li>
           </ul>
         </div>
         <div class="bn-card next anim rise" style="--d:.40s">
-          <div class="bn-head"><b>Mảnh ghép đang nối tiếp cho NAMTD.JR</b><span class="bn-tag">ĐANG NỐI</span></div>
+          <div class="bn-head"><b>Mảnh ghép đang nối tiếp cho NAMTD.JR</b><span class="bn-tag"><i class="bn-dot"></i>ĐANG NỐI</span></div>
           <ul class="bn-list">
             <li>Đóng băng <b>điểm 5C từng trường</b> theo phiên bản đưa vào vùng BI.</li>
-            <li>Chuẩn hóa bảng nối <b>Mã SP 88POLI ↔ <code>loan_pkg_nm</code></b> (gói Ô tô) &amp; nạp note điều khoản có cấu trúc vào <code>3_knowledge/vault</code>.</li>
+            <li>Chuẩn hóa bảng nối giữa <b>Mã sản phẩm 88POLI</b> với <code>loan_pkg_nm</code> cho gói Ô tô và nạp note điều khoản có cấu trúc vào <code>3_knowledge/vault</code>.</li>
           </ul>
         </div>
       </div>
@@ -3046,47 +3246,51 @@
         <li>Trao bản đồ</li>
         <li class="on">Kiếp nạn 81</li>
       </ol>
-      <span class="pgno" style="color:#0b7a3e"></span>
+      <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
-     52 · Tây Du A_SCORE ký — Drill trực tiếp trên slide
+     52 · Tây Du A_SCORE ký · Drill trực tiếp trên slide
      ====================================================================== -->
-    <section class="slide dark act5">
-      <div class="a5-eyebrow">HỒI 5 · TÂY DU A_SCORE KÝ — DRILL TRỰC TIẾP BIẾN ĐỘNG QUANH MỐC 11/9</div>
+    <section class="slide td-scroll act5 s-act5-drill">
+      <div class="a5-eyebrow">HỒI 5 · TÂY DU A_SCORE KÝ · KHOAN SÂU BIẾN ĐỘNG QUANH MỐC 11/9</div>
 
       <div class="tdk-frame-wrap" data-no-nav>
-        <iframe class="tdk-frame" src="assets/demo/ascore_drill_tay_du_ky.html" title="Tây Du A_SCORE ký · Khoan sâu biến động Ô tô KH mới quanh mốc 11/9"></iframe>
+        <iframe class="tdk-frame" src="assets/demo/ascore_drill_tay_du_ky.html?v=3" title="Tây Du A_SCORE ký · Khoan sâu biến động Ô tô KH mới quanh mốc 11/9"></iframe>
       </div>
 
-      <ol class="journey dark">
+      <ol class="journey">
         <li>Lên đường</li>
         <li>Lập đoàn</li>
         <li>Luyện phép</li>
         <li>Trao bản đồ</li>
         <li class="on">Kiếp nạn 81</li>
       </ol>
-      <span class="pgno" style="color:#c9a24a"></span>
+      <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
      53 · Nhận xét cốt lõi từ Report Drill quanh mốc 11/9 (Bullet Points)
      ====================================================================== -->
-    <section class="slide dark act5">
-      <div class="a5-eyebrow">HỒI 5 · NHẬN XÉT TỪ REPORT DRILL — CASE Ô TÔ KH MỚI QUANH 11/9</div>
+    <section class="slide td-scroll act5">
+      <div class="a5-eyebrow">HỒI 5 · NHẬN XÉT TỪ REPORT DRILL QUANH MỐC 11/9</div>
+      <div class="td-eyebrow">HỎA NHÃN ĐỐI CHIẾU · DANH MỤC Ô TÔ KHÁCH HÀNG MỚI TRƯỚC VÀ SAU 11/9</div>
       <h1 class="a5-h1">Nhận xét từ Report Drill quanh mốc 11/9</h1>
-      <div class="a5-lead">Tổng hợp dễ hiểu khi đọc cây Drill (T4–5 so với T10–11/2026) cùng tri thức chính sách trên 88POLI.</div>
+      <div class="a5-lead">Tổng hợp ba phát hiện cốt lõi khi kết hợp cây báo cáo Drill với tri thức chính sách từ 88POLI.</div>
+      <div class="char-badge" style="left:852px;top:32px;transform:scale(.58)">
+        <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới"></px-art>
+      </div>
 
       <!-- Trái: Phân phối A_SCORE trước / sau -->
       <div class="d5-tree-panel anim rise" style="--d:.06s">
         <div class="d5-crumb">
-          <span>L1: Ô tô</span> › <span>L2: KH Mới</span> › <span class="hi">L3: A_SCORE</span> › <span>L4–5: Bậc HS / LTV</span>
+          <span>L1: Ô tô</span> › <span>L2: KH Mới</span> › <span class="hi">L3: A_SCORE</span> › <span>L4, L5: Bậc HS / LTV</span>
         </div>
         <div class="d5-legend">
           <span>Tỷ trọng hợp đồng theo hạng (%)</span>
           <div class="d5-legend-dots">
-            <span><i style="background:#f47230"></i>T4–5</span>
-            <span><i style="background:#51a8ff"></i>T10–11</span>
+            <span><i style="background:#F47230"></i>T4, T5</span>
+            <span><i style="background:#51A8FF"></i>T10, T11</span>
           </div>
         </div>
 
@@ -3133,36 +3337,295 @@
           </div>
         </div>
 
-        <div class="d5-foot-pill">Bậc hồ sơ 4–5 (theo ma trận 11/9) giảm 39,3% → 9,3%</div>
+        <div class="d5-foot-pill">Tỷ trọng Bậc hồ sơ 4 và 5 (theo ma trận 11/9) giảm từ 39,3% xuống 9,3%</div>
       </div>
 
-      <!-- Phải: 3 thẻ nhận xét Bullet Points dễ hiểu -->
+      <!-- Phải: 3 thẻ nhận xét Bullet Points liền mạch, dễ hiểu -->
       <div class="d5-findings">
         <div class="d5-fcard hi anim rise" style="--d:.12s">
           <div class="d5-fhead"><b>1 · Cơ cấu khách hàng dịch chuyển mạnh từ T9</b><span>CƠ CẤU</span></div>
           <ul class="d5-bullets">
-            <li>Tỷ trọng hợp đồng <b>hạng D và E giảm hơn một nửa</b> (35,4% → 14,1%), khách dồn sang <b>hạng B và C</b> (53,7% → 72,9%).</li>
-            <li>Tổng giải ngân vẫn giữ nhịp <b>~248–255 tỷ/tháng</b>: khách dịch chuyển phân hạng chứ không sụt giảm quy mô.</li>
+            <li>Tỷ trọng hợp đồng <b>hạng D và E giảm hơn một nửa</b> từ 35,4% xuống 14,1%, khách hàng chuyển mạnh sang <b>hạng B và C</b> từ 53,7% lên 72,9%.</li>
+            <li>Tổng giải ngân vẫn giữ vững quanh mức <b>248 đến 255 tỷ mỗi tháng</b> nên đây là dịch chuyển phân hạng chứ không phải sụt giảm quy mô.</li>
           </ul>
         </div>
 
         <div class="d5-fcard anim rise" style="--d:.20s">
           <div class="d5-fhead"><b>2 · Vì sao nới LTV lên 62% nhưng nhóm D, E vẫn giảm?</b><span>CHÍNH SÁCH 11/9</span></div>
           <ul class="d5-bullets">
-            <li>Dù văn bản DC08 nâng trần LTV nhóm D, E gốc cuối kỳ từ 42% → 62%, giải ngân nhóm này lại <b>giảm từ 69 xuống 29 tỷ/tháng</b>.</li>
-            <li>Cùng ngày 11/9, <b>Ma trận Bậc hồ sơ (Bậc 4–5)</b> siết giấy tờ thu nhập &amp; hôn nhân; phần tăng +8,65 tỷ ở LTV 42–62% thực chất đến từ <b>hạng A, B, C</b>.</li>
+            <li>Dù văn bản DC08 nâng trần LTV nhóm D, E trả gốc cuối kỳ từ 42% lên 62%, giải ngân nhóm này lại <b>giảm từ 69 tỷ xuống 29 tỷ mỗi tháng</b>.</li>
+            <li>Cùng ngày 11/9, <b>Ma trận Bậc hồ sơ ở Bậc 4 và Bậc 5</b> siết chứng từ thu nhập và hôn nhân nên phần tăng 8,65 tỷ ở vùng LTV trên 42% thực chất đến từ <b>khách hạng A, B, C</b>.</li>
           </ul>
         </div>
 
-        <div class="d5-fcard anim rise" style="--d:.28s">
+        <div class="d5-fcard risk anim rise" style="--d:.28s">
           <div class="d5-fhead"><b>3 · Chất lượng tín dụng: khoản mới ổn, dư nợ cũ cần lưu ý</b><span>RỦI RO</span></div>
           <ul class="d5-bullets">
-            <li><b>Khoản vay mới giải ngân:</b> tỷ lệ trễ hạn kỳ đầu (FPD9+) giảm rõ từ <b>1,22% xuống 0,65%*</b>, chưa thấy dấu hiệu xấu đi sau 11/9.</li>
-            <li><b>Toàn bộ dư nợ đang giữ:</b> nợ chuyển nhóm cuối tháng (M07) ở riêng hạng E tăng <b>1,40% → 3,23%*</b>, chủ yếu do hợp đồng cũ cấp trước điều chỉnh.</li>
+            <li><b>Khoản vay mới giải ngân</b> có tỷ lệ trễ hạn kỳ đầu (FPD9+) giảm rõ từ <b>1,22% xuống 0,65%*</b> nên chưa thấy dấu hiệu xấu đi sau ngày 11/9.</li>
+            <li><b>Toàn bộ dư nợ đang quản lý</b> có nợ chuyển nhóm cuối tháng (M07) tại hạng E tăng từ <b>1,40% lên 3,23%*</b> chủ yếu do hợp đồng cũ phát sinh trước đợt điều chỉnh.</li>
           </ul>
         </div>
       </div>
 
+      <ol class="journey">
+        <li>Lên đường</li>
+        <li>Lập đoàn</li>
+        <li>Luyện phép</li>
+        <li>Trao bản đồ</li>
+        <li class="on">Kiếp nạn 81</li>
+      </ol>
+      <span class="pgno"></span>
+    </section>
+
+    <!-- ======================================================================
+     54 · Lộn lại 3 câu hỏi tại 3 cửa ải ban đầu (đối xứng Slide 05 trên Cổ Đồ)
+     ====================================================================== -->
+    <section class="slide td-scroll act5 s-three-q-ans">
+      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 · TRẢ LỜI 3 CÂU HỎI BAN ĐẦU</div>
+      <div class="td-eyebrow">KHÉP VÒNG TAM QUAN · ĐỐI CHIẾU CÂU HỎI Ở HỒI 1</div>
+      <h1 class="a5-h1">Lộn lại 3 câu hỏi tại 3 cửa ải ban đầu</h1>
+      <div class="a5-lead">Đối chiếu khả năng trả lời thực tế sau khi kết nối 88POLI vào NAMTD.JR trên bài toán Ô tô ngày 11/9.</div>
+      <div class="char-badge" style="left:852px;top:30px;transform:scale(.53)">
+        <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không đối chiếu 3 cửa ải"></px-art>
+      </div>
+
+      <!-- Ải 1 -->
+      <div class="g5-row anim rise" style="top:105px;--d:.06s">
+        <div class="g5-q">
+          <div class="g5-q-top"><div class="gate-badge"><i>ẢI 1</i>CHÍNH SÁCH</div><svg class="ic4 g5-q-ic"><use href="#ic-doc"/></svg></div>
+          <p>“Ngày 11/9, điều kiện vay ô tô với khách hàng mới thay đổi thế nào?”</p>
+        </div>
+        <div class="g5-ans">
+          <ul class="g5-bullets">
+            <li>Tra <b>88POLI ≤ 3 giây</b> ra văn bản <b>DC08/QĐ.SP.01</b> (hiệu lực ngày <b>11/09/2026</b>).</li>
+            <li><b>Điều 3:</b> nâng trần tỷ lệ vay (LTV) hạng D, E trả gốc cuối kỳ từ <b>42% lên 62%</b> (50 triệu đến 2 tỷ).</li>
+            <li><b>Điều 1:</b> áp dụng đồng thời <b>Ma trận Bậc hồ sơ Bậc 1 đến Bậc 5</b> siết điều kiện chứng từ.</li>
+          </ul>
+        </div>
+        <div class="g5-verdict ok">
+          <b>ĐÃ TRẢ LỜI ĐẦY ĐỦ</b>
+          <small>Đúng hiệu lực, đủ căn cứ</small>
+        </div>
+      </div>
+
+      <!-- Ải 2 -->
+      <div class="g5-row anim rise" style="top:215px;--d:.15s">
+        <div class="g5-q">
+          <div class="g5-q-top"><div class="gate-badge"><i>ẢI 2</i>KINH DOANH</div><svg class="ic4 g5-q-ic"><use href="#ic-chart"/></svg></div>
+          <p>“Đến ngày báo cáo, gói vay đã đạt bao nhiêu % kế hoạch?”</p>
+        </div>
+        <div class="g5-ans">
+          <ul class="g5-bullets">
+            <li><b>Giải ngân thực tế:</b> NAMTD.JR tự động đo <b>248 đến 255 tỷ/tháng</b> (tăng 3.464 lên 4.358 HĐ).</li>
+            <li><b>Dịch chuyển cơ cấu:</b> khách chuyển mạnh từ nhóm hạng D, E sang hạng B, C.</li>
+            <li><b>Chưa tính % kế hoạch:</b> ô chỉ tiêu trên 88POLI còn trống và Ô tô chưa tách mã gói vay.</li>
+          </ul>
+        </div>
+        <div class="g5-verdict part">
+          <b>ĐÃ ĐO ĐƯỢC THỰC TẾ</b>
+          <small>Thiếu số kế hoạch để tính %</small>
+        </div>
+      </div>
+
+      <!-- Ải 3 -->
+      <div class="g5-row anim rise" style="top:325px;--d:.24s">
+        <div class="g5-q">
+          <div class="g5-q-top"><div class="gate-badge"><i>ẢI 3</i>RỦI RO</div><svg class="ic4 g5-q-ic"><use href="#ic-eye"/></svg></div>
+          <p>“Chất lượng tín dụng thay đổi ra sao trước và sau điều chỉnh?”</p>
+        </div>
+        <div class="g5-ans">
+          <ul class="g5-bullets">
+            <li><b>Khoản vay mới ổn:</b> tỷ lệ trễ hạn kỳ đầu (<b>FPD9+</b>) giảm từ <b>1,22% xuống 0,65%*</b>.</li>
+            <li><b>Tách rõ nợ cũ:</b> nợ chuyển nhóm (<b>M07</b>) hạng E tăng <b>1,40% lên 3,23%*</b> do hợp đồng cũ trước 11/9.</li>
+            <li><b>Chờ chốt nhân quả:</b> cần khoản trả gốc cuối kỳ <b>đủ 6 tháng tuổi nợ</b> và thêm log chấm điểm.</li>
+          </ul>
+        </div>
+        <div class="g5-verdict early">
+          <b>ĐÃ RÕ TÍN HIỆU SỚM</b>
+          <small>Chờ đủ 6 tháng chốt cuối</small>
+        </div>
+      </div>
+
+      <div class="banner anim rise" style="left:38px;top:436px;width:884px;--d:.32s">TỪ TRA CỨU THỦ CÔNG SANG TỰ ĐỘNG ĐỐI CHIẾU SỐ LIỆU VÀ CHỈ RÕ DỮ LIỆU CẦN BỔ SUNG</div>
+
+      <ol class="journey">
+        <li>Lên đường</li>
+        <li>Lập đoàn</li>
+        <li>Luyện phép</li>
+        <li>Trao bản đồ</li>
+        <li class="on">Kiếp nạn 81</li>
+      </ol>
+      <span class="pgno"></span>
+    </section>
+
+    <!-- ======================================================================
+     55 · Self reflection · Bình minh Núi Lãng Lãng (Chặng cuối về đích)
+     ====================================================================== -->
+    <section class="slide act5 s-finale">
+      <!-- Lớp 1: Cảnh nền gouache bình minh Núi Lãng Lãng với ánh nắng nhịp thở, tia nắng, sương trôi & đàn bạch hạc -->
+      <svg class="bgimg" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="ll2-a5-fin-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF2" stop-opacity=".95"/>
+            <stop offset="34%" stop-color="#FFE99B" stop-opacity=".62"/>
+            <stop offset="70%" stop-color="#FFE694" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ll2-a5-fin-ray" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF7D0" stop-opacity=".36"/>
+            <stop offset="56%" stop-color="#FFF5C2" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ll2-a5-fin-hill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#BACD7C"/>
+            <stop offset="48%" stop-color="#95B34F"/>
+            <stop offset="100%" stop-color="#567935"/>
+          </linearGradient>
+          <linearGradient id="ll2-a5-fin-mist" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#FFFDF5" stop-opacity=".46"/>
+            <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="ll2-a5-fin-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+        <g class="sun-halo" style="--dur:5.4s">
+          <circle cx="844" cy="108" r="126" fill="url(#ll2-a5-fin-sun)"/>
+          <circle cx="844" cy="108" r="26" fill="#FFFDF0" opacity=".92"/>
+        </g>
+        <path d="M-20,398 C86,332 196,318 310,348 C408,266 530,236 654,264 C748,180 854,154 980,178 V464 H-20 Z" fill="#F3F8F3" opacity=".82"/>
+        <path d="M180,458 C312,374 456,356 604,376 C714,312 838,296 980,322 V466 H180 Z" fill="#D2E3DB" opacity=".68"/>
+        <g filter="url(#ll2-a5-fin-blur)">
+          <polygon class="sun-ray" style="--dur:6.8s;--del:0s" points="848,88 912,116 620,446 520,436" fill="url(#ll2-a5-fin-ray)"/>
+          <polygon class="sun-ray" style="--dur:7.6s;--del:-2.2s" points="830,96 870,122 470,442 394,432" fill="url(#ll2-a5-fin-ray)"/>
+          <polygon class="sun-ray" style="--dur:7.1s;--del:-4.1s" points="868,104 956,138 848,442 744,442" fill="url(#ll2-a5-fin-ray)"/>
+        </g>
+        <ellipse class="mist-drift" cx="300" cy="390" rx="220" ry="26" fill="url(#ll2-a5-fin-mist)" style="--dur:18s;--del:-4s"/>
+        <ellipse class="mist-drift" cx="700" cy="404" rx="200" ry="22" fill="url(#ll2-a5-fin-mist)" style="--dur:22s;--del:-11s"/>
+        <!-- Đàn bạch hạc bay qua bầu trời bình minh ở dải trời thoáng bên phải & phía trên đội hình -->
+        <g transform="translate(0,82)">
+          <g class="crane-glide" style="--dur:24s;--del:-1.8s">
+            <g transform="scale(.72)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.92s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/><path d="M9,-10 L13,-13 L11,-7 Z" fill="#2D423E"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,91)">
+          <g class="crane-glide" style="--dur:24s;--del:-2.5s">
+            <g transform="translate(32,0) scale(.60)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.98s;--wdel:-.34s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/><path d="M9,-10 L13,-13 L11,-7 Z" fill="#2D423E"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,378)">
+          <g class="crane-glide" style="--dur:22s;--del:-4.2s">
+            <g transform="scale(.56)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="crane-wing" style="--flap:.9s;--wdel:-.25s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,392)">
+          <g class="crane-glide" style="--dur:22s;--del:-5.0s">
+            <g transform="translate(26,0) scale(.46)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <g class="crane-wing" style="--flap:1.0s;--wdel:-.5s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/></g>
+            </g>
+          </g>
+        </g>
+        <path d="M518,454 C624,386 720,364 818,392 C882,348 930,352 972,376 V466 H518 Z" fill="#88A5A1" opacity=".54"/>
+        <path d="M0,446 Q240,420 510,438 Q760,454 960,418 V540 H0 Z" fill="url(#ll2-a5-fin-hill)"/>
+        <g stroke="#365420" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85">
+          <path class="grass-a" d="M36,504 Q44,484 56,474"/><path class="grass-b" d="M52,504 Q60,486 72,478"/>
+          <path class="grass-c" d="M684,504 Q692,482 706,472"/><path class="grass-a" d="M700,504 Q710,484 722,476"/>
+          <path class="grass-b" d="M908,504 Q898,480 884,470"/><path class="grass-c" d="M926,504 Q918,484 906,474"/>
+        </g>
+      </svg>
+
+      <!-- Lớp mây trôi dịu trên tầng trời bình minh -->
+      <px-art name="may-1" class="anim may-troi fin-cloud"
+        style="left:168.75px;top:156px;--from:-303.75px;--to:791.25px;--dur:260s;--steps:560;animation-delay:-72s"></px-art>
+      <px-art name="may-2" class="anim may-troi fin-cloud"
+        style="left:656.25px;top:210px;--from:-716.25px;--to:303.75px;--dur:320s;--steps:520;animation-delay:-210s"></px-art>
+
+      <!-- Lớp hạt nắng vàng & lá thảo nguyên bay theo gió sớm nổi rõ quanh đồi & chân trời -->
+      <svg class="bgimg fin-atmo-fx" viewBox="0 0 960 540" aria-hidden="true">
+        <circle class="mote-float" cx="696" cy="396" r="2.6" fill="#FFF8CE" style="--dur:6.4s;--del:-1.5s;--dx:14px;--dy:-18px;--dx2:24px;--dy2:-30px"/>
+        <circle class="mote-float" cx="764" cy="376" r="2.9" fill="#FFF8CE" style="--dur:7.2s;--del:-2.4s;--dx:16px;--dy:-16px;--dx2:28px;--dy2:-28px"/>
+        <circle class="mote-float" cx="848" cy="390" r="2.4" fill="#FFF8CE" style="--dur:6.0s;--del:-3.2s;--dx:12px;--dy:-20px;--dx2:22px;--dy2:-34px"/>
+        <circle class="mote-float" cx="904" cy="364" r="2.6" fill="#FFF8CE" style="--dur:7.5s;--del:-1.9s;--dx:14px;--dy:-18px;--dx2:26px;--dy2:-30px"/>
+        <circle class="mote-float" cx="18" cy="340" r="2.4" fill="#FFF8CE" style="--dur:6.8s;--del:-2.2s;--dx:14px;--dy:-15px;--dx2:24px;--dy2:-26px"/>
+        <g transform="translate(0,378)"><g class="leaf-stream" style="--dur:9.2s;--del:-3.6s"><g class="leaf-flutter" style="--fl:2.0s;--del:-.4s"><g transform="scale(.94)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#6E9B3B" stroke="#284216" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#CFE396" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+        <g transform="translate(0,418)"><g class="leaf-stream path-b" style="--dur:8.6s;--del:-5.1s"><g class="leaf-flutter" style="--fl:1.9s;--del:-.9s"><g transform="scale(.9)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#D4A853" stroke="#4A3410" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#F8E2A6" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+        <g transform="translate(0,478)"><g class="leaf-stream path-c" style="--dur:9.8s;--del:-6.8s"><g class="leaf-flutter" style="--fl:2.2s;--del:-.3s"><g transform="scale(.95)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#8BB54E" stroke="#284216" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#E0F0AE" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+      </svg>
+
+      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 · CHẶNG CUỐI HÀNH TRÌNH</div>
+      <h1 class="fin-title">Self reflection</h1>
+      <ul class="fin-pills">
+        <li>Tư duy nghiệp vụ</li>
+        <li>Dữ liệu</li>
+        <li>Công nghệ</li>
+        <li>Phối hợp</li>
+        <li>Triển khai</li>
+      </ul>
+      <div class="fin-lead">Sau mỗi chặng đường, điều đoàn mang về không chỉ là kinh thư, mà còn là những bài học từ chính hành trình đã qua.</div>
+
+      <div class="fin-card anim rise" style="left:46px;--d:.06s">
+        <div class="fin-card-head"><span class="fin-tag">HỒI I · DÁM THỬ</span><h3>Điều làm tốt</h3></div>
+        <ul class="fin-list">
+          <li>Dám bước ra khỏi giải pháp quen thuộc để thử nghiệm hướng đi mới.</li>
+          <li>Linh hoạt triển khai theo Agile, liên tục lắng nghe và cải tiến.</li>
+          <li>Chủ động tìm đến cố vấn để tháo gỡ những điểm bế tắc.</li>
+        </ul>
+      </div>
+
+      <div class="fin-card c2 anim rise" style="left:340px;--d:.15s">
+        <div class="fin-card-head"><span class="fin-tag">HỒI II · VA VẤP</span><h3>Điều chưa tốt</h3></div>
+        <ul class="fin-list">
+          <li>Mất nhiều thời gian để thống nhất hướng tiếp cận ban đầu.</li>
+          <li>Chưa phân định rõ vai trò và phạm vi phụ trách codebase.</li>
+          <li>Nguồn lực phát triển tập trung vào một thành viên, làm chậm quá trình cải tiến.</li>
+        </ul>
+      </div>
+
+      <div class="fin-card c3 anim rise" style="left:634px;--d:.24s">
+        <div class="fin-card-head"><span class="fin-tag">HỒI III · TRƯỞNG THÀNH</span><h3>Điều sẽ thay đổi ở dự án sau</h3></div>
+        <ul class="fin-list">
+          <li>Thống nhất mục tiêu, vai trò và trách nhiệm ngay từ đầu.</li>
+          <li>Module hóa hệ thống để tăng khả năng phát triển song song.</li>
+          <li>Nhận diện và kiểm soát rủi ro để chủ động nắm bắt cơ hội.</li>
+        </ul>
+      </div>
+
+      <div class="fin-quote anim rise" style="--d:.30s">
+        <p>“Quản trị rủi ro không chỉ là ngăn điều xấu xảy ra, mà còn là tạo điều kiện để những điều tốt đẹp hơn trở thành hiện thực.”</p>
+      </div>
+
+      <!-- Cụm đội hình 4 tiểu yêu + cờ cam + Bạch Mã buộc dây vào cột cờ về đích trên đồi cỏ -->
+      <div class="fin-crew">
+        <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:184px;top:-76px;transform:scale(.54)"></px-art>
+        <px-art name="bach-ma" title="Bạch Mã buộc vào cột cờ" style="left:204px;top:44px;transform:scale(.56)"></px-art>
+        <svg class="horse-tether" viewBox="0 0 46 32" style="left:195px;top:94px;width:26px;height:18px" aria-hidden="true">
+          <path d="M8.5,11 C17,23 31,23 39.5,13.5" fill="none" stroke="#261F1B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M8.5,11 C17,23 31,23 39.5,13.5" fill="none" stroke="#8A6A42" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#261F1B" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#9B794E" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="8.8" cy="11.4" r="2.3" fill="#8A6A42" stroke="#261F1B" stroke-width="1.2"/>
+        </svg>
+        <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:68px;top:-12px;transform:scale(.56)"></px-art>
+        <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới" style="left:2px;top:24px;transform:scale(.56)"></px-art>
+        <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:50px;top:36px;transform:scale(.54)"></px-art>
+        <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:130px;top:22px;transform:scale(.56)"></px-art>
+      </div>
+
+      <div class="finale-footer"></div>
       <ol class="journey dark">
         <li>Lên đường</li>
         <li>Lập đoàn</li>
@@ -3170,141 +3633,198 @@
         <li>Trao bản đồ</li>
         <li class="on">Kiếp nạn 81</li>
       </ol>
-      <span class="pgno" style="color:#c9a24a"></span>
+      <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
-     54 · Lộn lại 3 câu hỏi – 3 cửa ải ban đầu (đối xứng Slide 06)
+     56 · Cảm ơn & Câu hỏi (Hạ màn viên mãn tại F88 Thiền Viện)
      ====================================================================== -->
-    <section class="slide light act5">
-      <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 — TRẢ LỜI 3 CÂU HỎI BAN ĐẦU</div>
-      <h1 class="a5-h1 dark-ink">Lộn lại 3 câu hỏi – 3 cửa ải ban đầu</h1>
-      <div class="a5-lead dark-ink">Sau khi có 88POLI và nối vào NAMTD.JR Engine, ta đã trả lời được gì cho bài toán Ô tô KH mới ngày 11/9?</div>
-      <div class="char-badge" style="left:858px;top:30px;transform:scale(.58)">
-        <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không đối chiếu"></px-art>
+    <section class="slide act5 s-thanks">
+      <!-- Lớp 1: Cảnh nền gouache nắng sớm bình minh, F88 Thiền Viện, đàn bạch hạc & đồi cỏ -->
+      <svg class="bgimg" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="ll2-a5-thx-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF2" stop-opacity=".96"/>
+            <stop offset="34%" stop-color="#FFE99B" stop-opacity=".64"/>
+            <stop offset="70%" stop-color="#FFE694" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ll2-a5-thx-ray" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF7D0" stop-opacity=".36"/>
+            <stop offset="56%" stop-color="#FFF5C2" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ll2-a5-thx-hill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#BACD7C"/>
+            <stop offset="48%" stop-color="#95B34F"/>
+            <stop offset="100%" stop-color="#567935"/>
+          </linearGradient>
+          <linearGradient id="ll2-a5-thx-mist" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#FFFDF5" stop-opacity=".46"/>
+            <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="ll2-a5-thx-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+        <g class="sun-halo" style="--dur:5.4s">
+          <circle cx="852" cy="96" r="126" fill="url(#ll2-a5-thx-sun)"/>
+          <circle cx="852" cy="96" r="26" fill="#FFFDF0" opacity=".92"/>
+        </g>
+        <path d="M-20,398 C86,332 196,318 310,348 C408,266 530,236 654,264 C748,180 854,154 980,178 V464 H-20 Z" fill="#F3F8F3" opacity=".82"/>
+        <path d="M180,458 C312,374 456,356 604,376 C714,312 838,296 980,322 V466 H180 Z" fill="#D2E3DB" opacity=".68"/>
+        <g filter="url(#ll2-a5-thx-blur)">
+          <polygon class="sun-ray" style="--dur:6.8s;--del:0s" points="856,78 920,108 626,446 524,436" fill="url(#ll2-a5-thx-ray)"/>
+          <polygon class="sun-ray" style="--dur:7.6s;--del:-2.2s" points="838,86 878,112 478,442 400,432" fill="url(#ll2-a5-thx-ray)"/>
+          <polygon class="sun-ray" style="--dur:7.1s;--del:-4.1s" points="874,94 960,130 852,442 748,442" fill="url(#ll2-a5-thx-ray)"/>
+        </g>
+        <ellipse class="mist-drift" cx="340" cy="390" rx="220" ry="26" fill="url(#ll2-a5-thx-mist)" style="--dur:18s;--del:-4s"/>
+        <ellipse class="mist-drift" cx="720" cy="398" rx="190" ry="22" fill="url(#ll2-a5-thx-mist)" style="--dur:22s;--del:-11s"/>
+
+        <!-- Đàn bạch hạc bay qua bầu trời bình minh -->
+        <g transform="translate(0,152)">
+          <g class="crane-glide" style="--dur:24s;--del:-2.2s">
+            <g transform="scale(.68)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.92s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/><path d="M9,-10 L13,-13 L11,-7 Z" fill="#2D423E"/></g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0,164)">
+          <g class="crane-glide" style="--dur:24s;--del:-2.9s">
+            <g transform="translate(30,0) scale(.56)">
+              <path d="M-15,1 Q-5,-2 6,0 Q13,1 18,3 Q11,4 3,3 Q-6,3 -15,1 Z" fill="#FFFDF6" stroke="#2D423E" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M-15,1 L-21,0" stroke="#C65C34" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="-12.5" cy=".2" r="1.2" fill="#C65C34"/>
+              <g class="crane-wing" style="--flap:.98s;--wdel:-.34s"><path d="M-3,0 Q3,-11 13,-13 Q9,-5 4,0 Z" fill="#F3F8F3" stroke="#2D423E" stroke-width=".85"/></g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Đồi xa & bóng dáng F88 Thiền Viện tắm nắng mai -->
+        <path d="M518,454 C624,386 720,364 818,392 C882,348 930,352 972,376 V466 H518 Z" fill="#88A5A1" opacity=".54"/>
+        <g transform="translate(766,246) scale(0.95)" opacity=".88">
+          <path d="M-16,120 C14,88 52,82 88,92 C116,99 138,110 156,122 Z" fill="#709446" opacity=".65"/>
+          <rect x="44" y="64" width="60" height="16" fill="#185C3E" stroke="#E6B325" stroke-width="1"/>
+          <path d="M24,65 C40,66 56,59 74,58 C92,59 108,66 124,65 L112,59 C98,55 86,53 74,53 C62,53 50,55 36,59 Z" fill="#1F6B49" stroke="#113825" stroke-width="1.1"/>
+          <rect x="48" y="45" width="52" height="14" fill="#155237" stroke="#E6B325" stroke-width=".9"/>
+          <path d="M36,46 C48,47 62,39 74,36 C86,39 100,47 112,46 L100,39 C90,34 82,32 74,31 C66,32 58,34 48,39 Z" fill="#1F6B49" stroke="#113825" stroke-width="1.1"/>
+          <line x1="74" y1="22" x2="74" y2="31" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="74" cy="22" r="2.6" fill="#FFF3B0"/>
+        </g>
+
+        <path d="M0,446 Q240,420 510,438 Q760,454 960,418 V540 H0 Z" fill="url(#ll2-a5-thx-hill)"/>
+        <g stroke="#365420" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85">
+          <path class="grass-a" d="M36,504 Q44,484 56,474"/><path class="grass-b" d="M52,504 Q60,486 72,478"/>
+          <path class="grass-c" d="M584,504 Q592,482 606,472"/><path class="grass-a" d="M600,504 Q610,484 622,476"/>
+          <path class="grass-b" d="M908,504 Q898,480 884,470"/><path class="grass-c" d="M926,504 Q918,484 906,474"/>
+        </g>
+      </svg>
+
+      <!-- Lớp mây trôi dịu trên tầng trời -->
+      <px-art name="may-1" class="anim may-troi fin-cloud"
+        style="left:190px;top:150px;--from:-303.75px;--to:791.25px;--dur:260s;--steps:560;animation-delay:-72s"></px-art>
+      <px-art name="may-2" class="anim may-troi fin-cloud"
+        style="left:656.25px;top:196px;--from:-716.25px;--to:303.75px;--dur:320s;--steps:520;animation-delay:-210s"></px-art>
+
+      <!-- Hạt nắng & lá thảo nguyên bay theo gió sớm -->
+      <svg class="bgimg fin-atmo-fx" viewBox="0 0 960 540" aria-hidden="true">
+        <circle class="mote-float" cx="596" cy="336" r="2.5" fill="#FFF8CE" style="--dur:6.4s;--del:-1.5s;--dx:14px;--dy:-18px;--dx2:24px;--dy2:-30px"/>
+        <circle class="mote-float" cx="724" cy="284" r="2.8" fill="#FFF8CE" style="--dur:7.2s;--del:-2.4s;--dx:16px;--dy:-16px;--dx2:28px;--dy2:-28px"/>
+        <circle class="mote-float" cx="848" cy="312" r="2.3" fill="#FFF8CE" style="--dur:6.0s;--del:-3.2s;--dx:12px;--dy:-20px;--dx2:22px;--dy2:-34px"/>
+        <circle class="mote-float" cx="904" cy="242" r="2.5" fill="#FFF8CE" style="--dur:7.5s;--del:-1.9s;--dx:14px;--dy:-18px;--dx2:26px;--dy2:-30px"/>
+        <g transform="translate(0,278)"><g class="leaf-stream" style="--dur:9.6s;--del:-2.1s"><g class="leaf-flutter" style="--fl:2.0s;--del:-.4s"><g transform="scale(.90)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#6E9B3B" stroke="#284216" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#CFE396" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+        <g transform="translate(0,398)"><g class="leaf-stream path-b" style="--dur:8.8s;--del:-5.1s"><g class="leaf-flutter" style="--fl:1.9s;--del:-.9s"><g transform="scale(.86)"><path d="M-8.5,1.0 C-4.8,-5.2 2.4,-5.4 8.5,-0.5 C4.2,5.0 -3.2,4.8 -8.5,1.0 Z" fill="#D4A853" stroke="#4A3410" stroke-width=".85"/><path d="M-10.6,2.1 Q-2.2,-0.4 6.8,-0.4" fill="none" stroke="#F8E2A6" stroke-width=".68" stroke-linecap="round"/></g></g></g></g>
+      </svg>
+
+      <!-- Nửa phải trên cao: Tam vị tiên sư & cuộn chân kinh -->
+      <div class="deity far" style="left:590px;top:56px;transform:scale(.76);z-index:4">
+        <px-art name="thai-thuong" class="anim float" title="Thái Thượng Lão Quân" style="--t:5.2s;--fy:-4px;animation-delay:-.8s"></px-art>
+      </div>
+      <div class="deity near" style="left:702px;top:44px;transform:scale(.86);z-index:4">
+        <px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát" style="--t:3.6s;--fy:-6px"></px-art>
+      </div>
+      <div class="deity mid" style="left:822px;top:62px;transform:scale(.76);z-index:4">
+        <px-art name="bo-de" class="anim float" title="Bồ Đề Tổ Sư" style="--t:4.8s;--fy:-5px;animation-delay:-2s"></px-art>
+      </div>
+      <px-art name="cuon-giay" class="anim float" style="left:652px;top:148px;transform:scale(.95);transform-origin:0 0;z-index:4;--t:3.2s;--fy:-5px"></px-art>
+      <px-art name="cuon-giay-do" class="anim float" style="left:784px;top:154px;transform:scale(1.0);transform-origin:0 0;z-index:4;--t:2.9s;--fy:-5px;animation-delay:-1.1s"></px-art>
+
+      <div class="a5-eyebrow">HỒI 5 · CỬU CỬU VIÊN MÃN · TRÂN TRỌNG CẢM ƠN &amp; HỎI ĐÁP</div>
+
+      <!-- Nửa trái: Thương hiệu, Lời cảm ơn & Khối Hỏi đáp Q&A -->
+      <div class="thx-brand anim rise" style="--d:.04s">
+        <img src="assets/img/logo-f88.png" alt="F88">
+        <span>88POLI · NAMTD.JR</span>
+      </div>
+      <div class="thx-kicker anim rise" style="--d:.08s">VIÊN MÃN 81 KIẾP NẠN · MỞ HỘI LUẬN KINH</div>
+      <div class="thx-title-row anim rise" style="--d:.12s">
+        <h1 class="thx-title">Trân trọng cảm ơn!</h1>
+        <svg class="kinh-stamp thx-stamp" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="0.7" y="0.7" width="34.6" height="34.6" rx="3" fill="#B53326" stroke="#F6D88B" stroke-width="1.4"/>
+          <path fill="#FFF6D6" d="M6 6h24v3H6zM6 27h24v3H6zM6 6h3v24H6zM27 6h3v24h-3zM15 9h4v18h-4zM10 16h16v4H10z"/>
+        </svg>
+      </div>
+      <div class="thx-sub anim rise" style="--d:.16s">Cảm ơn Hội đồng và Quý đồng nghiệp đã lắng nghe hành trình thỉnh chân kinh chính sách 88POLI.</div>
+
+      <div class="thx-qa anim rise" style="--d:.22s">
+        <div class="thx-qa-head">
+          <div class="thx-qa-left">
+            <span class="thx-qa-badge">Q&amp;A</span>
+            <b>Câu hỏi &amp; Thảo luận</b>
+          </div>
+          <span class="thx-qa-pill">XIN MỜI CÂU HỎI</span>
+        </div>
+        <div class="thx-qa-lead">Đoàn thỉnh kinh rất mong nhận được câu hỏi và góp ý thực tiễn xoay quanh:</div>
+        <ul class="thx-topics">
+          <li>
+            <svg class="ic4"><use href="#ic-book"/></svg>
+            <div><b>Nền tảng 88POLI</b><small>Chuẩn hóa chính sách theo 3C và quy trình vận hành thực tế</small></div>
+          </li>
+          <li>
+            <svg class="ic4"><use href="#ic-shield"/></svg>
+            <div><b>Cầu nối BI &amp; Bảo mật</b><small>Đồng bộ bảng phẳng mỗi đêm, tách biệt chỉ đọc 0 PII</small></div>
+          </li>
+          <li>
+            <svg class="ic4"><use href="#ic-chart"/></svg>
+            <div><b>NAMTD.JR &amp; Case 11/9</b><small>Khoan sâu cây Drill 5 tầng và lộ trình nối tiếp dữ liệu</small></div>
+          </li>
+        </ul>
       </div>
 
-      <!-- Ải 1 -->
-      <div class="g5-row anim rise" style="top:104px;--d:.06s">
-        <div class="g5-q">
-          <div class="gate-badge"><i>ẢI 1</i>CHÍNH SÁCH</div>
-          <p>“Ngày 11/9, điều kiện vay ô tô đối với KH mới thay đổi thế nào?”</p>
-        </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#2e7d57" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#2e7d57" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <div class="g5-ans">
-          <b>88POLI tra cứu ≤ 3 giây · Đủ văn bản &amp; phiên bản</b>
-          <p>Tách rõ 2 thay đổi cùng <b>11/09/2026 (DC08/QĐ.SP.01)</b>: Điều 3 nới trần LTV D/E GCK 42% → 62% (50tr–2 tỷ) &amp; Điều 1 áp Ma trận Bậc hồ sơ 1–5.</p>
-        </div>
-        <div class="g5-verdict ok">
-          <b>ĐÃ GIẢI TRỌN VẸN</b>
-          <small>Rõ hiệu lực · đủ căn cứ</small>
-        </div>
+      <!-- Nửa phải chân đồi: Đội hình 4 tiểu yêu + Cờ + Bạch Mã hạ màn -->
+      <div class="thx-crew">
+        <px-art name="co-anh-hung" title="Cờ Cái Thế Anh Hùng" style="left:266px;top:-48px;transform:scale(.66)"></px-art>
+        <px-art name="bach-ma" title="Bạch Mã buộc vào cột cờ" style="left:290px;top:71px;transform:scale(.68)"></px-art>
+        <svg class="horse-tether" viewBox="0 0 46 32" style="left:279px;top:110px;width:28px;height:20px" aria-hidden="true">
+          <path d="M8.5,11 C17,23 31,23 39.5,13.5" fill="none" stroke="#261F1B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M8.5,11 C17,23 31,23 39.5,13.5" fill="none" stroke="#8A6A42" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#261F1B" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M3.2,9.2 L9.2,10.6 M3.0,12.0 L9.0,13.4" fill="none" stroke="#9B794E" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="8.8" cy="11.4" r="2.3" fill="#8A6A42" stroke="#261F1B" stroke-width="1.2"/>
+        </svg>
+        <px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới" style="left:8px;top:52px;transform:scale(.68)"></px-art>
+        <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng" style="left:74px;top:63px;transform:scale(.66);animation-delay:-.35s"></px-art>
+        <px-art name="ngokhong-dung" class="anim hop" title="Khỉ Đột Tinh · vai Ngộ Không" style="left:122px;top:15px;transform:scale(.68);animation-delay:-.2s"></px-art>
+        <px-art name="satang-dung" class="anim hop" title="Chồn Vàng Tinh · vai Sa Tăng" style="left:198px;top:49px;transform:scale(.68);animation-delay:-.55s"></px-art>
       </div>
 
-      <!-- Ải 2 -->
-      <div class="g5-row anim rise" style="top:216px;--d:.15s">
-        <div class="g5-q">
-          <div class="gate-badge"><i>ẢI 2</i>KINH DOANH</div>
-          <p>“Đến ngày báo cáo, gói vay đã đạt bao nhiêu % kế hoạch?”</p>
-        </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#c9922e" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#c9922e" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <div class="g5-ans">
-          <b>NAMTD.JR đo rõ quy mô thực hiện &amp; dịch chuyển cơ cấu</b>
-          <p>Đo tự động ~248–255 tỷ/tháng (3.464 → 4.358 HĐ) &amp; dịch chuyển D/E → B/C. <b>Còn khuyết:</b> cấu phần Target KD trên 88POLI còn trống &amp; Ô tô chưa tách chiều PKG.</p>
-        </div>
-        <div class="g5-verdict part">
-          <b>GIẢI ĐƯỢC THỰC HIỆN</b>
-          <small>Còn khuyết Target gói</small>
-        </div>
-      </div>
-
-      <!-- Ải 3 -->
-      <div class="g5-row anim rise" style="top:328px;--d:.24s">
-        <div class="g5-q">
-          <div class="gate-badge"><i>ẢI 3</i>RỦI RO</div>
-          <p>“Chất lượng tín dụng thay đổi ra sao trước và sau điều chỉnh?”</p>
-        </div>
-        <svg class="gate-arrow" viewBox="0 0 24 14"><path class="anim flow" d="M0 7H19" stroke="#2b6e94" stroke-width="2.2"/><path d="M15 2L22 7L15 12" fill="none" stroke="#2b6e94" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <div class="g5-ans">
-          <b>Report Drill + Vault bóc tách tín hiệu sớm &amp; chặn ngộ nhận</b>
-          <p>Tách được FPD9 mới giảm (1,22% → 0,65%*) vs tồn kho cũ hạng E tăng (M07 1,40% → 3,23%*); chặn nhầm nhờ phát hiện dịch hạng A-Score. <b>Cần thêm:</b> đủ MOB6 &amp; log chấm điểm.</p>
-        </div>
-        <div class="g5-verdict early">
-          <b>ĐÃ KHOANH VÙNG SỚM</b>
-          <small>Chờ đủ MOB6 chốt nhân quả</small>
-        </div>
-      </div>
-
-      <div class="banner anim rise" style="left:46px;top:444px;width:868px;--d:.32s">TỪ HÀNH TRÌNH THỦ CÔNG LẶP LẠI → TỰ KHOANH VÙNG SỐ LIỆU &amp; CHỈ RÕ MẢNH GHÉP CẦN NỐI TIẾP</div>
-
-      <ol class="journey">
+      <div class="finale-footer"></div>
+      <ol class="journey dark">
         <li>Lên đường</li>
         <li>Lập đoàn</li>
         <li>Luyện phép</li>
         <li>Trao bản đồ</li>
         <li class="on">Kiếp nạn 81</li>
       </ol>
-      <span class="pgno" style="color:#0b7a3e"></span>
-    </section>
-
-    <!-- ======================================================================
-     55 · Self reflection
-     ====================================================================== -->
-    <section class="slide light act5" style="background:#f6f7f2">
-      <div class="a5-eyebrow green">HỒI 5 · KIẾP NẠN THỨ 81 — CHẶNG CUỐI</div>
-      <h1 class="a5-title sm">Self reflection</h1>
-      <div class="a5-sub3">Sau mỗi chặng đường, điều đoàn mang về không chỉ là kinh thư, mà còn là những bài học từ
-        chính hành trình đã qua.</div>
-      <div class="learn-lbl">NHỮNG ĐIỀU HỌC ĐƯỢC VỀ</div>
-      <ul class="learn-tags">
-        <li>Tư duy nghiệp vụ</li>
-        <li>Dữ liệu</li>
-        <li>Công nghệ</li>
-        <li>Phối hợp</li>
-        <li>Triển khai</li>
-      </ul>
-
-      <div class="reflect" style="left:48px;background:#e8f3ec;color:#0b7a3e">
-        <h3>Điều làm tốt</h3><span>HỒI I · DÁM THỬ</span>
-        <ul class="reflect-list">
-          <li>Dám bước ra khỏi giải pháp quen thuộc để thử nghiệm hướng đi mới.</li>
-          <li>Linh hoạt triển khai theo Agile, liên tục lắng nghe và cải tiến.</li>
-          <li>Chủ động tìm đến cố vấn để tháo gỡ những điểm bế tắc.</li>
-        </ul>
-      </div>
-      <div class="reflect" style="left:339.8px;width:280.5px;background:#fbe9da;color:#b5530f">
-        <h3>Điều chưa tốt</h3><span>HỒI II · VA VẤP</span>
-        <ul class="reflect-list">
-          <li>Mất nhiều thời gian để thống nhất hướng tiếp cận ban đầu.</li>
-          <li>Chưa phân định rõ vai trò và phạm vi phụ trách codebase.</li>
-          <li>Nguồn lực phát triển tập trung vào một thành viên, làm chậm quá trình cải tiến.</li>
-        </ul>
-      </div>
-      <div class="reflect" style="left:632.2px;background:#e3eef8;color:#1569a8">
-        <h3>Điều sẽ thay đổi ở dự án sau</h3><span>HỒI III · TRƯỞNG THÀNH</span>
-        <ul class="reflect-list">
-          <li>Thống nhất mục tiêu, vai trò và trách nhiệm ngay từ đầu.</li>
-          <li>Module hóa hệ thống để tăng khả năng phát triển song song.</li>
-          <li>Nhận diện và kiểm soát rủi ro để chủ động nắm bắt cơ hội.</li>
-        </ul>
-      </div>
-
-      <div class="reflect-quote">Quản trị rủi ro không chỉ là ngăn điều xấu xảy ra, mà còn là tạo điều kiện để những điều tốt<br>đẹp hơn trở thành hiện thực.</div>
-
-      <ol class="journey">
-        <li>Lên đường</li>
-        <li>Lập đoàn</li>
-        <li>Luyện phép</li>
-        <li>Trao bản đồ</li>
-        <li class="on">Kiếp nạn 81</li>
-      </ol>
-      <span class="pgno" style="color:#0b7a3e"></span>
+      <span class="pgno"></span>
     </section>
 
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=17"></script>
+  <script src="deck.js?v=18"></script>
 </body>
 
 </html>
