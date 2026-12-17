@@ -2161,7 +2161,7 @@ svg.a4g { overflow: visible; }
   .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter,
   .sun-halo, .sun-ray, .mist-drift, .waterfall-flow, .wf-foam, .crane-glide, .crane-wing,
   .lantern-sway, .mote-float, .paper-drift, .dust-puff, .s8-fg-reeds, .s8-carry-flag,
-  .s81-drifter, .s81-turtle, .s81-laugh-bubble, .s81-water-fg *, .bn-dot { animation: none !important; }
+  .s81-drifter, .s81-turtle, .s81-laugh-bubble, .s81-water-fg *, .rig-flail-l, .rig-flail-r, .rig-panic-head, .rig-splash, .bn-dot { animation: none !important; }
   .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
 }
 
@@ -2241,14 +2241,44 @@ svg.a4g { overflow: visible; }
   z-index: 3; transform-origin: center bottom; pointer-events: none;
   transform: scale(var(--sc, .58)) rotate(var(--tilt, -8deg));
 }
-.s81-drifter.char px-art { clip-path: inset(0 0 28% 0); }
+.s81-drifter.front { z-index: 5; }
+.s81-drifter.char px-art { clip-path: inset(0 0 24% 0); }
 .s81-drifter.scroll px-art { clip-path: inset(0 0 14% 0); }
-.slide.on .s81-drifter { animation: s81-bob var(--dur, 2.8s) ease-in-out var(--del, 0s) infinite; }
+.slide.on .s81-drifter.scroll { animation: s81-bob var(--dur, 2.5s) ease-in-out var(--del, 0s) infinite; }
+.slide.on .s81-drifter.char { animation: s81-thrash var(--dur, .78s) ease-in-out var(--del, 0s) infinite; }
 @keyframes s81-bob {
   0%, 100% { transform: translate(0, 0) scale(var(--sc, .58)) rotate(var(--tilt, -8deg)); }
   50% { transform: translate(var(--dx, 4px), var(--dy, -5px)) scale(var(--sc, .58)) rotate(var(--tilt2, 6deg)); }
 }
+@keyframes s81-thrash {
+  0%, 100% { transform: translate(0, 0) scale(var(--sc, .58)) rotate(var(--tilt, -11deg)); }
+  25%      { transform: translate(var(--dx, 4px), var(--dy, -6px)) scale(var(--sc, .58)) rotate(var(--tilt2, 9deg)); }
+  55%      { transform: translate(calc(var(--dx, 4px) * -.6), 2px) scale(var(--sc, .58)) rotate(calc(var(--tilt, -11deg) * .85)); }
+  80%      { transform: translate(calc(var(--dx, 4px) * .5), calc(var(--dy, -6px) * .7)) scale(var(--sc, .58)) rotate(var(--tilt2, 9deg)); }
+}
+.slide.on .rig-flail-l { transform-box: fill-box; animation: s81-flail-l .28s ease-in-out infinite alternate; }
+.slide.on .rig-flail-r { transform-box: fill-box; animation: s81-flail-r .26s ease-in-out -.14s infinite alternate; }
+.slide.on .rig-panic-head { transform-box: fill-box; transform-origin: 50% 80%; animation: s81-panic-head .38s ease-in-out infinite; }
+.slide.on .rig-splash { transform-box: fill-box; transform-origin: 50% 60%; animation: s81-splash .44s ease-in-out infinite alternate; }
+@keyframes s81-flail-l {
+  0%   { transform: rotate(-22deg) translateY(2px); }
+  100% { transform: rotate(24deg) translateY(-5px); }
+}
+@keyframes s81-flail-r {
+  0%   { transform: rotate(22deg) translateY(2px); }
+  100% { transform: rotate(-24deg) translateY(-5px); }
+}
+@keyframes s81-panic-head {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  35%      { transform: rotate(6deg) translateY(-2.5px); }
+  70%      { transform: rotate(-4deg) translateY(1px); }
+}
+@keyframes s81-splash {
+  0%   { transform: scale(.86) translateY(2px); opacity: .55; }
+  100% { transform: scale(1.16) translateY(-3.5px); opacity: 1; }
+}
 .s81-water-fg { inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.s81-water-fg.front { z-index: 6; }
 .slide.on .s81-wave-sway { animation: s81-wave 3.4s ease-in-out infinite alternate; }
 @keyframes s81-wave {
   0% { transform: translateX(-5px); }

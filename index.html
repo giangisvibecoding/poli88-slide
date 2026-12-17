@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=13">
-  <link rel="stylesheet" href="slides.css?v=41">
+  <link rel="stylesheet" href="slides.css?v=42">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
-  <script src="pixel/cast.js?v=15"></script>
+  <script src="pixel/cast.js?v=16"></script>
   <script src="pixel/walk.js?v=4"></script>
   <script src="pixel/props.js?v=6"></script>
   <script src="pixel/scenes.js?v=9"></script>
@@ -2941,49 +2941,54 @@
           </div>
           <div class="s81-laugh-bubble" aria-hidden="true">Hô hố!!</div>
 
-          <!-- Lớp 3: 4 thầy trò & cuộn kinh bị trôi nổi nghiêng ngả giữa dòng sông -->
-          <div class="s81-drifter char" style="left:10px;bottom:52px;--sc:.62;--tilt:-11deg;--tilt2:6deg;--dx:5px;--dy:-5px;--dur:2.6s;--del:0s">
-            <px-art name="batgioi-dung" title="Bát Giới trôi trên sông Thông Thiên"></px-art>
+          <!-- Lớp 3: Hàng sau · Bát Giới, Sa Tăng vùng vẫy hoảng loạn & cuộn kinh trôi phía sau làn sóng 1 -->
+          <div class="s81-drifter char" style="left:6px;bottom:52px;--sc:.66;--tilt:-11deg;--tilt2:9deg;--dx:4px;--dy:-6px;--dur:.76s;--del:0s">
+            <px-art name="batgioi-roi" title="Bát Giới hoảng loạn vùng vẫy trên sông Thông Thiên"></px-art>
           </div>
-          <div class="s81-drifter scroll" style="left:70px;bottom:68px;--sc:.78;--tilt:14deg;--tilt2:-8deg;--dx:6px;--dy:-4px;--dur:2.3s;--del:-.5s">
+          <div class="s81-drifter scroll" style="left:76px;bottom:68px;--sc:.78;--tilt:14deg;--tilt2:-8deg;--dx:6px;--dy:-4px;--dur:2.3s;--del:-.5s">
             <px-art name="cuon-giay-do" title="Kinh thư bị ướt trôi trên sông"></px-art>
           </div>
-          <div class="s81-drifter char" style="left:148px;bottom:52px;--sc:.60;--tilt:-9deg;--tilt2:8deg;--dx:-4px;--dy:-6px;--dur:2.9s;--del:-1.1s">
-            <px-art name="satang-dung" title="Sa Tăng trôi trên sông Thông Thiên"></px-art>
+          <div class="s81-drifter char" style="left:144px;bottom:50px;--sc:.64;--tilt:-10deg;--tilt2:10deg;--dx:-4px;--dy:-6px;--dur:.82s;--del:-.35s">
+            <px-art name="satang-roi" title="Sa Tăng hoảng loạn vùng vẫy trên sông Thông Thiên"></px-art>
           </div>
-          <div class="s81-drifter scroll" style="left:212px;bottom:66px;--sc:.74;--tilt:-14deg;--tilt2:10deg;--dx:5px;--dy:-5px;--dur:2.4s;--del:-1.7s">
+          <div class="s81-drifter scroll" style="left:214px;bottom:68px;--sc:.72;--tilt:-14deg;--tilt2:10deg;--dx:5px;--dy:-5px;--dur:2.4s;--del:-1.7s">
             <px-art name="cuon-giay" title="Cuộn kinh nổi trên sóng"></px-art>
           </div>
-          <div class="s81-drifter char" style="left:82px;bottom:22px;--sc:.70;--tilt:10deg;--tilt2:-7deg;--dx:6px;--dy:-5px;--dur:2.7s;--del:-.4s">
-            <px-art name="tang-dung" title="Đường Tăng trôi giữa dòng"></px-art>
-          </div>
-          <div class="s81-drifter scroll" style="left:146px;bottom:20px;--sc:.76;--tilt:12deg;--tilt2:-10deg;--dx:-5px;--dy:-4px;--dur:2.5s;--del:-1.3s">
-            <px-art name="cuon-giay-do" title="Kinh thư dạt theo dòng nước"></px-art>
-          </div>
-          <div class="s81-drifter char" style="left:218px;bottom:24px;--sc:.51;--tilt:9deg;--tilt2:-8deg;--dx:5px;--dy:-5px;--dur:2.8s;--del:-.9s">
-            <px-art name="ngokhong-dung" title="Ngộ Không vùng vẫy giữa sóng"></px-art>
-          </div>
 
-          <!-- Lớp 4: Làn sóng bán trong suốt & vòng bọt nước phủ ngang nửa thân các nhân vật -->
+          <!-- Lớp 4: Làn sóng 1 phủ ngang bụng hàng sau -->
           <svg class="s81-water-fg" viewBox="0 0 324 244" preserveAspectRatio="none" aria-hidden="true">
             <g class="s81-wave-sway">
               <path d="M-12,158 Q28,148 68,158 T148,158 T228,158 T308,158 L340,158 V244 H-12 Z" fill="url(#ll2-a5-s49-w1)"/>
               <path d="M-12,158 Q28,148 68,158 T148,158 T228,158 T308,158 L340,158" fill="none" stroke="#E2FAFC" stroke-width="2" stroke-opacity=".85"/>
             </g>
+            <ellipse cx="46" cy="164" rx="22" ry="4.5" fill="none" stroke="#E7FCFD" stroke-width="1.5" stroke-opacity=".82"/>
+            <ellipse cx="184" cy="164" rx="24" ry="4.5" fill="none" stroke="#E7FCFD" stroke-width="1.5" stroke-opacity=".82"/>
+          </svg>
+
+          <!-- Lớp 5: Hàng trước · Đường Tăng (Cóc Tinh) & Ngộ Không (Khỉ Đột) vùng vẫy rõ nét trước sóng 1 -->
+          <div class="s81-drifter char front" style="left:72px;bottom:24px;--sc:.74;--tilt:11deg;--tilt2:-10deg;--dx:5px;--dy:-6px;--dur:.72s;--del:-.2s">
+            <px-art name="tang-roi" title="Đường Tăng (Cóc Tinh) hoảng hốt vùng vẫy giữa dòng"></px-art>
+          </div>
+          <div class="s81-drifter scroll front" style="left:150px;bottom:22px;--sc:.72;--tilt:12deg;--tilt2:-10deg;--dx:-5px;--dy:-4px;--dur:2.5s;--del:-1.3s">
+            <px-art name="cuon-giay-do" title="Kinh thư dạt theo dòng nước"></px-art>
+          </div>
+          <div class="s81-drifter char front" style="left:202px;bottom:20px;--sc:.55;--tilt:10deg;--tilt2:-10deg;--dx:5px;--dy:-7px;--dur:.80s;--del:-.5s">
+            <px-art name="ngokhong-roi" title="Ngộ Không vùng vẫy hoảng loạn giữa sóng"></px-art>
+          </div>
+
+          <!-- Lớp 6: Làn sóng 2 tiền cảnh & bọt nước trắng phủ ngang bụng hàng trước -->
+          <svg class="s81-water-fg front" viewBox="0 0 324 244" preserveAspectRatio="none" aria-hidden="true">
             <g class="s81-wave-sway" style="animation-delay:-1.7s;animation-direction:alternate-reverse">
               <path d="M-12,196 Q32,185 76,196 T164,196 T252,196 T336,196 V244 H-12 Z" fill="url(#ll2-a5-s49-w2)"/>
               <path d="M-12,196 Q32,185 76,196 T164,196 T252,196 T336,196" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity=".88"/>
             </g>
-            <!-- Vòng gợn sóng & bọt nước trắng quanh từng người & kinh thư -->
-            <ellipse cx="44" cy="164" rx="22" ry="4.5" fill="none" stroke="#E7FCFD" stroke-width="1.5" stroke-opacity=".82"/>
-            <ellipse cx="182" cy="164" rx="24" ry="4.5" fill="none" stroke="#E7FCFD" stroke-width="1.5" stroke-opacity=".82"/>
-            <ellipse cx="114" cy="202" rx="24" ry="5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity=".88"/>
-            <ellipse cx="252" cy="202" rx="26" ry="5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity=".88"/>
-            <ellipse cx="170" cy="212" rx="16" ry="3.5" fill="none" stroke="#FFE394" stroke-width="1.3" stroke-opacity=".75"/>
+            <ellipse cx="116" cy="202" rx="24" ry="5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity=".88"/>
+            <ellipse cx="256" cy="202" rx="26" ry="5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity=".88"/>
+            <ellipse cx="174" cy="212" rx="16" ry="3.5" fill="none" stroke="#FFE394" stroke-width="1.3" stroke-opacity=".75"/>
             <circle cx="90" cy="196" r="2.2" fill="#FFFFFF" opacity=".88"/>
-            <circle cx="136" cy="194" r="1.9" fill="#FFFFFF" opacity=".85"/>
-            <circle cx="226" cy="195" r="2.2" fill="#FFFFFF" opacity=".88"/>
-            <circle cx="276" cy="197" r="2" fill="#FFFFFF" opacity=".84"/>
+            <circle cx="138" cy="194" r="1.9" fill="#FFFFFF" opacity=".85"/>
+            <circle cx="228" cy="195" r="2.2" fill="#FFFFFF" opacity=".88"/>
+            <circle cx="280" cy="197" r="2" fill="#FFFFFF" opacity=".84"/>
             <path d="M18,226 Q72,219 128,226 T238,225 T312,228" fill="none" stroke="#9EE6EA" stroke-width="1.6" stroke-opacity=".68" stroke-linecap="round"/>
           </svg>
         </div>
