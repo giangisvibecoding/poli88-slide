@@ -72,27 +72,102 @@ PX.def('may-3', {
        '</svg>'
 });
 
-/* Cuộn kinh thư lớn (slide 4) — giữ đúng vùng văn bản .scroll-text bên trong */
+/* Cuộn chiếu thư bồi gấm ngọc bích Đông Thổ (slide 4) — trục gỗ sơn mài, đầu đồng–ngọc, tua lụa đỏ đung đưa, bóng giấy cuộn 3D */
 PX.def('cuon-giay-lon', {
   wPx: 590, hPx: 300,
-  svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 300" width="100%" height="100%">' +
+  svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 300" width="100%" height="100%" overflow="visible">' +
        '<defs>' +
-       '<linearGradient id="ll2-pr-parch" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbf0d1"/><stop offset="55%" stop-color="#f3dca6"/><stop offset="100%" stop-color="#e5c57e"/></linearGradient>' +
-       '<linearGradient id="ll2-pr-roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5a22"/><stop offset="35%" stop-color="#e2b458"/><stop offset="65%" stop-color="#fae19c"/><stop offset="100%" stop-color="#7c4e1c"/></linearGradient>' +
-       '<filter id="ll2-pr-shd" x="-6%" y="-6%" width="112%" height="118%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#143322" flood-opacity=".32"/></filter>' +
+       '<linearGradient id="ll2-pr-parch" x1="0" y1="0" x2="1" y2="1">' +
+         '<stop offset="0%" stop-color="#FDF5DF"/><stop offset="48%" stop-color="#F6E3B6"/><stop offset="100%" stop-color="#E8C988"/>' +
+       '</linearGradient>' +
+       '<linearGradient id="ll2-pr-roll" x1="0" y1="0" x2="1" y2="0">' +
+         '<stop offset="0%" stop-color="#3A1E0C"/><stop offset="24%" stop-color="#7C471E"/>' +
+         '<stop offset="52%" stop-color="#C48342"/><stop offset="72%" stop-color="#E2A962"/><stop offset="100%" stop-color="#4A2710"/>' +
+       '</linearGradient>' +
+       '<linearGradient id="ll2-pr-sc-cap" x1="0" y1="0" x2="1" y2="0">' +
+         '<stop offset="0%" stop-color="#9A6818"/><stop offset="36%" stop-color="#E9B849"/>' +
+         '<stop offset="62%" stop-color="#FFF2B4"/><stop offset="100%" stop-color="#8A5A14"/>' +
+       '</linearGradient>' +
+       '<linearGradient id="ll2-pr-sc-jade" x1="0" y1="0" x2="1" y2="0">' +
+         '<stop offset="0%" stop-color="#174530"/><stop offset="45%" stop-color="#2F835B"/>' +
+         '<stop offset="70%" stop-color="#68B88E"/><stop offset="100%" stop-color="#153B29"/>' +
+       '</linearGradient>' +
+       '<linearGradient id="ll2-pr-sc-brocade" x1="0" y1="0" x2="0" y2="1">' +
+         '<stop offset="0%" stop-color="#184732"/><stop offset="50%" stop-color="#215B40"/><stop offset="100%" stop-color="#153C29"/>' +
+       '</linearGradient>' +
+       '<linearGradient id="ll2-pr-sc-curlL" x1="0" y1="0" x2="1" y2="0">' +
+         '<stop offset="0%" stop-color="#5B3912" stop-opacity=".34"/>' +
+         '<stop offset="38%" stop-color="#7A4F1C" stop-opacity=".12"/>' +
+         '<stop offset="100%" stop-color="#7A4F1C" stop-opacity="0"/>' +
+       '</linearGradient>' +
+       '<linearGradient id="ll2-pr-sc-curlR" x1="1" y1="0" x2="0" y2="0">' +
+         '<stop offset="0%" stop-color="#5B3912" stop-opacity=".34"/>' +
+         '<stop offset="38%" stop-color="#7A4F1C" stop-opacity=".12"/>' +
+         '<stop offset="100%" stop-color="#7A4F1C" stop-opacity="0"/>' +
+       '</linearGradient>' +
+       '<pattern id="ll2-pr-sc-fret" width="18" height="12" patternUnits="userSpaceOnUse">' +
+         '<path d="M2,2 H16 V10 H2 Z M5,5 H13 V7 H5 Z" fill="none" stroke="#E5B64C" stroke-width="1" opacity=".68"/>' +
+       '</pattern>' +
+       '<filter id="ll2-pr-shd" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#122E20" flood-opacity=".34"/></filter>' +
        '</defs>' +
        '<g filter="url(#ll2-pr-shd)">' +
-       '<rect x="44" y="24" width="516" height="252" rx="14" fill="url(#ll2-pr-parch)" stroke="#b68736" stroke-width="2.5"/>' +
-       '<rect x="58" y="36" width="488" height="228" rx="8" fill="none" stroke="#c99c47" stroke-width="1.2" stroke-dasharray="6 4" opacity=".65"/>' +
-       '<path d="M58 58 H74 V42 M546 58 H530 V42 M58 242 H74 V258 M546 242 H530 V258" fill="none" stroke="#a87424" stroke-width="2.2" stroke-linecap="round"/>' +
-       '<rect x="16" y="10" width="38" height="280" rx="14" fill="url(#ll2-pr-roll)" stroke="#5c3810" stroke-width="2"/>' +
-       '<rect x="20" y="6" width="30" height="14" rx="5" fill="#e6b325" stroke="#6b4314" stroke-width="1.5"/>' +
-       '<rect x="20" y="280" width="30" height="14" rx="5" fill="#e6b325" stroke="#6b4314" stroke-width="1.5"/>' +
-       '<rect x="546" y="10" width="30" height="280" rx="12" fill="url(#ll2-pr-roll)" stroke="#5c3810" stroke-width="2"/>' +
-       '<rect x="549" y="6" width="24" height="13" rx="4" fill="#e6b325" stroke="#6b4314" stroke-width="1.5"/>' +
-       '<rect x="549" y="281" width="24" height="13" rx="4" fill="#e6b325" stroke="#6b4314" stroke-width="1.5"/>' +
-       '<rect x="504" y="226" width="28" height="28" rx="4" fill="#C65C34" opacity=".95"/>' +
-       '<path d="M510 233 H526 M510 247 H526 M518 233 V247 M510 240 H526" stroke="#f8eac7" stroke-width="2" stroke-linecap="round"/>' +
+         /* Thân gấm ngọc bích bồi viền trên dưới đồng bộ Slide Hồi */
+         '<rect x="44" y="20" width="504" height="260" rx="5" fill="url(#ll2-pr-sc-brocade)" stroke="#3B210E" stroke-width="1.8"/>' +
+         '<rect x="46" y="21" width="500" height="12" fill="url(#ll2-pr-sc-fret)"/>' +
+         '<rect x="46" y="267" width="500" height="12" fill="url(#ll2-pr-sc-fret)"/>' +
+         /* Đường chỉ lụa son & vàng kim ngăn cách viền gấm và lòng giấy tuyên */
+         '<rect x="46" y="33" width="500" height="3.2" fill="#A63124"/>' +
+         '<rect x="46" y="263.8" width="500" height="3.2" fill="#A63124"/>' +
+         '<rect x="46" y="36.2" width="500" height="1.3" fill="#E6B325"/>' +
+         '<rect x="46" y="262.5" width="500" height="1.3" fill="#E6B325"/>' +
+
+         /* Lòng giấy tuyên cổ ấm áp + đường kẻ mờ & thủy mặc núi xa ẩn hiện */
+         '<rect x="46" y="37.5" width="500" height="225" fill="url(#ll2-pr-parch)"/>' +
+         '<g stroke="#A87D3A" stroke-opacity=".11" stroke-width="1">' +
+           '<line x1="108" y1="38" x2="108" y2="262"/><line x1="170" y1="38" x2="170" y2="262"/>' +
+           '<line x1="232" y1="38" x2="232" y2="262"/><line x1="294" y1="38" x2="294" y2="262"/>' +
+           '<line x1="356" y1="38" x2="356" y2="262"/><line x1="418" y1="38" x2="418" y2="262"/>' +
+           '<line x1="480" y1="38" x2="480" y2="262"/>' +
+         '</g>' +
+         /* Bóng mờ núi mây thủy mặc góc dưới phải trong lòng giấy */
+         '<path d="M352,262 Q408,214 462,232 Q502,202 546,236 V262 Z" fill="#C9A258" opacity=".14"/>' +
+         '<path d="M424,262 Q472,226 516,244 Q534,234 546,246 V262 Z" fill="#9E7334" opacity=".12"/>' +
+
+         /* Khung chỉ kép cổ điển + hoa văn hồi văn 4 góc (cách đều mép, không bao giờ đụng nội dung) */
+         '<rect x="57" y="45" width="478" height="210" rx="4" fill="none" stroke="#BA8A38" stroke-width="1.4" opacity=".78"/>' +
+         '<rect x="61" y="49" width="470" height="202" rx="2.5" fill="none" stroke="#B53326" stroke-width=".85" stroke-dasharray="6 4" opacity=".46"/>' +
+         '<g fill="none" stroke="#9B6622" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+           '<path d="M57,63 V45 H75 M63,57 V51 H69"/>' +
+           '<path d="M535,63 V45 H517 M529,57 V51 H523"/>' +
+           '<path d="M57,237 V255 H75 M63,243 V249 H69"/>' +
+           '<path d="M535,237 V255 H517 M529,243 V249 H523"/>' +
+         '</g>' +
+
+         /* Bóng giấy cuộn 3D đổ êm từ 2 trục gỗ vào lòng giấy */
+         '<rect x="46" y="37.5" width="28" height="225" fill="url(#ll2-pr-sc-curlL)"/>' +
+         '<rect x="518" y="37.5" width="28" height="225" fill="url(#ll2-pr-sc-curlR)"/>' +
+
+         /* Trục gỗ sơn mài trái + đầu bịt đồng vàng & núm ngọc bích */
+         '<rect x="16" y="13" width="32" height="274" rx="10" fill="url(#ll2-pr-roll)" stroke="#2E1608" stroke-width="1.8"/>' +
+         '<rect x="13" y="10" width="38" height="15" rx="4" fill="url(#ll2-pr-sc-cap)" stroke="#4E310B" stroke-width="1.4"/>' +
+         '<rect x="13" y="275" width="38" height="15" rx="4" fill="url(#ll2-pr-sc-cap)" stroke="#4E310B" stroke-width="1.4"/>' +
+         '<rect x="20" y="2" width="24" height="10" rx="4.5" fill="url(#ll2-pr-sc-jade)" stroke="#112E1F" stroke-width="1.3"/>' +
+         '<rect x="20" y="288" width="24" height="10" rx="4.5" fill="url(#ll2-pr-sc-jade)" stroke="#112E1F" stroke-width="1.3"/>' +
+
+         /* Tua lụa son thẫm đung đưa nhẹ dưới đầu trục trái */
+         '<g transform="translate(32,298)"><g class="lantern-sway" style="--dur:3.4s">' +
+           '<line x1="0" y1="0" x2="0" y2="8" stroke="#9B2318" stroke-width="2" stroke-linecap="round"/>' +
+           '<circle cx="0" cy="10" r="3.6" fill="#E6B325" stroke="#5C3A0B" stroke-width="1.1"/>' +
+           '<path d="M-3.2,13 L-5.5,31 L-1.5,29 L0,33 L1.5,29 L5.5,31 L3.2,13 Z" fill="#B53326" stroke="#5C150E" stroke-width="1.1" stroke-linejoin="round"/>' +
+           '<path d="M-1.5,14 L-2.4,28 M1.5,14 L2.4,28" stroke="#E5634A" stroke-width=".9" opacity=".75"/>' +
+         '</g></g>' +
+
+         /* Trục gỗ sơn mài phải + đầu bịt đồng vàng & núm ngọc bích */
+         '<rect x="544" y="13" width="30" height="274" rx="10" fill="url(#ll2-pr-roll)" stroke="#2E1608" stroke-width="1.8"/>' +
+         '<rect x="541" y="10" width="36" height="15" rx="4" fill="url(#ll2-pr-sc-cap)" stroke="#4E310B" stroke-width="1.4"/>' +
+         '<rect x="541" y="275" width="36" height="15" rx="4" fill="url(#ll2-pr-sc-cap)" stroke="#4E310B" stroke-width="1.4"/>' +
+         '<rect x="548" y="2" width="22" height="10" rx="4.5" fill="url(#ll2-pr-sc-jade)" stroke="#112E1F" stroke-width="1.3"/>' +
+         '<rect x="548" y="288" width="22" height="10" rx="4.5" fill="url(#ll2-pr-sc-jade)" stroke="#112E1F" stroke-width="1.3"/>' +
        '</g></svg>'
 });
 

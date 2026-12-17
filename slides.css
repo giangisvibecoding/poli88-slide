@@ -51,15 +51,79 @@
   color: #FFF4AD;
 }
 
-/* ---------- 04 · scroll text ---------- */
-.scroll-text { font: 700 16px/23px var(--f-body); color: #2b1d0e; }
-.scroll-lead { font: 700 17.5px/24px var(--f-body); color: #163a2a; }
-.scroll-div { width: 96px; height: 2.5px; margin: 13px 0 11px; background: #b53326; box-shadow: 24px 0 0 #c9922e; }
-.scroll-turn { font: 700 16.5px/22px var(--f-body); color: #163a2a; }
-.scroll-turn em { font-style: italic; color: #9e2a22; margin-right: 4px; }
-.scroll-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; margin-top: 12px; list-style: none; }
-.scroll-grid li { position: relative; padding-left: 14px; font: 700 15.5px/21px var(--f-body); color: #3a2612; white-space: nowrap; }
-.scroll-grid li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: #b53326; }
+/* ---------- 04 · Chiếu thư Đông Thổ (bố cục thư pháp + 4 thẻ Tứ Phương Phân Tán) ---------- */
+.scroll-text {
+  font: 700 15px/21px var(--f-body); color: #2b1d0e;
+  display: flex; flex-direction: column;
+}
+.scroll-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.scroll-kicker {
+  font: 800 9.4px/12px var(--f-body); letter-spacing: 1.35px; color: #9E2F20;
+  margin-bottom: 3px; white-space: nowrap;
+}
+.scroll-lead {
+  font: 700 17.5px/23px var(--f-brush); font-synthesis: none;
+  color: #143A28; letter-spacing: .1px;
+}
+.scroll-seal {
+  flex: none; width: 38px; height: 38px; border-radius: 4px;
+  background: #B53326; border: 1.4px solid #7C1E14;
+  box-shadow: inset 0 0 0 1.6px rgba(252, 238, 200, .86), 0 3px 8px rgba(74, 24, 12, .22);
+  display: grid; place-items: center; text-align: center;
+  font: 800 9.5px/11.5px var(--f-brush); font-synthesis: none; letter-spacing: .6px; color: #FFF5D8;
+  transform: rotate(-3deg); margin-top: 2px;
+}
+.scroll-div {
+  position: relative; width: 100%; height: 2px; margin: 7px 0 6px;
+  background: linear-gradient(90deg, #B53326 0%, #D49A2A 46%, rgba(186, 138, 56, .22) 100%);
+}
+.scroll-div::after {
+  content: ""; position: absolute; left: 96px; top: -3px; width: 7px; height: 7px;
+  background: #E6B325; border: 1.2px solid #9E2F20; transform: rotate(45deg);
+}
+.scroll-turn-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 7px;
+}
+.scroll-turn { font: 700 14.8px/20px var(--f-body); color: #153B28; white-space: nowrap; }
+.scroll-turn em {
+  font: 700 17.5px/20px var(--f-brush); font-style: normal; font-synthesis: none;
+  color: #A6261B; margin-right: 4px;
+}
+.scroll-scatter-pill {
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+  background: rgba(181, 51, 38, .11); border: 1px solid rgba(181, 51, 38, .42);
+  font: 800 9.2px/13px var(--f-body); letter-spacing: .7px; color: #8F251A;
+}
+.scroll-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; list-style: none;
+}
+.scroll-card {
+  position: relative; display: flex; align-items: center; gap: 9px;
+  padding: 6px 9px 6px 8px; border-radius: 7px;
+  background: rgba(255, 251, 241, .86);
+  border: 1px solid #CCA45C; border-left: 3.5px solid #B53326;
+  box-shadow: 0 2px 6px rgba(74, 48, 16, .10);
+}
+.scroll-card.c2 { border-left-color: #1F5C3F; }
+.scroll-card.c3 { border-left-color: #C98224; }
+.scroll-card.c4 { border-left-color: #2D5E78; }
+.scroll-card-ic {
+  width: 28px; height: 28px; border-radius: 50%; flex: none;
+  background: #18422E; border: 1.3px solid #E6B325;
+  display: grid; place-items: center;
+}
+.scroll-card-ic svg { width: 15px; height: 15px; color: #FFE394; }
+.scroll-card-body { min-width: 0; }
+.scroll-card-body b {
+  display: block; font: 700 13.4px/15.5px var(--f-body); color: #192E22; white-space: nowrap;
+}
+.scroll-card-body small {
+  display: block; margin-top: 2px; font: 700 9.6px/12px var(--f-body);
+  color: #7D5824; letter-spacing: .2px; white-space: nowrap;
+}
 
 /* ---------- 06 · three questions ---------- */
 .q-row { left: 0; width: 960px; height: 100px; }
