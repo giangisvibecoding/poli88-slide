@@ -513,14 +513,14 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   const catalog = readText('pixel/catalog.html');
 
   const expectedMinVersions = {
-    'styles.css': 12,
-    'slides.css': 34,
+    'styles.css': 13,
+    'slides.css': 35,
     'pixel/px.js': 3,
     'pixel/cast.js': 14,
     'pixel/walk.js': 4,
     'pixel/props.js': 6,
-    'pixel/scenes.js': 8,
-    'deck.js': 15,
+    'pixel/scenes.js': 9,
+    'deck.js': 17,
   };
 
   for (const [asset, minV] of Object.entries(expectedMinVersions)) {
@@ -535,12 +535,12 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   }
 
   const catalogAssets = {
-    '../styles.css': 12,
+    '../styles.css': 13,
     'px.js': 3,
     'cast.js': 14,
     'walk.js': 4,
     'props.js': 6,
-    'scenes.js': 8,
+    'scenes.js': 9,
   };
   for (const [asset, minV] of Object.entries(catalogAssets)) {
     const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -591,6 +591,8 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
   assert.ok(s50Arrows && (s50Arrows[0].match(/d="M2,/g) || []).length === 3 && !s50Arrows[0].includes('C18,'), 'Slide 50 must have 3 clean horizontal outgoing arrows');
   assert.ok(slides[50].includes('bi.v_phien_ban') && slides[50].includes('name="satang-dung"') && slides[50].includes('CHỈ ĐỌC') && slides[50].includes('bridge-flow-svg'), 'Slide 51 must show animated 6-step data bridge with read-only shield boundary');
   assert.ok(slides[51].includes('assets/demo/ascore_drill_tay_du_ky.html') && slides[51].includes('tdk-frame'), 'Slide 52 must embed Tây Du A_SCORE ký interactive drill');
+  assert.ok(slides[51].includes('data-no-nav'), 'Slide 52 demo iframe must sit inside data-no-nav');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/demo/ascore_drill_tay_du_ky.html')), 'assets/demo/ascore_drill_tay_du_ky.html must exist for Slide 52 iframe');
   assert.ok(slides[52].includes('Report Drill quanh mốc 11/9') && slides[52].includes('name="batgioi-dung"'), 'Slide 53 must show A_SCORE bars, 3 bullet cards, and Bát Giới');
   assert.ok(slides[53].includes('ẢI 1') && slides[53].includes('ẢI 2') && slides[53].includes('ẢI 3') && slides[53].includes('g5-bullets') && slides[53].includes('name="ngokhong-dung"'), 'Slide 54 must mirror Slide 5 3 gates with concise bullet points and Ngộ Không');
   assert.ok(!slides[53].includes('GIẢI ĐƯỢC THỰC HIỆN') && slides[53].includes('ĐÃ ĐO ĐƯỢC THỰC TẾ'), 'Slide 54 must use plain-Vietnamese verdict ĐÃ ĐO ĐƯỢC THỰC TẾ');
@@ -705,37 +707,42 @@ test('Act 1 & Act 2 animated scenes (Slides 3, 4, 8) feature cinema scenery laye
   assert.ok(slidesRm.includes('.s8-fg-reeds'), 'slides.css reduced-motion guard missing .s8-fg-reeds');
 });
 
-test('5-tier viewer-friendly Tây Du cinema transition engine covers all slide types with rapid-nav calm guard and reduced motion', () => {
+test('5-tier viewer-friendly Tây Du cinema transition engine uses GPU compositor overlays, offscreen roller, rapid-nav calm guard, and reduced motion', () => {
   const deckJs = readText('deck.js');
   const baseCss = readText('styles.css');
+  const scenesJs = readText('pixel/scenes.js');
 
-  // Verify all 5 semantic transition tiers + ergonomic guards exist in deck.js
+  // Verify all 5 semantic transition tiers + GPU compositor architecture & zero-jank guards
   for (const token of [
     "return 'cuon'", "return 'kinh-chieu'", "return 'may'", "return 'ban-do'", "return 'trang'",
-    'drawRoller', 'drawMistParting', 'drawMapReveal', 'drawMirrorSheen',
-    'rapid', 'stage-progress', 'setFxMode', "k === 't' || k === 'T'",
+    'makeRollerSprite', 'drawRoller', 'fx-overlay', 'runCssTransition', 'animationend',
+    'is-transitioning', 'restartEntrances', 'rapid', 'stage-progress', 'setFxMode', "k === 't' || k === 'T'",
+    'notifyFrame', 'poli88-deck-key', '[data-no-nav]',
   ]) {
-    assert.ok(deckJs.includes(token), `deck.js missing transition engine feature: ${token}`);
+    assert.ok(deckJs.includes(token), `deck.js missing GPU transition engine feature: ${token}`);
   }
+  assert.ok(!scenesJs.includes('<feGaussianBlur'), 'pixel/scenes.js must not use expensive animated <feGaussianBlur> filters');
 
-  // Verify calm GPU keyframes in styles.css + displacement <= 20px (zero vertigo)
+  // Verify calm GPU keyframes in styles.css + ergonomic displacement <= 16px + layout containment
   for (const cls of [
-    '@keyframes fx-page-in-fwd', '@keyframes fx-page-out-fwd',
-    '@keyframes fx-page-in-bwd', '@keyframes fx-page-out-bwd',
-    '@keyframes fx-mirror-in', '@keyframes fx-cloud-settle', '@keyframes fx-calm-in',
+    'contain: layout style paint', '#fx-overlay',
+    '@keyframes fx-mist-fwd', '@keyframes fx-gold-fwd', '@keyframes fx-mirror-fwd',
+    '@keyframes fx-page-in-fwd', '@keyframes fx-page-in-bwd',
+    '@keyframes fx-mirror-in', '@keyframes fx-map-in', '@keyframes fx-cloud-settle', '@keyframes fx-calm-in',
     '#stage-progress',
   ]) {
-    assert.ok(baseCss.includes(cls), `styles.css missing transition rule: ${cls}`);
+    assert.ok(baseCss.includes(cls), `styles.css missing GPU transition rule: ${cls}`);
   }
-  const pageTranslates = [...baseCss.matchAll(/translate3d\((-?\d+)px,\s*0,\s*0\)/g)].map((m) => Math.abs(parseInt(m[1], 10)));
+  const pageBlock = baseCss.match(/@keyframes fx-page-in-fwd[\s\S]*?@keyframes fx-mirror-in/)?.[0] || '';
+  const pageTranslates = [...pageBlock.matchAll(/translate3d\((-?\d+)px,\s*0,\s*0\)/g)].map((m) => Math.abs(parseInt(m[1], 10)));
   assert.ok(pageTranslates.length >= 4, 'expected directional page glide translate3d rules');
   for (const px of pageTranslates) {
-    assert.ok(px <= 20, `page transition translate3d(${px}px) exceeds viewer-friendly 20px ergonomic cap`);
+    assert.ok(px <= 16, `page transition translate3d(${px}px) exceeds ultra-calm 16px ergonomic cap`);
   }
 
-  // Verify reduced-motion guard disables all transition classes in styles.css
+  // Verify reduced-motion guard disables all transition classes & GPU overlays in styles.css
   const baseRm = [...baseCss.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]).join('\n');
-  for (const cls of ['.slide.fx-page-in-fwd', '.slide.fx-mirror-in', '.slide.fx-cloud-settle', '.slide.fx-calm-in']) {
+  for (const cls of ['.slide.fx-page-in-fwd', '.slide.fx-mirror-in', '.slide.fx-map-in', '.slide.fx-cloud-settle', '.slide.fx-calm-in', '#fx-overlay *']) {
     assert.ok(baseRm.includes(cls), `styles.css reduced-motion block missing ${cls}`);
   }
 });

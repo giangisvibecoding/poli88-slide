@@ -75,14 +75,103 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
   position: absolute; inset: 0; overflow: hidden;
   background: var(--g-800); color: #fff;
   opacity: 0; visibility: hidden;
-  transition: opacity .38s ease, visibility 0s linear .38s;
+  contain: layout style paint;
 }
-.slide.on { opacity: 1; visibility: visible; transition: opacity .38s ease, visibility 0s; }
-.slide.fx-top { opacity: 1; visibility: visible; z-index: 20; transition: none !important; }
-.slide.fx-under { opacity: 1; visibility: visible; z-index: 10; transition: none !important; }
-.slide.fx-over { opacity: 1; visibility: visible; z-index: 22; transition: none !important; will-change: transform, opacity; }
+.slide.on { opacity: 1; visibility: visible; z-index: 2; }
+.slide.fx-top { opacity: 1; visibility: visible; z-index: 20; will-change: clip-path; }
+.slide.fx-under { opacity: 1; visibility: visible; z-index: 10; }
+.slide.fx-over { opacity: 1; visibility: visible; z-index: 22; will-change: transform, opacity; }
 #stage.instant .slide { transition: none !important; animation: none !important; }
-#fx { position: absolute; left: 0; top: 0; width: 960px; height: 540px; z-index: 50; pointer-events: none; }  /* lớp vẽ hiệu ứng chuyển slide (deck.js) */
+#stage.is-transitioning .slide.fx-under .anim,
+#stage.is-transitioning .slide.fx-under svg *,
+#stage.is-transitioning px-art svg *,
+#stage.is-transitioning .px-scroll,
+#stage.is-transitioning .may-troi { animation-play-state: paused !important; }
+#fx { position: absolute; left: 0; top: 0; width: 960px; height: 540px; z-index: 50; pointer-events: none; }  /* lớp trục cuộn .s-kinh */
+#fx-overlay {
+  position: absolute; inset: 0; z-index: 48; pointer-events: none; overflow: hidden;
+  contain: strict;
+}
+#fx-overlay > * { position: absolute; opacity: 0; will-change: transform, opacity; pointer-events: none; }
+
+/* Lớp sương mây Lãng Lãng thuần GPU (chỉ chạy transform + opacity, 0ms CPU/frame) */
+.fx-mist {
+  top: -10px; left: 0; width: 620px; height: 560px;
+}
+.fx-mist-back { opacity: 0; }
+.fx-mist-front { opacity: 0; }
+@keyframes fx-mist-fwd {
+  0%   { transform: translate3d(960px, 0, 0); opacity: 0; }
+  20%  { opacity: .88; }
+  52%  { opacity: .94; }
+  82%  { opacity: .78; }
+  100% { transform: translate3d(-620px, 0, 0); opacity: 0; }
+}
+@keyframes fx-mist-bwd {
+  0%   { transform: translate3d(-620px, 0, 0); opacity: 0; }
+  20%  { opacity: .88; }
+  52%  { opacity: .94; }
+  82%  { opacity: .78; }
+  100% { transform: translate3d(960px, 0, 0); opacity: 0; }
+}
+#fx-overlay.run-may-fwd .fx-mist-back  { animation: fx-mist-fwd .62s cubic-bezier(.37, 0, .63, 1) both; }
+#fx-overlay.run-may-fwd .fx-mist-front { animation: fx-mist-fwd .56s cubic-bezier(.37, 0, .63, 1) .03s both; }
+#fx-overlay.run-may-bwd .fx-mist-back  { animation: fx-mist-bwd .62s cubic-bezier(.37, 0, .63, 1) both; }
+#fx-overlay.run-may-bwd .fx-mist-front { animation: fx-mist-bwd .56s cubic-bezier(.37, 0, .63, 1) .03s both; }
+
+/* Dải ánh vàng mở cổ đồ (Slide 12, 13, 49, 50) thuần GPU */
+.fx-gold-beam {
+  top: -30px; left: 0; width: 170px; height: 600px;
+  background: linear-gradient(90deg,
+    rgba(239,224,185,0) 0%,
+    rgba(248,228,166,.26) 40%,
+    rgba(255,244,188,.58) 50%,
+    rgba(230,179,37,.30) 58%,
+    rgba(239,224,185,0) 100%);
+}
+.fx-gold-beam::after {
+  content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%;
+  background: linear-gradient(180deg, rgba(255,244,184,0), rgba(255,244,184,.88) 20%, rgba(255,244,184,.88) 80%, rgba(255,244,184,0));
+}
+@keyframes fx-gold-fwd {
+  0%   { transform: translate3d(-180px, 0, 0) skewX(-6deg); opacity: 0; }
+  16%  { opacity: 1; }
+  84%  { opacity: .95; }
+  100% { transform: translate3d(1000px, 0, 0) skewX(-6deg); opacity: 0; }
+}
+@keyframes fx-gold-bwd {
+  0%   { transform: translate3d(1000px, 0, 0) skewX(-6deg); opacity: 0; }
+  16%  { opacity: 1; }
+  84%  { opacity: .95; }
+  100% { transform: translate3d(-180px, 0, 0) skewX(-6deg); opacity: 0; }
+}
+#fx-overlay.run-bando-fwd .fx-gold-beam { animation: fx-gold-fwd .46s cubic-bezier(.22, 1, .36, 1) both; }
+#fx-overlay.run-bando-bwd .fx-gold-beam { animation: fx-gold-bwd .46s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Ánh gương Bảo Kính 88POLI thuần GPU (chỉ chạy trong khung phải x=194..956) */
+.fx-mirror-box {
+  left: 194px; top: 28px; width: 762px; height: 508px; overflow: hidden; opacity: 1 !important;
+}
+.fx-mirror-beam {
+  position: absolute; top: -20px; left: 0; width: 200px; height: 548px; opacity: 0;
+  will-change: transform, opacity;
+  background: linear-gradient(90deg, rgba(255,243,196,0) 0%, rgba(255,243,196,.20) 50%, rgba(255,243,196,0) 100%);
+}
+@keyframes fx-mirror-fwd {
+  0%   { transform: translate3d(-220px, 0, 0) skewX(-10deg); opacity: 0; }
+  25%  { opacity: 1; }
+  80%  { opacity: .85; }
+  100% { transform: translate3d(820px, 0, 0) skewX(-10deg); opacity: 0; }
+}
+@keyframes fx-mirror-bwd {
+  0%   { transform: translate3d(820px, 0, 0) skewX(-10deg); opacity: 0; }
+  25%  { opacity: 1; }
+  80%  { opacity: .85; }
+  100% { transform: translate3d(-220px, 0, 0) skewX(-10deg); opacity: 0; }
+}
+#fx-overlay.run-kinh-fwd .fx-mirror-beam { animation: fx-mirror-fwd .32s cubic-bezier(.22, 1, .36, 1) both; }
+#fx-overlay.run-kinh-bwd .fx-mirror-beam { animation: fx-mirror-bwd .32s cubic-bezier(.22, 1, .36, 1) both; }
+
 #stage-progress {
   position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; z-index: 45; pointer-events: none;
   background: rgba(15, 36, 25, .18);
@@ -91,45 +180,52 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
   display: block; height: 100%; width: 0%;
   background: linear-gradient(90deg, #2E7D57 0%, #E6B325 72%, #FFF3B0 100%);
   box-shadow: 0 0 8px rgba(230, 179, 37, .55);
-  transition: width .42s cubic-bezier(.22, 1, .36, 1);
+  transition: width .36s cubic-bezier(.22, 1, .36, 1);
 }
 
-/* ---------- Chuyển cảnh thân thiện mắt (GPU-only, dịch chuyển <= 20px, không gây chóng mặt) ---------- */
+/* ---------- Chuyển cảnh thân thiện mắt (100% GPU compositor, dịch chuyển <= 12px, slide cũ giữ tĩnh không xé hình) ---------- */
 @keyframes fx-page-in-fwd {
-  from { opacity: 0; transform: translate3d(18px, 0, 0); }
+  from { opacity: 0; transform: translate3d(12px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes fx-page-out-fwd {
   from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to   { opacity: 0; transform: translate3d(-12px, 0, 0); }
+  to   { opacity: .92; transform: translate3d(-6px, 0, 0); }
 }
 @keyframes fx-page-in-bwd {
-  from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+  from { opacity: 0; transform: translate3d(-12px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes fx-page-out-bwd {
   from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to   { opacity: 0; transform: translate3d(12px, 0, 0); }
+  to   { opacity: .92; transform: translate3d(6px, 0, 0); }
 }
 @keyframes fx-mirror-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+@keyframes fx-map-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 @keyframes fx-cloud-settle {
-  from { transform: scale(1.018); }
-  to   { transform: scale(1); }
+  0%   { opacity: 0; transform: scale(1.012); }
+  26%  { opacity: 0; transform: scale(1.010); }
+  74%  { opacity: 1; transform: scale(1.001); }
+  100% { opacity: 1; transform: scale(1); }
 }
 @keyframes fx-calm-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-.slide.fx-page-in-fwd  { animation: fx-page-in-fwd  .38s cubic-bezier(.22, 1, .36, 1) both; }
-.slide.fx-page-out-fwd { animation: fx-page-out-fwd .34s cubic-bezier(.22, 1, .36, 1) both; }
-.slide.fx-page-in-bwd  { animation: fx-page-in-bwd  .38s cubic-bezier(.22, 1, .36, 1) both; }
-.slide.fx-page-out-bwd { animation: fx-page-out-bwd .34s cubic-bezier(.22, 1, .36, 1) both; }
-.slide.fx-mirror-in    { animation: fx-mirror-in    .34s ease-out both; }
-.slide.fx-cloud-settle { animation: fx-cloud-settle .64s cubic-bezier(.22, 1, .36, 1) both; }
-.slide.fx-calm-in      { animation: fx-calm-in      .18s ease-out both; }
+.slide.fx-page-in-fwd  { animation: fx-page-in-fwd  .30s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-page-out-fwd { animation: fx-page-out-fwd .30s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-page-in-bwd  { animation: fx-page-in-bwd  .30s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-page-out-bwd { animation: fx-page-out-bwd .30s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-mirror-in    { animation: fx-mirror-in    .30s ease-out both; }
+.slide.fx-map-in       { animation: fx-map-in       .44s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-cloud-settle { animation: fx-cloud-settle .56s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-calm-in      { animation: fx-calm-in      .16s ease-out both; }
 .slide > * { position: absolute; }
 .slide.light {
   background: #FBFDFB;
@@ -604,7 +700,8 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .sun-halo, .sun-ray, .mist-drift, .waterfall-flow, .wf-foam, .crane-glide, .crane-wing,
   .lantern-sway, .mote-float, .paper-drift, .dust-puff,
   .slide.fx-page-in-fwd, .slide.fx-page-out-fwd, .slide.fx-page-in-bwd, .slide.fx-page-out-bwd,
-  .slide.fx-mirror-in, .slide.fx-cloud-settle, .slide.fx-calm-in { animation: none !important; }
+  .slide.fx-mirror-in, .slide.fx-map-in, .slide.fx-cloud-settle, .slide.fx-calm-in,
+  #fx-overlay * { animation: none !important; }
   .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
   #stage-progress > i { transition: none !important; }
 }

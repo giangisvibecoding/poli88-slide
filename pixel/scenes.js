@@ -72,11 +72,10 @@ PX.def('canh-tay-tien', {
          '<stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>' +
        '</radialGradient>' +
        '<linearGradient id="ll2-sc-tt-ray" x1="1" y1="0" x2="0" y2="1">' +
-         '<stop offset="0%" stop-color="#FFF8D2" stop-opacity=".34"/>' +
-         '<stop offset="56%" stop-color="#FFF5C2" stop-opacity=".12"/>' +
+         '<stop offset="0%" stop-color="#FFF8D2" stop-opacity=".26"/>' +
+         '<stop offset="52%" stop-color="#FFF5C2" stop-opacity=".10"/>' +
          '<stop offset="100%" stop-color="#FFF5C2" stop-opacity="0"/>' +
        '</linearGradient>' +
-       '<filter id="ll2-sc-tt-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>' +
        '<linearGradient id="ll2-sc-tt-cl" x1="0" y1="0" x2="0" y2="1">' +
          '<stop offset="0%" stop-color="#FFFDF6"/><stop offset="22%" stop-color="#F3F8F3"/>' +
          '<stop offset="68%" stop-color="#E6F1EA"/><stop offset="100%" stop-color="#D2E3DB"/>' +
@@ -134,11 +133,11 @@ PX.def('canh-tay-tien', {
        '<path d="M70,436 C155,338 280,318 370,348 C430,272 525,240 618,262 C685,194 815,174 975,208 V445 H70 Z" fill="#D2E3DB" opacity=".76"/>' +
        '<path d="M380,436 C475,326 605,295 725,318 C805,268 895,258 975,286 V445 H380 Z" fill="#ACC8C2" opacity=".52"/>' +
 
-       /* Tia nắng sớm mềm mịn xuyên qua mây xuống cổ sát Tây Thiên */
-       '<g filter="url(#ll2-sc-tt-blur)" aria-hidden="true">' +
-         '<polygon class="sun-ray" style="--dur:6.4s;--del:0s" points="884,54 934,82 652,438 548,426" fill="url(#ll2-sc-tt-ray)"/>' +
-         '<polygon class="sun-ray" style="--dur:7.2s;--del:-2.1s" points="866,64 904,88 504,428 430,418" fill="url(#ll2-sc-tt-ray)"/>' +
-         '<polygon class="sun-ray" style="--dur:6.8s;--del:-4.0s" points="898,74 964,108 864,430 762,432" fill="url(#ll2-sc-tt-ray)"/>' +
+       /* Tia nắng sớm mềm mịn xuyên qua mây xuống cổ sát Tây Thiên (thuần gradient nhẹ GPU) */
+       '<g aria-hidden="true">' +
+         '<polygon class="sun-ray" style="--dur:6.4s;--del:0s" points="880,52 938,84 656,438 544,424" fill="url(#ll2-sc-tt-ray)"/>' +
+         '<polygon class="sun-ray" style="--dur:7.2s;--del:-2.1s" points="862,62 908,90 508,428 426,416" fill="url(#ll2-sc-tt-ray)"/>' +
+         '<polygon class="sun-ray" style="--dur:6.8s;--del:-4.0s" points="894,72 968,110 868,430 758,432" fill="url(#ll2-sc-tt-ray)"/>' +
        '</g>' +
 
        /* 3. Cụm mây trôi nhẹ tầng trời cao bên trái + đàn bạch hạc bay về Tây Thiên */
@@ -309,11 +308,10 @@ PX.def('canh-kinh-thu', {
          '<stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>' +
        '</radialGradient>' +
        '<linearGradient id="ll2-sc-ck-ray" x1="1" y1="0" x2="0" y2="1">' +
-         '<stop offset="0%" stop-color="#FFF8D2" stop-opacity=".32"/>' +
-         '<stop offset="60%" stop-color="#FFF5C2" stop-opacity=".10"/>' +
+         '<stop offset="0%" stop-color="#FFF8D2" stop-opacity=".24"/>' +
+         '<stop offset="56%" stop-color="#FFF5C2" stop-opacity=".09"/>' +
          '<stop offset="100%" stop-color="#FFF5C2" stop-opacity="0"/>' +
        '</linearGradient>' +
-       '<filter id="ll2-sc-ck-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>' +
        '<linearGradient id="ll2-sc-ck-cl" x1="0" y1="0" x2="0" y2="1">' +
          '<stop offset="0%" stop-color="#FFFDF6"/><stop offset="22%" stop-color="#F3F8F3"/>' +
          '<stop offset="68%" stop-color="#E7F2EB"/><stop offset="100%" stop-color="#D2E3DB"/>' +
@@ -354,9 +352,9 @@ PX.def('canh-kinh-thu', {
        /* 2. Mây trắng cuộn chéo làm nền sáng mềm cho cuộn kinh & đống hồ sơ */
        '<path d="M-20,382 C55,318 165,300 265,332 C340,248 455,212 565,244 C640,145 775,92 975,118 V445 H-20 Z" fill="url(#ll2-sc-ck-cl)"/>' +
        '<path d="M150,444 C270,336 420,310 555,334 C665,260 805,232 975,268 V450 H150 Z" fill="#D2E3DB" opacity=".76"/>' +
-       '<g filter="url(#ll2-sc-ck-blur)" aria-hidden="true">' +
-         '<polygon class="sun-ray" style="--dur:6.8s;--del:-1s" points="886,58 946,92 678,434 590,424" fill="url(#ll2-sc-ck-ray)"/>' +
-         '<polygon class="sun-ray" style="--dur:7.5s;--del:-3.2s" points="866,68 908,96 516,426 440,418" fill="url(#ll2-sc-ck-ray)"/>' +
+       '<g aria-hidden="true">' +
+         '<polygon class="sun-ray" style="--dur:6.8s;--del:-1s" points="884,56 950,94 682,434 586,422" fill="url(#ll2-sc-ck-ray)"/>' +
+         '<polygon class="sun-ray" style="--dur:7.5s;--del:-3.2s" points="864,66 912,98 520,426 436,416" fill="url(#ll2-sc-ck-ray)"/>' +
        '</g>' +
 
        /* Bạch hạc lượn cao góc trời phải (ngoài vùng cuộn kinh) */
