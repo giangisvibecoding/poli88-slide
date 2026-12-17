@@ -61,6 +61,12 @@
     cur = i;
     slides[cur].classList.add('on');
     restart(slides[cur]);
+    var fr = slides[cur].querySelector('iframe');
+    if (fr) {
+      requestAnimationFrame(function () {
+        try { fr.contentWindow && fr.contentWindow.postMessage({ type: 'poli88-slide-shown' }, '*'); } catch (err) {}
+      });
+    }
     if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('instant'); }); });
   }
 
@@ -139,9 +145,23 @@
       else document.exitFullscreen();
     }
   });
-  addEventListener('click', function (e) { go(e.clientX < innerWidth / 3 ? at() - 1 : at() + 1); });
+  addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'poli88-deck-key') return;
+    var k = e.data.key;
+    if (k === 'ArrowRight' || k === 'PageDown') go(at() + 1);
+    else if (k === 'ArrowLeft' || k === 'PageUp') go(at() - 1);
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+  });
+  addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-no-nav], a, button, select, input, iframe')) return;
+    go(e.clientX < innerWidth / 3 ? at() - 1 : at() + 1);
+  });
   var tx = null;
-  addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchstart', function (e) {
+    if (e.target.closest && e.target.closest('[data-no-nav], iframe')) return;
+    tx = e.touches[0].clientX;
+  }, { passive: true });
   addEventListener('touchend', function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
