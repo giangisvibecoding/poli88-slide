@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <link rel="stylesheet" href="slides.css?v=34">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=14"></script>
   <script src="pixel/walk.js?v=4"></script>
   <script src="pixel/props.js?v=6"></script>
-  <script src="pixel/scenes.js?v=8"></script>
+  <script src="pixel/scenes.js?v=9"></script>
 </head>
 
 <body>
@@ -824,8 +824,8 @@
             <stop offset="100%" stop-color="#FFE694" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="ll2-s8-ray" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFF7D0" stop-opacity=".38"/>
-            <stop offset="56%" stop-color="#FFF5C2" stop-opacity=".14"/>
+            <stop offset="0%" stop-color="#FFF7D0" stop-opacity=".28"/>
+            <stop offset="56%" stop-color="#FFF5C2" stop-opacity=".10"/>
             <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="ll2-s8-cloud" x1="0" y1="0" x2="0" y2="1">
@@ -833,7 +833,6 @@
             <stop offset="58%" stop-color="#EBF5EE" stop-opacity=".72"/>
             <stop offset="100%" stop-color="#D4E6DF" stop-opacity=".15"/>
           </linearGradient>
-          <filter id="ll2-s8-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
         </defs>
         <g class="sun-halo" style="--dur:5.4s">
           <circle cx="842" cy="86" r="120" fill="url(#ll2-s8-sun)"/>
@@ -842,10 +841,10 @@
         <!-- Biển mây cuộn mềm chân trời sau rặng núi -->
         <path d="M-20,336 C48,282 140,268 232,296 C296,238 398,214 494,244 C568,186 688,166 798,196 C862,162 924,158 980,176 V360 H-20 Z" fill="url(#ll2-s8-cloud)"/>
         <path d="M120,352 C218,286 336,272 446,296 C546,246 672,228 796,256 C868,236 926,238 980,254 V366 H120 Z" fill="#DCECE4" opacity=".68"/>
-        <g filter="url(#ll2-s8-blur)">
-          <polygon class="sun-ray" style="--dur:6.6s;--del:0s" points="852,66 914,96 632,438 534,428" fill="url(#ll2-s8-ray)"/>
-          <polygon class="sun-ray" style="--dur:7.4s;--del:-2.2s" points="834,74 872,100 478,434 402,424" fill="url(#ll2-s8-ray)"/>
-          <polygon class="sun-ray" style="--dur:6.9s;--del:-4.1s" points="870,84 956,120 854,432 752,434" fill="url(#ll2-s8-ray)"/>
+        <g>
+          <polygon class="sun-ray" style="--dur:6.6s;--del:0s" points="850,64 918,98 636,438 530,426" fill="url(#ll2-s8-ray)"/>
+          <polygon class="sun-ray" style="--dur:7.4s;--del:-2.2s" points="832,72 876,102 482,434 398,422" fill="url(#ll2-s8-ray)"/>
+          <polygon class="sun-ray" style="--dur:6.9s;--del:-4.1s" points="868,82 960,122 858,432 748,434" fill="url(#ll2-s8-ray)"/>
         </g>
         <!-- Đàn 5 bạch hạc sải cánh bay về Tây Thiên -->
         <g transform="translate(0,164)">
@@ -3143,7 +3142,7 @@
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=15"></script>
+  <script src="deck.js?v=16"></script>
 </body>
 
 </html>

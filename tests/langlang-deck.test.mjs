@@ -513,14 +513,14 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   const catalog = readText('pixel/catalog.html');
 
   const expectedMinVersions = {
-    'styles.css': 12,
+    'styles.css': 13,
     'slides.css': 34,
     'pixel/px.js': 3,
     'pixel/cast.js': 14,
     'pixel/walk.js': 4,
     'pixel/props.js': 6,
-    'pixel/scenes.js': 8,
-    'deck.js': 15,
+    'pixel/scenes.js': 9,
+    'deck.js': 16,
   };
 
   for (const [asset, minV] of Object.entries(expectedMinVersions)) {
@@ -535,12 +535,12 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   }
 
   const catalogAssets = {
-    '../styles.css': 12,
+    '../styles.css': 13,
     'px.js': 3,
     'cast.js': 14,
     'walk.js': 4,
     'props.js': 6,
-    'scenes.js': 8,
+    'scenes.js': 9,
   };
   for (const [asset, minV] of Object.entries(catalogAssets)) {
     const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -671,37 +671,41 @@ test('Act 1 & Act 2 animated scenes (Slides 3, 4, 8) feature cinema scenery laye
   assert.ok(slidesRm.includes('.s8-fg-reeds'), 'slides.css reduced-motion guard missing .s8-fg-reeds');
 });
 
-test('5-tier viewer-friendly Tây Du cinema transition engine covers all slide types with rapid-nav calm guard and reduced motion', () => {
+test('5-tier viewer-friendly Tây Du cinema transition engine uses GPU compositor overlays, offscreen roller, rapid-nav calm guard, and reduced motion', () => {
   const deckJs = readText('deck.js');
   const baseCss = readText('styles.css');
+  const scenesJs = readText('pixel/scenes.js');
 
-  // Verify all 5 semantic transition tiers + ergonomic guards exist in deck.js
+  // Verify all 5 semantic transition tiers + GPU compositor architecture & zero-jank guards
   for (const token of [
     "return 'cuon'", "return 'kinh-chieu'", "return 'may'", "return 'ban-do'", "return 'trang'",
-    'drawRoller', 'drawMistParting', 'drawMapReveal', 'drawMirrorSheen',
-    'rapid', 'stage-progress', 'setFxMode', "k === 't' || k === 'T'",
+    'makeRollerSprite', 'drawRoller', 'fx-overlay', 'runCssTransition', 'animationend',
+    'is-transitioning', 'restartEntrances', 'rapid', 'stage-progress', 'setFxMode', "k === 't' || k === 'T'",
   ]) {
-    assert.ok(deckJs.includes(token), `deck.js missing transition engine feature: ${token}`);
+    assert.ok(deckJs.includes(token), `deck.js missing GPU transition engine feature: ${token}`);
   }
+  assert.ok(!scenesJs.includes('<feGaussianBlur'), 'pixel/scenes.js must not use expensive animated <feGaussianBlur> filters');
 
-  // Verify calm GPU keyframes in styles.css + displacement <= 20px (zero vertigo)
+  // Verify calm GPU keyframes in styles.css + ergonomic displacement <= 16px + layout containment
   for (const cls of [
-    '@keyframes fx-page-in-fwd', '@keyframes fx-page-out-fwd',
-    '@keyframes fx-page-in-bwd', '@keyframes fx-page-out-bwd',
-    '@keyframes fx-mirror-in', '@keyframes fx-cloud-settle', '@keyframes fx-calm-in',
+    'contain: layout style paint', '#fx-overlay',
+    '@keyframes fx-mist-fwd', '@keyframes fx-gold-fwd', '@keyframes fx-mirror-fwd',
+    '@keyframes fx-page-in-fwd', '@keyframes fx-page-in-bwd',
+    '@keyframes fx-mirror-in', '@keyframes fx-map-in', '@keyframes fx-cloud-settle', '@keyframes fx-calm-in',
     '#stage-progress',
   ]) {
-    assert.ok(baseCss.includes(cls), `styles.css missing transition rule: ${cls}`);
+    assert.ok(baseCss.includes(cls), `styles.css missing GPU transition rule: ${cls}`);
   }
-  const pageTranslates = [...baseCss.matchAll(/translate3d\((-?\d+)px,\s*0,\s*0\)/g)].map((m) => Math.abs(parseInt(m[1], 10)));
+  const pageBlock = baseCss.match(/@keyframes fx-page-in-fwd[\s\S]*?@keyframes fx-mirror-in/)?.[0] || '';
+  const pageTranslates = [...pageBlock.matchAll(/translate3d\((-?\d+)px,\s*0,\s*0\)/g)].map((m) => Math.abs(parseInt(m[1], 10)));
   assert.ok(pageTranslates.length >= 4, 'expected directional page glide translate3d rules');
   for (const px of pageTranslates) {
-    assert.ok(px <= 20, `page transition translate3d(${px}px) exceeds viewer-friendly 20px ergonomic cap`);
+    assert.ok(px <= 16, `page transition translate3d(${px}px) exceeds ultra-calm 16px ergonomic cap`);
   }
 
-  // Verify reduced-motion guard disables all transition classes in styles.css
+  // Verify reduced-motion guard disables all transition classes & GPU overlays in styles.css
   const baseRm = [...baseCss.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]).join('\n');
-  for (const cls of ['.slide.fx-page-in-fwd', '.slide.fx-mirror-in', '.slide.fx-cloud-settle', '.slide.fx-calm-in']) {
+  for (const cls of ['.slide.fx-page-in-fwd', '.slide.fx-mirror-in', '.slide.fx-map-in', '.slide.fx-cloud-settle', '.slide.fx-calm-in', '#fx-overlay *']) {
     assert.ok(baseRm.includes(cls), `styles.css reduced-motion block missing ${cls}`);
   }
 });
