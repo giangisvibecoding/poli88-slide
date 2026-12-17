@@ -75,12 +75,61 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
   position: absolute; inset: 0; overflow: hidden;
   background: var(--g-800); color: #fff;
   opacity: 0; visibility: hidden;
-  transition: opacity .525s ease, visibility 0s linear .525s;
+  transition: opacity .38s ease, visibility 0s linear .38s;
 }
-.slide.on { opacity: 1; visibility: visible; transition: opacity .525s ease, visibility 0s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .38s ease, visibility 0s; }
 .slide.fx-top { opacity: 1; visibility: visible; z-index: 20; transition: none !important; }
-#stage.instant .slide { transition: none !important; }
+.slide.fx-under { opacity: 1; visibility: visible; z-index: 10; transition: none !important; }
+.slide.fx-over { opacity: 1; visibility: visible; z-index: 22; transition: none !important; will-change: transform, opacity; }
+#stage.instant .slide { transition: none !important; animation: none !important; }
 #fx { position: absolute; left: 0; top: 0; width: 960px; height: 540px; z-index: 50; pointer-events: none; }  /* lớp vẽ hiệu ứng chuyển slide (deck.js) */
+#stage-progress {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; z-index: 45; pointer-events: none;
+  background: rgba(15, 36, 25, .18);
+}
+#stage-progress > i {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, #2E7D57 0%, #E6B325 72%, #FFF3B0 100%);
+  box-shadow: 0 0 8px rgba(230, 179, 37, .55);
+  transition: width .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Chuyển cảnh thân thiện mắt (GPU-only, dịch chuyển <= 20px, không gây chóng mặt) ---------- */
+@keyframes fx-page-in-fwd {
+  from { opacity: 0; transform: translate3d(18px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes fx-page-out-fwd {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(-12px, 0, 0); }
+}
+@keyframes fx-page-in-bwd {
+  from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes fx-page-out-bwd {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(12px, 0, 0); }
+}
+@keyframes fx-mirror-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fx-cloud-settle {
+  from { transform: scale(1.018); }
+  to   { transform: scale(1); }
+}
+@keyframes fx-calm-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.slide.fx-page-in-fwd  { animation: fx-page-in-fwd  .38s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-page-out-fwd { animation: fx-page-out-fwd .34s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-page-in-bwd  { animation: fx-page-in-bwd  .38s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-page-out-bwd { animation: fx-page-out-bwd .34s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-mirror-in    { animation: fx-mirror-in    .34s ease-out both; }
+.slide.fx-cloud-settle { animation: fx-cloud-settle .64s cubic-bezier(.22, 1, .36, 1) both; }
+.slide.fx-calm-in      { animation: fx-calm-in      .18s ease-out both; }
 .slide > * { position: absolute; }
 .slide.light {
   background: #FBFDFB;
@@ -553,6 +602,9 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 @media (prefers-reduced-motion: reduce) {
   px-art svg *, .slide svg *, .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter,
   .sun-halo, .sun-ray, .mist-drift, .waterfall-flow, .wf-foam, .crane-glide, .crane-wing,
-  .lantern-sway, .mote-float, .paper-drift, .dust-puff { animation: none !important; }
+  .lantern-sway, .mote-float, .paper-drift, .dust-puff,
+  .slide.fx-page-in-fwd, .slide.fx-page-out-fwd, .slide.fx-page-in-bwd, .slide.fx-page-out-bwd,
+  .slide.fx-mirror-in, .slide.fx-cloud-settle, .slide.fx-calm-in { animation: none !important; }
   .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
+  #stage-progress > i { transition: none !important; }
 }
