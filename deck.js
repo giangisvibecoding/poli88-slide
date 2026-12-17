@@ -97,7 +97,7 @@
   // Phân loại ngữ nghĩa từng slide -> chọn đúng hiệu ứng xứng tầm & dịu mắt
   function isSceneSlide(el) {
     if (!el) return false;
-    if (el.classList.contains('s-cover') || el.classList.contains('troi-xanh') || el.classList.contains('s-finale')) return true;
+    if (el.classList.contains('s-cover') || el.classList.contains('troi-xanh') || el.classList.contains('s-finale') || el.classList.contains('s-thanks')) return true;
     return !!el.querySelector('px-art[name="canh-tay-tien"], px-art[name="canh-kinh-thu"], .s3-quote');
   }
   function isMapSlide(el) {
