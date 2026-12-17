@@ -1094,8 +1094,8 @@
           '<path d="M67,52 C75,51 82,54 87,58 C89,60 86,64 82,62 C77,60 72,59 66,59 Z" fill="url(#' + p + '-skin)" ' + INK2 + '/>' +
           '<path d="M85,57 L90,59" stroke="#261F1B" stroke-width="1.6" stroke-linecap="round"/>' +
         '</g>' +
-        /* Tay trái ôm / vỗ bụng phệ rung lên bần bật */
-        '<g class="rig-arm-a">' +
+        /* Tay trái ôm / vỗ bụng phệ nhẹ nhàng */
+        '<g class="rig-idle-arm" style="animation-delay:-.7s">' +
           '<path d="M37,54 C31,60 35,69 47,68 C52,68 54,64 51,61 C46,60 42,58 41,53 Z" fill="url(#' + p + '-skin)" ' + INK2 + '/>' +
         '</g>' +
         /* Cổ & đầu Lão Rùa ngửa ra cười to hô hố */
@@ -1326,7 +1326,7 @@
         '<ellipse cx="66" cy="62.5" rx="4.5" ry="3.2" fill="#8C8D64" ' + INKF + '/>' +
         /* Đầu Khỉ Đột Tinh hoảng hốt: lông trĩ rung mạnh, mắt trắng trợn to, miệng há lớn kêu cứu */
         '<g transform="translate(66,38)"><g class="rig-panic-head">' +
-          '<g transform="translate(0,-19)"><g class="rig-sway" style="--ox:50%;--oy:95%;animation-duration:.42s">' +
+          '<g transform="translate(0,-19)"><g class="rig-sway" style="--ox:50%;--oy:95%;animation-duration:1.3s">' +
             '<path d="M-1,0 C-10,-21 -30,-22 -44,-3 C-32,-14 -14,-14 -3,1 Z" fill="#D8C374" ' + INK2 + '/>' +
             '<path d="M1,0 C11,-20 33,-21 48,-4 C34,-14 15,-13 3,1 Z" fill="#D8C374" ' + INK2 + '/>' +
           '</g></g>' +

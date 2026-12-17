@@ -2204,12 +2204,12 @@ svg.a4g { overflow: visible; }
   transform-origin: 50% 100%;
   transform: scale(.74);
 }
-.slide.on .s81-turtle { animation: s81-turtle-laugh .62s ease-in-out infinite; }
+.slide.on .s81-turtle { animation: s81-turtle-laugh 1.35s ease-in-out infinite; }
 @keyframes s81-turtle-laugh {
-  0%, 100% { transform: translateY(0) scale(.74) rotate(-2deg); }
-  25%      { transform: translateY(-2.5px) scale(.755, .725) rotate(2.5deg); }
-  50%      { transform: translateY(.5px) scale(.73, .75) rotate(-1.5deg); }
-  75%      { transform: translateY(-2px) scale(.75, .73) rotate(3deg); }
+  0%, 100% { transform: translateY(0) scale(.74) rotate(-1.2deg); }
+  25%      { transform: translateY(-1.4px) scale(.748, .732) rotate(1.5deg); }
+  50%      { transform: translateY(.4px) scale(.735, .745) rotate(-.8deg); }
+  75%      { transform: translateY(-1.2px) scale(.745, .735) rotate(1.4deg); }
 }
 .s81-laugh-bubble {
   left: 142px; top: 30px; z-index: 3; pointer-events: none;
@@ -2231,11 +2231,11 @@ svg.a4g { overflow: visible; }
   border-top: 4px solid transparent; border-bottom: 3px solid transparent;
   border-right: 6px solid #FFFDF2;
 }
-.slide.on .s81-laugh-bubble { animation: s81-bubble-pop .62s ease-in-out infinite; }
+.slide.on .s81-laugh-bubble { animation: s81-bubble-pop 1.35s ease-in-out infinite; }
 @keyframes s81-bubble-pop {
-  0%, 100% { transform: scale(1) rotate(-3deg); }
-  35%      { transform: scale(1.09) rotate(2deg) translateY(-1.5px); }
-  70%      { transform: scale(.98) rotate(-1deg); }
+  0%, 100% { transform: scale(1) rotate(-1.4deg); }
+  45%      { transform: scale(1.045) rotate(1deg) translateY(-1px); }
+  75%      { transform: scale(.99) rotate(-.6deg); }
 }
 .s81-drifter {
   z-index: 3; transform-origin: center bottom; pointer-events: none;
@@ -2245,37 +2245,37 @@ svg.a4g { overflow: visible; }
 .s81-drifter.char px-art { clip-path: inset(0 0 24% 0); }
 .s81-drifter.scroll px-art { clip-path: inset(0 0 14% 0); }
 .slide.on .s81-drifter.scroll { animation: s81-bob var(--dur, 2.5s) ease-in-out var(--del, 0s) infinite; }
-.slide.on .s81-drifter.char { animation: s81-thrash var(--dur, .78s) ease-in-out var(--del, 0s) infinite; }
+.slide.on .s81-drifter.char { animation: s81-thrash var(--dur, 2.0s) ease-in-out var(--del, 0s) infinite; }
 @keyframes s81-bob {
   0%, 100% { transform: translate(0, 0) scale(var(--sc, .58)) rotate(var(--tilt, -8deg)); }
   50% { transform: translate(var(--dx, 4px), var(--dy, -5px)) scale(var(--sc, .58)) rotate(var(--tilt2, 6deg)); }
 }
 @keyframes s81-thrash {
-  0%, 100% { transform: translate(0, 0) scale(var(--sc, .58)) rotate(var(--tilt, -11deg)); }
-  25%      { transform: translate(var(--dx, 4px), var(--dy, -6px)) scale(var(--sc, .58)) rotate(var(--tilt2, 9deg)); }
-  55%      { transform: translate(calc(var(--dx, 4px) * -.6), 2px) scale(var(--sc, .58)) rotate(calc(var(--tilt, -11deg) * .85)); }
-  80%      { transform: translate(calc(var(--dx, 4px) * .5), calc(var(--dy, -6px) * .7)) scale(var(--sc, .58)) rotate(var(--tilt2, 9deg)); }
+  0%, 100% { transform: translate(0, 0) scale(var(--sc, .58)) rotate(var(--tilt, -5deg)); }
+  30%      { transform: translate(var(--dx, 2.5px), var(--dy, -3.5px)) scale(var(--sc, .58)) rotate(var(--tilt2, 5deg)); }
+  62%      { transform: translate(calc(var(--dx, 2.5px) * -.5), 1.2px) scale(var(--sc, .58)) rotate(calc(var(--tilt, -5deg) * .75)); }
+  85%      { transform: translate(calc(var(--dx, 2.5px) * .4), calc(var(--dy, -3.5px) * .6)) scale(var(--sc, .58)) rotate(var(--tilt2, 5deg)); }
 }
-.slide.on .rig-flail-l { transform-box: fill-box; animation: s81-flail-l .28s ease-in-out infinite alternate; }
-.slide.on .rig-flail-r { transform-box: fill-box; animation: s81-flail-r .26s ease-in-out -.14s infinite alternate; }
-.slide.on .rig-panic-head { transform-box: fill-box; transform-origin: 50% 80%; animation: s81-panic-head .38s ease-in-out infinite; }
-.slide.on .rig-splash { transform-box: fill-box; transform-origin: 50% 60%; animation: s81-splash .44s ease-in-out infinite alternate; }
+.slide.on .rig-flail-l { transform-box: fill-box; animation: s81-flail-l .88s ease-in-out infinite alternate; }
+.slide.on .rig-flail-r { transform-box: fill-box; animation: s81-flail-r .94s ease-in-out -.42s infinite alternate; }
+.slide.on .rig-panic-head { transform-box: fill-box; transform-origin: 50% 80%; animation: s81-panic-head 1.2s ease-in-out infinite; }
+.slide.on .rig-splash { transform-box: fill-box; transform-origin: 50% 60%; animation: s81-splash 1.15s ease-in-out infinite alternate; }
 @keyframes s81-flail-l {
-  0%   { transform: rotate(-22deg) translateY(2px); }
-  100% { transform: rotate(24deg) translateY(-5px); }
+  0%   { transform: rotate(-10deg) translateY(1px); }
+  100% { transform: rotate(11deg) translateY(-2.2px); }
 }
 @keyframes s81-flail-r {
-  0%   { transform: rotate(22deg) translateY(2px); }
-  100% { transform: rotate(-24deg) translateY(-5px); }
+  0%   { transform: rotate(10deg) translateY(1px); }
+  100% { transform: rotate(-11deg) translateY(-2.2px); }
 }
 @keyframes s81-panic-head {
-  0%, 100% { transform: rotate(-6deg) translateY(0); }
-  35%      { transform: rotate(6deg) translateY(-2.5px); }
-  70%      { transform: rotate(-4deg) translateY(1px); }
+  0%, 100% { transform: rotate(-2.8deg) translateY(0); }
+  40%      { transform: rotate(2.8deg) translateY(-1.2px); }
+  75%      { transform: rotate(-1.8deg) translateY(.6px); }
 }
 @keyframes s81-splash {
-  0%   { transform: scale(.86) translateY(2px); opacity: .55; }
-  100% { transform: scale(1.16) translateY(-3.5px); opacity: 1; }
+  0%   { transform: scale(.93) translateY(1px); opacity: .62; }
+  100% { transform: scale(1.07) translateY(-2px); opacity: .96; }
 }
 .s81-water-fg { inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 .s81-water-fg.front { z-index: 6; }
