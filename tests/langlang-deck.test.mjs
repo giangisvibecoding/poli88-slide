@@ -618,9 +618,9 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
     'HỒI I · DÁM THỬ',
     'HỒI II · VA VẤP',
     'HỒI III · TRƯỞNG THÀNH',
-    'Dám bước ra khỏi giải pháp quen thuộc',
-    'Module hóa hệ thống để tăng khả năng phát triển song song.',
-    'Quản trị rủi ro không chỉ là ngăn điều xấu xảy ra',
+    'Dám rời lối mòn để thử hướng mới.',
+    'Module hóa để phát triển song song.',
+    'Quản trị rủi ro không chỉ để ngăn điều xấu',
   ]) {
     assert.ok(s56.includes(phrase), `Slide 56 missing verbatim reflection text: ${phrase}`);
   }
@@ -631,7 +631,7 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
   // Slide 57 Thank You & Q&A slide
   const s57 = slides[56];
   assert.ok(s57.includes('s-thanks') && s57.includes('ll2-a5-thx-hill'), 'Slide 57 must use sunrise .s-thanks backdrop');
-  assert.ok(s57.includes('Trân trọng cảm ơn!') && s57.includes('Câu hỏi &amp; Thảo luận') && s57.includes('Q&amp;A'), 'Slide 57 must display Thank You title and Q&A section');
+  assert.ok(s57.includes('Trân trọng cảm ơn!') && s57.includes('Hỏi &amp; Đáp') && s57.includes('Q&amp;A'), 'Slide 57 must display Thank You title and Q&A section');
   for (const fxCls of ['sun-halo', 'crane-glide', 'leaf-stream', 'mote-float']) {
     assert.ok(s57.includes(fxCls), `Slide 57 missing cinema effect class ${fxCls}`);
   }
