@@ -2161,7 +2161,7 @@ svg.a4g { overflow: visible; }
   .grass-a, .grass-b, .grass-c, .tree-sway, .leaf-stream, .leaf-flutter,
   .sun-halo, .sun-ray, .mist-drift, .waterfall-flow, .wf-foam, .crane-glide, .crane-wing,
   .lantern-sway, .mote-float, .paper-drift, .dust-puff, .s8-fg-reeds, .s8-carry-flag,
-  .s81-drifter, .s81-water-fg *, .bn-dot { animation: none !important; }
+  .s81-drifter, .s81-turtle, .s81-laugh-bubble, .s81-water-fg *, .bn-dot { animation: none !important; }
   .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
 }
 
@@ -2199,6 +2199,44 @@ svg.a4g { overflow: visible; }
 .s81-canvas > * { position: absolute; }
 .s81-bg { inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .s81-sky-obj { z-index: 2; pointer-events: none; }
+.s81-turtle {
+  left: 62px; top: 14px; z-index: 2; pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: scale(.74);
+}
+.slide.on .s81-turtle { animation: s81-turtle-laugh .62s ease-in-out infinite; }
+@keyframes s81-turtle-laugh {
+  0%, 100% { transform: translateY(0) scale(.74) rotate(-2deg); }
+  25%      { transform: translateY(-2.5px) scale(.755, .725) rotate(2.5deg); }
+  50%      { transform: translateY(.5px) scale(.73, .75) rotate(-1.5deg); }
+  75%      { transform: translateY(-2px) scale(.75, .73) rotate(3deg); }
+}
+.s81-laugh-bubble {
+  left: 142px; top: 30px; z-index: 3; pointer-events: none;
+  padding: 4px 9px 4.5px; border-radius: 12px;
+  background: #FFFDF2; border: 1.6px solid #261F1B;
+  box-shadow: 0 3px 8px rgba(24, 38, 30, .24);
+  font: 700 11.4px/1.1 var(--f-body); color: #9E2F20; letter-spacing: .3px; white-space: nowrap;
+  transform-origin: left bottom;
+}
+.s81-laugh-bubble::before {
+  content: ""; position: absolute; left: -6px; bottom: 5px;
+  width: 0; height: 0;
+  border-top: 5px solid transparent; border-bottom: 4px solid transparent;
+  border-right: 7px solid #261F1B;
+}
+.s81-laugh-bubble::after {
+  content: ""; position: absolute; left: -4px; bottom: 6px;
+  width: 0; height: 0;
+  border-top: 4px solid transparent; border-bottom: 3px solid transparent;
+  border-right: 6px solid #FFFDF2;
+}
+.slide.on .s81-laugh-bubble { animation: s81-bubble-pop .62s ease-in-out infinite; }
+@keyframes s81-bubble-pop {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  35%      { transform: scale(1.09) rotate(2deg) translateY(-1.5px); }
+  70%      { transform: scale(.98) rotate(-1deg); }
+}
 .s81-drifter {
   z-index: 3; transform-origin: center bottom; pointer-events: none;
   transform: scale(var(--sc, .58)) rotate(var(--tilt, -8deg));

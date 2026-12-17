@@ -1044,7 +1044,89 @@
     );
   }
 
-  /* Đăng ký đủ bộ 4 thầy trò Núi Lãng Lãng + Bạch Mã + 4 Chư vị Tiên Phật + 4 Yêu Quái Trấn Ải với ID <defs> duy nhất */
+  /* =========================================================================
+     10. LÃO RÙA SÔNG THÔNG THIÊN (Bạch Quy · đứng trên bờ cười to "Hô hố!!")
+         Mai rùa xanh rêu cổ kính viền vàng ngà, bụng kem phệ rung lắc,
+         tay ôm bụng tay chỉ xuống sông, lông mày bạc + râu bạc dài,
+         mắt cười tít văng giọt nước mắt vui, miệng há to cười sảng khoái.
+     ========================================================================= */
+  function buildLaoRuaCuoi(p) {
+    return svg(98, 92,
+      '<defs>' +
+        '<linearGradient id="' + p + '-shell" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#7AA67E"/>' +
+          '<stop offset="52%" stop-color="#4F7B58"/>' +
+          '<stop offset="100%" stop-color="#31543A"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-belly" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#FAF0C8"/>' +
+          '<stop offset="60%" stop-color="#EEDB9B"/>' +
+          '<stop offset="100%" stop-color="#D4B870"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-skin" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#9AC492"/>' +
+          '<stop offset="60%" stop-color="#76A372"/>' +
+          '<stop offset="100%" stop-color="#588257"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<ellipse class="rig-shadow" cx="48" cy="87" rx="23" ry="3.8" fill="#2A441A" opacity=".32"/>' +
+      '<g class="rig-idle-body">' +
+        /* Đuôi rùa nhỏ phía sau bên trái */
+        '<path d="M22,71 C14,72 11,68 13,64 C17,65 21,66 25,67 Z" fill="#6F9A6C" ' + INK2 + '/>' +
+        /* Mai rùa lớn cong vòm phía sau lưng + chỏm rêu xanh cổ thụ */
+        '<path d="M21,74 C11,61 14,38 30,30 C44,24 58,31 59,46 C60,60 51,74 37,77 C29,78 24,76 21,74 Z" fill="url(#' + p + '-shell)" ' + INK + '/>' +
+        /* Họa tiết vân lục giác trên mai rùa */
+        '<path d="M27,42 L38,37 L47,44 L45,56 L34,60 L25,53 Z" fill="none" stroke="#28432E" stroke-width="1.45" stroke-linejoin="round" opacity=".82"/>' +
+        '<path d="M38,37 L41,28 M47,44 L56,42 M45,56 L53,61 M34,60 L32,71 M25,53 L17,56 M27,42 L20,38" fill="none" stroke="#28432E" stroke-width="1.35" stroke-linecap="round" opacity=".78"/>' +
+        /* Chỏm cỏ rêu nhỏ mọc trên đỉnh mai lão quy trăm tuổi */
+        '<path d="M26,31 C24,25 27,22 29,27 C31,22 35,24 33,29" fill="none" stroke="#6E9E3F" stroke-width="2" stroke-linecap="round"/>' +
+        /* Viền vành mai vàng ngà chạy dọc rìa bụng */
+        '<path d="M23,75 C36,78 51,75 59,66 C61,56 60,44 55,37 C51,37 49,40 50,48 C50,60 41,70 25,70 Z" fill="#E8D89E" ' + INK2 + '/>' +
+        /* Đôi chân rùa ngắn chắc đứng xoạc cười trên bờ cỏ */
+        '<path d="M35,74 C33,80 34,85 40,86 C45,86 47,83 46,75 Z" fill="url(#' + p + '-skin)" ' + INK + '/>' +
+        '<path d="M51,75 C51,81 53,86 60,86 C65,86 67,82 64,75 Z" fill="url(#' + p + '-skin)" ' + INK + '/>' +
+        '<path d="M37,85 L37,83 M41,85 L41,83 M56,85 L56,83 M61,85 L61,83" stroke="#261F1B" stroke-width="1.15" stroke-linecap="round"/>' +
+        /* Bụng yếm rùa tròn phệ màu kem vàng hướng về phía sông */
+        '<path d="M39,43 C52,38 69,44 71,59 C72,72 62,79 48,79 C36,79 31,71 33,59 C34,51 36,46 39,43 Z" fill="url(#' + p + '-belly)" ' + INK + '/>' +
+        '<path d="M40,54 Q55,58 68,54 M38,65 Q54,70 68,65 M52,44 L51,77" fill="none" stroke="#BA9E5B" stroke-width="1.25" stroke-linecap="round" opacity=".75"/>' +
+        /* Tay phải giơ sang phải chỉ xuống sông trêu 4 thầy trò */
+        '<g class="rig-idle-arm">' +
+          '<path d="M67,52 C75,51 82,54 87,58 C89,60 86,64 82,62 C77,60 72,59 66,59 Z" fill="url(#' + p + '-skin)" ' + INK2 + '/>' +
+          '<path d="M85,57 L90,59" stroke="#261F1B" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</g>' +
+        /* Tay trái ôm / vỗ bụng phệ rung lên bần bật */
+        '<g class="rig-arm-a">' +
+          '<path d="M37,54 C31,60 35,69 47,68 C52,68 54,64 51,61 C46,60 42,58 41,53 Z" fill="url(#' + p + '-skin)" ' + INK2 + '/>' +
+        '</g>' +
+        /* Cổ & đầu Lão Rùa ngửa ra cười to hô hố */
+        '<g class="rig-head">' +
+          /* Cổ rùa hơi ngửa ra sau */
+          '<path d="M46,45 C47,38 48,33 50,30 L61,32 C61,36 60,41 58,46 Z" fill="url(#' + p + '-skin)" ' + INK2 + '/>' +
+          /* Đầu tròn phúc hậu pha chút hóm hỉnh */
+          '<path d="M42,24 C41,12 52,7 64,9 C75,11 79,20 75,29 C71,36 58,38 48,35 C43,33 42,29 42,24 Z" fill="url(#' + p + '-skin)" ' + INK + '/>' +
+          /* Cặp lông mày bạc rậm cong vút hào sảng */
+          '<path d="M44,16 C47,10 53,10 56,14 C53,13 48,14 45,18 Z" fill="#FFFDF5" ' + INKF + '/>' +
+          '<path d="M61,13 C65,9 71,10 74,15 C70,13 65,13 61,15 Z" fill="#FFFDF5" ' + INKF + '/>' +
+          /* Đôi mắt cười tít hình vòng cung ^ ^ + má ửng hồng + giọt nước mắt cười */
+          '<ellipse cx="48" cy="24" rx="4" ry="2.2" fill="#E88B84" opacity=".52"/>' +
+          '<ellipse cx="71" cy="24" rx="3.8" ry="2.2" fill="#E88B84" opacity=".52"/>' +
+          '<path d="M47,20 Q51,15 55,20" fill="none" stroke="#261F1B" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M62,19 Q66,14 70,19" fill="none" stroke="#261F1B" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M42,21 C39,20 38,23 41,24 Z" fill="#DDF9FF" stroke="#3E8A96" stroke-width=".9"/>' +
+          '<path d="M75,19 C78,18 79,21 76,22 Z" fill="#DDF9FF" stroke="#3E8A96" stroke-width=".9"/>' +
+          /* Miệng há to cười hô hố thấy lưỡi hồng */
+          '<path d="M51,24 Q62,22 72,24 C71,34 54,35 51,24 Z" fill="#8F2D1E" ' + INK2 + '/>' +
+          '<path d="M56,31 Q62,27 68,31 C65,34 59,34 56,31 Z" fill="#E68173"/>' +
+          '<path d="M54,24.8 L69,24.8" stroke="#FFFDF5" stroke-width="1.6" stroke-linecap="round"/>' +
+          /* Chòm râu bạc dài rung theo nhịp cười */
+          '<path d="M51,33 C49,42 54,50 61,51 C66,50 71,43 69,33 C65,36 56,36 51,33 Z" fill="#FFFDF5" ' + INK2 + '/>' +
+          '<path d="M56,36 C56,42 58,46 60,48 M63,36 C63,42 62,46 61,48" fill="none" stroke="#C9CEBE" stroke-width="1.15" stroke-linecap="round"/>' +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  /* Đăng ký đủ bộ 4 thầy trò Núi Lãng Lãng + Bạch Mã + 4 Chư vị Tiên Phật + 4 Yêu Quái Trấn Ải + Lão Rùa Thông Thiên với ID <defs> duy nhất */
   PX.def('ngokhong-dung',  { wPx: 116, hPx: 132, svg: buildGorillaStand('ll2-gor-s') });
   PX.def('ngokhong-chibi', { wPx: 116, hPx: 132, svg: buildGorillaStand('ll2-gor-c') });
   PX.def('ngokhong-di',    { wPx: 128, hPx: 132, svg: buildGorillaWalk('ll2-gor-w') });
@@ -1076,4 +1158,5 @@
   PX.def('yeu-bachcot',    { wPx: 92,  hPx: 94,  svg: buildYeuBachCot('ll2-yok-cot') });
   PX.def('yeu-nguu',       { wPx: 104, hPx: 98,  svg: buildYeuNguu('ll2-yok-nguu') });
   PX.def('yeu-thanhnguu',  { wPx: 104, hPx: 98,  svg: buildYeuThanhNguu('ll2-yok-ty') });
+  PX.def('lao-rua-cuoi',   { wPx: 98,  hPx: 92,  svg: buildLaoRuaCuoi('ll2-tur-l') });
 })();
