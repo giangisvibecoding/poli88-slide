@@ -194,13 +194,14 @@
   function fxType(fromEl, toEl) {
     if (!toEl) return 'trang';
     if ((fromEl && fromEl.classList.contains('s-kinh')) || toEl.classList.contains('s-kinh')) return 'cuon';
+    if (toEl.querySelector && toEl.querySelector('iframe')) return 'calm';
     if (toEl.classList.contains('section')) return 'kinh-chieu';
     if (isSceneSlide(toEl)) return 'may';
     if (isMapSlide(toEl)) return 'ban-do';
     return 'trang';
   }
 
-  /* ---------- Quản lý bước [data-step] & hiển thị slide ---------- */
+  /* ---------- Quản lý bước [data-step], iframe demo & hiển thị slide ---------- */
   var step = 0;
   function startStepOf(s) {
     var q = location.search && new URLSearchParams(location.search).get('step');
@@ -245,6 +246,15 @@
     for (var j = 0; j < OVERLAY_MODES.length; j++) fxOverlay.classList.remove(OVERLAY_MODES[j]);
   }
 
+  // báo cho demo trong iframe biết slide vừa hiện
+  function notifyFrame(s) {
+    var fr = s.querySelector('iframe');
+    if (!fr) return;
+    requestAnimationFrame(function () {
+      try { fr.contentWindow && fr.contentWindow.postMessage({ type: 'poli88-slide-shown' }, '*'); } catch (err) {}
+    });
+  }
+
   function show(i, instant) {
     if (instant) stage.classList.add('instant');
     applyStep(slides[cur], 0);
@@ -254,6 +264,7 @@
     applyStep(slides[cur], startStepOf(slides[cur]));
     restartEntrances(slides[cur]);
     updateProgress(cur);
+    notifyFrame(slides[cur]);
     if (instant) requestAnimationFrame(function () { stage.classList.remove('instant'); });
   }
 
@@ -279,6 +290,7 @@
     applyStep(slides[cur], startStepOf(slides[cur]));
     restartEntrances(slides[cur]);
     updateProgress(cur);
+    notifyFrame(slides[cur]);
   }
 
   // Chạy hiệu ứng thuần CSS GPU và chỉ dọn lớp khi animation thực sự xong (không bị setTimeout cắt ngang)
@@ -323,7 +335,7 @@
 
     activateTarget(i, fromEl);
 
-    // Chế độ dịu nhẹ / bấm chuyển nhanh: hòa tan thuần GPU 160ms
+    // Chế độ dịu nhẹ / bấm chuyển nhanh / slide iframe: hòa tan thuần GPU 160ms
     if (type === 'calm') {
       return runCssTransition(i, fromEl, toEl, 'fx-calm-in', null, toEl, 280);
     }
@@ -434,16 +446,28 @@
       else document.exitFullscreen();
     }
   });
+  addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'poli88-deck-key') return;
+    var k = e.data.key;
+    if (k === 'ArrowRight' || k === 'PageDown') next();
+    else if (k === 'ArrowLeft' || k === 'PageUp') prev();
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+  });
   addEventListener('click', function (e) {
     var pick = e.target.closest && e.target.closest('[data-pick]');
     if (pick && slides[cur].contains(pick)) {
       applyStep(slides[cur], parseInt(pick.getAttribute('data-pick'), 10));
       return;
     }
+    if (e.target.closest && e.target.closest('[data-no-nav], a, button, select, input, iframe')) return;
     e.clientX < innerWidth / 3 ? prev() : next();
   });
   var tx = null;
-  addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchstart', function (e) {
+    if (e.target.closest && e.target.closest('[data-no-nav], iframe')) return;
+    tx = e.touches[0].clientX;
+  }, { passive: true });
   addEventListener('touchend', function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;

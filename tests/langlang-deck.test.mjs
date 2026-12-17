@@ -240,11 +240,11 @@ test('Task 2: SVG <defs> IDs are globally unique across cast.js + props.js + sce
   }
 });
 
-test('Task 3: index.html preserves all 52 slides, Slide 3 photo, and resolves 100% of <px-art name>', () => {
+test('Task 3: index.html preserves all 55 slides, Slide 6 photo, and resolves 100% of <px-art name>', () => {
   const lib = loadPxLib();
   const html = readText('index.html');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
-  assert.equal(slides.length, 52, 'deck must preserve exact existing count of 52 <section class="slide"> elements');
+  assert.equal(slides.length, 55, 'deck must preserve exact merged count of 55 <section class="slide"> elements (Acts 1-4 + PR #2 Act 5)');
 
   assert.ok(slides[4].includes('Ba câu hỏi – Ba cửa ải'), 'Slide 5 must be Ba câu hỏi – Ba cửa ải immediately before Tang Sanzang oath slide');
   assert.ok(slides[5].includes('assets/img/s05-photo.jpeg?v=6'), 'Slide 6 real-photo 3K celestial composite must remain mounted after Ba câu hỏi');
@@ -514,13 +514,13 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
 
   const expectedMinVersions = {
     'styles.css': 13,
-    'slides.css': 34,
+    'slides.css': 35,
     'pixel/px.js': 3,
     'pixel/cast.js': 14,
     'pixel/walk.js': 4,
     'pixel/props.js': 6,
     'pixel/scenes.js': 9,
-    'deck.js': 16,
+    'deck.js': 17,
   };
 
   for (const [asset, minV] of Object.entries(expectedMinVersions)) {
@@ -554,16 +554,16 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   }
 });
 
-test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept and Act 5 is complete with zero placeholders', () => {
+test('Acts 1-4 follow unified Tây Du scroll / Bảo Kính concept and merged PR #2 Act 5 (Slides 48-55) is complete with zero placeholders', () => {
   const html = readText('index.html');
   const slidesCss = readText('slides.css');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
 
-  assert.equal(slides.length, 52, 'deck must keep exact 52 slides');
-  assert.ok(!html.includes('[team bổ sung]'), 'Slide 52 must no longer contain [team bổ sung] placeholder');
+  assert.equal(slides.length, 55, 'deck must keep exact 55 slides after integrating PR #2 Act 5');
+  assert.ok(!html.includes('[team bổ sung]'), 'deck must not contain any [team bổ sung] placeholder');
 
-  // Every non-scene content slide adopts .td-scroll (parchment Tây Du scroll) or .section (Bảo Kính gallery)
-  const tdScrollIndices = [5, 9, 10, 11, 12, 14, 15, 17, 18, 19, 28, 33, 39, 42, 43, 44, 45, 46, 47, 49, 50, 51];
+  // Every non-scene content slide in Acts 1-4 adopts .td-scroll (parchment Tây Du scroll) or .section (Bảo Kính gallery)
+  const tdScrollIndices = [5, 9, 10, 11, 12, 14, 15, 17, 18, 19, 28, 33, 39, 42, 43, 44, 45, 46, 47];
   for (const n of tdScrollIndices) {
     assert.ok(
       /<section class="slide[^"]*\btd-scroll\b/.test(slides[n - 1]),
@@ -576,18 +576,21 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
   assert.equal(sectionSlides.length, 18, 'expected 18 Act 3 Bảo Kính screenshot slides');
   assert.ok(slidesCss.includes('BẢO KÍNH 88POLI'), 'slides.css must style .section with BẢO KÍNH 88POLI Tây Du crest');
 
-  // Act 5 verification (Slides 48-52)
-  assert.ok(slides[47].includes('ll2-a5-s48-glow') && slides[47].includes('name="thai-thuong"'), 'Slide 48 must feature Hỏa Nhãn halo and Thái Thượng Lão Quân');
-  assert.ok(slides[48].includes('a5-furnace') && slides[48].includes('name="ngokhong-dung"') && slides[48].includes('NAMTD.JR'), 'Slide 49 must render NAMTD.JR Bát Quái furnace with Ngộ Không');
-  assert.ok(slides[49].includes('CẦU NỐI BRONZE') && slides[49].includes('239 gói vay LOS') && slides[49].includes('name="satang-dung"'), 'Slide 50 must show updated Bronze bridge and Sa Tăng');
-  assert.ok(slides[50].includes('data-step="1"') && slides[50].includes('data-step="2"') && slides[50].includes('data-step="3"'), 'Slide 51 must provide 3 interactive spotlight gates');
-  for (const n of [49, 50, 51, 52]) {
-    assert.ok(slides[n - 1].includes('<span class="pgno"></span>'), `Slide ${n} must use empty auto-numbered <span class="pgno"></span>`);
+  // Merged PR #2 Act 5 verification (Slides 48-55: Kiếp nạn thứ 81 + NAMTD.JR + Interactive Drill Demo + Reflection)
+  assert.ok(slides[47].includes('KIẾP NẠN THỨ 81') && slides[47].includes('name="quan-am"') && slides[47].includes('data-fx="cuon"'), 'Slide 48 must preserve Act 5 Kiếp nạn thứ 81 scroll cover with Quan Âm');
+  assert.ok(slides[48].includes('s81-scene') && slides[48].includes('80 KIẾP NẠN'), 'Slide 49 must render Kiếp nạn thứ 81 intro');
+  assert.ok(slides[49].includes('namtd-hub') && slides[49].includes('NAMTD.JR'), 'Slide 50 must render NAMTD.JR Engine architecture');
+  assert.ok(slides[50].includes('pipe6') && slides[50].includes('bi.v_phien_ban'), 'Slide 51 must show 6-step data bridge to NAMTD.JR');
+  assert.ok(slides[51].includes('assets/demo/ascore_drill_tay_du_ky.html') && slides[51].includes('data-no-nav'), 'Slide 52 must mount interactive Tây Du A_SCORE ký demo iframe with data-no-nav');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/demo/ascore_drill_tay_du_ky.html')), 'assets/demo/ascore_drill_tay_du_ky.html must exist for Slide 52 iframe');
+  assert.ok(slides[52].includes('d5-tree-panel') && slides[52].includes('Report Drill'), 'Slide 53 must present Report Drill findings');
+  assert.ok(slides[53].includes('g5-row') && slides[53].includes('name="ngokhong-dung"'), 'Slide 54 must revisit 3 câu hỏi – 3 cửa ải');
+  for (const n of [49, 50, 51, 52, 53, 54, 55]) {
+    assert.ok(/<span class="pgno"[^>]*><\/span>/.test(slides[n - 1]), `Slide ${n} must use empty auto-numbered <span class="pgno"></span>`);
   }
 
-  // Slide 52 finale reflection content & full crew
-  const s52 = slides[51];
-  assert.ok(s52.includes('s-finale') && s52.includes('ll2-a5-fin-hill'), 'Slide 52 must use sunrise Langlang .s-finale backdrop');
+  // Slide 55 reflection content
+  const s55 = slides[54];
   for (const phrase of [
     'HỒI I · DÁM THỬ',
     'HỒI II · VA VẤP',
@@ -596,10 +599,7 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
     'Module hóa hệ thống để tăng khả năng phát triển song song.',
     'Quản trị rủi ro không chỉ là ngăn điều xấu xảy ra',
   ]) {
-    assert.ok(s52.includes(phrase), `Slide 52 missing verbatim reflection text: ${phrase}`);
-  }
-  for (const member of ['co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
-    assert.ok(s52.includes(`name="${member}"`), `Slide 52 finale crew missing ${member}`);
+    assert.ok(s55.includes(phrase), `Slide 55 missing verbatim reflection text: ${phrase}`);
   }
 
   // WCAG AA contrast check on warm parchment (#F0DFB8)
@@ -681,6 +681,7 @@ test('5-tier viewer-friendly Tây Du cinema transition engine uses GPU composito
     "return 'cuon'", "return 'kinh-chieu'", "return 'may'", "return 'ban-do'", "return 'trang'",
     'makeRollerSprite', 'drawRoller', 'fx-overlay', 'runCssTransition', 'animationend',
     'is-transitioning', 'restartEntrances', 'rapid', 'stage-progress', 'setFxMode', "k === 't' || k === 'T'",
+    'notifyFrame', 'poli88-deck-key', '[data-no-nav]',
   ]) {
     assert.ok(deckJs.includes(token), `deck.js missing GPU transition engine feature: ${token}`);
   }
