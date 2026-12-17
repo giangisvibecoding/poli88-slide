@@ -514,11 +514,11 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
 
   const expectedMinVersions = {
     'styles.css': 12,
-    'slides.css': 33,
+    'slides.css': 34,
     'pixel/px.js': 3,
     'pixel/cast.js': 14,
     'pixel/walk.js': 4,
-    'pixel/props.js': 5,
+    'pixel/props.js': 6,
     'pixel/scenes.js': 8,
     'deck.js': 15,
   };
@@ -539,7 +539,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
     'px.js': 3,
     'cast.js': 14,
     'walk.js': 4,
-    'props.js': 5,
+    'props.js': 6,
     'scenes.js': 8,
   };
   for (const [asset, minV] of Object.entries(catalogAssets)) {
@@ -631,12 +631,16 @@ test('Act 1 & Act 2 animated scenes (Slides 3, 4, 8) feature cinema scenery laye
     assert.ok(s3Svg.includes(cls), `canh-tay-tien (Slide 3) missing cinema layer class ${cls}`);
   }
 
-  // Slide 4: canh-kinh-thu upgraded scenery + scattering papers
+  // Slide 4: canh-kinh-thu upgraded scenery + scattering papers + imperial jade-brocade scroll
   const s4Svg = lib['canh-kinh-thu'].svg;
   for (const cls of ['sun-halo', 'sun-ray', 'crane-glide', 'mist-drift', 'tree-sway', 'paper-drift', 'mote-float', 'leaf-stream', 'grass-a']) {
     assert.ok(s4Svg.includes(cls), `canh-kinh-thu (Slide 4) missing cinema layer class ${cls}`);
   }
   assert.ok(s4Svg.includes('ll2-sc-ck-riv'), 'canh-kinh-thu (Slide 4) must include shimmering valley river gradient');
+  const s4 = slides[3];
+  for (const tok of ['scroll-kicker', 'scroll-seal', 'scroll-scatter-pill', 'scroll-card', 'Văn bản một chốn', 'Excel một phương', 'Mỗi bản ghi một kiểu', 'Dữ liệu lại ở một cõi']) {
+    assert.ok(s4.includes(tok), `Slide 4 imperial scroll missing ${tok}`);
+  }
 
   // Slide 8: 7-layer parallax scene + marching order (Lợn → Đường Tăng → Sa Tăng → Khỉ vác cờ)
   const s8 = slides[7];
