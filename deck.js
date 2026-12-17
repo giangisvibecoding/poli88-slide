@@ -384,6 +384,15 @@
     for (var j = 0; j < FX_CLASSES.length; j++) el.classList.remove(FX_CLASSES[j]);
   }
 
+  // báo cho demo trong iframe biết slide vừa hiện
+  function notifyFrame(s) {
+    var fr = s.querySelector('iframe');
+    if (!fr) return;
+    requestAnimationFrame(function () {
+      try { fr.contentWindow && fr.contentWindow.postMessage({ type: 'poli88-slide-shown' }, '*'); } catch (err) {}
+    });
+  }
+
   function show(i, instant) {
     if (instant) stage.classList.add('instant');
     applyStep(slides[cur], 0);
@@ -393,6 +402,7 @@
     applyStep(slides[cur], startStepOf(slides[cur]));
     restart(slides[cur]);
     updateProgress(cur);
+    notifyFrame(slides[cur]);
     if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('instant'); }); });
   }
 
@@ -404,6 +414,7 @@
     applyStep(slides[cur], startStepOf(slides[cur]));
     restart(slides[cur]);
     updateProgress(cur);
+    notifyFrame(slides[cur]);
   }
 
   function finishRun() {
@@ -614,16 +625,28 @@
       else document.exitFullscreen();
     }
   });
+  addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'poli88-deck-key') return;
+    var k = e.data.key;
+    if (k === 'ArrowRight' || k === 'PageDown') next();
+    else if (k === 'ArrowLeft' || k === 'PageUp') prev();
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+  });
   addEventListener('click', function (e) {
     var pick = e.target.closest && e.target.closest('[data-pick]');
     if (pick && slides[cur].contains(pick)) {
       applyStep(slides[cur], parseInt(pick.getAttribute('data-pick'), 10));
       return;
     }
+    if (e.target.closest && e.target.closest('[data-no-nav], a, button, select, input, iframe')) return;
     e.clientX < innerWidth / 3 ? prev() : next();
   });
   var tx = null;
-  addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchstart', function (e) {
+    if (e.target.closest && e.target.closest('[data-no-nav], iframe')) return;
+    tx = e.touches[0].clientX;
+  }, { passive: true });
   addEventListener('touchend', function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
