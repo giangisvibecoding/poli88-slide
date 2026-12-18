@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=13">
-  <link rel="stylesheet" href="slides.css?v=44">
+  <link rel="stylesheet" href="slides.css?v=45">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=17"></script>
@@ -3335,13 +3335,199 @@
     </section>
 
     <!-- ======================================================================
-     52 · Tổng quan xu hướng 6 kỳ: Ô tô KH mới (Có đáng bận tâm không?)
+     52 · Bước 1 Screening: Tiếp nhận 3 câu hỏi chiến lược → khoanh vùng đào sâu
+     ====================================================================== -->
+    <section class="slide td-scroll act5 s-act5-screen">
+      <div class="a5-eyebrow">HỒI 5 · BƯỚC 1: SCREENING · TIẾP NHẬN CÂU HỎI CHIẾN LƯỢC</div>
+      <div class="td-eyebrow">MÔ HÌNH NAMTD.JR · ĐỊNH HƯỚNG TRƯỚC KHI KHOAN SÂU</div>
+      <h1 class="a5-h1">Screening: Từ 3 câu hỏi đến vùng đào sâu</h1>
+      <div class="a5-lead">NAMTD.JR tiếp nhận 3 câu hỏi chiến lược (Hồi 1) cùng số liệu 6 kỳ để quét bất thường &amp; khoanh vùng Drill.</div>
+      <div class="char-badge" style="left:856px;top:30px;transform:scale(.56)">
+        <px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không quét Screening Hỏa Nhãn"></px-art>
+      </div>
+
+      <!-- Cột trái: 3 câu hỏi chiến lược từ Slide 5 (Tam Quan Hồi 1) -->
+      <div class="scr-in-col anim rise" style="--d:.05s">
+        <div class="scr-col-hd in">ĐẦU VÀO · 3 CÂU HỎI CHIẾN LƯỢC</div>
+        <div class="scr-stack">
+          <div class="scr-qcard">
+            <div class="scr-qtop"><span class="scr-badge">ẢI 1 · CHÍNH SÁCH</span><span class="scr-tag">88POLI · DC08</span></div>
+            <p>“Ngày 11/9 đổi điều kiện vay ô tô KH mới thế nào?”</p>
+            <small>Khóa mốc hiệu lực, trần LTV 62% &amp; Bậc HS 1–5.</small>
+          </div>
+          <div class="scr-qcard">
+            <div class="scr-qtop"><span class="scr-badge">ẢI 2 · KINH DOANH</span><span class="scr-tag">M01 · M02 · LTV</span></div>
+            <p>“Gói vay đạt bao nhiêu % kế hoạch giải ngân?”</p>
+            <small>Quét SLHĐ, giá trị GN, LTV &amp; Ticket BQ 6 kỳ.</small>
+          </div>
+          <div class="scr-qcard">
+            <div class="scr-qtop"><span class="scr-badge">ẢI 3 · RỦI RO</span><span class="scr-tag">M03 · M06 · M07</span></div>
+            <p>“Chất lượng tín dụng đổi ra sao trước/sau 11/9?”</p>
+            <small>Đối chiếu FPD9+, RFW B0B1 &amp; % Thu đúng hạn.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luồng hạt ánh kim hội tụ vào Screening Engine -->
+      <svg class="scr-flow-in" viewBox="0 0 52 294" aria-hidden="true">
+        <path id="scr-in-p1" d="M2,49 C26,49 24,122 46,122" fill="none" stroke="#8F2D1E" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M2,49 C26,49 24,122 46,122" fill="none" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43,117 L50,122 L43,127" fill="none" stroke="#9E2F20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.4" fill="#FFE394" stroke="#8F2D1E" stroke-width="1.2">
+          <animateMotion dur="1.9s" repeatCount="indefinite" path="M2,49 C26,49 24,122 46,122"/>
+        </circle>
+
+        <path id="scr-in-p2" d="M2,148 H46" fill="none" stroke="#8F2D1E" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M2,148 H46" fill="none" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43,143 L50,148 L43,153" fill="none" stroke="#9E2F20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.4" fill="#FFE394" stroke="#8F2D1E" stroke-width="1.2">
+          <animateMotion dur="1.9s" begin="-.6s" repeatCount="indefinite" path="M2,148 H46"/>
+        </circle>
+
+        <path id="scr-in-p3" d="M2,248 C26,248 24,174 46,174" fill="none" stroke="#8F2D1E" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M2,248 C26,248 24,174 46,174" fill="none" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43,169 L50,174 L43,179" fill="none" stroke="#9E2F20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.4" fill="#FFE394" stroke="#8F2D1E" stroke-width="1.2">
+          <animateMotion dur="1.9s" begin="-1.2s" repeatCount="indefinite" path="M2,248 C26,248 24,174 46,174"/>
+        </circle>
+      </svg>
+
+      <!-- Cột giữa: Engine Screening chạy radar + bánh răng + tia quét 4 bước -->
+      <div class="scr-engine anim rise" style="--d:.12s">
+        <div class="scr-eng-head">
+          <svg class="fac-gear fac-gear-cw" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16,3 L18,6.5 A9.5,9.5 0 0 1 21.5,8 L25,6.5 L26.8,9.6 L24,12.2 A9.5,9.5 0 0 1 24.8,16 L28.5,17 L28.5,20.5 L24.5,21.2 A9.5,9.5 0 0 1 22.5,24.5 L24.5,27.8 L21.4,29.6 L19,26.8 A9.5,9.5 0 0 1 15,27 L13,30.2 L9.8,29 L10.2,25.2 A9.5,9.5 0 0 1 7.4,22.2 L3.8,23.2 L2.8,19.8 L6.2,17.8 A9.5,9.5 0 0 1 6.5,14 L3.2,11.8 L5,8.6 L8.6,9.8 A9.5,9.5 0 0 1 12,7.2 L12.4,3.4 Z" fill="#E6B325" stroke="#13281D" stroke-width="1.2"/>
+            <circle cx="16" cy="16.5" r="4" fill="#5A2218" stroke="#FFF5DA" stroke-width="1.2"/>
+          </svg>
+          <div class="scr-eng-title">
+            <small>STEP 01 · ENGINE</small>
+            <b>SCREENING NAMTD.JR</b>
+          </div>
+          <svg class="fac-gear fac-gear-ccw" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16,3 L18,6.5 A9.5,9.5 0 0 1 21.5,8 L25,6.5 L26.8,9.6 L24,12.2 A9.5,9.5 0 0 1 24.8,16 L28.5,17 L28.5,20.5 L24.5,21.2 A9.5,9.5 0 0 1 22.5,24.5 L24.5,27.8 L21.4,29.6 L19,26.8 A9.5,9.5 0 0 1 15,27 L13,30.2 L9.8,29 L10.2,25.2 A9.5,9.5 0 0 1 7.4,22.2 L3.8,23.2 L2.8,19.8 L6.2,17.8 A9.5,9.5 0 0 1 6.5,14 L3.2,11.8 L5,8.6 L8.6,9.8 A9.5,9.5 0 0 1 12,7.2 L12.4,3.4 Z" fill="#E6B325" stroke="#13281D" stroke-width="1.2"/>
+            <circle cx="16" cy="16.5" r="4" fill="#5A2218" stroke="#FFF5DA" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <div class="scr-radar-box">
+          <svg class="scr-radar-svg" viewBox="0 0 96 96" aria-hidden="true">
+            <defs>
+              <linearGradient id="ll2-a5-scr-sweep" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFE394" stop-opacity=".62"/>
+                <stop offset="100%" stop-color="#E6B325" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="ll2-a5-scr-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2D7D57" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#0C1E15" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="48" cy="48" r="44" fill="url(#ll2-a5-scr-glow)" stroke="#3B6B50" stroke-width="1.2"/>
+            <circle cx="48" cy="48" r="30" fill="none" stroke="#2D553F" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="48" cy="48" r="16" fill="none" stroke="#2D553F" stroke-width="1"/>
+            <line x1="4" y1="48" x2="92" y2="48" stroke="#234733" stroke-width="1"/>
+            <line x1="48" y1="4" x2="48" y2="92" stroke="#234733" stroke-width="1"/>
+            <g class="scr-radar-sweep">
+              <path d="M48,48 L48,4 A44,44 0 0,1 86,26 Z" fill="url(#ll2-a5-scr-sweep)"/>
+              <line x1="48" y1="48" x2="48" y2="4" stroke="#FFE394" stroke-width="1.6"/>
+            </g>
+            <!-- 6 điểm metric đang quét: xanh lá ổn/tốt, vàng hồi phục/lệch đáy, đỏ bất lợi kéo dài -->
+            <circle cx="30" cy="28" r="3.2" fill="#52D196"/>
+            <circle cx="64" cy="30" r="3.2" fill="#52D196"/>
+            <circle cx="26" cy="60" r="3.4" fill="#F2BE38"/>
+            <circle cx="60" cy="66" r="3.4" fill="#F2BE38"/>
+            <circle class="scr-blip-hot" cx="72" cy="49" r="4" fill="#FF6E5A" stroke="#FFF5DA" stroke-width="1"/>
+            <circle class="scr-blip-hot" cx="42" cy="74" r="3.8" fill="#FF6E5A" stroke="#FFF5DA" stroke-width="1" style="animation-delay:-.75s"/>
+            <circle cx="48" cy="48" r="3.2" fill="#FFE394" stroke="#13281D" stroke-width="1"/>
+          </svg>
+
+          <div class="scr-meta">
+            <div class="scr-meta-line">Nguồn: <b>Gold T11 · 6 kỳ</b></div>
+            <div class="scr-meta-line">Nền: <b>18 kỳ P10–P90</b></div>
+            <div class="scr-meta-line">Luật: <b>88POLI 11/9</b></div>
+            <span class="scr-status"><i class="bn-dot"></i>ĐANG QUÉT 6 CHỈ SỐ</span>
+          </div>
+        </div>
+
+        <div class="scr-steps">
+          <div class="scr-scan-beam"></div>
+          <div class="scr-step scr-step-pulse"><i>01</i><b>Nạp 3 câu hỏi &amp; mốc luật 11/9</b></div>
+          <div class="scr-step scr-step-pulse" style="animation-delay:-.9s"><i>02</i><b>Quét 6 kỳ trên dải P10–P90</b></div>
+          <div class="scr-step scr-step-pulse" style="animation-delay:-1.8s"><i>03</i><b>Tách biến động Rate &amp; Mix</b></div>
+          <div class="scr-step scr-step-pulse" style="animation-delay:-2.7s"><i>04</i><b>Chốt 3 vùng nóng giao Drill</b></div>
+        </div>
+      </div>
+
+      <!-- Luồng hạt ánh kim tỏa ra 3 vùng chuẩn bị đào sâu -->
+      <svg class="scr-flow-out" viewBox="0 0 52 294" aria-hidden="true">
+        <path d="M4,122 C28,122 26,49 46,49" fill="none" stroke="#8F2D1E" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M4,122 C28,122 26,49 46,49" fill="none" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43,44 L50,49 L43,54" fill="none" stroke="#9E2F20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.4" fill="#FFE394" stroke="#8F2D1E" stroke-width="1.2">
+          <animateMotion dur="1.9s" repeatCount="indefinite" path="M4,122 C28,122 26,49 46,49"/>
+        </circle>
+
+        <path d="M4,148 H46" fill="none" stroke="#8F2D1E" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M4,148 H46" fill="none" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43,143 L50,148 L43,153" fill="none" stroke="#9E2F20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.4" fill="#FFE394" stroke="#8F2D1E" stroke-width="1.2">
+          <animateMotion dur="1.9s" begin="-.6s" repeatCount="indefinite" path="M4,148 H46"/>
+        </circle>
+
+        <path d="M4,174 C28,174 26,248 46,248" fill="none" stroke="#8F2D1E" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="anim flow" d="M4,174 C28,174 26,248 46,248" fill="none" stroke="#E6B325" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43,243 L50,248 L43,253" fill="none" stroke="#9E2F20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle r="3.4" fill="#FFE394" stroke="#8F2D1E" stroke-width="1.2">
+          <animateMotion dur="1.9s" begin="-1.2s" repeatCount="indefinite" path="M4,174 C28,174 26,248 46,248"/>
+        </circle>
+      </svg>
+
+      <!-- Cột phải: 3 vùng chuẩn bị đào sâu (Focus Zones) giao cho Adaptive Drill -->
+      <div class="scr-out-col anim rise" style="--d:.20s">
+        <div class="scr-col-hd out">ĐẦU RA · 3 VÙNG CHUẨN BỊ ĐÀO SÂU</div>
+        <div class="scr-stack">
+          <div class="scr-zcard">
+            <div class="scr-ztop"><span class="scr-zbadge">VÙNG 1 · ẢI 1</span><span class="scr-zprio">KHOAN SÂU</span></div>
+            <b>Cơ cấu A-Score &amp; Bậc HS</b>
+            <small>Quét dịch chuyển hạng <b>D, E → B, C</b> &amp; siết Bậc 4–5.</small>
+          </div>
+          <div class="scr-zcard warn">
+            <div class="scr-ztop"><span class="scr-zbadge">VÙNG 2 · ẢI 2</span><span class="scr-zprio">LỆCH ĐÁY</span></div>
+            <b>LTV &amp; Ticket lệch đáy</b>
+            <small>GN <b>248 tỷ</b>, nhưng LTV <b>34,0%</b> (z=−4,6) &amp; Ticket <b>114,9tr</b>.</small>
+          </div>
+          <div class="scr-zcard hot">
+            <div class="scr-ztop"><span class="scr-zbadge">VÙNG 3 · ẢI 3</span><span class="scr-zprio"><i class="bn-dot"></i>ƯU TIÊN 1</span></div>
+            <b>% Thu đúng hạn &amp; nợ cũ/mới</b>
+            <small>M03 <b>84,6%</b> (&lt; 85,3%); tách <b>FPD9+ mới</b> vs <b>M07 nợ cũ</b>.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh định hướng cuối slide -->
+      <div class="scr-foot anim rise" style="--d:.28s">
+        <span class="scr-fbadge">ĐỊNH HƯỚNG DRILL</span>
+        <div class="scr-ftext">Không khoan mù: Screening chốt đúng <b>3 vùng</b> từ <b>3 câu hỏi chiến lược</b>, tiếp theo xem 6 biểu đồ quét tổng quan.</div>
+        <span class="scr-fnext">Tổng quan 6 kỳ →</span>
+      </div>
+
+      <ol class="journey">
+        <li>Lên đường</li>
+        <li>Lập đoàn</li>
+        <li>Luyện phép</li>
+        <li>Trao bản đồ</li>
+        <li class="on">Kiếp nạn 81</li>
+      </ol>
+      <span class="pgno"></span>
+    </section>
+
+    <!-- ======================================================================
+     53 · Bước 1 Screening · Tổng quan xu hướng 6 kỳ: Ô tô KH mới
      ====================================================================== -->
     <section class="slide td-scroll act5 s-act5-trend">
-      <div class="a5-eyebrow">HỒI 5 · TỔNG QUAN XU HƯỚNG TRƯỚC KHI DRILL</div>
-      <div class="td-eyebrow">TỔNG QUAN CÁC THÔNG SỐ · Ô TÔ KHÁCH HÀNG MỚI</div>
-      <h1 class="a5-h1">Tổng quan xu hướng: Có đáng bận tâm?</h1>
-      <div class="a5-lead">Đặt xu hướng 6 kỳ trên dải nền 18 kỳ (P10–P90) &amp; mốc tham chiếu QTRR trước khi khoan sâu.</div>
+      <div class="a5-eyebrow">HỒI 5 · BƯỚC 1: SCREENING · TỔNG QUAN XU HƯỚNG 6 KỲ</div>
+      <div class="td-eyebrow">KẾT QUẢ QUÉT SCREENING · Ô TÔ KHÁCH HÀNG MỚI</div>
+      <h1 class="a5-h1">Screening tổng quan: Có đáng bận tâm?</h1>
+      <div class="a5-lead">Quét 6 chỉ số theo 3 câu hỏi chiến lược trên dải nền 18 kỳ (P10–P90) &amp; mốc tham chiếu QTRR.</div>
 
       <div class="tr-legend">
         <span><i class="l-cur"></i>6 kỳ</span>
@@ -3352,44 +3538,44 @@
 
       <div class="tr-grid">
         <article class="tr-card anim rise" style="--d:.05s">
-          <div class="tr-head"><div class="tr-title"><b>SLHĐ giải ngân (M01)</b><small>Số hợp đồng mở mới</small></div><span class="tr-dir up">↑ tốt</span></div>
+          <div class="tr-head"><div class="tr-title"><b>SLHĐ giải ngân (M01)</b><small>Số hợp đồng mở mới</small></div><div class="tr-badges"><span class="tr-qtag">Ải 2</span><span class="tr-dir up">↑ tốt</span></div></div>
           <svg class="tr-svg" viewBox="0 0 264 74" aria-hidden="true"><line x1="36" y1="58.0" x2="256" y2="58.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="60.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">1.949</text><line x1="36" y1="35.0" x2="256" y2="35.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="37.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">2.104</text><line x1="36" y1="12.0" x2="256" y2="12.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="14.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">2.259</text><line x1="166.4" y1="10" x2="166.4" y2="60" stroke="#B53326" stroke-width="1" stroke-dasharray="2.5 2.5" opacity=".58"/><text x="166.4" y="7.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B53326">11/9</text><line x1="36" y1="37.2" x2="256" y2="37.2" stroke="#8F8370" stroke-width="1.4" stroke-dasharray="4 2.5"/><polyline points="38.0,52.7 80.8,32.5 123.6,45.7 166.4,48.5 209.2,17.3 252.0,30.4" fill="none" stroke="#1F5C3F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.0" cy="52.7" r="2.1" fill="#1F5C3F"/><circle cx="80.8" cy="32.5" r="2.1" fill="#1F5C3F"/><circle cx="123.6" cy="45.7" r="2.1" fill="#1F5C3F"/><circle cx="166.4" cy="48.5" r="2.1" fill="#1F5C3F"/><circle cx="209.2" cy="17.3" r="2.1" fill="#1F5C3F"/><circle cx="252.0" cy="30.4" r="3.5" fill="#1F5C3F" stroke="#FFFDF7" stroke-width="1.2"/><text x="38.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T6</text><text x="80.8" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T7</text><text x="123.6" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T8</text><text x="166.4" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T9</text><text x="209.2" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T10</text><text x="252.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T11</text></svg>
           <div class="tr-foot"><span class="tr-pill good">Cải thiện</span><span class="tr-val"><b>T = 2.135</b> · TB3 2.089</span></div>
         </article>
         <article class="tr-card anim rise" style="--d:.10s">
-          <div class="tr-head"><div class="tr-title"><b>Giá trị giải ngân (M02)</b><small>Tổng tiền giải ngân</small></div><span class="tr-dir up">↑ tốt</span></div>
+          <div class="tr-head"><div class="tr-title"><b>Giá trị giải ngân (M02)</b><small>Tổng tiền giải ngân</small></div><div class="tr-badges"><span class="tr-qtag">Ải 2</span><span class="tr-dir up">↑ tốt</span></div></div>
           <svg class="tr-svg" viewBox="0 0 264 74" aria-hidden="true"><rect x="36" y="19.7" width="220" height="33.0" fill="#D7C089" opacity=".38" rx="1"/><line x1="36" y1="58.0" x2="256" y2="58.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="60.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">160</text><line x1="36" y1="35.0" x2="256" y2="35.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="37.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">214</text><line x1="36" y1="12.0" x2="256" y2="12.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="14.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">268</text><line x1="166.4" y1="10" x2="166.4" y2="60" stroke="#B53326" stroke-width="1" stroke-dasharray="2.5 2.5" opacity=".58"/><text x="166.4" y="7.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B53326">11/9</text><polyline points="38.0,19.9 80.8,19.1 123.6,24.7 166.4,24.6 209.2,17.3 252.0,20.5" fill="none" stroke="#1F5C3F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.0" cy="19.9" r="2.1" fill="#1F5C3F"/><circle cx="80.8" cy="19.1" r="2.1" fill="#1F5C3F"/><circle cx="123.6" cy="24.7" r="2.1" fill="#1F5C3F"/><circle cx="166.4" cy="24.6" r="2.1" fill="#1F5C3F"/><circle cx="209.2" cy="17.3" r="2.1" fill="#1F5C3F"/><circle cx="252.0" cy="20.5" r="3.5" fill="#1F5C3F" stroke="#FFFDF7" stroke-width="1.2"/><text x="38.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T6</text><text x="80.8" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T7</text><text x="123.6" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T8</text><text x="166.4" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T9</text><text x="209.2" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T10</text><text x="252.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T11</text></svg>
           <div class="tr-foot"><span class="tr-pill good">Cải thiện</span><span class="tr-val"><b>T = 248,1 tỷ</b> · P10–90: 172–250 tỷ</span></div>
         </article>
         <article class="tr-card anim rise" style="--d:.15s">
-          <div class="tr-head"><div class="tr-title"><b>%FPD9+ (M06 · cohort)</b><small>Trễ hạn kỳ đầu ≥9 ngày</small></div><span class="tr-dir dn">↓ tốt</span></div>
+          <div class="tr-head"><div class="tr-title"><b>%FPD9+ (M06 · cohort)</b><small>Trễ hạn kỳ đầu ≥9 ngày</small></div><div class="tr-badges"><span class="tr-qtag">Ải 3</span><span class="tr-dir dn">↓ tốt</span></div></div>
           <svg class="tr-svg" viewBox="0 0 264 74" aria-hidden="true"><rect x="36" y="26.2" width="220" height="25.2" fill="#D7C089" opacity=".38" rx="1"/><line x1="36" y1="58.0" x2="256" y2="58.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="60.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">0,55%</text><line x1="36" y1="35.0" x2="256" y2="35.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="37.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">1,01%</text><line x1="36" y1="12.0" x2="256" y2="12.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="14.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">1,48%</text><line x1="209.2" y1="10" x2="209.2" y2="60" stroke="#B53326" stroke-width="1" stroke-dasharray="2.5 2.5" opacity=".58"/><text x="209.2" y="7.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B53326">11/9</text><line x1="36" y1="35.5" x2="256" y2="35.5" stroke="#B88918" stroke-width="1.4" stroke-dasharray="4 2.5"/><polyline points="38.0,17.3 80.8,25.7 123.6,46.5 166.4,29.5 209.2,36.5 252.0,52.7" fill="none" stroke="#1F5C3F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.0" cy="17.3" r="2.1" fill="#1F5C3F"/><circle cx="80.8" cy="25.7" r="2.1" fill="#1F5C3F"/><circle cx="123.6" cy="46.5" r="2.1" fill="#1F5C3F"/><circle cx="166.4" cy="29.5" r="2.1" fill="#1F5C3F"/><circle cx="209.2" cy="36.5" r="2.1" fill="#1F5C3F"/><circle cx="252.0" cy="52.7" r="3.5" fill="#1F5C3F" stroke="#FFFDF7" stroke-width="1.2"/><text x="38.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T5</text><text x="80.8" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T6</text><text x="123.6" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T7</text><text x="166.4" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T8</text><text x="209.2" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T9</text><text x="252.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T10</text></svg>
           <div class="tr-foot"><span class="tr-pill rec">Đang hồi phục</span><span class="tr-val"><b>T = 0,65%</b> · mốc 4W 1,0%</span></div>
         </article>
         <article class="tr-card anim rise" style="--d:.20s">
-          <div class="tr-head"><div class="tr-title"><b>%RFWB0B1 (M07 · dư nợ)</b><small>Chuyển nhóm B0→B1 cuối kỳ</small></div><span class="tr-dir dn">↓ tốt</span></div>
+          <div class="tr-head"><div class="tr-title"><b>%RFWB0B1 (M07 · dư nợ)</b><small>Chuyển nhóm B0→B1 cuối kỳ</small></div><div class="tr-badges"><span class="tr-qtag">Ải 3</span><span class="tr-dir dn">↓ tốt</span></div></div>
           <svg class="tr-svg" viewBox="0 0 264 74" aria-hidden="true"><rect x="36" y="17.3" width="220" height="35.4" fill="#D7C089" opacity=".38" rx="1"/><line x1="36" y1="58.0" x2="256" y2="58.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="60.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">1,32%</text><line x1="36" y1="35.0" x2="256" y2="35.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="37.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">1,72%</text><line x1="36" y1="12.0" x2="256" y2="12.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="14.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">2,12%</text><line x1="166.4" y1="10" x2="166.4" y2="60" stroke="#B53326" stroke-width="1" stroke-dasharray="2.5 2.5" opacity=".58"/><text x="166.4" y="7.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B53326">11/9</text><polyline points="38.0,29.4 80.8,36.9 123.6,29.6 166.4,39.4 209.2,27.7 252.0,20.8" fill="none" stroke="#1F5C3F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.0" cy="29.4" r="2.1" fill="#1F5C3F"/><circle cx="80.8" cy="36.9" r="2.1" fill="#1F5C3F"/><circle cx="123.6" cy="29.6" r="2.1" fill="#1F5C3F"/><circle cx="166.4" cy="39.4" r="2.1" fill="#1F5C3F"/><circle cx="209.2" cy="27.7" r="2.1" fill="#1F5C3F"/><circle cx="252.0" cy="20.8" r="3.5" fill="#1F5C3F" stroke="#FFFDF7" stroke-width="1.2"/><text x="38.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T6</text><text x="80.8" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T7</text><text x="123.6" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T8</text><text x="166.4" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T9</text><text x="209.2" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T10</text><text x="252.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T11</text></svg>
           <div class="tr-foot"><span class="tr-pill flat">Ổn định</span><span class="tr-val"><b>T = 1,97%</b> · P10–90: 1,41–2,03%</span></div>
         </article>
         <article class="tr-card anim rise" style="--d:.25s">
-          <div class="tr-head"><div class="tr-title"><b>%B1daily (ROLL)</b><small>Trượt nợ B1 theo ngày</small></div><span class="tr-dir dn">↓ tốt</span></div>
+          <div class="tr-head"><div class="tr-title"><b>%B1daily (ROLL)</b><small>Trượt nợ B1 theo ngày</small></div><div class="tr-badges"><span class="tr-qtag">Ải 3</span><span class="tr-dir dn">↓ tốt</span></div></div>
           <svg class="tr-svg" viewBox="0 0 264 74" aria-hidden="true"><rect x="36" y="17.3" width="220" height="35.4" fill="#D7C089" opacity=".38" rx="1"/><line x1="36" y1="58.0" x2="256" y2="58.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="60.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">10,9%</text><line x1="36" y1="35.0" x2="256" y2="35.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="37.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">13,6%</text><line x1="36" y1="12.0" x2="256" y2="12.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="14.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">16,4%</text><line x1="166.4" y1="10" x2="166.4" y2="60" stroke="#B53326" stroke-width="1" stroke-dasharray="2.5 2.5" opacity=".58"/><text x="166.4" y="7.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B53326">11/9</text><polyline points="38.0,24.5 80.8,30.3 123.6,19.3 166.4,39.1 209.2,32.4 252.0,30.3" fill="none" stroke="#1F5C3F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.0" cy="24.5" r="2.1" fill="#1F5C3F"/><circle cx="80.8" cy="30.3" r="2.1" fill="#1F5C3F"/><circle cx="123.6" cy="19.3" r="2.1" fill="#1F5C3F"/><circle cx="166.4" cy="39.1" r="2.1" fill="#1F5C3F"/><circle cx="209.2" cy="32.4" r="2.1" fill="#1F5C3F"/><circle cx="252.0" cy="30.3" r="3.5" fill="#1F5C3F" stroke="#FFFDF7" stroke-width="1.2"/><text x="38.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T6</text><text x="80.8" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T7</text><text x="123.6" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T8</text><text x="166.4" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T9</text><text x="209.2" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T10</text><text x="252.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T11</text></svg>
           <div class="tr-foot"><span class="tr-pill rec">Đang hồi phục</span><span class="tr-val"><b>T = 14,2%</b> · P10–90: 11,5–15,7%</span></div>
         </article>
         <article class="tr-card bad anim rise" style="--d:.30s">
-          <div class="tr-head"><div class="tr-title"><b>% Thu đúng hạn (M03)</b><small>Tỷ lệ thu đúng hạn (1+2)</small></div><span class="tr-dir up">↑ tốt</span></div>
+          <div class="tr-head"><div class="tr-title"><b>% Thu đúng hạn (M03)</b><small>Tỷ lệ thu đúng hạn (1+2)</small></div><div class="tr-badges"><span class="tr-qtag">Ải 3</span><span class="tr-dir up">↑ tốt</span></div></div>
           <svg class="tr-svg" viewBox="0 0 264 74" aria-hidden="true"><rect x="36" y="17.3" width="220" height="21.0" fill="#E8B8A8" opacity=".38" rx="1"/><line x1="36" y1="58.0" x2="256" y2="58.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="60.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">84,1%</text><line x1="36" y1="35.0" x2="256" y2="35.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="37.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">86,4%</text><line x1="36" y1="12.0" x2="256" y2="12.0" stroke="#E6DAC0" stroke-width="0.85"/><text x="33" y="14.8" text-anchor="end" font-size="7.6" fill="#6E5A3E">88,8%</text><line x1="166.4" y1="10" x2="166.4" y2="60" stroke="#B53326" stroke-width="1" stroke-dasharray="2.5 2.5" opacity=".58"/><text x="166.4" y="7.8" text-anchor="middle" font-size="6.8" font-weight="700" fill="#B53326">11/9</text><line x1="36" y1="46.0" x2="256" y2="46.0" stroke="#B53326" stroke-width="1.4" stroke-dasharray="4 2.5"/><polyline points="38.0,31.1 80.8,18.6 123.6,20.0 166.4,39.1 209.2,43.5 252.0,52.7" fill="none" stroke="#B53326" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.0" cy="31.1" r="2.1" fill="#B53326"/><circle cx="80.8" cy="18.6" r="2.1" fill="#B53326"/><circle cx="123.6" cy="20.0" r="2.1" fill="#B53326"/><circle cx="166.4" cy="39.1" r="2.1" fill="#B53326"/><circle cx="209.2" cy="43.5" r="2.1" fill="#B53326"/><circle cx="252.0" cy="52.7" r="3.5" fill="#B53326" stroke="#FFFDF7" stroke-width="1.2"/><text x="38.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T6</text><text x="80.8" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T7</text><text x="123.6" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T8</text><text x="166.4" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T9</text><text x="209.2" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T10</text><text x="252.0" y="70.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#544026">T11</text></svg>
           <div class="tr-foot"><span class="tr-pill bad">Bất lợi kéo dài</span><span class="tr-val"><b>T = 84,6%</b> · mục tiêu 85,3%</span></div>
         </article>
       </div>
 
       <div class="tr-verdict anim rise" style="--d:.36s">
-        <div class="tr-vbadge"><small>CÓ ĐÁNG BẬN TÂM?</small><b>ĐÁNG KHOAN SÂU</b></div>
+        <div class="tr-vbadge"><small>KẾT QUẢ SCREENING</small><b>CHỐT 3 VÙNG DRILL</b></div>
         <ul class="tr-vlist">
-          <li><b>Điểm sáng &amp; hồi phục:</b> Giải ngân áp đỉnh P90 (<b>248,1 tỷ</b>); <b>FPD9+</b> về <b>0,65%</b> (tốt hơn P10 &amp; mốc 4W 1,0%); <b>RFW B0B1</b> trong dải (<b>1,97%</b>).</li>
-          <li><b>Đáng khoan sâu:</b> <b>% Thu đúng hạn</b> (<b>84,6%</b>) thủng P10 (86,1%) &amp; mục tiêu Q4 (85,3%); <b>LTV BQ</b> (34,0%, z=−4,6) &amp; <b>Ticket BQ</b> (114,9tr, z=−2,2) lệch đáy → <b>cần drill nhánh gốc</b>.</li>
+          <li><b>Điểm sáng &amp; hồi phục (Ải 2–3):</b> Giải ngân áp đỉnh P90 (<b>248,1 tỷ</b>); <b>FPD9+</b> về <b>0,65%</b> (tốt hơn P10 &amp; mốc 4W 1,0%); <b>RFW B0B1</b> trong dải (<b>1,97%</b>).</li>
+          <li><b>3 Vùng giao Drill:</b> <b>Vùng 1 (Ải 1)</b> cơ cấu D, E → B, C; <b>Vùng 2 (Ải 2)</b> LTV BQ (<b>34,0%</b>, z=−4,6) &amp; Ticket (<b>114,9tr</b>, z=−2,2); <b>Vùng 3 (Ải 3)</b> % Thu đúng hạn (<b>84,6%</b> &lt; 85,3%) &amp; nợ cũ/mới.</li>
         </ul>
-        <div class="tr-next"><small>TIẾP THEO</small><b>Khoan sâu Drill →</b></div>
+        <div class="tr-next"><small>BƯỚC 2 · DRILL</small><b>Khoan theo vùng →</b></div>
       </div>
 
       <ol class="journey">
@@ -3403,13 +3589,22 @@
     </section>
 
     <!-- ======================================================================
-     53 · Tây Du A_SCORE ký · Drill trực tiếp trên slide
+     54 · Bước 2 Adaptive Drill · Tây Du A_SCORE ký theo định hướng Screening
      ====================================================================== -->
     <section class="slide td-scroll act5 s-act5-drill">
-      <div class="a5-eyebrow">HỒI 5 · TÂY DU A_SCORE KÝ · KHOAN SÂU BIẾN ĐỘNG QUANH MỐC 11/9</div>
+      <div class="a5-eyebrow">HỒI 5 · BƯỚC 2: ADAPTIVE DRILL · THEO ĐỊNH HƯỚNG SCREENING &amp; 3 CÂU HỎI</div>
+
+      <div class="drill-focus-bar">
+        <span class="dfb-label">ĐỊNH HƯỚNG DRILL TỪ SCREENING:</span>
+        <div class="dfb-chips">
+          <span class="dfb-chip"><i>Vùng 1 (Ải 1):</i> A_SCORE D/E → B/C &amp; Bậc HS</span>
+          <span class="dfb-chip"><i>Vùng 2 (Ải 2):</i> GN 248 tỷ · LTV &amp; Ticket</span>
+          <span class="dfb-chip hot"><i>Vùng 3 (Ải 3):</i> FPD9+ mới vs M07 nợ cũ</span>
+        </div>
+      </div>
 
       <div class="tdk-frame-wrap" data-no-nav>
-        <iframe class="tdk-frame" src="assets/demo/ascore_drill_tay_du_ky.html?v=4" title="Tây Du A_SCORE ký · Khoan sâu biến động Ô tô KH mới quanh mốc 11/9"></iframe>
+        <iframe class="tdk-frame" src="assets/demo/ascore_drill_tay_du_ky.html?v=5" title="Tây Du A_SCORE ký · Khoan sâu biến động Ô tô KH mới quanh mốc 11/9"></iframe>
       </div>
 
       <ol class="journey">
@@ -3423,7 +3618,7 @@
     </section>
 
     <!-- ======================================================================
-     54 · Nhận xét cốt lõi từ Report Drill quanh mốc 11/9 (Bullet Points)
+     55 · Nhận xét cốt lõi từ Report Drill quanh mốc 11/9 (Bullet Points)
      ====================================================================== -->
     <section class="slide td-scroll act5">
       <div class="a5-eyebrow">HỒI 5 · NHẬN XÉT TỪ REPORT DRILL QUANH MỐC 11/9</div>
@@ -3531,7 +3726,7 @@
     </section>
 
     <!-- ======================================================================
-     55 · Lộn lại 3 câu hỏi tại 3 cửa ải ban đầu (đối xứng Slide 05 trên Cổ Đồ)
+     56 · Lộn lại 3 câu hỏi tại 3 cửa ải ban đầu (đối xứng Slide 05 trên Cổ Đồ)
      ====================================================================== -->
     <section class="slide td-scroll act5 s-three-q-ans">
       <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 · TRẢ LỜI 3 CÂU HỎI BAN ĐẦU</div>
@@ -3612,7 +3807,7 @@
     </section>
 
     <!-- ======================================================================
-     56 · Self reflection · Bình minh Núi Lãng Lãng (Chặng cuối về đích)
+     57 · Self reflection · Bình minh Núi Lãng Lãng (Chặng cuối về đích)
      ====================================================================== -->
     <section class="slide act5 s-finale">
       <!-- Lớp 1: Cảnh nền gouache bình minh Núi Lãng Lãng với ánh nắng nhịp thở, tia nắng, sương trôi & đàn bạch hạc -->
@@ -3790,7 +3985,7 @@
     </section>
 
     <!-- ======================================================================
-     57 · Cảm ơn & Câu hỏi (Hạ màn viên mãn tại F88 Thiền Viện)
+     58 · Cảm ơn & Câu hỏi (Hạ màn viên mãn tại F88 Thiền Viện)
      ====================================================================== -->
     <section class="slide act5 s-thanks">
       <!-- Lớp 1: Cảnh nền gouache nắng sớm bình minh, F88 Thiền Viện, đàn bạch hạc & đồi cỏ -->
@@ -3977,7 +4172,7 @@
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=18"></script>
+  <script src="deck.js?v=19"></script>
 </body>
 
 </html>
