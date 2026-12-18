@@ -715,7 +715,7 @@ svg.a4g { overflow: visible; }
   filter: brightness(1.26) saturate(1.08) drop-shadow(0 0 10px rgba(46, 213, 132, .28));
 }
 .cover-eyebrow {
-  left: 58px; top: 109px;
+  left: 56px; top: 30px;
   font: 700 12px/16px var(--f-brush); font-synthesis: none; color: #F5CA69; letter-spacing: .7px; word-spacing: 1px;
   white-space: nowrap;
   text-shadow: 0 2px 8px rgba(16, 10, 4, .84);
