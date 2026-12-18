@@ -302,7 +302,7 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
 
   assert.ok(slides[0].includes('#06101E') && slides[0].includes('#0C1E33'), 'Slide 1 cover must render starry night sky gradient');
   assert.ok(slides[0].includes('ll2-cv-moon') && slides[0].includes('cv-star-a'), 'Slide 1 cover must include giant glowing moon and twinkling starfield');
-  assert.ok(/F88\s+THIỀN\s+VIỆN/i.test(slides[0]) && slides[0].includes('ll2-cv-templeglow') && slides[0].includes('ll2-cv-templehalo') && slides[0].includes('ll2-cv-troof') && slides[0].includes('ll2-cv-troad'), 'Slide 1 cover must include glowing emerald-gold F88 Thien Vien monastery and clear winding road');
+  assert.ok(/F88\s+TÀNG\s+KINH\s+CÁC/i.test(slides[0]) && slides[0].includes('TÀNG KINH CÁC') && slides[0].includes('ll2-cv-templeglow') && slides[0].includes('ll2-cv-templehalo') && slides[0].includes('ll2-cv-troof') && slides[0].includes('ll2-cv-troad'), 'Slide 1 cover must include glowing emerald-gold F88 Tang Kinh Cac pagoda and clear winding road');
   assert.ok(slides[0].includes('#FFE394') && slides[0].includes('#FCE8B2'), 'Slide 1 cover titles must use warm moonlight-honey gold (#FFE394 / #FCE8B2) on dark night sky');
   assert.ok(contrastRatio('#FFE394', '#0C1E33') >= 12, 'Slide 1 cover title #FFE394 must achieve >= 12:1 contrast on #0C1E33 night sky');
 
