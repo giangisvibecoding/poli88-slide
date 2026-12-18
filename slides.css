@@ -1959,7 +1959,7 @@ svg.a4g { overflow: visible; }
   font: 700 11px/14px var(--f-body); letter-spacing: 1.3px; color: #8F2D1E;
 }
 .thx-title-row {
-  left: 48px; top: 112px; z-index: 6;
+  left: 48px; top: 96px; z-index: 6;
   display: flex; align-items: center; gap: 14px;
 }
 .thx-title {
@@ -1969,11 +1969,11 @@ svg.a4g { overflow: visible; }
 }
 .thx-stamp { position: relative !important; width: 32px; height: 32px; flex: none; transform: rotate(-4deg); }
 .thx-sub {
-  left: 50px; top: 170px; width: 478px; z-index: 6;
+  left: 50px; top: 156px; width: 478px; z-index: 6;
   font: 600 13.8px/19px var(--f-body); color: #173B2A;
 }
 .thx-qa {
-  left: 48px; top: 222px; width: 480px; height: 262px; border-radius: 12px; padding: 14px 16px;
+  left: 48px; top: 212px; width: 480px; height: 268px; border-radius: 12px; padding: 14px 16px;
   background: linear-gradient(165deg, #1D4330 0%, #122A1E 100%);
   border: 1.8px solid #E6B325;
   box-shadow: 0 10px 24px rgba(21, 59, 40, .24);
