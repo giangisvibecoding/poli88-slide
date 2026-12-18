@@ -189,7 +189,8 @@
     return el.classList.contains('s-roadmap-map') ||
            el.classList.contains('s-scale-td') ||
            el.classList.contains('s-act5-furnace') ||
-           el.classList.contains('s-act5-bridge');
+           el.classList.contains('s-act5-bridge') ||
+           el.classList.contains('s-act5-screen');
   }
   function fxType(fromEl, toEl) {
     if (!toEl) return 'trang';
