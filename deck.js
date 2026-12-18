@@ -11,12 +11,15 @@
   var stage = document.getElementById('stage');
   var hud = document.getElementById('hud');
   var slides = [].slice.call(stage.querySelectorAll('.slide'));
-  var cur = 0, hudT;
+  var cur = 0, hudT, stageScale = 1;
 
   // auto page numbers: <span class="pgno"></span> shows the slide's number if left empty
   slides.forEach(function (s, i) {
     s.dataset.n = i + 1;
-    s.querySelectorAll('.pgno:empty').forEach(function (el) { el.textContent = String(i + 1).padStart(2, '0'); });
+    s.querySelectorAll('.pgno:empty').forEach(function (el) {
+      el.setAttribute('data-auto-pgno', '1');
+      el.textContent = String(i + 1).padStart(2, '0');
+    });
   });
 
   // Thanh tiến trình hành trình 2.5px siêu mảnh ở đáy sân khấu
@@ -34,6 +37,7 @@
 
   function fit() {
     var s = Math.min(innerWidth / W, innerHeight / H);
+    stageScale = s || 1;
     stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
 
@@ -257,6 +261,7 @@
   }
 
   function show(i, instant) {
+    if (typeof onSlideExit === 'function') onSlideExit();
     if (instant) stage.classList.add('instant');
     applyStep(slides[cur], 0);
     slides[cur].classList.remove('on');
@@ -284,6 +289,7 @@
   }
 
   function activateTarget(i, fromEl) {
+    if (typeof onSlideExit === 'function') onSlideExit();
     applyStep(fromEl, 0);
     fromEl.classList.remove('on');
     cur = i;
@@ -430,11 +436,658 @@
     go(at() - 1);
   }
 
+  /* ========================================================================
+     CHẾ ĐỘ SỬA TRỰC TIẾP (phím E): sửa text & kéo di chuyển các layer khối
+     ======================================================================== */
+  var STORAGE_KEY = 'poli88_slide_edits_v1';
+  var INLINE_TAGS = { B: 1, STRONG: 1, EM: 1, I: 1, U: 1, SMALL: 1, CODE: 1, BR: 1 };
+  var SVG_NON_TEXT = {
+    IMG: 1, SVG: 1, 'PX-ART': 1, IFRAME: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1, SELECT: 1, OPTION: 1,
+    PATH: 1, G: 1, CIRCLE: 1, RECT: 1, LINE: 1, POLYLINE: 1, POLYGON: 1, USE: 1, TEXT: 1, TSPAN: 1,
+  };
+  var editMode = false;
+  var selectedLayer = null;
+  var hoverLayer = null;
+  var activeTextEl = null;
+  var textBeforeEdit = '';
+  var dragState = null;
+  var undoStack = [];
+  var origState = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var editsStore = {};
+
+  function loadEdits() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      editsStore = raw ? JSON.parse(raw) : {};
+      if (!editsStore || typeof editsStore !== 'object') editsStore = {};
+    } catch (err) {
+      editsStore = {};
+    }
+  }
+  function saveEdits() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(editsStore)); } catch (err) {}
+  }
+
+  function ensureSlideBucket(slideIdx) {
+    var k = String(slideIdx);
+    if (!editsStore[k]) editsStore[k] = { moves: {}, texts: {} };
+    if (!editsStore[k].moves) editsStore[k].moves = {};
+    if (!editsStore[k].texts) editsStore[k].texts = {};
+    return editsStore[k];
+  }
+
+  function ensureOrig(el) {
+    if (!el || !origState || origState.has(el)) return;
+    origState.set(el, {
+      hasStyle: el.hasAttribute('style'),
+      style: el.getAttribute('style') || '',
+      html: el.innerHTML,
+      wasAutoPgno: el.getAttribute('data-auto-pgno') === '1',
+    });
+  }
+
+  function getNodePath(el, slide) {
+    var parts = [];
+    var node = el;
+    while (node && node !== slide) {
+      var parent = node.parentElement;
+      if (!parent) return null;
+      var idx = Array.prototype.indexOf.call(parent.children, node);
+      if (idx < 0) return null;
+      parts.unshift(idx);
+      node = parent;
+    }
+    return node === slide && parts.length ? parts.join('>') : null;
+  }
+
+  function resolveNodePath(slide, pathStr) {
+    if (!slide || !pathStr) return null;
+    var parts = String(pathStr).split('>');
+    var node = slide;
+    for (var j = 0; j < parts.length; j++) {
+      var idx = parseInt(parts[j], 10);
+      if (isNaN(idx) || !node.children || idx < 0 || idx >= node.children.length) return null;
+      node = node.children[idx];
+    }
+    return node;
+  }
+
+  function applyMoveRecord(el, rec) {
+    if (!el || !rec) return;
+    ensureOrig(el);
+    if (rec.pos) el.style.position = rec.pos;
+    el.style.left = rec.left + 'px';
+    el.style.top = rec.top + 'px';
+    if (rec.autoRight) el.style.right = 'auto';
+    if (rec.autoBottom) el.style.bottom = 'auto';
+  }
+
+  function applyTextRecord(el, html) {
+    if (!el || typeof html !== 'string') return;
+    ensureOrig(el);
+    el.innerHTML = html;
+    if (el.classList && el.classList.contains('pgno')) el.removeAttribute('data-auto-pgno');
+  }
+
+  function applySavedEdits() {
+    loadEdits();
+    Object.keys(editsStore).forEach(function (k) {
+      var slideIdx = parseInt(k, 10);
+      var slide = slides[slideIdx];
+      var bucket = editsStore[k];
+      if (!slide || !bucket) return;
+      if (bucket.texts) {
+        Object.keys(bucket.texts)
+          .sort(function (a, b) { return a.length - b.length; })
+          .forEach(function (path) {
+            applyTextRecord(resolveNodePath(slide, path), bucket.texts[path]);
+          });
+      }
+      if (bucket.moves) {
+        Object.keys(bucket.moves).forEach(function (path) {
+          applyMoveRecord(resolveNodePath(slide, path), bucket.moves[path]);
+        });
+      }
+    });
+  }
+
+  function isBackdropLayer(el, slide) {
+    if (!el || el === slide) return true;
+    if (el.classList.contains('bgimg') || el.classList.contains('kinh-brocade') ||
+        el.classList.contains('kinh-roller') || el.classList.contains('finale-footer')) return true;
+    var tag = (el.tagName || '').toUpperCase();
+    if (el.parentElement === slide && tag === 'SVG' &&
+        el.offsetWidth >= 940 && el.offsetHeight >= 520 &&
+        Math.abs(el.offsetLeft) <= 10 && Math.abs(el.offsetTop) <= 10) return true;
+    return false;
+  }
+
+  function resolveMovableLayer(target, slide, allowInner) {
+    if (!target || !slide || !slide.contains(target) || target === slide) return null;
+    if (target.closest && target.closest('#edit-toolbar')) return null;
+
+    var svgRoot = target.closest && target.closest('svg');
+    if (svgRoot && slide.contains(svgRoot)) target = svgRoot;
+    var pxRoot = target.closest && target.closest('px-art');
+    if (pxRoot && slide.contains(pxRoot)) target = pxRoot;
+
+    while (target && target !== slide) {
+      var tag = (target.tagName || '').toUpperCase();
+      if (!INLINE_TAGS[tag] || (tag === 'SMALL' && getComputedStyle(target).display !== 'inline')) break;
+      target = target.parentElement;
+    }
+    if (!target || target === slide || isBackdropLayer(target, slide)) return null;
+
+    var wrapBadge = target.closest && target.closest('.char-badge, .s81-drifter');
+    if (wrapBadge && slide.contains(wrapBadge)) target = wrapBadge;
+
+    if (allowInner) return isBackdropLayer(target, slide) ? null : target;
+
+    var tagUp = (target.tagName || '').toUpperCase();
+    if ((tagUp === 'PX-ART' || target.classList.contains('horse-tether')) &&
+        target.parentElement && target.parentElement.matches('.thx-crew, .finale-crew, .s81-canvas')) {
+      return target;
+    }
+
+    while (target.parentElement && target.parentElement !== slide) {
+      target = target.parentElement;
+    }
+    return isBackdropLayer(target, slide) ? null : target;
+  }
+
+  function resolveEditableText(target, slide) {
+    if (!target || !slide || !slide.contains(target) || target === slide) return null;
+    if (target.closest && (target.closest('svg') || target.closest('px-art'))) return null;
+    var el = target;
+    while (el && el !== slide) {
+      var tag = (el.tagName || '').toUpperCase();
+      if (SVG_NON_TEXT[tag] || isBackdropLayer(el, slide)) return null;
+      if (INLINE_TAGS[tag] && (tag !== 'SMALL' || getComputedStyle(el).display === 'inline')) {
+        el = el.parentElement;
+        continue;
+      }
+      if ((el.textContent || '').trim().length > 0 && !(el.querySelector && el.querySelector('iframe, px-art'))) {
+        return el;
+      }
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function describeLayer(el) {
+    if (!el) return 'Kéo khối · Nhấp đúp chữ · Alt+Click khối con';
+    var tag = (el.tagName || '').toLowerCase();
+    var cls = typeof el.className === 'string'
+      ? el.className.split(/\s+/).filter(function (c) {
+          return c && c.indexOf('edit-') !== 0 && c !== 'anim' && c !== 'rise';
+        })[0]
+      : '';
+    var name = el.getAttribute && el.getAttribute('name');
+    var label = tag + (name ? '[' + name + ']' : (cls ? '.' + cls : ''));
+    var cs = getComputedStyle(el);
+    var lx = cs.position === 'relative'
+      ? Math.round(parseFloat(el.style.left) || 0)
+      : Math.round((cs.left !== 'auto' && !isNaN(parseFloat(cs.left))) ? parseFloat(cs.left) : el.offsetLeft);
+    var ty = cs.position === 'relative'
+      ? Math.round(parseFloat(el.style.top) || 0)
+      : Math.round((cs.top !== 'auto' && !isNaN(parseFloat(cs.top))) ? parseFloat(cs.top) : el.offsetTop);
+    return label + ' (' + lx + ', ' + ty + ')';
+  }
+
+  /* ---------- Thanh công cụ Edit Mode (#edit-toolbar) ---------- */
+  var editToolbar = document.createElement('div');
+  editToolbar.id = 'edit-toolbar';
+  editToolbar.setAttribute('aria-hidden', 'true');
+  editToolbar.innerHTML =
+    '<span class="etb-badge">✎ SỬA SLIDE (E)</span>' +
+    '<span class="etb-info" id="etb-info"></span>' +
+    '<span class="etb-sep"></span>' +
+    '<button type="button" class="etb-btn" data-etb="prev" title="Slide trước (PageUp)">‹</button>' +
+    '<button type="button" class="etb-btn" data-etb="next" title="Slide sau (PageDown)">›</button>' +
+    '<button type="button" class="etb-btn" data-etb="text" title="Sửa chữ khối đang chọn (Enter)">Sửa chữ</button>' +
+    '<button type="button" class="etb-btn" data-etb="parent" title="Chọn khối cha bao ngoài ([)">Khối cha [</button>' +
+    '<button type="button" class="etb-btn" data-etb="undo" title="Hoàn tác (Ctrl+Z)">Hoàn tác</button>' +
+    '<button type="button" class="etb-btn" data-etb="reset" title="Khôi phục nguyên bản slide hiện tại">Đặt lại</button>' +
+    '<button type="button" class="etb-btn pri" data-etb="export" title="Tải file index.html đã cập nhật">Tải HTML</button>' +
+    '<button type="button" class="etb-btn close" data-etb="close" title="Thoát chế độ sửa (E / Esc)">✕</button>';
+  document.body.appendChild(editToolbar);
+
+  var etbInfo = document.getElementById('etb-info');
+  function refreshToolbar() {
+    if (!editToolbar) return;
+    if (activeTextEl) {
+      etbInfo.textContent = 'Đang gõ chữ · Esc hoặc click ngoài để lưu';
+    } else {
+      etbInfo.textContent = describeLayer(selectedLayer);
+    }
+    var undoBtn = editToolbar.querySelector('[data-etb="undo"]');
+    var parentBtn = editToolbar.querySelector('[data-etb="parent"]');
+    var textBtn = editToolbar.querySelector('[data-etb="text"]');
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (parentBtn) parentBtn.disabled = !selectedLayer || !selectedLayer.parentElement || selectedLayer.parentElement === slides[cur];
+    if (textBtn) textBtn.disabled = !selectedLayer || !resolveEditableText(selectedLayer, slides[cur]);
+  }
+
+  function setHoverLayer(el) {
+    if (hoverLayer === el) return;
+    if (hoverLayer) hoverLayer.classList.remove('edit-hover');
+    hoverLayer = el;
+    if (hoverLayer && hoverLayer !== selectedLayer) hoverLayer.classList.add('edit-hover');
+  }
+
+  function selectLayer(el) {
+    if (selectedLayer === el) { refreshToolbar(); return; }
+    if (selectedLayer) selectedLayer.classList.remove('edit-selected');
+    selectedLayer = el;
+    if (selectedLayer) {
+      selectedLayer.classList.remove('edit-hover');
+      selectedLayer.classList.add('edit-selected');
+    }
+    refreshToolbar();
+  }
+
+  function startTextEdit(el) {
+    if (!el || activeTextEl === el) return;
+    stopTextEdit();
+    ensureOrig(el);
+    selectLayer(el);
+    activeTextEl = el;
+    textBeforeEdit = el.innerHTML;
+    el.classList.add('edit-typing');
+    el.setAttribute('contenteditable', 'true');
+    el.setAttribute('spellcheck', 'false');
+    el.focus();
+    refreshToolbar();
+  }
+
+  function stopTextEdit() {
+    if (!activeTextEl) return;
+    var el = activeTextEl;
+    var slide = el.closest('.slide') || slides[cur];
+    var slideIdx = slides.indexOf(slide);
+    var after = el.innerHTML;
+    el.classList.remove('edit-typing');
+    el.removeAttribute('contenteditable');
+    el.removeAttribute('spellcheck');
+    activeTextEl = null;
+
+    if (after !== textBeforeEdit && slideIdx >= 0) {
+      if (el.classList && el.classList.contains('pgno')) el.removeAttribute('data-auto-pgno');
+      var path = getNodePath(el, slide);
+      if (path) {
+        var bucket = ensureSlideBucket(slideIdx);
+        var prevRec = bucket.texts.hasOwnProperty(path) ? bucket.texts[path] : null;
+        bucket.texts[path] = after;
+        saveEdits();
+        undoStack.push({
+          type: 'text', slideIdx: slideIdx, path: path,
+          prev: prevRec, prevLive: textBeforeEdit, next: after,
+        });
+        if (undoStack.length > 80) undoStack.shift();
+      }
+    }
+    refreshToolbar();
+  }
+
+  function onSlideExit() {
+    stopTextEdit();
+    setHoverLayer(null);
+    selectLayer(null);
+  }
+
+  function setEditMode(on, quiet) {
+    on = !!on;
+    if (editMode === on) return;
+    editMode = on;
+    document.body.classList.toggle('edit-mode', editMode);
+    editToolbar.setAttribute('aria-hidden', editMode ? 'false' : 'true');
+    if (!editMode) {
+      stopTextEdit();
+      setHoverLayer(null);
+      selectLayer(null);
+      document.body.classList.remove('is-dragging');
+      dragState = null;
+      if (!quiet) showHud('Đã tắt chế độ sửa');
+    } else {
+      refreshToolbar();
+      if (!quiet) showHud('Chế độ sửa (E): kéo khối · nhấp đúp sửa chữ');
+    }
+  }
+  function toggleEditMode() { setEditMode(!editMode); }
+
+  function beginDrag(layer, clientX, clientY) {
+    var slide = slides[cur];
+    ensureOrig(layer);
+    var cs = getComputedStyle(layer);
+    var pos = cs.position;
+    var startLeft, startTop, usePos = pos, autoRight = false, autoBottom = false;
+    if (pos === 'absolute' || pos === 'fixed') {
+      var pL = cs.left !== 'auto' ? parseFloat(cs.left) : NaN;
+      var pT = cs.top !== 'auto' ? parseFloat(cs.top) : NaN;
+      startLeft = !isNaN(pL) ? pL : layer.offsetLeft;
+      startTop = !isNaN(pT) ? pT : layer.offsetTop;
+      autoRight = cs.right !== 'auto';
+      autoBottom = cs.bottom !== 'auto';
+    } else {
+      usePos = 'relative';
+      startLeft = parseFloat(layer.style.left) || 0;
+      startTop = parseFloat(layer.style.top) || 0;
+    }
+    var path = getNodePath(layer, slide);
+    var bucket = ensureSlideBucket(cur);
+    dragState = {
+      layer: layer,
+      slideIdx: cur,
+      path: path,
+      downX: clientX,
+      downY: clientY,
+      moved: false,
+      startLeft: startLeft,
+      startTop: startTop,
+      lastLeft: startLeft,
+      lastTop: startTop,
+      pos: usePos,
+      autoRight: autoRight,
+      autoBottom: autoBottom,
+      prevRec: (path && bucket.moves[path]) ? Object.assign({}, bucket.moves[path]) : null,
+      prevInline: {
+        position: layer.style.position,
+        left: layer.style.left,
+        top: layer.style.top,
+        right: layer.style.right,
+        bottom: layer.style.bottom,
+      },
+    };
+  }
+
+  function nudgeSelectedLayer(dx, dy) {
+    if (!selectedLayer || !slides[cur].contains(selectedLayer)) return;
+    beginDrag(selectedLayer, 0, 0);
+    var nl = Math.round((dragState.startLeft + dx) * 10) / 10;
+    var nt = Math.round((dragState.startTop + dy) * 10) / 10;
+    var rec = {
+      pos: dragState.pos, left: nl, top: nt,
+      autoRight: dragState.autoRight, autoBottom: dragState.autoBottom,
+    };
+    applyMoveRecord(selectedLayer, rec);
+    if (dragState.path) {
+      ensureSlideBucket(cur).moves[dragState.path] = rec;
+      saveEdits();
+      undoStack.push({
+        type: 'move', slideIdx: cur, path: dragState.path,
+        prev: dragState.prevRec, prevInline: dragState.prevInline, next: rec,
+      });
+      if (undoStack.length > 80) undoStack.shift();
+    }
+    dragState = null;
+    refreshToolbar();
+  }
+
+  function undoEdit() {
+    stopTextEdit();
+    var act = undoStack.pop();
+    if (!act) { showHud('Không còn thao tác hoàn tác'); return; }
+    if (act.slideIdx !== cur) go(act.slideIdx);
+    var slide = slides[act.slideIdx];
+    var el = resolveNodePath(slide, act.path);
+    var bucket = ensureSlideBucket(act.slideIdx);
+    if (act.type === 'move') {
+      if (act.prev) {
+        bucket.moves[act.path] = act.prev;
+        if (el) applyMoveRecord(el, act.prev);
+      } else {
+        delete bucket.moves[act.path];
+        if (el && act.prevInline) {
+          el.style.position = act.prevInline.position;
+          el.style.left = act.prevInline.left;
+          el.style.top = act.prevInline.top;
+          el.style.right = act.prevInline.right;
+          el.style.bottom = act.prevInline.bottom;
+        }
+      }
+    } else if (act.type === 'text') {
+      if (act.prev !== null) bucket.texts[act.path] = act.prev;
+      else delete bucket.texts[act.path];
+      if (el && typeof act.prevLive === 'string') el.innerHTML = act.prevLive;
+    }
+    saveEdits();
+    if (el) selectLayer(el);
+    refreshToolbar();
+    showHud('Đã hoàn tác');
+  }
+
+  function resetSlideEdits(slideIdx) {
+    stopTextEdit();
+    var slide = slides[slideIdx];
+    var bucket = editsStore[String(slideIdx)];
+    if (slide && bucket) {
+      var paths = Object.keys(bucket.texts || {}).concat(Object.keys(bucket.moves || {}));
+      paths.forEach(function (path) {
+        var el = resolveNodePath(slide, path);
+        if (!el || !origState || !origState.has(el)) return;
+        var orig = origState.get(el);
+        if (bucket.texts && bucket.texts.hasOwnProperty(path)) {
+          el.innerHTML = orig.html;
+          if (orig.wasAutoPgno) el.setAttribute('data-auto-pgno', '1');
+        }
+        if (bucket.moves && bucket.moves.hasOwnProperty(path)) {
+          if (orig.hasStyle) el.setAttribute('style', orig.style);
+          else el.removeAttribute('style');
+        }
+      });
+    }
+    delete editsStore[String(slideIdx)];
+    saveEdits();
+    undoStack = undoStack.filter(function (a) { return a.slideIdx !== slideIdx; });
+    selectLayer(null);
+    refreshToolbar();
+  }
+
+  function resetCurrentSlide() {
+    resetSlideEdits(cur);
+    showHud('Đã khôi phục slide ' + (cur + 1));
+  }
+
+  function resetAllEdits() {
+    Object.keys(editsStore).forEach(function (k) { resetSlideEdits(parseInt(k, 10)); });
+    editsStore = {};
+    saveEdits();
+    undoStack = [];
+    showHud('Đã khôi phục toàn bộ thay đổi');
+  }
+
+  function exportEditedHtml() {
+    stopTextEdit();
+    var clone = document.documentElement.cloneNode(true);
+    var cBody = clone.querySelector('body');
+    var cStage = clone.querySelector('#stage');
+    if (cBody) cBody.classList.remove('edit-mode', 'is-dragging');
+    ['#edit-toolbar', '#stage-progress', '#fx-overlay', '#fx'].forEach(function (sel) {
+      var node = clone.querySelector(sel);
+      if (node && node.parentNode) node.parentNode.removeChild(node);
+    });
+    var cHud = clone.querySelector('#hud');
+    if (cHud) { cHud.textContent = ''; cHud.classList.remove('show'); }
+    if (cStage) {
+      cStage.removeAttribute('style');
+      cStage.classList.remove('is-transitioning', 'instant');
+    }
+    var rmSlideCls = ['on', 'has-step', 'step-lit', 'step-prev', 'step-next', 'is-active'].concat(FX_CLASSES);
+    [].slice.call(clone.querySelectorAll('.slide')).forEach(function (s) {
+      rmSlideCls.forEach(function (c) { s.classList.remove(c); });
+      s.removeAttribute('data-n');
+      s.style.clipPath = '';
+      s.style.opacity = '';
+      if (s.getAttribute('style') === '') s.removeAttribute('style');
+    });
+    if (cStage) {
+      [].slice.call(cStage.querySelectorAll('*')).forEach(function (el) {
+        el.classList.remove('edit-selected', 'edit-hover', 'edit-typing', 'step-lit', 'step-prev', 'step-next', 'is-active');
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+        if (el.getAttribute('data-auto-pgno') === '1') {
+          el.textContent = '';
+          el.removeAttribute('data-auto-pgno');
+        }
+      });
+      [].slice.call(cStage.querySelectorAll('px-art')).forEach(function (px) {
+        px.innerHTML = '';
+        ['width', 'height', 'background-image', 'background-size', '--tile', '--dur', '--px'].forEach(function (p) {
+          px.style.removeProperty(p);
+        });
+        if (px.hasAttribute('scroll')) px.classList.remove('px-scroll', 'anim');
+        if (px.getAttribute('class') === '') px.removeAttribute('class');
+        if (px.getAttribute('style') === '') px.removeAttribute('style');
+      });
+    }
+    var htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    showHud('Đã tải file index.html đã chỉnh sửa');
+  }
+
+  function selectParentLayer() {
+    if (!selectedLayer || !selectedLayer.parentElement || selectedLayer.parentElement === slides[cur]) return;
+    var p = selectedLayer.parentElement;
+    if (isBackdropLayer(p, slides[cur])) return;
+    selectLayer(p);
+  }
+
+  editToolbar.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('button')) e.preventDefault();
+  });
+  editToolbar.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var btn = e.target.closest && e.target.closest('[data-etb]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-etb');
+    if (act === 'prev') go(at() - 1);
+    else if (act === 'next') go(at() + 1);
+    else if (act === 'text') {
+      var target = selectedLayer && resolveEditableText(selectedLayer, slides[cur]);
+      if (target) startTextEdit(target);
+      else showHud('Nhấp đúp trực tiếp vào đoạn chữ để sửa');
+    } else if (act === 'parent') selectParentLayer();
+    else if (act === 'undo') undoEdit();
+    else if (act === 'reset') resetCurrentSlide();
+    else if (act === 'export') exportEditedHtml();
+    else if (act === 'close') setEditMode(false);
+  });
+
+  stage.addEventListener('pointermove', function (e) {
+    if (!editMode) return;
+    if (dragState) {
+      var rawDx = e.clientX - dragState.downX;
+      var rawDy = e.clientY - dragState.downY;
+      if (!dragState.moved && Math.hypot(rawDx, rawDy) < 3) return;
+      if (!dragState.moved) {
+        dragState.moved = true;
+        document.body.classList.add('is-dragging');
+      }
+      var nl = Math.round((dragState.startLeft + rawDx / stageScale) * 10) / 10;
+      var nt = Math.round((dragState.startTop + rawDy / stageScale) * 10) / 10;
+      dragState.lastLeft = nl;
+      dragState.lastTop = nt;
+      applyMoveRecord(dragState.layer, {
+        pos: dragState.pos, left: nl, top: nt,
+        autoRight: dragState.autoRight, autoBottom: dragState.autoBottom,
+      });
+      refreshToolbar();
+      return;
+    }
+    if (activeTextEl) { setHoverLayer(null); return; }
+    setHoverLayer(resolveMovableLayer(e.target, slides[cur], e.altKey));
+  });
+
+  stage.addEventListener('pointerdown', function (e) {
+    if (!editMode || e.button !== 0) return;
+    if (activeTextEl && activeTextEl.contains(e.target)) return;
+    stopTextEdit();
+    var layer = resolveMovableLayer(e.target, slides[cur], e.altKey);
+    if (!layer) { selectLayer(null); return; }
+    e.preventDefault();
+    selectLayer(layer);
+    beginDrag(layer, e.clientX, e.clientY);
+  });
+
+  function finishDrag() {
+    if (!dragState) return;
+    var ds = dragState;
+    dragState = null;
+    document.body.classList.remove('is-dragging');
+    if (ds.moved && ds.path) {
+      var rec = {
+        pos: ds.pos, left: ds.lastLeft, top: ds.lastTop,
+        autoRight: ds.autoRight, autoBottom: ds.autoBottom,
+      };
+      ensureSlideBucket(ds.slideIdx).moves[ds.path] = rec;
+      saveEdits();
+      undoStack.push({
+        type: 'move', slideIdx: ds.slideIdx, path: ds.path,
+        prev: ds.prevRec, prevInline: ds.prevInline, next: rec,
+      });
+      if (undoStack.length > 80) undoStack.shift();
+    }
+    refreshToolbar();
+  }
+  addEventListener('pointerup', finishDrag);
+  addEventListener('pointercancel', finishDrag);
+
+  stage.addEventListener('dblclick', function (e) {
+    if (!editMode) return;
+    var txt = resolveEditableText(e.target, slides[cur]);
+    if (!txt) return;
+    e.preventDefault();
+    e.stopPropagation();
+    startTextEdit(txt);
+  });
+  stage.addEventListener('focusout', function (e) {
+    if (activeTextEl && e.target === activeTextEl) {
+      setTimeout(function () {
+        if (activeTextEl && document.activeElement !== activeTextEl) stopTextEdit();
+      }, 0);
+    }
+  });
+
   addEventListener('resize', fit);
   fit();
+  applySavedEdits();
 
   addEventListener('keydown', function (e) {
     var k = e.key;
+    if (activeTextEl || (e.target && e.target.isContentEditable)) {
+      if (k === 'Escape') { e.preventDefault(); stopTextEdit(); }
+      return;
+    }
+    if (k === 'e' || k === 'E') {
+      if (!e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); toggleEditMode(); }
+      return;
+    }
+    if (editMode) {
+      if (k === 'Escape') { e.preventDefault(); setEditMode(false); return; }
+      if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'Z')) { e.preventDefault(); undoEdit(); return; }
+      if (k === '[') { e.preventDefault(); selectParentLayer(); return; }
+      if (k === 'Enter' && selectedLayer) {
+        var t = resolveEditableText(selectedLayer, slides[cur]);
+        if (t) { e.preventDefault(); startTextEdit(t); return; }
+      }
+      if (selectedLayer && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(k) >= 0) {
+        e.preventDefault();
+        var stepPx = e.shiftKey ? 10 : 1;
+        nudgeSelectedLayer(
+          k === 'ArrowLeft' ? -stepPx : (k === 'ArrowRight' ? stepPx : 0),
+          k === 'ArrowUp' ? -stepPx : (k === 'ArrowDown' ? stepPx : 0)
+        );
+        return;
+      }
+    }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(k) >= 0) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) >= 0) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0);
@@ -456,6 +1109,7 @@
     else if (k === 'End') go(slides.length - 1);
   });
   addEventListener('click', function (e) {
+    if (editMode) return;
     var pick = e.target.closest && e.target.closest('[data-pick]');
     if (pick && slides[cur].contains(pick)) {
       applyStep(slides[cur], parseInt(pick.getAttribute('data-pick'), 10));
@@ -466,10 +1120,12 @@
   });
   var tx = null;
   addEventListener('touchstart', function (e) {
+    if (editMode) return;
     if (e.target.closest && e.target.closest('[data-no-nav], iframe')) return;
     tx = e.touches[0].clientX;
   }, { passive: true });
   addEventListener('touchend', function (e) {
+    if (editMode) { tx = null; return; }
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
     if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
@@ -508,15 +1164,29 @@
     setFxMode: setFxMode,
     getFxMode: function () { return fxMode; },
     renderFxPreview: renderFxPreview,
+    toggleEditMode: toggleEditMode,
+    isEditMode: function () { return editMode; },
+    resetSlide: resetCurrentSlide,
+    resetAllEdits: resetAllEdits,
+    exportEditedHtml: exportEditedHtml,
   };
 
   var h = parseInt(location.hash.slice(1), 10);
   show(isNaN(h) ? 0 : Math.max(0, Math.min(slides.length - 1, h - 1)), true);
 
-  var fxQ = location.search && new URLSearchParams(location.search).get('fx');
+  var sp = location.search ? new URLSearchParams(location.search) : null;
+  var fxQ = sp && sp.get('fx');
   if (fxQ) {
     var parts = fxQ.split(':');
     var pVal = parseFloat(parts[1]);
     if (!isNaN(pVal)) renderFxPreview(parts[0], Math.max(0, Math.min(1, pVal)), 1);
+  }
+  if (sp && sp.get('edit') === '1') {
+    setEditMode(true, true);
+    var selQ = sp.get('sel');
+    if (selQ) {
+      var preSel = slides[cur].querySelector(selQ);
+      if (preSel) selectLayer(preSel);
+    }
   }
 })();
