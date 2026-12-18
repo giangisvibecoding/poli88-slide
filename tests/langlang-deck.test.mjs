@@ -513,14 +513,14 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   const catalog = readText('pixel/catalog.html');
 
   const expectedMinVersions = {
-    'styles.css': 13,
+    'styles.css': 14,
     'slides.css': 35,
     'pixel/px.js': 3,
     'pixel/cast.js': 14,
     'pixel/walk.js': 4,
     'pixel/props.js': 6,
     'pixel/scenes.js': 9,
-    'deck.js': 17,
+    'deck.js': 20,
   };
 
   for (const [asset, minV] of Object.entries(expectedMinVersions)) {
@@ -535,7 +535,7 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   }
 
   const catalogAssets = {
-    '../styles.css': 13,
+    '../styles.css': 14,
     'px.js': 3,
     'cast.js': 14,
     'walk.js': 4,
@@ -749,5 +749,34 @@ test('5-tier viewer-friendly Tây Du cinema transition engine uses GPU composito
   const baseRm = [...baseCss.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]).join('\n');
   for (const cls of ['.slide.fx-page-in-fwd', '.slide.fx-mirror-in', '.slide.fx-map-in', '.slide.fx-cloud-settle', '.slide.fx-calm-in', '#fx-overlay *']) {
     assert.ok(baseRm.includes(cls), `styles.css reduced-motion block missing ${cls}`);
+  }
+});
+
+test('Interactive Edit Mode (phím E) supports text editing, layer dragging scaled to stage, persistence, and clean HTML export', () => {
+  const deckJs = readText('deck.js');
+  const baseCss = readText('styles.css');
+
+  for (const token of [
+    "k === 'e' || k === 'E'",
+    'toggleEditMode',
+    'stageScale',
+    'contenteditable',
+    'poli88_slide_edits_v1',
+    'exportEditedHtml',
+    'resolveMovableLayer',
+    'resolveEditableText',
+    'edit-toolbar',
+  ]) {
+    assert.ok(deckJs.includes(token), `deck.js missing Edit Mode feature: ${token}`);
+  }
+
+  for (const cssRule of [
+    '#edit-toolbar',
+    'body.edit-mode #edit-toolbar',
+    'body.edit-mode .edit-selected',
+    'body.edit-mode .edit-typing',
+    'body.edit-mode .slide iframe',
+  ]) {
+    assert.ok(baseCss.includes(cssRule), `styles.css missing Edit Mode rule: ${cssRule}`);
   }
 });

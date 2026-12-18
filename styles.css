@@ -705,3 +705,75 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .leaf-stream, .paper-drift, .dust-puff, .mote-float { opacity: 0 !important; }
   #stage-progress > i { transition: none !important; }
 }
+
+/* =========================================================================
+   Edit Mode (bấm phím E để bật/tắt sửa chữ & di chuyển layer khối)
+   ========================================================================= */
+#edit-toolbar {
+  position: fixed; top: 6px; right: 10px; z-index: 9999;
+  display: none; align-items: center; gap: 5px;
+  padding: 4px 8px; border-radius: 8px;
+  background: rgba(16, 38, 27, .94);
+  border: 1.5px solid #E6B325;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  color: #FAF6EC; font: 600 11.5px/1 "Segoe UI", Arial, sans-serif;
+  user-select: none; -webkit-user-select: none;
+}
+body.edit-mode #edit-toolbar { display: flex; }
+.etb-badge {
+  padding: 3px 7px; border-radius: 5px;
+  background: #E6B325; color: #13281D;
+  font: 700 10.5px/1.1 "Segoe UI", Arial, sans-serif; letter-spacing: .3px;
+  white-space: nowrap;
+}
+.etb-info {
+  max-width: 240px; padding: 0 3px;
+  color: #FFE394; font: 600 11px/1.2 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.etb-sep { width: 1px; height: 16px; background: rgba(230, 179, 37, .36); flex: none; }
+.etb-btn {
+  padding: 4px 7px; border-radius: 5px;
+  background: #1B4330; border: 1px solid #4A7A5E; color: #FAF6EC;
+  font: 600 11px/1 "Segoe UI", Arial, sans-serif; cursor: pointer;
+  white-space: nowrap; transition: background .12s, border-color .12s;
+}
+.etb-btn:hover { background: #265C43; border-color: #E6B325; }
+.etb-btn:disabled { opacity: .45; cursor: default; }
+.etb-btn.pri {
+  background: #7C2217; border-color: #E6B325; color: #FFF5DA; font-weight: 700;
+}
+.etb-btn.pri:hover { background: #9E2F20; }
+.etb-btn.close {
+  background: #8F2D1E; border-color: #C6524A; color: #FFF5DA; font-weight: 700; padding: 4px 8px;
+}
+.etb-btn.close:hover { background: #B53326; }
+
+body.edit-mode .slide.on > *:not(.bgimg):not(.kinh-brocade):not(.kinh-roller):not(.finale-footer) {
+  pointer-events: auto;
+}
+body.edit-mode .slide iframe { pointer-events: none !important; }
+body.edit-mode .edit-hover:not(.edit-selected):not(.edit-typing) {
+  outline: 1.5px dashed rgba(230, 179, 37, .9) !important;
+  outline-offset: 2px;
+  cursor: grab !important;
+}
+body.edit-mode .edit-selected:not(.edit-typing) {
+  outline: 2px solid #00E5FF !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(16, 38, 27, .85), 0 0 12px rgba(0, 229, 255, .38) !important;
+  cursor: grab !important;
+}
+body.edit-mode.is-dragging, body.edit-mode.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important; -webkit-user-select: none !important;
+}
+body.edit-mode .edit-typing {
+  outline: 2px solid #E6B325 !important;
+  outline-offset: 3px;
+  background-color: rgba(255, 248, 220, .10);
+  border-radius: 3px;
+  cursor: text !important;
+  user-select: text !important; -webkit-user-select: text !important;
+}
