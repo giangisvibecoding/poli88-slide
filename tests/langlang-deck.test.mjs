@@ -240,13 +240,15 @@ test('Task 2: SVG <defs> IDs are globally unique across cast.js + props.js + sce
   }
 });
 
-test('Task 3: index.html preserves all 59 slides, Slide 6 photo, and resolves 100% of <px-art name>', () => {
+test('Task 3: index.html preserves all 39 slides, Slide 6 photo, and resolves 100% of <px-art name>', () => {
   const lib = loadPxLib();
   const html = readText('index.html');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
-  assert.equal(slides.length, 59, 'deck must preserve exact count of 59 <section class="slide"> elements');
+  assert.equal(slides.length, 39, 'deck must preserve exact count of 39 <section class="slide"> elements');
 
   assert.ok(slides[4].includes('Ba câu hỏi – Ba cửa ải'), 'Slide 5 must be Ba câu hỏi – Ba cửa ải immediately before Tang Sanzang oath slide');
+  assert.ok(slides[4].includes('Đến ngày báo cáo, chính sách tác động thế nào đến tăng trưởng (ticket size, LTV)?'), 'Slide 5 gate 3 must ask about growth (ticket size, LTV)');
+  slides.forEach((s, i) => assert.equal((s.match(/<span class="pgno"><\/span>/g) || []).length, i ? 1 : 0, `Slide ${i + 1} page number`));
   assert.ok(slides[5].includes('assets/img/s05-photo.jpeg?v=6'), 'Slide 6 real-photo 3K celestial composite must remain mounted after Ba câu hỏi');
   assert.ok(slides[5].includes('s3-quote') && slides[5].includes('Bất thủ chân kinh, thệ bất hồi Đông Thổ'), 'Slide 6 must render the sacred quote via .s3-quote');
   const s03Buf = fs.readFileSync(path.join(ROOT, 'assets/img/s05-photo.jpeg'));
@@ -306,8 +308,8 @@ test('Task 3: daylight contrast on Slides 1 & 12, Slide 15 daylight .char-hero w
   assert.ok(slides[0].includes('#FFE394') && slides[0].includes('#FCE8B2'), 'Slide 1 cover titles must use warm moonlight-honey gold (#FFE394 / #FCE8B2) on dark night sky');
   assert.ok(contrastRatio('#FFE394', '#0C1E33') >= 12, 'Slide 1 cover title #FFE394 must achieve >= 12:1 contrast on #0C1E33 night sky');
 
-  assert.ok(!slides[11].includes('background:#0a3929'), 'Slide 12 must drop dark inline background:#0a3929');
-  assert.ok(slides[11].includes('#153B28'), 'Slide 12 heading must use high-contrast #153B28 on daylight sky');
+  assert.ok(!slides[10].includes('background:#0a3929'), 'Slide 11 must drop dark inline background:#0a3929');
+  assert.ok(slides[10].includes('#153B28'), 'Slide 11 heading must use high-contrast #153B28 on daylight sky');
 
   assert.ok(/\.s-cover\s*\{[\s\S]*?#06101E/i.test(css), 'slides.css .s-cover must use #06101E dark night sky');
   assert.ok(/\.troi-xanh\s*\{[\s\S]*?#7FBFBE/i.test(css), 'slides.css .troi-xanh must use #7FBFBE daylight sky');
@@ -374,7 +376,7 @@ test('Final review: px.js scopes SVG <defs> IDs uniquely across all mounted <px-
   assert.ok(svgMounts >= 80, `expected >= 80 mounted SVG <px-art> instances, got ${svgMounts}`);
 });
 
-test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanliness, and corner badge clearance', () => {
+test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 11 horizon cleanliness, and corner badge clearance', () => {
   const html = readText('index.html');
   const css = readText('slides.css');
   const catalog = readText('pixel/catalog.html');
@@ -401,16 +403,16 @@ test('Final review: WCAG AA >= 4.5:1 daylight contrast, Slide 12 horizon cleanli
     `.kinh-seal ${sealMatch[2]} on ${sealMatch[1]} has contrast ${contrastRatio(sealMatch[1], sealMatch[2]).toFixed(2)}:1 (< 4.5:1)`
   );
 
-  assert.ok(!slides[11].includes('<px-art name="nui"'), 'Slide 12 must not leave stray floating <px-art name="nui"> cutouts');
-  assert.ok(slides[11].includes('s-scale-td') && slides[11].includes('s12-pavilion'), 'Slide 12 must use Tây Du parchment 3-wave escalation to 88POLI pavilion');
+  assert.ok(!slides[10].includes('<px-art name="nui"'), 'Slide 11 must not leave stray floating <px-art name="nui"> cutouts');
+  assert.ok(slides[10].includes('s-scale-td') && slides[10].includes('s12-pavilion'), 'Slide 11 must use Tây Du parchment 3-wave escalation to 88POLI pavilion');
 
   const phaseBadges = [...html.matchAll(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-di"/g)];
-  assert.equal(phaseBadges.length, 5, 'expected 5 Act 3 phase overview ngokhong-di badges');
+  assert.equal(phaseBadges.length, 1, 'expected 1 Act 3 phase overview ngokhong-di badge');
   for (const m of phaseBadges) {
     assert.ok(parseInt(m[1], 10) >= 450, `phase overview ngokhong-di top:${m[1]}px overlaps yellow bar at 447.4px (need >= 450px)`);
   }
 
-  for (const [label, idx] of [['Slide 5', 4], ['Slide 11', 10]]) {
+  for (const [label, idx] of [['Slide 5', 4], ['Slide 12', 11]]) {
     const topMatch = slides[idx].match(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-dung"/);
     assert.ok(topMatch, `${label} missing top-right ngokhong-dung corner badge`);
     assert.ok(parseInt(topMatch[1], 10) >= 29, `${label} ngokhong-dung top:${topMatch[1]}px grazes .topbar border at 28.5px (need >= 29px)`);
@@ -554,16 +556,16 @@ test('Cache-busting query strings in index.html and pixel/catalog.html stay bump
   }
 });
 
-test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept and Act 5 (48–59) is complete with zero placeholders', () => {
+test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept and Act 5 (28–39) is complete with zero placeholders', () => {
   const html = readText('index.html');
   const slidesCss = readText('slides.css');
   const slides = [...html.matchAll(/<section class="slide\b[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
 
-  assert.equal(slides.length, 59, 'deck must keep exact 59 slides');
-  assert.ok(!html.includes('[team bổ sung]'), 'Slide 56 must no longer contain [team bổ sung] placeholder');
+  assert.equal(slides.length, 39, 'deck must keep exact 39 slides');
+  assert.ok(!html.includes('[team bổ sung]'), 'Slide 36 must no longer contain [team bổ sung] placeholder');
 
   // Every non-scene content slide adopts .td-scroll (parchment Tây Du scroll) or .section (Bảo Kính gallery)
-  const tdScrollIndices = [5, 9, 10, 11, 12, 14, 15, 17, 18, 19, 28, 33, 39, 42, 43, 44, 45, 46, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57];
+  const tdScrollIndices = [5, 9, 10, 11, 12, 14, 15, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37];
   for (const n of tdScrollIndices) {
     assert.ok(
       /<section class="slide[^"]*\btd-scroll\b/.test(slides[n - 1]),
@@ -577,55 +579,50 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
     assert.ok(s14.includes(tok), `Slide 14 OKR missing "${tok}"`);
   }
 
-  // All 18 Act 3 screenshot slides retain .section Bảo Kính frame
-  const sectionSlides = slides.filter((s) => /<section class="slide[^"]*\bsection\b/.test(s));
-  assert.equal(sectionSlides.length, 18, 'expected 18 Act 3 Bảo Kính screenshot slides');
-  assert.ok(slidesCss.includes('BẢO KÍNH 88POLI'), 'slides.css must style .section with BẢO KÍNH 88POLI Tây Du crest');
+  // Slide 19: one YouTube demo video replaces all Act 3 screenshot slides
+  assert.ok(slides[18].includes('s-demo') && slides[18].includes('data-yt=') && slides[18].includes('demo-play'), 'Slide 19 must host the YouTube demo player');
+  assert.ok(!html.includes('assets/screens/'), 'Act 3 screenshot slides must be gone');
 
-  // Act 5 verification (Slides 48-59)
-  assert.ok(slides[47].includes('ll2-a5-s48-glow') && slides[47].includes('name="quan-am"') && slides[47].includes('SÔNG THÔNG THIÊN'), 'Slide 48 must feature Kiếp nạn 81 halo and Quan Âm');
-  assert.ok(slides[48].includes('ll2-a5-s49-riv') && slides[48].includes('80 KIẾP NẠN') && slides[48].includes('KIẾP NẠN THỨ 81'), 'Slide 49 must render Sông Thông Thiên scene and 80 vs 81 comparison');
-  assert.ok(slides[48].includes('s81-drifter') && slides[48].includes('s81-water-fg'), 'Slide 49 must float characters inside Sông Thông Thiên water');
-  assert.ok(slides[49].includes('NAMTD.JR') && slides[49].includes('name="thai-thuong"') && slides[49].includes('Report Drill 11/9') && slides[49].includes('s50-out-arrows'), 'Slide 50 must render NAMTD.JR architecture with 3 separate outgoing arrows');
-  const s50Arrows = slides[49].match(/<svg class="s50-out-arrows"[\s\S]*?<\/svg>/);
-  assert.ok(s50Arrows && (s50Arrows[0].match(/<animateMotion/g) || []).length === 3 && !s50Arrows[0].includes('C18,'), 'Slide 50 must have 3 clean horizontal outgoing arrows');
-  assert.ok(slides[50].includes('bi.v_phien_ban') && slides[50].includes('name="satang-dung"') && slides[50].includes('CHỈ ĐỌC') && slides[50].includes('bridge-flow-svg'), 'Slide 51 must show animated 6-step data bridge with read-only shield boundary');
-  for (const tok of ['s-act5-screen', 'scr-radar-sweep', 'scr-scan-beam', 'scr-flow-in', 'scr-flow-out', 'ẢI 1', 'ẢI 2', 'ẢI 3', 'VÙNG 1', 'VÙNG 2', 'VÙNG 3']) {
-    assert.ok(slides[51].includes(tok), `Slide 52 Screening animation missing "${tok}"`);
+  // Slide 20: feature recap lists all 22 features right after the video
+  assert.ok(slides[19].includes('s-features') && (slides[19].match(/<li>/g) || []).length === 22, 'Slide 20 must recap all 22 features');
+
+  // Act 5 verification (Slides 28-39)
+  assert.ok(slides[27].includes('ll2-a5-s48-glow') && slides[27].includes('name="quan-am"') && slides[27].includes('SÔNG THÔNG THIÊN'), 'Slide 28 must feature Kiếp nạn 81 halo and Quan Âm');
+  assert.ok(slides[28].includes('ll2-a5-s49-riv') && slides[28].includes('80 KIẾP NẠN') && slides[28].includes('KIẾP NẠN THỨ 81'), 'Slide 29 must render Sông Thông Thiên scene and 80 vs 81 comparison');
+  assert.ok(slides[28].includes('s81-drifter') && slides[28].includes('s81-water-fg'), 'Slide 29 must float characters inside Sông Thông Thiên water');
+  assert.ok(slides[29].includes('NAMTD.JR') && (slides[29].match(/class="nm-q /g) || []).length === 3 && (slides[29].match(/class="nm-src/g) || []).length === 3, 'Slide 30 must feed 3 questions and 3 sources into NAMTD.JR');
+  assert.ok(slides[30].includes('s-factory') && slides[30].includes('assets/demo/nha_may_lang_lang_oto_1109.html') && slides[30].includes('data-no-nav'), 'Slide 31 must embed the interactive Nhà máy Lãng Lãng');
+  const factoryHtml = readText('assets/demo/nha_may_lang_lang_oto_1109.html');
+  assert.ok(factoryHtml.includes('poli88-deck-key') && factoryHtml.includes('poli88-slide-shown'), 'Factory demo must forward deck keys');
+  for (const [idx, tok] of [[31, 'Ngày 11/9, điều kiện vay'], [32, 'Chất lượng tín dụng thay đổi'], [33, 'tăng trưởng (ticket size, LTV)?'], [34, 'tăng trưởng (ticket size, LTV)?']]) {
+    assert.ok(slides[idx].includes('s-kq') && slides[idx].includes(tok) && (slides[idx].match(/class="kq-card/g) || []).length === 2, `Slide ${idx + 1} must show two charts and "${tok}"`);
   }
-  assert.ok(slides[52].includes('s-act5-trend') && slides[52].includes('BƯỚC 1: SCREENING') && slides[52].includes('Screening tổng quan') && slides[52].includes('tr-qtag'), 'Slide 53 must present Screening 6-period trend overview linked to 3 gates');
-  for (const tok of ['s-act5-drill', 'drill-focus-bar', 'ĐỊNH HƯỚNG DRILL TỪ SCREENING', 'assets/demo/ascore_drill_tay_du_ky.html?v=5', 'tdk-frame', 'data-no-nav']) {
-    assert.ok(slides[53].includes(tok), `Slide 54 guided Drill missing "${tok}"`);
-  }
-  assert.ok(fs.existsSync(path.join(ROOT, 'assets/demo/ascore_drill_tay_du_ky.html')), 'assets/demo/ascore_drill_tay_du_ky.html must exist for Slide 54 iframe');
-  assert.ok(slides[54].includes('Report Drill quanh mốc 11/9') && slides[54].includes('name="batgioi-dung"'), 'Slide 55 must show A_SCORE bars, 3 bullet cards, and Bát Giới');
-  assert.ok(slides[55].includes('ẢI 1') && slides[55].includes('ẢI 2') && slides[55].includes('ẢI 3') && slides[55].includes('g5-bullets') && slides[55].includes('name="ngokhong-dung"'), 'Slide 56 must mirror Slide 5 3 gates with concise bullet points and Ngộ Không');
-  assert.ok(!slides[55].includes('GIẢI ĐƯỢC THỰC HIỆN') && slides[55].includes('ĐÃ ĐO THỰC TẾ'), 'Slide 56 must use plain-Vietnamese verdict ĐÃ ĐO THỰC TẾ');
-  for (const n of [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]) {
+  assert.ok((slides[35].match(/class="nm-q tk-row/g) || []).length === 3 && slides[35].includes('Tổng kết: 3 câu hỏi, 3 câu trả lời') && slides[35].includes('name="ngokhong-dung"'), 'Slide 36 must recap 3 questions with 3 answers');
+  for (const n of [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]) {
     assert.ok(!slides[n - 1].includes('—'), `Act 5 Slide ${n} must avoid em-dash clause breaks`);
   }
   assert.ok(!/800\s+[^;]*var\(--f-(body|head)\)/.test(slidesCss), 'slides.css must not use font-weight 800 on var(--f-body)/var(--f-head) (prevents Windows Arial Black Vietnamese glyph fallback)');
-  const s56Badge = slides[55].match(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-dung"/);
-  assert.ok(s56Badge && parseInt(s56Badge[1], 10) >= 29, 'Slide 56 ngokhong-dung badge must clear .a5-eyebrow border (>= 29px)');
-  for (const n of [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]) {
+  const s56Badge = slides[35].match(/<div class="char-badge" style="left:\d+px;top:(\d+)px;[^"]*">\s*<px-art name="ngokhong-dung"/);
+  assert.ok(s56Badge && parseInt(s56Badge[1], 10) >= 29, 'Slide 36 ngokhong-dung badge must clear .a5-eyebrow border (>= 29px)');
+  for (const n of [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]) {
     assert.ok(slides[n - 1].includes('<span class="pgno"></span>'), `Slide ${n} must use empty auto-numbered <span class="pgno"></span>`);
   }
 
-  // Slide 57 Repeatable & Scalable pitch slide
-  const sRs = slides[56];
-  assert.ok(sRs.includes('s-act5-scale') && sRs.includes('REPEATABLE') && sRs.includes('SCALABLE'), 'Slide 57 must present Repeatable & Scalable pitch');
-  assert.equal((sRs.match(/class="rs-node"/g) || []).length, 5, 'Slide 57 repeatable loop must have 5 steps');
-  assert.equal((sRs.match(/class="rs-axis"/g) || []).length, 4, 'Slide 57 must show 4 scale axes');
-  assert.ok(sRs.includes('CASE 11/9') && sRs.includes('rs-ask'), 'Slide 57 must anchor the loop on case 11/9 and close with scale-up conditions');
-  assert.ok(sRs.includes('<animateMotion'), 'Slide 57 loop must animate a token around the cycle');
+  // Slide 37 Repeatable & Scalable pitch slide
+  const sRs = slides[36];
+  assert.ok(sRs.includes('s-act5-scale') && sRs.includes('REPEATABLE') && sRs.includes('SCALABLE'), 'Slide 37 must present Repeatable & Scalable pitch');
+  assert.equal((sRs.match(/class="rs-node"/g) || []).length, 5, 'Slide 37 repeatable loop must have 5 steps');
+  assert.equal((sRs.match(/class="rs-axis"/g) || []).length, 4, 'Slide 37 must show 4 scale axes');
+  assert.ok(sRs.includes('CASE 11/9') && sRs.includes('rs-ask'), 'Slide 37 must anchor the loop on case 11/9 and close with scale-up conditions');
+  assert.ok(sRs.includes('<animateMotion'), 'Slide 37 loop must animate a token around the cycle');
 
-  // Slide 58 finale reflection content, cinema effects & full crew
-  const s57 = slides[57];
-  assert.ok(s57.includes('s-finale') && s57.includes('ll2-a5-fin-hill'), 'Slide 57 must use sunrise Langlang .s-finale backdrop');
+  // Slide 38 finale reflection content, cinema effects & full crew
+  const s57 = slides[37];
+  assert.ok(s57.includes('s-finale') && s57.includes('ll2-a5-fin-hill'), 'Slide 38 must use sunrise Langlang .s-finale backdrop');
   for (const fxCls of ['sun-halo', 'sun-ray', 'crane-glide', 'crane-wing', 'leaf-stream', 'mote-float', 'mist-drift']) {
-    assert.ok(s57.includes(fxCls), `Slide 57 missing cinema effect class ${fxCls}`);
+    assert.ok(s57.includes(fxCls), `Slide 38 missing cinema effect class ${fxCls}`);
   }
-  assert.ok(!s57.includes('Cách mạng là trồng'), 'Slide 57 must omit removed revolution quote');
+  assert.ok(!s57.includes('Cách mạng là trồng'), 'Slide 38 must omit removed revolution quote');
   for (const phrase of [
     'HỒI I · DÁM THỬ',
     'HỒI II · VA VẤP',
@@ -634,21 +631,21 @@ test('All remaining slides follow unified Tây Du scroll / Bảo Kính concept a
     'Module hóa để phát triển song song.',
     'Quản trị rủi ro không chỉ để ngăn điều xấu',
   ]) {
-    assert.ok(s57.includes(phrase), `Slide 57 missing verbatim reflection text: ${phrase}`);
+    assert.ok(s57.includes(phrase), `Slide 38 missing verbatim reflection text: ${phrase}`);
   }
   for (const member of ['co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
-    assert.ok(s57.includes(`name="${member}"`), `Slide 57 finale crew missing ${member}`);
+    assert.ok(s57.includes(`name="${member}"`), `Slide 38 finale crew missing ${member}`);
   }
 
-  // Slide 59 Thank You & Q&A slide
-  const s58 = slides[58];
-  assert.ok(s58.includes('s-thanks') && s58.includes('ll2-a5-thx-hill'), 'Slide 58 must use sunrise .s-thanks backdrop');
-  assert.ok(s58.includes('Trân trọng cảm ơn!') && s58.includes('Hỏi &amp; Đáp') && s58.includes('Q&amp;A'), 'Slide 58 must display Thank You title and Q&A section');
+  // Slide 39 Thank You & Q&A slide
+  const s58 = slides[38];
+  assert.ok(s58.includes('s-thanks') && s58.includes('ll2-a5-thx-hill'), 'Slide 39 must use sunrise .s-thanks backdrop');
+  assert.ok(s58.includes('Trân trọng cảm ơn!') && s58.includes('Hỏi &amp; Đáp') && s58.includes('Q&amp;A'), 'Slide 39 must display Thank You title and Q&A section');
   for (const fxCls of ['sun-halo', 'crane-glide', 'leaf-stream', 'mote-float']) {
-    assert.ok(s58.includes(fxCls), `Slide 58 missing cinema effect class ${fxCls}`);
+    assert.ok(s58.includes(fxCls), `Slide 39 missing cinema effect class ${fxCls}`);
   }
   for (const member of ['quan-am', 'co-anh-hung', 'bach-ma', 'ngokhong-dung', 'batgioi-dung', 'tang-dung', 'satang-dung']) {
-    assert.ok(s58.includes(`name="${member}"`), `Slide 58 closing cast missing ${member}`);
+    assert.ok(s58.includes(`name="${member}"`), `Slide 39 closing cast missing ${member}`);
   }
 
   // WCAG AA contrast check on warm parchment (#F0DFB8)
@@ -769,7 +766,8 @@ test('Interactive Edit Mode (phím E) supports text editing, layer dragging scal
     'toggleEditMode',
     'stageScale',
     'contenteditable',
-    'poli88_slide_edits_v1',
+    'poli88_slide_edits_v2',
+    'migrateOldEdits',
     'exportEditedHtml',
     'resolveMovableLayer',
     'resolveEditableText',

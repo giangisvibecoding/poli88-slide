@@ -351,7 +351,7 @@
 .stat4.sm b { margin-top: 16px; font-size: 15px; line-height: 17px; }
 .a4-tabs { left: 42px; top: 497.2px; display: flex; gap: 9.5px; list-style: none; }
 .a4-tabs li {
-  width: 166.8px; height: 23.2px; border-radius: 3px; background: #1b382a;
+  width: 158px; height: 23.2px; border-radius: 3px; background: #1b382a;
   font: 400 9.8px/23.2px var(--f-body); color: #bdd0c3; text-align: center;
 }
 .a4-tabs li.on { background: #C2A468; color: #11291f; font-weight: 700; }
@@ -444,7 +444,6 @@
 .journey.dark li::before { background: #2f5a40; color: #bfe3cb; }
 .journey.dark li.on { background: #B39A68; color: #0f2018; }
 .journey.dark li.on::before { background: #244232; color: #0f2018; }
-.act5 .pgno { left: 896px; top: 513px; }
 
 /* 49 */
 .case-lbl { left: 69px; top: 133px; font: 700 9px/10px var(--f-body); color: #9db8a6; letter-spacing: 1.8px; }
@@ -467,7 +466,7 @@
 /* ---------- art container (px-art — smooth HD & vector) ---------- */
 px-art { display: block; }
 px-art canvas, px-art img, px-art svg { display: block; width: 100%; height: 100%; }
-/* nhãn & thẻ mượt (slide 12) */
+/* nhãn & thẻ mượt (slide 11) */
 .px-label, .px-tag {
   border-radius: 8px;
   color: #16382a; text-align: center;
@@ -514,7 +513,7 @@ px-art canvas, px-art img, px-art svg { display: block; width: 100%; height: 100
 .slide.troi-xanh .topbar,
 .slide.troi-xanh .quote-bar,
 .slide.troi-xanh .quote { z-index: 6; }
-/* nền ban ngày cho slide 12 (Khi quy mô nở ra) */
+/* nền ban ngày cho slide 11 (Khi quy mô nở ra) */
 .s-scale { background: linear-gradient(180deg, #7FBFBE 0%, #98CCC6 58%, #BFE0D8 100%); }
 .s-scale .px-label { border-color: #C65C34; box-shadow: 0 4px 12px rgba(21, 59, 40, .18); }
 .s-scale .px-tag { border-color: #C65C34; box-shadow: 0 3px 8px rgba(21, 59, 40, .16); }
@@ -1306,7 +1305,6 @@ svg.a4g { overflow: visible; }
 .td-scroll .eyebrow,
 .td-scroll .a4z { color: #9E2F20; }
 .td-scroll .a4z.bad { color: #A6241C; }
-.td-scroll .pgno { color: #785020 !important; }
 .td-scroll .vsep { background: #C29B5B; }
 
 /* ---------- Hồi 1 · Slide 5 (Ba câu hỏi – Ba cửa ải trên cổ đồ) ---------- */
@@ -1364,7 +1362,7 @@ svg.a4g { overflow: visible; }
   box-shadow: 0 16px 32px rgba(54, 35, 10, .34), 0 0 24px rgba(194, 164, 104, .48), inset 0 0 0 1px rgba(194, 164, 104, .42);
 }
 
-/* ---------- Hồi 2 · Slide 11 (Web vs Excel + VBA trên cổ đồ) ---------- */
+/* ---------- Hồi 2 · Slide 12 (Web vs Excel + VBA trên cổ đồ) ---------- */
 .td-scroll.s-vs .vs-panel.bad {
   background: linear-gradient(180deg, #4B211A 0%, #2F140E 100%);
   border: 1.6px solid #C6524A;
@@ -1438,7 +1436,7 @@ svg.a4g { overflow: visible; }
 }
 .td-scroll.s-roles .ho-step small { color: #D2E4D8; }
 
-/* ---------- Hồi 3 · Slides 17, 19, 28, 33, 39 (5 chặng hành trình cổ đồ) ---------- */
+/* ---------- Hồi 3 · Slide 17 (5 chặng hành trình cổ đồ) ---------- */
 .td-scroll.s-act3-map .phases > div {
   background: rgba(255, 251, 240, .93);
   border: 1.4px solid #C29B5B;
@@ -1547,7 +1545,53 @@ svg.a4g { overflow: visible; }
   box-shadow: 0 10px 24px rgba(54, 35, 10, .24), 0 0 0 1px rgba(194, 164, 104, .45);
 }
 
-/* ---------- Hồi 4 · Slides 42–47 (Truyền kinh, thụ pháp trên cổ đồ) ---------- */
+/* ---------- Hồi 3 · Slide 19 (Video demo YouTube) ---------- */
+.demo-yt {
+  left: 132px; top: 102px; width: 696px; height: 392px; z-index: 3;
+  border-radius: 8px; overflow: hidden;
+  border: 2px solid #9A6E36; background: #132E20;
+  box-shadow: 0 10px 24px rgba(54, 35, 10, .24), 0 0 0 1px rgba(194, 164, 104, .48);
+}
+.demo-yt video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.demo-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.demo-play {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(circle at 50% 46%, #266B4A 0%, #132E20 78%) center / cover no-repeat;
+}
+.demo-play svg { width: 84px; height: 84px; }
+.demo-play:disabled { cursor: default; }
+.demo-hint { font: 700 15px/20px var(--f-body); color: #EFE3C2; }
+
+/* ---------- Hồi 3 · Slide 20 (Tổng kết 22 tính năng) ---------- */
+.ft-grid {
+  left: 40px; top: 120px; width: 880px; height: 376px; z-index: 3;
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 12px;
+}
+.ft-card {
+  display: flex; flex-direction: column; min-width: 0; border-radius: 9px; overflow: hidden;
+  background: rgba(255, 251, 240, .94); border: 1.4px solid #C29B5B;
+  box-shadow: 0 5px 12px rgba(74, 48, 16, .14);
+}
+.ft-head {
+  display: flex; align-items: center; gap: 9px; height: 62px; padding: 0 12px; flex: none;
+  background: linear-gradient(180deg, #1E4632 0%, #132E20 100%); border-bottom: 2.5px solid #C2A468;
+}
+.ft-head i { font: 400 24px/28px var(--f-head); color: #EFE3C2; }
+.ft-head b { flex: 1; font: 700 14px/18px var(--f-body); color: #FAF6EC; }
+.ft-card ul {
+  flex: 1; list-style: none; margin: 0; padding: 4px 12px;
+  display: grid; grid-auto-rows: 1fr;
+}
+.ft-card:first-child ul { grid-template-rows: repeat(4, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 16px; }
+.ft-card li {
+  text-wrap: balance;
+  display: flex; align-items: center; font: 700 14px/18px var(--f-body); color: #163A2A;
+  border-top: 1px solid rgba(194, 155, 91, .45);
+}
+.ft-card li:first-child, .ft-card:first-child li:nth-child(4n+1) { border-top: 0; }
+
+/* ---------- Hồi 4 · Slides 22–27 (Truyền kinh, thụ pháp trên cổ đồ) ---------- */
 .td-scroll.act4 .pillar5 {
   background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
   border: 1.4px solid #A88342;
@@ -1852,7 +1896,6 @@ svg.a4g { overflow: visible; }
 .td-scroll .journey li::before { background: #D7C294; color: #163A2A; }
 .td-scroll .journey li.on { background: #1F5C3F; color: #EFE3C2; box-shadow: inset 0 0 0 1px #C2A468; }
 .td-scroll .journey li.on::before { background: #C2A468; color: #13281D; }
-.td-scroll.act5 .pgno { top: 500px; z-index: 4; }
 
 .journey.dark li { color: #C2D9CA; }
 .journey.dark li::before { background: #264B38; color: #E2F4E8; }
@@ -1938,8 +1981,6 @@ svg.a4g { overflow: visible; }
 }
 .s-finale .journey,
 .s-thanks .journey { top: 513px; z-index: 6; }
-.s-finale .pgno,
-.s-thanks .pgno { top: 516px; color: #F0C65A !important; z-index: 6; }
 
 /* Slide 56 · Trân trọng cảm ơn & Hỏi đáp (Q&A) */
 .thx-brand {
@@ -2129,16 +2170,7 @@ svg.a4g { overflow: visible; }
 .s12-pav-head b {
   display: block; margin-top: 2px; font: 700 22px/25px var(--f-head); color: #FAF6EC; letter-spacing: .6px;
 }
-.s12-pav-list {
-  list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 4px 0;
-}
-.s12-pav-list li {
-  display: flex; align-items: center; gap: 7px;
-  padding: 6px 8px; border-radius: 7px;
-  background: #12291E; border: 1px solid #3C6A4E;
-  font: 700 11.2px/14px var(--f-body); color: #EDF6F0;
-}
-.s12-pav-list li svg { width: 16px; height: 16px; flex: none; color: #EFE3C2; }
+.s12-pav-tower { display: block; width: 164px; height: 176px; margin: 0 auto; }
 .s12-pav-foot {
   padding: 5px 8px; border-radius: 7px; text-align: center;
   background: #C2A468; color: #13281D;
@@ -2175,7 +2207,7 @@ svg.a4g { overflow: visible; }
   left: 42px; top: 85px; width: 798px; font: 600 12.6px/16px var(--f-body); color: #4F3D24;
 }
 
-/* Slide 49 · Kiếp nạn thứ 81: Rơi xuống sông Thông Thiên */
+/* Slide 29 · Kiếp nạn thứ 81: Rơi xuống sông Thông Thiên */
 .s81-scene {
   left: 42px; top: 116px; width: 348px; height: 368px; border-radius: 10px;
   background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
@@ -2341,7 +2373,7 @@ svg.a4g { overflow: visible; }
   font: 700 12.4px/16px var(--f-body); color: #FFF5DA;
 }
 
-/* Slide 50 · 88POLI trong bức tranh lớn: Nhà máy NAMTD.JR */
+/* Slide 30 · 88POLI trong bức tranh lớn: Nhà máy NAMTD.JR */
 .in3-col {
   left: 42px; top: 116px; width: 256px; height: 368px; z-index: 3;
   display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
@@ -2478,7 +2510,7 @@ svg.a4g { overflow: visible; }
 .out3-item b { display: block; font: 700 12.6px/15px var(--f-body); color: #163A2A; }
 .out3-item small { display: block; margin-top: 2px; font: 400 11.5px/14.6px var(--f-body); color: #4F3D24; }
 
-/* Slide 51 · Cầu nối dữ liệu từ văn bản đến khoản vay */
+/* Slide 31 · Cầu nối dữ liệu từ văn bản đến khoản vay */
 .bridge-zone {
   top: 115px; height: 23px; border-radius: 6px; padding: 0 10px; z-index: 3;
   display: flex; align-items: center; justify-content: center;
@@ -2590,7 +2622,7 @@ svg.a4g { overflow: visible; }
 .bn-card.next .bn-list li b { color: #8F2D1E; }
 .bn-card.next code { padding: 0 4px; border-radius: 3px; background: #F3E4BF; color: #7C2217; font: 700 11px/1 Consolas, monospace; }
 
-/* Slide 52 · Bước 1 Screening: Tiếp nhận 3 câu hỏi chiến lược → khoanh vùng đào sâu */
+/* Slide 32 · Bước 1 Screening: Tiếp nhận 3 câu hỏi chiến lược → khoanh vùng đào sâu */
 .scr-in-col {
   left: 38px; top: 112px; width: 256px; height: 320px; z-index: 3;
   display: flex; flex-direction: column; gap: 7px;
@@ -2778,7 +2810,7 @@ svg.a4g { overflow: visible; }
   font: 700 10.8px/14px var(--f-body); white-space: nowrap; flex: none;
 }
 
-/* Slide 53 · Bước 1 Screening · Tổng quan xu hướng 6 kỳ ("Có đáng bận tâm?") */
+/* Slide 33 · Bước 1 Screening · Tổng quan xu hướng 6 kỳ ("Có đáng bận tâm?") */
 .tr-legend {
   right: 42px; top: 44px; z-index: 4;
   display: flex; align-items: center; gap: 9px;
@@ -2897,7 +2929,7 @@ svg.a4g { overflow: visible; }
 .tr-next small { display: block; font: 700 8.5px/11px var(--f-body); letter-spacing: .7px; opacity: .85; }
 .tr-next b { display: block; margin-top: 1px; font: 700 12.6px/15px var(--f-body); white-space: nowrap; }
 
-/* Slide 54 · Bước 2 Adaptive Drill theo định hướng Screening & 3 câu hỏi */
+/* Slide 34 · Bước 2 Adaptive Drill theo định hướng Screening & 3 câu hỏi */
 .drill-focus-bar {
   left: 24px; top: 34px; width: 912px; height: 28px; z-index: 4;
   border-radius: 7px; padding: 0 10px;
@@ -2926,7 +2958,7 @@ svg.a4g { overflow: visible; }
 }
 .tdk-frame { width: 100%; height: 100%; border: 0; display: block; }
 
-/* Slide 55 · Nhận xét từ Report Drill quanh mốc 11/9 */
+/* Slide 35 · Nhận xét từ Report Drill quanh mốc 11/9 */
 .d5-tree-panel {
   left: 42px; top: 116px; width: 404px; height: 368px; border-radius: 10px; z-index: 3;
   background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
@@ -3010,7 +3042,117 @@ svg.a4g { overflow: visible; }
 .d5-fcard.risk .d5-bullets li::before { background: #C98224; }
 .d5-bullets li b { color: #163A2A; font-weight: 700; }
 
-/* Slide 56 · Lộn lại 3 câu hỏi tại 3 cửa ải ban đầu (song sinh Slide 5 trên Cổ Đồ) */
+/* Slide 29 · 3 câu hỏi là nạn thứ 81 (cùng số, cùng màu với slide 30) */
+.s81-q3 { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.s81-q3 > div {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center;
+  background: #12291E; border: 1px solid #3C6A4E; border-top: 5px solid; border-radius: 8px;
+}
+.s81-q3 i { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #FFF5DA; font: 700 24px/42px var(--f-body); color: #fff; }
+.s81-q3 b { font: 700 15px/20px var(--f-body); color: #FAF6EC; }
+.s81-q3 small { margin-top: -6px; font: 400 12.4px/17px var(--f-body); color: #DCEBE2; }
+.s81-main-head span { flex: none; }
+.s81-q3 .q1 { border-top-color: #5B93DB; } .s81-q3 .q2 { border-top-color: #DE6A50; } .s81-q3 .q3 { border-top-color: #A580D6; }
+.s81-q3 .q1 i { background: #2F66AE; } .s81-q3 .q2 i { background: #B8432B; } .s81-q3 .q3 i { background: #7650A8; }
+.s81-quote svg { width: 30px; height: 17px; margin-left: 6px; vertical-align: -3px; }
+
+/* Slide 30 · 3 câu hỏi vào nhà máy, 3 nguồn cấp (hình từ slide 31) */
+.nm-flow { left: 0; top: 0; width: 960px; height: 540px; z-index: 2; pointer-events: none; }
+.nm-q {
+  left: 42px; width: 362px; height: 108px; z-index: 3; border-radius: 10px; padding: 0 16px 0 14px;
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%); border: 1.5px solid #A88342; border-left-width: 6px;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
+}
+.nm-q > i, .nm-dots i {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #FFF5DA;
+  font: 700 22px/38px var(--f-body); text-align: center; color: #fff;
+}
+.nm-q small { font: 700 11px/14px var(--f-body); letter-spacing: 1px; color: #EFE3C2; }
+.nm-q p { margin-top: 4px; font: 700 15.5px/20px var(--f-body); color: #FAF6EC; }
+.nm-q.q1 { border-left-color: #5B93DB; } .nm-q.q2 { border-left-color: #DE6A50; } .nm-q.q3 { border-left-color: #A580D6; }
+.nm-q.q1 > i, .nm-dots .q1 { background: #2F66AE; }
+.nm-q.q2 > i, .nm-dots .q2 { background: #B8432B; }
+.nm-q.q3 > i, .nm-dots .q3 { background: #7650A8; }
+.nm-engine { left: 452px; top: 160px; width: 280px; height: 280px; z-index: 3; }
+.nm-engine img { width: 100%; display: block; }
+.nm-engine > b {
+  position: absolute; left: 66px; top: 246px; width: 148px; text-align: center; border-radius: 8px;
+  background: #5A2218; border: 1.6px solid #C2A468; color: #EFE3C2; font: 700 18px/30px var(--f-body); letter-spacing: 1px;
+}
+.nm-dots { position: absolute; left: 86px; top: 113px; width: 114px; display: flex; justify-content: space-between; }
+.nm-dots i { width: 34px; height: 34px; font-size: 18px; line-height: 30px; }
+.nm-src { left: 744px; width: 174px; z-index: 3; text-align: center; }
+.nm-src img { height: 112px; display: block; margin: 0 auto; }
+.nm-src.main img { height: 122px; filter: drop-shadow(0 0 12px rgba(19, 133, 90, .55)); }
+.nm-src b { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); padding: 0 12px; border-radius: 7px; background: #FFF6DC; border: 1.4px solid #9A6E36; color: #1A2E23; font: 700 13.5px/22px var(--f-body); white-space: nowrap; }
+.nm-src.main b { background: #13855A; border-color: #FFD23F; color: #fff; font-size: 17px; line-height: 27px; }
+
+/* Slide 36 · Tổng kết: dùng lại thẻ câu hỏi của slide 30 */
+.tk-row { width: 876px; height: 100px; }
+.tk-hoi { width: 272px; flex: none; }
+.nm-q.tk-row p { font-size: 13.6px; line-height: 18px; }
+.tk-so { width: 250px; flex: none; padding-left: 14px; border-left: 1px dashed rgba(194, 164, 104, .45); }
+.tk-so b { display: block; font: 700 27px/33px var(--f-body); color: #EFE3C2; white-space: nowrap; }
+.nm-q .tk-so small { white-space: nowrap; font: 400 10.8px/15px var(--f-body); letter-spacing: 0; color: #DCEBE2; }
+.tk-mt { width: 34px; height: 20px; flex: none; margin: 0 -4px; }
+.tk-ket {
+  flex: 1; align-self: stretch; margin: 11px 0; padding: 0 12px; border-radius: 8px; display: flex; align-items: center;
+  background: linear-gradient(180deg, #FFE9A6 0%, #F2C64E 100%); border: 1.5px solid #FFF5DA;
+  font: 700 14px/18.5px var(--f-body); color: #3A1A0E;
+}
+.tk-ket span { text-wrap: balance; }
+
+/* Slide 31 · Nhà máy Lãng Lãng (iframe 1366×683 thu về 912×456) */
+.nm-wrap {
+  left: 24px; top: 34px; width: 912px; height: 456px; z-index: 3; border-radius: 8px; overflow: hidden;
+  border: 2px solid #9A6E36; background: #FBF3E2;
+  box-shadow: 0 10px 24px rgba(54, 35, 10, .24), 0 0 0 1px rgba(194, 164, 104, .48);
+}
+.nm-frame { width: 1366px; height: 683px; border: 0; display: block; transform: scale(.6648); transform-origin: 0 0; }
+
+/* Slides 32–35 · Kết quả nhà máy: hai biểu đồ + câu chốt */
+.kq-q { left: 42px; top: 38px; z-index: 4; display: flex; align-items: center; gap: 10px; font: 700 15px/20px var(--f-body); white-space: nowrap; }
+.kq-q i { width: 28px; height: 28px; border-radius: 50%; color: #fff; font: 700 16px/28px var(--f-body); text-align: center; }
+.kq-q.q1 { color: #22508C; } .kq-q.q2 { color: #96301C; } .kq-q.q3 { color: #5F3D8E; }
+.kq-q.q1 i { background: #2F66AE; } .kq-q.q2 i { background: #B8432B; } .kq-q.q3 i { background: #7650A8; }
+.td-scroll.act5.s-kq .a5-h1 { top: 70px; }
+.kq-card {
+  top: 112px; width: 432px; height: 312px; z-index: 3; border-radius: 9px; padding: 11px 12px 8px;
+  background: rgba(255, 252, 243, .96); border: 1.4px solid #C29B5B;
+  box-shadow: 0 5px 12px rgba(74, 48, 16, .14); display: flex; flex-direction: column;
+}
+.kq-card h3 { font: 700 15px/19px var(--f-body); color: #163A2A; margin: 0; }
+.kq-card p { font: 400 11.6px/16px var(--f-body); color: #5C4A2E; margin: 1px 0 0; }
+.kq-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.kq-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kq-svg text { font: 400 11.6px var(--f-body); fill: #4F3D24; }
+.kq-svg text.b { font-weight: 700; fill: #1A2E23; }
+.kq-lg { display: flex; gap: 16px; font: 400 11.6px/14px var(--f-body); color: #4F3D24; }
+.kq-lg span { display: flex; align-items: center; gap: 6px; }
+.kq-lg i { width: 11px; height: 11px; border-radius: 3px; }
+.kq-chot {
+  left: 42px; top: 434px; width: 876px; height: 52px; z-index: 3; border-radius: 9px; padding: 0 16px;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: linear-gradient(90deg, #153B28 0%, #1F5C3F 50%, #153B28 100%); border: 1.6px solid #C2A468;
+}
+.kq-chot b { font: 700 15px/19px var(--f-body); color: #EFE3C2; }
+.kq-chot span { font: 400 12.2px/16px var(--f-body); color: #EAF4EE; }
+.kq-mt { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+.kq-mt th { font: 700 11.6px/16px var(--f-body); color: #4F3D24; text-align: center; }
+.kq-mt tr th:first-child { width: 42px; text-align: left; }
+.kq-mt td { height: 29px; text-align: center; font: 700 13px/16px var(--f-body); border-radius: 3px; }
+.b1 { background: #E3EFDD; color: #1A2E23; }
+.b2 { background: #C1DFB9; color: #1A2E23; }
+.b3 { background: #8FC49A; color: #1A2E23; }
+.b4 { background: #2F7D5E; color: #fff; }
+.b5 { background: #1C5A48; color: #fff; }
+.kq-mt .chan { background: repeating-linear-gradient(45deg, #F7E9CC 0 5px, #E6CFA0 5px 8px); color: #6E1F14; font-size: 12px; }
+.kq-bac { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+.kq-bac li { display: flex; align-items: center; gap: 7px; font: 400 11.4px/15px var(--f-body); color: #2E2414; white-space: nowrap; }
+.kq-bac i { width: 19px; height: 16px; border-radius: 3px; font: 700 11px/16px var(--f-body); text-align: center; flex: none; }
+
+/* Slide 36 · Lộn lại 3 câu hỏi tại 3 cửa ải ban đầu (song sinh Slide 5 trên Cổ Đồ) */
 .g5-row {
   left: 38px; width: 884px; height: 105px; border-radius: 10px; z-index: 3;
   background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
@@ -3062,7 +3204,7 @@ svg.a4g { overflow: visible; }
   box-shadow: 0 4px 12px rgba(54, 35, 10, .22); z-index: 3;
 }
 
-/* Slide 57 · Repeatable & Scalable (bản gọn: vòng lặp · 4 trục · điều kiện) */
+/* Slide 37 · Repeatable & Scalable (bản gọn: vòng lặp · 4 trục · điều kiện) */
 .rs-card {
   top: 110px; width: 436px; height: 322px; border-radius: 10px; z-index: 3;
   background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
@@ -3143,4 +3285,11 @@ svg.a4g { overflow: visible; }
 .td-scroll.s-vs .vs-proof {
   position: absolute; right: 18px; bottom: 12px;
   font: italic 700 11.6px/14px var(--f-body); color: #EFE3C2; letter-spacing: .3px;
+}
+
+/* ---------- Số trang: một kiểu, một vị trí cho mọi slide (trừ bìa) ---------- */
+.slide > .pgno {
+  left: 890px; top: 510px; width: 30px; height: 16px; z-index: 8; border-radius: 99px;
+  background: #1F5C3F; border: 1px solid #C2A468; color: #EFE3C2;
+  font: 700 10.5px/14px var(--f-body); text-align: center; pointer-events: none;
 }

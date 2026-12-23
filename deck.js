@@ -200,7 +200,7 @@
     if (!toEl) return 'trang';
     if ((fromEl && fromEl.classList.contains('s-kinh')) || toEl.classList.contains('s-kinh')) return 'cuon';
     if (toEl.querySelector && toEl.querySelector('iframe')) return 'calm';
-    if (toEl.classList.contains('section')) return 'kinh-chieu';
+    if (toEl.classList.contains('s-demo')) return 'kinh-chieu';
     if (isSceneSlide(toEl)) return 'may';
     if (isMapSlide(toEl)) return 'ban-do';
     return 'trang';
@@ -260,10 +260,63 @@
     });
   }
 
+  /* ---------- Video demo (.demo-yt): mp4 trên máy, dự phòng YouTube ---------- */
+  function youtubeId(v) {
+    v = (v || '').trim();
+    var m = v.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/) || v.match(/^([\w-]{11})$/);
+    return m ? m[1] : '';
+  }
+  function stopDemo(s) {
+    var m = s.querySelector('.demo-yt iframe, .demo-yt video');
+    if (!m) return;
+    if (m.pause) m.pause();
+    m.remove();
+  }
+  function playYoutube(box, id) {
+    // YouTube từ chối nhúng khi mở file trực tiếp (file://) vì thiếu referrer
+    if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
+    var fr = document.createElement('iframe');
+    fr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    fr.title = 'Video demo 88POLI';
+    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    fr.allowFullscreen = true;
+    fr.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.appendChild(fr);
+  }
+  function playMp4(box, src, id) {
+    var v = document.createElement('video');
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.onerror = function () {
+      if (!v.isConnected) return;
+      v.remove();
+      if (id) playYoutube(box, id);
+    };
+    v.src = src;
+    box.appendChild(v);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.demo-yt'), function (box) {
+    var id = youtubeId(box.getAttribute('data-yt'));
+    var mp4 = box.getAttribute('data-mp4');
+    var poster = box.getAttribute('data-poster') || (id && 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+    var btn = box.querySelector('.demo-play');
+    btn.disabled = !id && !mp4;
+    box.querySelector('.demo-hint').textContent = btn.disabled ? 'Chưa gắn video' : '';
+    if (btn.disabled) return;
+    if (poster) btn.style.backgroundImage = 'linear-gradient(rgba(12,30,22,.25), rgba(12,30,22,.25)), url("' + poster + '")';
+    btn.addEventListener('click', function () {
+      if (editMode) return;
+      if (mp4) playMp4(box, mp4, id); else playYoutube(box, id);
+      btn.blur();
+    });
+  });
+
   function show(i, instant) {
     if (typeof onSlideExit === 'function') onSlideExit();
     if (instant) stage.classList.add('instant');
     applyStep(slides[cur], 0);
+    if (i !== cur) stopDemo(slides[cur]);
     slides[cur].classList.remove('on');
     cur = i;
     slides[cur].classList.add('on');
@@ -291,6 +344,7 @@
   function activateTarget(i, fromEl) {
     if (typeof onSlideExit === 'function') onSlideExit();
     applyStep(fromEl, 0);
+    stopDemo(fromEl);
     fromEl.classList.remove('on');
     cur = i;
     slides[cur].classList.add('on');
@@ -352,12 +406,12 @@
       return runCssTransition(i, fromEl, toEl, dir > 0 ? 'fx-page-in-fwd' : 'fx-page-in-bwd', null, toEl, 440);
     }
 
-    // Tầng 4 · Chiếu Bảo Kính (18 slide giao diện Hồi 3): hòa tan tĩnh + ánh gương thuần GPU
+    // Tầng 4 · Chiếu Bảo Kính (slide video demo Hồi 3): hòa tan tĩnh + ánh gương thuần GPU
     if (type === 'kinh-chieu') {
       return runCssTransition(i, fromEl, toEl, 'fx-mirror-in', dir > 0 ? 'run-kinh-fwd' : 'run-kinh-bwd', toEl, 460);
     }
 
-    // Tầng 3 · Mở Địa Đồ & Tàng Kinh (Slide 12, 13, 49, 50): hòa tan tĩnh + dải ánh vàng thuần GPU
+    // Tầng 3 · Mở Địa Đồ & Tàng Kinh (Slide 11, 13, 30, 31, 32): hòa tan tĩnh + dải ánh vàng thuần GPU
     if (type === 'ban-do') {
       return runCssTransition(i, fromEl, toEl, 'fx-map-in', dir > 0 ? 'run-bando-fwd' : 'run-bando-bwd', toEl, 620);
     }
@@ -423,7 +477,6 @@
     if (i === at()) return;
     transition(i);
     if (!quiet) history.replaceState(null, '', '#' + (i + 1));
-    showHud((i + 1) + ' / ' + slides.length);
   }
 
   function next() {
@@ -439,7 +492,8 @@
   /* ========================================================================
      CHẾ ĐỘ SỬA TRỰC TIẾP (phím E): sửa text & kéo di chuyển các layer khối
      ======================================================================== */
-  var STORAGE_KEY = 'poli88_slide_edits_v1';
+  var STORAGE_KEY = 'poli88_slide_edits_v2';
+  var OLD_STORAGE_KEY = 'poli88_slide_edits_v1'; // bộ 58 slide cũ, giữ nguyên làm bản lưu
   var INLINE_TAGS = { B: 1, STRONG: 1, EM: 1, I: 1, U: 1, SMALL: 1, CODE: 1, BR: 1 };
   var SVG_NON_TEXT = {
     IMG: 1, SVG: 1, 'PX-ART': 1, IFRAME: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1, SELECT: 1, OPTION: 1,
@@ -455,10 +509,21 @@
   var origState = typeof WeakMap === 'function' ? new WeakMap() : null;
   var editsStore = {};
 
+  // Chỉnh sửa lưu theo số thứ tự slide: dời sang vị trí mới sau khi đảo slide 11/12 và gộp slide 19–40 thành video + tổng kết
+  function migrateOldEdits(old) {
+    var out = {};
+    Object.keys(old || {}).forEach(function (k) {
+      var i = parseInt(k, 10);
+      if (i >= 18 && i <= 39) return;
+      out[i === 10 ? 11 : i === 11 ? 10 : i >= 40 ? i - 20 : i] = old[k];
+    });
+    return out;
+  }
+
   function loadEdits() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      editsStore = raw ? JSON.parse(raw) : {};
+      editsStore = raw ? JSON.parse(raw) : migrateOldEdits(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || '{}'));
       if (!editsStore || typeof editsStore !== 'object') editsStore = {};
     } catch (err) {
       editsStore = {};
