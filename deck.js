@@ -411,7 +411,7 @@
       return runCssTransition(i, fromEl, toEl, 'fx-mirror-in', dir > 0 ? 'run-kinh-fwd' : 'run-kinh-bwd', toEl, 460);
     }
 
-    // Tầng 3 · Mở Địa Đồ & Tàng Kinh (Slide 11, 13, 30, 31, 32): hòa tan tĩnh + dải ánh vàng thuần GPU
+    // Tầng 3 · Mở Địa Đồ & Tàng Kinh (Slide 11, 13, 29, 30, 31): hòa tan tĩnh + dải ánh vàng thuần GPU
     if (type === 'ban-do') {
       return runCssTransition(i, fromEl, toEl, 'fx-map-in', dir > 0 ? 'run-bando-fwd' : 'run-bando-bwd', toEl, 620);
     }
@@ -492,7 +492,8 @@
   /* ========================================================================
      CHẾ ĐỘ SỬA TRỰC TIẾP (phím E): sửa text & kéo di chuyển các layer khối
      ======================================================================== */
-  var STORAGE_KEY = 'poli88_slide_edits_v3';
+  var STORAGE_KEY = 'poli88_slide_edits_v4';
+  var V3_STORAGE_KEY = 'poli88_slide_edits_v3'; // trước khi bỏ slide 26 (Dữ liệu)
   var V2_STORAGE_KEY = 'poli88_slide_edits_v2'; // trước khi thêm trang mục lục (slide 2)
   var OLD_STORAGE_KEY = 'poli88_slide_edits_v1'; // bộ 58 slide cũ, giữ nguyên làm bản lưu
   var INLINE_TAGS = { B: 1, STRONG: 1, EM: 1, I: 1, U: 1, SMALL: 1, CODE: 1, BR: 1 };
@@ -531,13 +532,24 @@
     return out;
   }
 
+  // Bỏ slide 26 (Dữ liệu): mọi slide sau đó tiến lên một số
+  function dropDataSlide(old) {
+    var out = {};
+    Object.keys(old || {}).forEach(function (k) {
+      var i = parseInt(k, 10);
+      if (i !== 25) out[i > 25 ? i - 1 : i] = old[k];
+    });
+    return out;
+  }
+
   function loadEdits() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) editsStore = JSON.parse(raw);
       else {
+        var v3 = localStorage.getItem(V3_STORAGE_KEY);
         var v2 = localStorage.getItem(V2_STORAGE_KEY);
-        editsStore = shiftForToc(v2 ? JSON.parse(v2) : migrateOldEdits(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || '{}')));
+        editsStore = dropDataSlide(v3 ? JSON.parse(v3) : shiftForToc(v2 ? JSON.parse(v2) : migrateOldEdits(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || '{}'))));
       }
       if (!editsStore || typeof editsStore !== 'object') editsStore = {};
     } catch (err) {

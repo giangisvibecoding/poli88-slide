@@ -344,7 +344,7 @@
 .stat4.sm b { margin-top: 16px; font-size: 15px; line-height: 17px; }
 .a4-tabs { left: 42px; top: 497.2px; display: flex; gap: 9.5px; list-style: none; }
 .a4-tabs li {
-  width: 158px; height: 23.2px; border-radius: 3px; background: #1b382a;
+  width: 199.8px; height: 23.2px; border-radius: 3px; background: #1b382a;
   font: 400 9.8px/23.2px var(--f-body); color: #bdd0c3; text-align: center;
 }
 .a4-tabs li.on { background: #C2A468; color: #11291f; font-weight: 700; }
@@ -529,7 +529,6 @@ svg.a4g { overflow: visible; }
 .a4n.c { text-align: center; }
 .a4c { font: 400 16px/19px var(--f-body); color: #bdd0c3; white-space: nowrap; }
 .a4c b { color: #f4f6f3; }
-.a4num { font: 700 30px/34px var(--f-body); color: #C2A468; }
 .f88-badge { background: #fff; border-radius: 6px; }
 .f88-badge img { position: absolute; left: 20px; top: 6px; width: 96px; height: 40px; }
 /* khối lắp ghép */
@@ -542,10 +541,8 @@ svg.a4g { overflow: visible; }
 .blk.gold svg, .blk.gold b { color: #11291f; }
 .plate { border-radius: 6px; background: #0c2017; border: 2.5px solid #C2A468; display: flex; align-items: center; justify-content: center; gap: 12px; font: 400 15px/1 var(--f-body); color: #bdd0c3; white-space: nowrap; }
 .plate b { font: 700 18px/1 var(--f-body); color: #f4f6f3; letter-spacing: 1px; }
-/* dải chân slide + hàng icon */
-.a4strip { border-radius: 6px; background: #1b382a; border: .8px solid #355845; display: flex; justify-content: space-around; align-items: center; }
-.a4strip span, .a4icons span { display: flex; align-items: center; gap: 8px; font: 400 15.5px/1 var(--f-body); color: #f4f6f3; white-space: nowrap; }
-.a4strip svg { width: 28px; height: 28px; }
+/* hàng icon */
+.a4icons span { display: flex; align-items: center; gap: 8px; font: 400 15.5px/1 var(--f-body); color: #f4f6f3; white-space: nowrap; }
 .a4icons { left: 15px; right: 15px; top: 36px; display: flex; justify-content: space-between; }
 .a4icons span { font-size: 14.5px; gap: 6px; }
 .a4icons svg { width: 24px; height: 24px; }
@@ -1598,53 +1595,50 @@ svg.a4g { overflow: visible; }
 .ft-card li:first-child, .ft-card.k2 li:nth-child(4n+1) { border-top: 0; }
 
 /* ---------- Hồi 4 · Slides 22–27 (Truyền kinh, thụ pháp trên cổ đồ) ---------- */
-/* Slide 23 · 5 thẻ pháp bảo */
-.pb5 {
+/* Slide 23 · 4 thẻ pháp bảo */
+.pbao {
   left: 42px; top: 154px; width: 876px; height: 318px; margin: 0; padding: 0; list-style: none;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
 }
-.pb5-card {
+.pbao-card {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 7px 7px 0; border-radius: 10px; border: 1.5px solid #A88342;
   background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
   box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
 }
-.pb5-stage {
+.pbao-stage {
   position: relative; width: 100%; height: 146px; flex: none; border-radius: 6px; border: 1px solid #C2A468; overflow: hidden;
   background:
     radial-gradient(ellipse 62px 9px at 50% 128px, rgba(74, 48, 16, .26), transparent 72%),
     radial-gradient(circle at 50% 44%, #FFF8E6 0%, #F3E3BD 62%, #E2C893 100%);
 }
-.pb5-stage > * { position: absolute; }
-.pb5-stage > i {
+.pbao-stage > * { position: absolute; }
+.pbao-stage > i {
   left: 6px; top: 6px; width: 25px; height: 25px; border-radius: 50%; z-index: 3;
   background: #1F5C3F; border: 1.2px solid #C2A468; color: #EFE3C2; font: normal 700 14px/23px var(--f-body);
 }
-.pb5-stage > .ic4 { right: 7px; top: 7px; width: 24px; height: 24px; z-index: 3; }
-.pb5-stage px-art { position: relative; display: block; }
-.pb5-fig { left: 50%; bottom: 15px; transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 100%; z-index: 2; }
-.pb5-stage > .pb5-may { position: absolute; left: 50%; bottom: 7px; margin-left: -74px; z-index: 1; }
-.pb5-ring { left: 50%; top: 11px; width: 120px; height: 120px; margin-left: -60px; }
-.pb5-tag {
-  margin-top: -12px; padding: 0 7px; border-radius: 4px; position: relative; z-index: 4;
+.pbao-stage > .ic4 { right: 7px; top: 7px; width: 24px; height: 24px; z-index: 3; }
+.pbao-stage px-art { position: relative; display: block; }
+.pbao-fig { left: 50%; bottom: 15px; transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 100%; z-index: 2; }
+.pbao-stage > .pbao-may { position: absolute; left: 50%; bottom: 7px; margin-left: -74px; z-index: 1; }
+.pbao-ring { left: 50%; top: 11px; width: 120px; height: 120px; margin-left: -60px; }
+.pbao-tag {
+  margin-top: -13px; padding: 0 10px; border-radius: 4px; position: relative; z-index: 4;
   background: #8F2D1E; border: 1px solid #C2A468; color: #FFF5DA;
-  font: 700 10.4px/21px var(--f-body); letter-spacing: .25px; white-space: nowrap;
+  font: 700 12px/24px var(--f-body); letter-spacing: .5px; white-space: nowrap;
 }
-.pb5-card > b { margin-top: 11px; font: 700 16.5px/22px var(--f-body); color: #FFF5DA; white-space: nowrap; }
-.pb5-card > p { margin: 8px 0 0; padding: 0 2px; font: 400 15px/21px var(--f-body); color: #D4E6DA; text-wrap: balance; }
+.pbao-card > b { margin-top: 12px; font: 700 20px/25px var(--f-body); color: #FFF5DA; white-space: nowrap; }
+.pbao-card > p { margin: 8px 0 0; padding: 0 6px; font: 400 16.5px/23px var(--f-body); color: #D4E6DA; text-wrap: balance; }
 
 .td-scroll.act4 .a4n { color: #163A2A; }
 .td-scroll.act4 .a4n small { color: #544026; }
 .td-scroll.act4 .a4c { color: #4F3D24; }
 .td-scroll.act4 .a4c b { color: #9E2F20; }
-.td-scroll.act4 .a4num { color: #9E2F20; }
 .td-scroll.act4 .ic4 { color: #1F5C3F; }
 .td-scroll.act4 .a4g .ic:not(.ic4) { color: #9A6E36; }
 .td-scroll.act4 .blk .ic4,
-.td-scroll.act4 .a4strip .ic4,
 .td-scroll.act4 .card4 .ic4,
-.td-scroll.act4 .m-panel .ic4,
-.td-scroll.act4 .s45-cabinet.ic4 { color: #C2A468; }
+.td-scroll.act4 .m-panel .ic4 { color: #C2A468; }
 .td-scroll.act4 .blk.gold .ic4 { color: #11291f; }
 .td-scroll.act4 .f88-badge {
   background: rgba(255, 251, 240, .94);
@@ -1666,11 +1660,6 @@ svg.a4g { overflow: visible; }
   background: linear-gradient(180deg, #153123 0%, #0E2218 100%);
   border-color: #A88B55;
   box-shadow: 0 6px 14px rgba(54, 35, 10, .22);
-}
-.td-scroll.act4 .a4strip {
-  background: linear-gradient(180deg, #1D3F2E 0%, #142E21 100%);
-  border: 1.4px solid #A88342;
-  box-shadow: 0 5px 12px rgba(54, 35, 10, .18);
 }
 .td-scroll.act4 .a4row {
   background: rgba(255, 251, 240, .88);
