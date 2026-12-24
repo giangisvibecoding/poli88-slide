@@ -585,24 +585,24 @@ svg.a4g { overflow: visible; }
 @keyframes pop { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.25); } 90% { transform: scale(.95); } }
 
 /* ---------- 46 · Bảo trì bản hình tượng ---------- */
-.m-row { left: 44px; width: 444px; height: 82px; display: flex; align-items: center; gap: 14px; }
-.m-dial { position: relative; width: 58px; height: 58px; flex: none; }
-.m-dial svg { width: 58px; height: 58px; display: block; }
+.m-row { left: 44px; width: 444px; height: 110px; display: flex; align-items: center; gap: 16px; }
+.m-dial { position: relative; width: 76px; height: 76px; flex: none; }
+.m-dial svg { width: 76px; height: 76px; display: block; }
 .m-body { flex: 1; min-width: 0; }
-.m-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.m-head b { font: 700 18px/1 var(--f-body); color: #f4f6f3; }
+.m-head { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+.m-head b { font: 700 22px/1 var(--f-body); color: #f4f6f3; }
 .m-head span {
   padding: 2px 7px; border-radius: 99px; background: #1b382a; border: 1px solid #355845;
-  font: 700 10.5px/14px var(--f-body); color: #C2A468; letter-spacing: .6px;
+  font: 700 12px/16px var(--f-body); color: #C2A468; letter-spacing: .6px;
 }
-.m-chips { display: flex; gap: 6px; }
+.m-chips { display: flex; gap: 10px; }
 .m-chip {
-  flex: 1; height: 34px; padding: 0 8px; border-radius: 6px;
+  flex: 1; height: 44px; padding: 0 8px; border-radius: 6px;
   background: #1b382a; border: .8px solid #355845;
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  font: 400 12.2px/1 var(--f-body); color: #d8e6dc; white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font: 400 15.5px/1 var(--f-body); color: #d8e6dc; white-space: nowrap;
 }
-.m-chip svg { width: 15px; height: 15px; flex: none; stroke-width: 3.4; }
+.m-chip svg { width: 19px; height: 19px; flex: none; stroke-width: 3.4; }
 .m-panel {
   left: 516px; width: 400px; border-radius: 8px;
   background: #1b382a; border: .8px solid #355845; padding: 11px 12px;
