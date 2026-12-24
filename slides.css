@@ -3356,3 +3356,10 @@ ul.c3-slogan { list-style: none; margin: 0; height: 124px; display: flex; flex-d
 ul.c3-slogan li { position: relative; padding-left: 15px; }
 ul.c3-slogan li::before { content: ""; position: absolute; left: 0; top: 6.5px; width: 7px; height: 7px; border-radius: 50%; background: #C2A468; }
 .s-3c .c3-card > div:first-child { min-height: 116px; }
+
+/* Slide 15 · OKR: bớt chữ, tăng cỡ chữ */
+.s-okr .okr3-title small { font-size: 10.4px; }
+.s-okr .okr3-hero span { font-size: 12.4px; line-height: 16px; white-space: nowrap; }
+.s-okr .okr3-kr span { font-size: 14.2px; line-height: 18px; white-space: nowrap; }
+.s-okr .okr3-kr b { font-size: 12.4px; }
+.s-okr .okr3-kr small { margin-top: 5px; font-size: 12.4px; line-height: 17px; white-space: nowrap; }
