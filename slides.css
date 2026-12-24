@@ -964,7 +964,7 @@ svg.a4g { overflow: visible; }
   width: 274px;
   background: linear-gradient(180deg, #6EB4B4 0%, #A9D8D4 58%, #EFE4C4 100%);
 }
-.char-hero.is-advisors .char-stage-art px-art { scale: .84; margin: 0 -6px; }
+.char-hero.is-advisors .char-stage-art px-art { scale: .74; margin: 0 -12px; }
 .char-pedestal {
   position: relative; z-index: 1;
   width: 140px; height: 6px; border-radius: 99px;
@@ -997,9 +997,9 @@ svg.a4g { overflow: visible; }
   background: #132a1f; border: 1px solid #C2A468;
   font: 700 13px/16px var(--f-body); color: #C2A468;
 }
-.char-adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.char-adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 8px; }
 .char-adv-chip {
-  padding: 8px 12px; border-radius: 7px; background: #132a1f; border: 1px solid #2E7D57;
+  padding: 5px 12px; border-radius: 7px; background: #132a1f; border: 1px solid #2E7D57;
   font: 600 12.5px/16px var(--f-body); color: #f4f6f3;
   display: flex; align-items: center; justify-content: space-between;
 }
