@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=16">
-  <link rel="stylesheet" href="slides.css?v=64">
+  <link rel="stylesheet" href="slides.css?v=66">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=17"></script>
@@ -2075,21 +2075,61 @@
       <div class="char-badge" style="left:774px;top:66px;transform:scale(.58)">
         <px-art name="tang-dung" class="anim hop" title="Cóc Tinh · vai Đường Tăng thụ pháp"></px-art>
       </div>
-      <div class="pillar5" style="top:157.1px;height:50.2px"><i>01</i><b>Hạ tầng công nghệ</b>
-        <p>Hệ thống đặt ở đâu, chạy tự động thế nào, ai giữ quyền?</p>
-      </div>
-      <div class="pillar5" style="top:217.1px"><i>02</i><b>Kỹ thuật</b>
-        <p>Người tiếp nhận có thể sửa và thay thế công cụ dễ dàng không?</p>
-      </div>
-      <div class="pillar5" style="top:277.1px"><i>03</i><b>Dữ liệu</b>
-        <p>Làm sao bảo toàn căn cứ và lịch sử hiệu lực chính sách?</p>
-      </div>
-      <div class="pillar5" style="top:336.4px;height:50.2px"><i>04</i><b>Bảo mật</b>
-        <p>Ai được xem, được sửa? Mọi thay đổi được ghi nhận thế nào?</p>
-      </div>
-      <div class="pillar5" style="top:396.4px"><i>05</i><b>Bảo trì</b>
-        <p>Vận hành định kỳ ra sao, xử lý sự cố và khôi phục thế nào?</p>
-      </div>
+      <!-- 5 thẻ pháp bảo: nhân vật và tên lấy theo slide chi tiết 24–28 -->
+      <ol class="pb5">
+        <li class="pb5-card">
+          <div class="pb5-stage">
+            <i>1</i>
+            <svg class="ic ic4"><use href="#ic-server" /></svg>
+            <px-art name="may-1" class="pb5-may"></px-art>
+            <div class="pb5-fig" style="--s:.74;bottom:20px"><px-art name="ngokhong-di" class="anim float" fps="6" title="Ngộ Không cưỡi Cân Đẩu Vân" style="--t:3.4s;--fy:-5px"></px-art></div>
+          </div>
+          <span class="pb5-tag">CÂN ĐẨU VÂN</span>
+          <b>Hạ tầng công nghệ</b>
+          <p>Hệ thống đặt ở đâu, chạy tự động thế nào, ai giữ quyền?</p>
+        </li>
+        <li class="pb5-card">
+          <div class="pb5-stage">
+            <i>2</i>
+            <svg class="ic ic4"><use href="#ic-sliders" /></svg>
+            <div class="pb5-fig" style="--s:1.08"><px-art name="batgioi-dung" class="anim hop" title="Tiểu Trư Yêu · vai Bát Giới"></px-art></div>
+          </div>
+          <span class="pb5-tag">BIẾN HÓA KHÔN LƯỜNG</span>
+          <b>Kỹ thuật</b>
+          <p>Người tiếp nhận có thể sửa và thay thế công cụ dễ dàng không?</p>
+        </li>
+        <li class="pb5-card">
+          <div class="pb5-stage">
+            <i>3</i>
+            <svg class="ic ic4"><use href="#ic-db" /></svg>
+            <div class="pb5-fig" style="--s:1.04"><px-art name="satang-dung" class="anim hop" title="Sa Tăng giữ hành lý" style="animation-delay:-.5s"></px-art></div>
+          </div>
+          <span class="pb5-tag">TÀNG KINH CÁC</span>
+          <b>Dữ liệu</b>
+          <p>Làm sao bảo toàn căn cứ và lịch sử hiệu lực chính sách?</p>
+        </li>
+        <li class="pb5-card">
+          <div class="pb5-stage">
+            <i>4</i>
+            <svg class="ic ic4"><use href="#ic-lock" /></svg>
+            <svg class="pb5-ring" viewBox="0 0 120 120"><circle class="anim spin" cx="60" cy="60" r="54" fill="none" stroke="#9E2F20" stroke-width="2.4" stroke-dasharray="10 7" /></svg>
+            <div class="pb5-fig" style="--s:.8"><px-art name="ngokhong-dung" class="anim hop" title="Ngộ Không canh vòng" style="animation-delay:-1s"></px-art></div>
+          </div>
+          <span class="pb5-tag">VÒNG KIM CÔ</span>
+          <b>Bảo mật</b>
+          <p>Ai được xem, được sửa? Mọi thay đổi được ghi nhận thế nào?</p>
+        </li>
+        <li class="pb5-card">
+          <div class="pb5-stage">
+            <i>5</i>
+            <svg class="ic ic4"><use href="#ic-cal" /></svg>
+            <div class="pb5-fig" style="--s:1.12"><px-art name="quan-am" class="anim float" title="Quan Âm Bồ Tát hộ trì" style="--t:3.8s;--fy:-5px"></px-art></div>
+          </div>
+          <span class="pb5-tag">TUẦN TRA BỐN MÙA</span>
+          <b>Bảo trì</b>
+          <p>Vận hành định kỳ ra sao, xử lý sự cố và khôi phục thế nào?</p>
+        </li>
+      </ol>
       <span class="pgno"></span>
     </section>
 
@@ -2297,13 +2337,11 @@
       </svg>
 
       <div class="a4num" style="left:252px;top:184px">1</div>
-      <div class="a4n" style="left:282px;top:182px">Văn bản gốc<small>QĐ · TB · PDF · email</small></div>
+      <div class="a4n" style="left:282px;top:190px">Văn bản gốc</div>
       <div class="a4num" style="left:252px;top:263px">2</div>
-      <div class="a4n" style="left:282px;top:261px">Sản phẩm &amp; quy tắc chung<small>Gói vay · LTV · Topup ·
-          5C</small></div>
+      <div class="a4n" style="left:282px;top:269px">Sản phẩm &amp; quy tắc chung</div>
       <div class="a4num" style="left:252px;top:342px">3</div>
-      <div class="a4n" style="left:282px;top:340px">Lịch sử từng điều khoản<small>sửa mục nào, kẹp tờ mới mục đó</small>
-      </div>
+      <div class="a4n" style="left:282px;top:348px">Lịch sử từng điều khoản</div>
 
       <!-- gác cửa -->
       <div class="a4z" style="left:532px;top:158px">GÁC CỬA TỰ ĐỘNG</div>
@@ -2318,7 +2356,7 @@
           <path d="M38 38L44 44M44 38L38 44" stroke="#B53326" stroke-width="2.5" />
         </g>
       </svg>
-      <div class="a4n" style="left:602px;top:192px">Chặn trùng ngày hiệu lực<small>như đặt phòng khách sạn</small></div>
+      <div class="a4n" style="left:602px;top:206px">Chặn trùng ngày hiệu lực</div>
 
       <svg class="a4g ic ic4" style="left:532px;top:268px;width:54px;height:54px" viewBox="0 0 48 48">
         <use href="#ic-trash" width="48" height="48" />
@@ -2327,8 +2365,7 @@
           <path d="M38 38L44 44M44 38L38 44" stroke="#B53326" stroke-width="2.5" />
         </g>
       </svg>
-      <div class="a4n" style="left:602px;top:270px">Không xóa căn cứ đang dùng<small>văn bản còn gói vay áp dụng</small>
-      </div>
+      <div class="a4n" style="left:602px;top:284px">Không xóa căn cứ đang dùng</div>
 
       <svg class="a4g ic ic4" style="left:532px;top:346px;width:54px;height:54px" viewBox="0 0 48 48">
         <use href="#ic-wifi-off" width="48" height="48" />
@@ -2337,7 +2374,7 @@
           <use href="#ic-undo" x="33" y="33" width="16" height="16" style="color:#11291f;stroke-width:5" />
         </g>
       </svg>
-      <div class="a4n" style="left:602px;top:348px">Rớt mạng → hủy trọn<small>không để dữ liệu lưu một nửa</small></div>
+      <div class="a4n" style="left:602px;top:362px">Rớt mạng → hủy trọn</div>
 
       <div class="a4strip" style="left:52px;top:428px;width:858px;height:46px">
         <span><svg class="ic ic4">
@@ -2401,16 +2438,16 @@
 
       <div class="a4row" style="top:150px"><i>1</i><svg class="ic ic4">
           <use href="#ic-lock" />
-        </svg><b>Cổng đăng nhập bắt buộc</b><small>mật khẩu mã hóa một chiều</small></div>
+        </svg><b>Cổng đăng nhập bắt buộc</b></div>
       <div class="a4row" style="top:210px"><i>2</i><svg class="ic ic4">
           <use href="#ic-phone" />
-        </svg><b>Mã 6 số trên điện thoại (2FA)</b><small>đổi mỗi 30 giây · sai 5 lần khóa 15 phút</small></div>
+        </svg><b>Mã 6 số trên điện thoại (2FA)</b></div>
       <div class="a4row" style="top:270px"><i>3</i><svg class="ic ic4">
           <use href="#ic-users" />
-        </svg><b>4 vai trò · 7 quyền</b><small>Xem · Nhập · Phân tích · Quản trị</small></div>
+        </svg><b>4 vai trò · 7 quyền</b></div>
       <div class="a4row" style="top:330px"><i>4</i><svg class="ic ic4">
           <use href="#ic-log" />
-        </svg><b>Tracklog ghi trước khi sửa</b><small>ai · lúc nào · cũ → mới</small></div>
+        </svg><b>Tracklog ghi trước khi sửa</b></div>
 
       <div class="card4 gold" style="left:440px;top:398px;width:470px;height:76px">
         <small class="lbl" style="top:10px">KHI VỀ MÁY CHỦ F88</small>
