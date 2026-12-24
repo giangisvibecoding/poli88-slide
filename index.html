@@ -6,13 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>88POLI · Dự án nền tảng</title>
   <link rel="stylesheet" href="styles.css?v=16">
-  <link rel="stylesheet" href="slides.css?v=60">
+  <link rel="stylesheet" href="slides.css?v=62">
   <!-- nhân vật hoạt hình 2D & cảnh nền ban ngày gouache concept Tiểu Yêu Quái Núi Lãng Lãng -->
   <script src="pixel/px.js?v=3"></script>
   <script src="pixel/cast.js?v=17"></script>
   <script src="pixel/walk.js?v=4"></script>
   <script src="pixel/props.js?v=6"></script>
   <script src="pixel/scenes.js?v=9"></script>
+  <!-- Theme Noel (phím N bật/tắt); xóa dòng dưới để gỡ sau Noel -->
+  <script src="pixel/noel.js?v=3"></script>
 </head>
 
 <body>
@@ -642,7 +644,66 @@
     </section>
 
     <!-- ======================================================================
-     02 · HỒI 1 — Đông Thổ thiếu chân kinh
+     02 · Mục lục: hành trình 5 hồi (bấm vào từng hồi để nhảy tới)
+     ====================================================================== -->
+    <section class="slide td-scroll s-mucluc">
+      <div class="topbar">MỤC LỤC · HÀNH TRÌNH 5 HỒI</div>
+      <svg class="ml-map" viewBox="0 0 960 540" aria-hidden="true"><defs><linearGradient id="ll2-ml-co" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A9B877"/><stop offset="55%" stop-color="#A9B877"/><stop offset="100%" stop-color="#A9B877" stop-opacity="0"/></linearGradient></defs>
+        <path d="M22,232 C70,176 118,164 168,204 C222,146 290,136 346,190 C404,150 470,150 520,196 C584,138 652,132 706,184 C764,140 838,140 938,196 V262 H22 Z" fill="#CDB57E" opacity=".42"/>
+        <path d="M22,250 C140,214 250,226 380,240 C520,214 660,222 780,244 C850,232 900,226 938,232 V300 H22 Z" fill="url(#ll2-ml-co)" opacity=".5"/>
+        <path d="M836,216 C826,232 846,244 838,262 C832,274 838,280 836,286 H898 C900,276 890,266 896,250 C902,236 884,228 890,212 Z" fill="#8FC3BE" opacity=".75"/>
+        <path d="M-10,236 C40,240 80,236 124,230 C190,220 236,206 302,206 C370,206 410,236 480,236 C550,236 590,204 658,204 C726,204 776,234 836,232 C880,231 920,214 970,196" fill="none" stroke="#FFF6DD" stroke-width="13" stroke-linecap="round"/>
+        <path class="anim flow" d="M-10,236 C40,240 80,236 124,230 C190,220 236,206 302,206 C370,206 410,236 480,236 C550,236 590,204 658,204 C726,204 776,234 836,232 C880,231 920,214 970,196" fill="none" stroke="#A23A34" stroke-width="3" stroke-dasharray="9 7"/>
+        <path d="M124,230 V272" stroke="#A23A34" stroke-width="2" stroke-dasharray="3 4"/><circle cx="124" cy="230" r="7" fill="#1F5C3F" stroke="#FFF6DD" stroke-width="2.5"/>
+        <path d="M302,206 V272" stroke="#A23A34" stroke-width="2" stroke-dasharray="3 4"/><circle cx="302" cy="206" r="7" fill="#1F5C3F" stroke="#FFF6DD" stroke-width="2.5"/>
+        <path d="M480,236 V272" stroke="#A23A34" stroke-width="2" stroke-dasharray="3 4"/><circle cx="480" cy="236" r="7" fill="#1F5C3F" stroke="#FFF6DD" stroke-width="2.5"/>
+        <path d="M658,204 V272" stroke="#A23A34" stroke-width="2" stroke-dasharray="3 4"/><circle cx="658" cy="204" r="7" fill="#1F5C3F" stroke="#FFF6DD" stroke-width="2.5"/>
+        <path d="M836,232 V272" stroke="#A23A34" stroke-width="2" stroke-dasharray="3 4"/><circle cx="836" cy="232" r="7" fill="#B8432B" stroke="#FFF6DD" stroke-width="2.5"/>
+      </svg>
+      <div class="td-eyebrow" style="left:40px;top:44px">TÂY DU ĐỊA ĐỒ · TỪ ĐÔNG THỔ TỚI CHÂN KINH</div>
+      <h1 class="title-xl" style="left:40px;top:60px;font-size:30px">Hành trình thỉnh kinh qua 5 hồi</h1>
+      <px-art name="may-2" class="ml-may" style="left:596px;top:72px"></px-art>
+      <px-art name="may-3" class="ml-may" style="left:760px;top:92px"></px-art>
+      <div class="ml-nv" style="left:90px;top:160px;width:67px;height:72px"><px-art name="tang-dung" style="transform:scale(0.86)"></px-art></div>
+      <a class="ml-hoi anim rise" href="#3" style="left:40px;--d:0.06s">
+        <span class="ml-so">HỒI 1</span>
+        <b>Đông Thổ thiếu<br>chân kinh</b>
+        <p>Thực trạng chính sách<br>và 3 câu hỏi cần trả lời</p>
+        <em>Slide 3</em>
+      </a>
+      <div class="ml-nv" style="left:257px;top:120px;width:91px;height:88px"><px-art name="tang-di" style="transform:scale(0.7)"></px-art></div>
+      <a class="ml-hoi anim rise" href="#8" style="left:218px;--d:0.14s">
+        <span class="ml-so">HỒI 2</span>
+        <b>Lập đoàn, quy kinh<br>về một mối</b>
+        <p>Vì sao cần 88POLI,<br>lộ trình và phân vai</p>
+        <em>Slide 8</em>
+      </a>
+      <div class="ml-nv" style="left:435px;top:146px;width:90px;height:92px"><px-art name="ngokhong-di" style="transform:scale(0.7)"></px-art></div>
+      <a class="ml-hoi anim rise" href="#17" style="left:396px;--d:0.22s">
+        <span class="ml-so">HỒI 3</span>
+        <b>Vượt 80 kiếp nạn,<br>luyện thành chính quả</b>
+        <p>Toàn cảnh, video demo<br>và 22 tính năng</p>
+        <em>Slide 17</em>
+      </a>
+      <div class="ml-nv" style="left:624px;top:122px;width:68px;height:84px"><px-art name="bo-de" style="transform:scale(1)"></px-art></div>
+      <a class="ml-hoi anim rise" href="#22" style="left:574px;--d:0.30s">
+        <span class="ml-so">HỒI 4</span>
+        <b>Truyền kinh,<br>thụ pháp</b>
+        <p>Hạ tầng, kỹ thuật, dữ liệu,<br>bảo mật, bảo trì</p>
+        <em>Slide 22</em>
+      </a>
+      <div class="ml-nv" style="left:791px;top:149px;width:90px;height:85px"><px-art name="lao-rua-cuoi" style="transform:scale(0.92)"></px-art></div>
+      <a class="ml-hoi cuoi anim rise" href="#29" style="left:752px;--d:0.38s">
+        <span class="ml-so">HỒI 5</span>
+        <b>Kiếp nạn thứ 81 qua<br>sông Thông Thiên</b>
+        <p>Đưa 3 câu hỏi vào<br>NAMTD.JR, trả lời số thật</p>
+        <em>Slide 29</em>
+      </a>
+      <span class="pgno"></span>
+    </section>
+
+    <!-- ======================================================================
+     03 · HỒI 1 — Đông Thổ thiếu chân kinh
      ====================================================================== -->
     <section class="slide s-kinh" data-fx="cuon">
       <div class="kinh-brocade top"></div>
@@ -667,7 +728,7 @@
     </section>
 
     <!-- ======================================================================
-     03 · Quote — Kinh thư tuy nhiều (đội hình poster Núi Lãng Lãng)
+     04 · Quote — Kinh thư tuy nhiều (đội hình poster Núi Lãng Lãng)
      ====================================================================== -->
     <section class="slide">
       <px-art name="canh-tay-tien" class="bgimg"></px-art>
@@ -696,7 +757,7 @@
     </section>
 
     <!-- ======================================================================
-     04 · Kinh thư tản mác (pixel scene + scroll)
+     05 · Kinh thư tản mác (pixel scene + scroll)
      ====================================================================== -->
     <section class="slide">
       <px-art name="canh-kinh-thu" class="bgimg"></px-art>
@@ -742,7 +803,7 @@
     </section>
 
     <!-- ======================================================================
-     05 · Ba câu hỏi – Ba cửa ải (bản hình tượng)
+     06 · Ba câu hỏi – Ba cửa ải (bản hình tượng)
      ====================================================================== -->
     <section class="slide td-scroll s-three-q">
       <div class="topbar">HỒI 1 · ĐÔNG THỔ THIẾU CHÂN KINH</div>
@@ -808,7 +869,7 @@
     </section>
 
     <!-- ======================================================================
-     06 · Quote — ảnh Đường Tăng
+     07 · Quote — ảnh Đường Tăng
      ====================================================================== -->
     <section class="slide">
       <img class="bgimg" src="assets/img/s05-photo.jpeg?v=6" alt="">
@@ -821,7 +882,7 @@
     </section>
 
     <!-- ======================================================================
-     07 · HỒI 2 — Lập đoàn, quy kinh về một mối
+     08 · HỒI 2 — Lập đoàn, quy kinh về một mối
      ====================================================================== -->
     <section class="slide s-kinh" data-fx="cuon">
       <div class="kinh-brocade top"></div>
@@ -851,7 +912,7 @@
     </section>
 
     <!-- ======================================================================
-     08 · Quote — Vạn dặm đường xa (7 lớp parallax sơn thủy điện ảnh)
+     09 · Quote — Vạn dặm đường xa (7 lớp parallax sơn thủy điện ảnh)
      ====================================================================== -->
     <section class="slide troi-xanh">
       <!-- Lớp 1: Mặt trời sớm mai, tia nắng chéo, dải mây chân trời & đàn bạch hạc bay về Tây Thiên -->
@@ -983,7 +1044,7 @@
     </section>
 
     <!-- ======================================================================
-     09 · Một nguồn tri thức chung
+     10 · Một nguồn tri thức chung
      ====================================================================== -->
     <section class="slide td-scroll s-hub">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
@@ -1030,7 +1091,7 @@
     </section>
 
     <!-- ======================================================================
-     10 · Ba nguyên lý kiến tạo Poli88 · Mô hình 3 Chuẩn
+     11 · Ba nguyên lý kiến tạo Poli88 · Mô hình 3 Chuẩn
      ====================================================================== -->
     <section class="slide td-scroll s-3c">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
@@ -1051,8 +1112,8 @@
           <div class="c3-top"><div class="c3-badge">C1</div><svg class="ic4"><use href="#ic-sliders"/></svg></div>
           <div class="c3-title"><b>Chuẩn nghiệp vụ</b><span>ĐẶC THÙ POLI88</span></div>
         </div>
-        <div class="c3-slogan">“Khởi nguồn từ bản chất tín dụng và đích đến của quyết định — kiến tạo chuẩn mực thay vì chắp vá lối cũ.”</div>
-        <div class="c3-pill">Bản chất tín dụng → Quyết định</div>
+        <ul class="c3-slogan"><li>Đi từ nghiệp vụ cho vay</li><li>Phục vụ việc ra quyết định</li><li>Không chắp vá cách làm cũ</li></ul>
+        <div class="c3-pill">Hiểu nghiệp vụ → Ra quyết định</div>
       </div>
 
       <svg class="c3-link" style="left:314px" viewBox="0 0 32 24" aria-hidden="true">
@@ -1065,7 +1126,7 @@
           <div class="c3-top"><div class="c3-badge">C2</div><svg class="ic4"><use href="#ic-db"/></svg></div>
           <div class="c3-title"><b>Chuẩn cấu trúc</b></div>
         </div>
-        <div class="c3-slogan">“Cấu trúc hóa ngay tại nguồn — nhập một lần, khai thác cho tra cứu, 5C và BI.”</div>
+        <ul class="c3-slogan"><li>Một mẫu nhập chung</li><li>Chỉ cần nhập một lần</li><li>Dùng cho tra cứu, 5C và BI</li></ul>
         <div class="c3-pill">Nhập 1 lần → Tra cứu · 5C · BI</div>
       </div>
 
@@ -1079,14 +1140,14 @@
           <div class="c3-top"><div class="c3-badge">C3</div><svg class="ic4"><use href="#ic-history"/></svg></div>
           <div class="c3-title"><b>Chuẩn lịch sử</b></div>
         </div>
-        <div class="c3-slogan">“Rõ đối tượng, đúng ngày hiệu lực và căn cứ — sửa đổi không làm mất quá khứ.”</div>
-        <div class="c3-pill">Ai · Lúc nào · Căn cứ · Không đè</div>
+        <ul class="c3-slogan"><li>Áp dụng cho ai, từ ngày nào</li><li>Căn cứ theo văn bản nào</li><li>Có bản mới vẫn giữ bản cũ</li></ul>
+        <div class="c3-pill">Ai · Khi nào · Căn cứ · Giữ bản cũ</div>
       </div>
       <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
-     11 · Khi quy mô nở ra, Excel còn theo kịp? — Tam Trùng Sóng Quy Mô → Tàng Kinh Các 88POLI
+     12 · Khi quy mô nở ra, Excel còn theo kịp? — Tam Trùng Sóng Quy Mô → Tàng Kinh Các 88POLI
      ====================================================================== -->
     <section class="slide td-scroll s-scale-td">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
@@ -1231,7 +1292,7 @@
           <small>TÀNG KINH CÁC SỐ HÓA</small>
           <b>88POLI</b>
         </div>
-        <!-- Bảo tháp 3 tầng: chỉ gợi đích đến, tính năng để dành cho slide 12 -->
+        <!-- Bảo tháp 3 tầng: chỉ gợi đích đến, tính năng để dành cho slide 13 -->
         <svg class="s12-pav-tower" viewBox="0 0 164 176" aria-hidden="true">
           <circle cx="82" cy="88" r="74" fill="#C2A468" fill-opacity=".12"/>
           <path d="M82,8 V30" stroke="#C2A468" stroke-width="3" stroke-linecap="round"/>
@@ -1263,7 +1324,7 @@
     </section>
 
     <!-- ======================================================================
-     12 · Vì sao Web thay cho Excel + VBA? (đối chiếu trực quan)
+     13 · Vì sao Web thay cho Excel + VBA? (đối chiếu trực quan)
      ====================================================================== -->
     <section class="slide td-scroll s-vs">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
@@ -1332,13 +1393,13 @@
             <div class="vs-tile"><svg class="ic4"><use href="#ic-chart"/></svg><b>Thêm phân tích</b><small>Vùng BI dựng lại mỗi đêm</small></div>
           </div>
         </div>
-        <div class="vs-proof">Kiểm chứng trên số thật ở Hồi 5 · slide 37 ›</div>
+        <div class="vs-proof">Kiểm chứng trên số thật ở Hồi 5 · slide 38 ›</div>
       </div>
       <span class="pgno"></span>
     </section>
 
     <!-- ======================================================================
-     13 · Lộ trình triển khai qua từng phase — Bản đồ kiếp nạn Tây Du Ký
+     14 · Lộ trình triển khai qua từng phase — Bản đồ kiếp nạn Tây Du Ký
      ====================================================================== -->
     <section class="slide s-roadmap-map">
       <!-- Cuộn cổ đồ giấy da vàng ấm: địa hình núi sông, 4 đại ải kiếp nạn, đường mòn thỉnh kinh & la bàn cổ -->
@@ -1582,7 +1643,7 @@
     </section>
 
     <!-- ======================================================================
-     14 · Thành công được đo bằng gì? (OKR 3 trụ cột Nhanh – Dễ – Minh)
+     15 · Thành công được đo bằng gì? (OKR 3 trụ cột Nhanh – Dễ – Minh)
      ====================================================================== -->
     <section class="slide td-scroll s-okr">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
@@ -1671,7 +1732,7 @@
     </section>
 
     <!-- ======================================================================
-     15 · Phân vai và chuyển giao (4 thẻ nhân vật + luồng chuyển giao)
+     16 · Phân vai và chuyển giao (4 thẻ nhân vật + luồng chuyển giao)
      ====================================================================== -->
     <section class="slide td-scroll s-roles" data-step-start="1">
       <div class="topbar">HỒI 2 · LẬP ĐOÀN, QUY KINH VỀ MỘT MỐI</div>
@@ -1784,7 +1845,7 @@
     </section>
 
     <!-- ======================================================================
-     16 · HỒI 3 — Vượt 80 kiếp nạn, luyện thành chính quả
+     17 · HỒI 3 — Vượt 80 kiếp nạn, luyện thành chính quả
      ====================================================================== -->
     <section class="slide s-kinh" data-fx="cuon">
       <div class="kinh-brocade top"></div>
@@ -1815,7 +1876,7 @@
     </section>
 
     <!-- ======================================================================
-     17 · Một nền tảng, toàn bộ vòng đời (5 phần)
+     18 · Một nền tảng, toàn bộ vòng đời (5 phần)
      ====================================================================== -->
     <section class="slide td-scroll s-act3-map">
       <div class="topbar">HỒI 3 · VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
@@ -1837,7 +1898,7 @@
     </section>
 
     <!-- ======================================================================
-     18 · Toàn cảnh 88POLI
+     19 · Toàn cảnh 88POLI
      ====================================================================== -->
     <section class="slide td-scroll s-overview">
       <div class="topbar">HỒI 3 · VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
@@ -1891,7 +1952,7 @@
     </section>
 
     <!-- ======================================================================
-     19 · Video demo 88POLI (YouTube)
+     20 · Video demo 88POLI (YouTube)
      data-mp4: phát file trên máy trước; không có file (bản web) thì tự chuyển sang YouTube trong data-yt.
      ====================================================================== -->
     <section class="slide td-scroll s-demo">
@@ -1917,7 +1978,7 @@
     </section>
 
     <!-- ======================================================================
-     20 · Tổng kết 22 tính năng 88POLI (4 nhóm II–V)
+     21 · Tổng kết 22 tính năng 88POLI (4 nhóm II–V)
      ====================================================================== -->
     <section class="slide td-scroll s-features">
       <div class="topbar">HỒI 3 · VƯỢT 80 KIẾP NẠN, LUYỆN THÀNH CHÍNH QUẢ</div>
@@ -2001,7 +2062,7 @@
     </section>
 
     <!-- ======================================================================
-     22 · HỒI 4 — Truyền bá kinh pháp
+     23 · HỒI 4 — Truyền bá kinh pháp
      ====================================================================== -->
     <section class="slide td-scroll act4">
       <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
@@ -2033,7 +2094,7 @@
     </section>
 
     <!-- ======================================================================
-     23 · Hạ tầng công nghệ — mây (Vercel + Neon) → máy chủ F88
+     24 · Hạ tầng công nghệ — mây (Vercel + Neon) → máy chủ F88
      ====================================================================== -->
     <section class="slide td-scroll act4">
       <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
@@ -2128,7 +2189,7 @@
     </section>
 
     <!-- ======================================================================
-     24 · Kỹ thuật: Thiết kế lắp ghép — nguyên khối vỡ dây chuyền vs khối rời
+     25 · Kỹ thuật: Thiết kế lắp ghép — nguyên khối vỡ dây chuyền vs khối rời
      ====================================================================== -->
     <section class="slide td-scroll act4">
       <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
@@ -2206,7 +2267,7 @@
     </section>
 
     <!-- ======================================================================
-     25 · Dữ liệu: Tủ hồ sơ 3 ngăn + gác cửa tự động
+     26 · Dữ liệu: Tủ hồ sơ 3 ngăn + gác cửa tự động
      ====================================================================== -->
     <section class="slide td-scroll act4">
       <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
@@ -2304,7 +2365,7 @@
     </section>
 
     <!-- ======================================================================
-     26 · Bảo mật: Ngoài kín – Trong chặt — 4 vòng bảo vệ quanh "kinh"
+     27 · Bảo mật: Ngoài kín – Trong chặt — 4 vòng bảo vệ quanh "kinh"
      ====================================================================== -->
     <section class="slide td-scroll act4">
       <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
@@ -2376,7 +2437,7 @@
     </section>
 
     <!-- ======================================================================
-     27 · Bảo trì: Vận hành chủ động (bản hình tượng)
+     28 · Bảo trì: Vận hành chủ động (bản hình tượng)
      ====================================================================== -->
     <section class="slide td-scroll act4">
       <div class="a4-eyebrow">HỒI 4 · TRUYỀN KINH, THỤ PHÁP</div>
@@ -2558,7 +2619,7 @@
     </section>
 
     <!-- ======================================================================
-     28 · HỒI 5 — Kiếp nạn thứ 81: Qua sông Thông Thiên (bìa cuộn kinh)
+     29 · HỒI 5 — Kiếp nạn thứ 81: Qua sông Thông Thiên (bìa cuộn kinh)
      ====================================================================== -->
     <section class="slide s-kinh" data-fx="cuon">
       <div class="kinh-brocade top"></div>
@@ -2609,7 +2670,7 @@
     </section>
 
     <!-- ======================================================================
-     29 · HỒI 5 · Dẫn vào hồi 5: Kiếp nạn thứ 81 trên sông Thông Thiên
+     30 · HỒI 5 · Dẫn vào hồi 5: Kiếp nạn thứ 81 trên sông Thông Thiên
      ====================================================================== -->
     <section class="slide td-scroll act5">
       <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 TRÊN SÔNG THÔNG THIÊN</div>
@@ -2770,7 +2831,7 @@
     </section>
 
     <!-- ======================================================================
-     30 · 88POLI trong bức tranh lớn: 3 câu hỏi vào nhà máy NAMTD.JR (hình lấy từ cảnh slide 31)
+     31 · 88POLI trong bức tranh lớn: 3 câu hỏi vào nhà máy NAMTD.JR (hình lấy từ cảnh slide 32)
      ====================================================================== -->
     <section class="slide td-scroll act5 s-act5-furnace">
       <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 TRÊN SÔNG THÔNG THIÊN</div>
@@ -2821,7 +2882,7 @@
     </section>
 
     <!-- ======================================================================
-     31 · Nhà máy Lãng Lãng: engine trả lời 3 câu hỏi (bản tương tác)
+     32 · Nhà máy Lãng Lãng: engine trả lời 3 câu hỏi (bản tương tác)
      ====================================================================== -->
     <section class="slide td-scroll act5 s-factory">
       <div class="a5-eyebrow">HỒI 5 · NHÀ MÁY LÃNG LÃNG (NAMTD.JR)</div>
@@ -2839,7 +2900,7 @@
     </section>
 
     <!-- ======================================================================
-     32 · Kết quả · Điều kiện vay sau 11/09
+     33 · Kết quả · Điều kiện vay sau 11/09
      ====================================================================== -->
     <section class="slide td-scroll act5 s-kq">
       <div class="a5-eyebrow">HỒI 5 · KẾT QUẢ NHÀ MÁY LÃNG LÃNG · CÂU 1: CHÍNH SÁCH</div>
@@ -2873,7 +2934,7 @@
     </section>
 
     <!-- ======================================================================
-     33 · Kết quả · Chất lượng tín dụng
+     34 · Kết quả · Chất lượng tín dụng
      ====================================================================== -->
     <section class="slide td-scroll act5 s-kq">
       <div class="a5-eyebrow">HỒI 5 · KẾT QUẢ NHÀ MÁY LÃNG LÃNG · CÂU 2: RỦI RO</div>
@@ -2906,7 +2967,7 @@
     </section>
 
     <!-- ======================================================================
-     34 · Câu 3 · LTV và ticket size
+     35 · Câu 3 · LTV và ticket size
      ====================================================================== -->
     <section class="slide td-scroll act5 s-kq">
       <div class="a5-eyebrow">HỒI 5 · KẾT QUẢ NHÀ MÁY LÃNG LÃNG · CÂU 3: TĂNG TRƯỞNG</div>
@@ -2939,7 +3000,7 @@
     </section>
 
     <!-- ======================================================================
-     35 · Câu 3 · Giải ngân và gói phí 3,6%
+     36 · Câu 3 · Giải ngân và gói phí 3,6%
      ====================================================================== -->
     <section class="slide td-scroll act5 s-kq">
       <div class="a5-eyebrow">HỒI 5 · KẾT QUẢ NHÀ MÁY LÃNG LÃNG · CÂU 3: TĂNG TRƯỞNG</div>
@@ -2972,7 +3033,7 @@
     </section>
 
     <!-- ======================================================================
-     36 · Tổng kết: 3 câu hỏi, 3 câu trả lời
+     37 · Tổng kết: 3 câu hỏi, 3 câu trả lời
      ====================================================================== -->
     <section class="slide td-scroll act5 s-three-q-ans">
       <div class="a5-eyebrow">HỒI 5 · TỔNG KẾT 3 CÂU HỎI BAN ĐẦU</div>
@@ -3015,7 +3076,7 @@
     </section>
 
     <!-- ======================================================================
-     37 · Repeatable & Scalable: từ một ca (11/9) thành quy trình cho mọi mốc chính sách
+     38 · Repeatable & Scalable: từ một ca (11/9) thành quy trình cho mọi mốc chính sách
      ====================================================================== -->
     <section class="slide td-scroll act5 s-act5-scale">
       <div class="a5-eyebrow">HỒI 5 · KIẾP NẠN THỨ 81 · TỪ MỘT CA ĐẾN MỌI CA</div>
@@ -3090,7 +3151,7 @@
     </section>
 
     <!-- ======================================================================
-     38 · Self reflection · Bình minh Núi Lãng Lãng (Chặng cuối về đích)
+     39 · Self reflection · Bình minh Núi Lãng Lãng (Chặng cuối về đích)
      ====================================================================== -->
     <section class="slide act5 s-finale">
       <!-- Lớp 1: Cảnh nền gouache bình minh Núi Lãng Lãng với ánh nắng nhịp thở, tia nắng, sương trôi & đàn bạch hạc -->
@@ -3268,7 +3329,7 @@
     </section>
 
     <!-- ======================================================================
-     39 · Cảm ơn & Câu hỏi (Hạ màn viên mãn tại F88 Tàng Kinh Các)
+     40 · Cảm ơn & Câu hỏi (Hạ màn viên mãn tại F88 Tàng Kinh Các)
      ====================================================================== -->
     <section class="slide act5 s-thanks">
       <!-- Lớp 1: Cảnh nền gouache nắng sớm bình minh, F88 Thiền Viện, đàn bạch hạc & đồi cỏ -->
@@ -3539,7 +3600,7 @@
     <!-- /slides -->
   </div>
   <div id="hud"></div>
-  <script src="deck.js?v=24"></script>
+  <script src="deck.js?v=25"></script>
 </body>
 
 </html>

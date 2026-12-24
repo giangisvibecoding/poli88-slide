@@ -492,7 +492,8 @@
   /* ========================================================================
      CHẾ ĐỘ SỬA TRỰC TIẾP (phím E): sửa text & kéo di chuyển các layer khối
      ======================================================================== */
-  var STORAGE_KEY = 'poli88_slide_edits_v2';
+  var STORAGE_KEY = 'poli88_slide_edits_v3';
+  var V2_STORAGE_KEY = 'poli88_slide_edits_v2'; // trước khi thêm trang mục lục (slide 2)
   var OLD_STORAGE_KEY = 'poli88_slide_edits_v1'; // bộ 58 slide cũ, giữ nguyên làm bản lưu
   var INLINE_TAGS = { B: 1, STRONG: 1, EM: 1, I: 1, U: 1, SMALL: 1, CODE: 1, BR: 1 };
   var SVG_NON_TEXT = {
@@ -520,10 +521,24 @@
     return out;
   }
 
+  // Thêm trang mục lục ở vị trí 2: mọi slide sau bìa lùi một số
+  function shiftForToc(old) {
+    var out = {};
+    Object.keys(old || {}).forEach(function (k) {
+      var i = parseInt(k, 10);
+      out[i >= 1 ? i + 1 : i] = old[k];
+    });
+    return out;
+  }
+
   function loadEdits() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      editsStore = raw ? JSON.parse(raw) : migrateOldEdits(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || '{}'));
+      if (raw) editsStore = JSON.parse(raw);
+      else {
+        var v2 = localStorage.getItem(V2_STORAGE_KEY);
+        editsStore = shiftForToc(v2 ? JSON.parse(v2) : migrateOldEdits(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || '{}')));
+      }
       if (!editsStore || typeof editsStore !== 'object') editsStore = {};
     } catch (err) {
       editsStore = {};

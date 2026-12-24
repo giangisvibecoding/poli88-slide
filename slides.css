@@ -3329,3 +3329,30 @@ svg.a4g { overflow: visible; }
   background: #1F5C3F; border: 1px solid #C2A468; color: #EFE3C2;
   font: 700 10.5px/14px var(--f-body); text-align: center; pointer-events: none;
 }
+
+/* ---------- Slide 2 · Mục lục 5 hồi ---------- */
+.ml-map { position: absolute; inset: 0; width: 960px; height: 540px; z-index: 1; }
+.ml-may { position: absolute; z-index: 1; opacity: .85; }
+.ml-nv { position: absolute; z-index: 3; pointer-events: none; }
+.ml-nv px-art { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ml-hoi {
+  position: absolute; top: 272px; width: 168px; height: 216px; z-index: 4; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; padding: 14px 8px 12px; text-align: center; text-decoration: none;
+  background: linear-gradient(180deg, #1E4632 0%, #132E20 100%); border: 1.6px solid #C2A468;
+  box-shadow: 0 6px 14px rgba(54, 35, 10, .26); cursor: pointer;
+}
+.ml-hoi.cuoi { background: linear-gradient(180deg, #7C2217 0%, #4A130C 100%); }
+.ml-hoi:hover, .ml-hoi:focus-visible { border-color: #FFF5DA; box-shadow: 0 0 0 2px #C2A468, 0 8px 18px rgba(54, 35, 10, .36); outline: none; }
+.ml-so {
+  padding: 3px 14px; border-radius: 99px; background: #C2A468; color: #13281D;
+  font: 700 13px/18px var(--f-body); letter-spacing: 1px;
+}
+.ml-hoi b { display: block; margin-top: 12px; min-height: 40px; font: 700 14.6px/20px var(--f-body); color: #FFF5DA; white-space: nowrap; }
+.ml-hoi p { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid rgba(194, 164, 104, .4); width: 100%; font: 400 12px/17px var(--f-body); color: #EAF1EA; white-space: nowrap; }
+.ml-hoi em { margin-top: auto; font: 700 12px/16px var(--f-body); font-style: normal; color: #EFE3C2; }
+
+/* Slide 11 · 3 Chuẩn: nội dung dạng gạch đầu dòng */
+ul.c3-slogan { list-style: none; margin: 0; height: 124px; display: flex; flex-direction: column; justify-content: center; gap: 13px; font-size: 14.4px; line-height: 20px; white-space: nowrap; }
+ul.c3-slogan li { position: relative; padding-left: 15px; }
+ul.c3-slogan li::before { content: ""; position: absolute; left: 0; top: 6.5px; width: 7px; height: 7px; border-radius: 50%; background: #C2A468; }
+.s-3c .c3-card > div:first-child { min-height: 116px; }
